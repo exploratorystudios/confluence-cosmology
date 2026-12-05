@@ -92,7 +92,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <label class="chk" style="grid-column:1/3"><input type="checkbox" id="unb">Unbounded modes (pure frequencies)</label><span></span>
       <label for="dk">Frequency difference Δk</label><input id="dk" type="range" min="0.4" max="5" step="0.05" value="3"><output id="dko"></output>
       <label for="bal">Mass / energy balance</label><input id="bal" type="range" min="2" max="98" step="1" value="50"><output id="balo"></output>
-      <label for="phi">Timeless axis: relative phase φ</label><input id="phi" type="range" min="0" max="360" step="1" value="0"><output id="phio"></output>
+      <label for="phi">Relative phase offset φ</label><input id="phi" type="range" min="0" max="360" step="1" value="0"><output id="phio"></output>
       <label for="spd">Traversal speed</label><input id="spd" type="range" min="0" max="3" step="0.05" value="1"><output id="spdo"></output>
       <div class="sep"></div>
       <label for="yaw">View: horizontal</label><input id="yaw" type="range" min="-180" max="180" step="1" value="-32"><output id="yawo"></output>
@@ -125,7 +125,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <tr><td>Modes start together or are pure frequencies → flat circle, revolutions indistinguishable</td><td>derived</td></tr>
       <tr><td>Each turn pinches to a cusp at the convergence (cardioid)</td><td>derived</td></tr>
       <tr><td>Spiral is finite, because each mode has a limited extent</td><td>assumed constraint</td></tr>
-      <tr><td>β is "time's arrow"; radius is spatial scale</td><td>your hypothesis</td></tr>
+      <tr><td>Balance as a clock coordinate and radius as spatial scale</td><td>your hypothesis</td></tr>
       <tr><td>Entropy, gravity, 3+1 dimensions</td><td>not modeled</td></tr>
     </table>
   </div>
@@ -133,12 +133,12 @@ details p{color:#c7cfe3;max-width:1100px}
 
 <details>
   <summary>About the mathematics</summary>
-  <p><b>Same two modes as before.</b> <span class="mono">ψ<sub>M</sub> = A<sub>M</sub>(s)e<sup>ik<sub>M</sub>s</sup></span>, <span class="mono">ψ<sub>E</sub> = A<sub>E</sub>(s)e<sup>i(k<sub>E</sub>s+φ)</sup></span>, with <span class="mono">A<sub>M</sub> = √p<sub>M</sub>·e<sup>−(s+d/2)²/2σ²</sup></span> and <span class="mono">A<sub>E</sub> = √p<sub>E</sub>·e<sup>−(s−d/2)²/2σ²</sup></span>. The modes start a distance d apart on the abstract axis s.</p>
+  <p><b>Same two modes as before.</b> <span class="mono">ψ<sub>M</sub> = A<sub>M</sub>(s)e<sup>ik<sub>M</sub>s</sup></span>, <span class="mono">ψ<sub>E</sub> = A<sub>E</sub>(s)e<sup>i(k<sub>E</sub>s+φ)</sup></span>, with <span class="mono">A<sub>M</sub> = √p<sub>M</sub>·e<sup>−(s+d/2)²/2σ²</sup></span> and <span class="mono">A<sub>E</sub> = √p<sub>E</sub>·e<sup>−(s−d/2)²/2σ²</sup></span>. The two amplitude profiles are centred d units apart on the configuration axis s.</p>
   <p><b>Recurrence (the angle).</b> The relative phase <span class="mono">θ = Δk·s + φ</span> sets the angle around the spiral. Because <span class="mono">e<sup>iθ</sup> = e<sup>i(θ+2π)</sup></span>, the phase alone cannot tell one revolution from the next. That is the known problem with periodic clocks in relational quantum time.</p>
   <p><b>Progression (the axis).</b> The ratio of the two amplitudes does not repeat:<br>
   <span class="mono">β(s) = ln(A<sub>E</sub>/A<sub>M</sub>) = ½ ln(p<sub>E</sub>/p<sub>M</sub>) + s·d/σ²</span>.<br>
   The square terms cancel exactly, so β is a straight line in s. Its slope is d/σ², so it exists <i>only if the modes started separate</i>. One end of the spiral is mass-dominated and the other energy-dominated, and they balance at the confluence. With d = 0, or with unbounded modes, β is constant. The spiral then collapses into a flat stack of identical turns: pure recurrence, no arrow. This is the model's answer to "what distinguishes one revolution from the next?" The answer comes from the same two waveforms, with no extra coordinate added.</p>
-  <p><b>Radius.</b> By default the radius is the manifest scale <span class="mono">a = A<sub>M</sub>A<sub>E</sub>(1 + cos θ)</span>. Plotted against the angle θ, <span class="mono">r ∝ 1 + cos θ</span> is a <i>cardioid</i>. So every revolution is a heart-shaped loop whose cusp, where r = 0, is the convergence between iterations. The cusps line up along the axis. Switch to "envelope" for a smooth helix whose radius is the strength of the overlap, 2A<sub>M</sub>A<sub>E</sub>.</p>
+  <p><b>Radius.</b> By default the radius is the manifest scale <span class="mono">a = A<sub>M</sub>A<sub>E</sub>(1 + cos θ)</span>. At constant overlap, the factor <span class="mono">1 + cos θ</span> draws a <i>cardioid</i>. With changing overlap, the turns vary in size and keep their cusp at phase opposition, where the scale is zero. The cusps line up along the axis. Switch to "envelope" for a smooth helix whose radius is the strength of the overlap, 2A<sub>M</sub>A<sub>E</sub>.</p>
   <p><b>Choosing "abstract s" as the axis</b> gives the shape the spiral had in the Confluence Explorer. That version looks the same but <i>assumes</i> progression. The β version derives it, and it collapses when d = 0.</p>
   <p><b>Caveats.</b> Calling β the arrow of time is an interpretation. In real physics the arrow is usually tied to entropy, which is not modeled here. Swapping the mass and energy labels flips the arrow, so the direction is a convention. Only the existence of a non-repeating coordinate is derived. Ordinary cosmology also has a matter-dominated era followed by a dark-energy-dominated one. That resemblance is not a prediction of this model. The display clips β beyond ±1.1 so extreme settings stay on screen.</p>
 </details>
