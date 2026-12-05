@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tribonacci Emergence Explorer</title>
+<style>
+:root{--bg:#0b0e17;--panel:#121726;--line:#232b42;--text:#dfe6f5;--muted:#8d98b5;--mass:#dfa5ff;--energy:#5bd2ef;--gold:#ffc94d;--green:#7be0b0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;padding:10px 14px;gap:10px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:12px;flex:1}
+button,select{background:#1b2236;color:var(--text);border:1px solid #2f3a58;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+button:hover{background:#242d47}
+button.on{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;height:min(57vh,640px);min-height:340px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.card h2{font-size:12px;font-weight:600;margin:0 0 4px;color:#c3cce3;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 span{font-weight:400;color:var(--muted)}
+.cv{flex:1;min-height:0;position:relative}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#c3d{cursor:grab}#c3d:active{cursor:grabbing}
+.right{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.bottom{display:grid;grid-template-columns:1.2fr 1.1fr 1fr;gap:10px}
+.ctl{display:grid;grid-template-columns:auto 1fr 52px;gap:3px 8px;align-items:center}
+.ctl label{color:var(--muted);white-space:nowrap}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+.sep{grid-column:1/-1;border-top:1px solid var(--line);margin:3px 0}
+input[type=range]{width:100%;accent-color:#9fb4ff;margin:2px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;align-items:center}
+.ro{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-variant-numeric:tabular-nums}
+.ro div:nth-child(odd){color:var(--muted)}
+#cr{height:96px;position:relative;margin-top:6px}
+.legend{display:flex;gap:10px;font-size:11px;color:var(--muted);font-weight:400;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{color:var(--muted);white-space:nowrap;text-align:right}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;color:#c3cce3;font-weight:600}
+details p{color:#c7cfe3;max-width:1100px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.big{font-size:15px;font-weight:600;color:var(--gold)}
+@media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:280px 280px}.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tribonacci Emergence Explorer</h1>
+  <div class="sub">Three primordial components: mass, energy and the timeless phase. One even-handed rule: each new iteration is formed from all three, and the others carry forward. No number is put in. The tribonacci constant, the spiral and the exact reciprocal balance all come out. An exploratory model, not established physics.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>3D: the time spiral that emerges from the rule
+      <span class="legend"><span><i class="dot" style="background:#fff"></i>iterations (labelled with the mass value)</span><span><i class="dot" style="background:var(--gold)"></i>now</span><span>drag to rotate</span></span></h2>
+    <div class="cv"><canvas id="c3d"></canvas></div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>Looking straight down the spiral <span>true orthographic view, no perspective</span></h2>
+      <div class="cv"><canvas id="cdown"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Bounded tribonacci: the Rauzy fractal <span>the whole infinite sequence, projected</span></h2>
+      <div class="cv"><canvas id="crz"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <button id="play">Pause</button>
+      <button id="rev">Run backward</button>
+      <button id="rv">Reset view</button>
+      <select id="kk" title="Number of primordial components">
+        <option value="2">2 components (mass, energy)</option>
+        <option value="3" selected>3 components (mass, energy, timeless)</option>
+        <option value="4">4 components (one extra)</option>
+      </select>
+      <select id="rmode">
+        <option value="norm">Radius: normalized (helix)</option>
+        <option value="true">Radius: true scale (vortex)</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <label for="m0">Starting mass</label><input id="m0" type="range" min="0" max="3" step="0.1" value="1"><output id="m0o"></output>
+      <label for="e0">Starting energy</label><input id="e0" type="range" min="0" max="3" step="0.1" value="0"><output id="e0o"></output>
+      <label for="p0">Starting timeless phase</label><input id="p0" type="range" min="0" max="3" step="0.1" value="0"><output id="p0o"></output>
+      <label for="spd">Speed</label><input id="spd" type="range" min="0" max="3" step="0.05" value="1"><output id="spdo"></output>
+      <div class="sep"></div>
+      <label for="yaw">View: horizontal</label><input id="yaw" type="range" min="-180" max="180" step="1" value="-30"><output id="yawo"></output>
+      <label for="pit">View: vertical</label><input id="pit" type="range" min="-80" max="80" step="1" value="18"><output id="pito"></output>
+    </div>
+    <div style="color:var(--muted);font-size:11.5px;margin-top:6px">Change the starting values: the spiral moves and resizes, but the growth rate, the angle and the balance stay exactly the same. Those belong to the rule, not to any setting.</div>
+  </div>
+
+  <div class="card">
+    <h2>What emerges <span id="klbl"></span></h2>
+    <div class="ro">
+      <div>Growth per iteration (largest root)</div><div class="big" id="r_tau"></div>
+      <div>Rotation per iteration</div><div id="r_ang"></div>
+      <div>Iterations per revolution</div><div id="r_rev"></div>
+      <div>Contraction of the spiral per iteration</div><div id="r_con"></div>
+      <div>Growth × contraction (all roots)</div><div id="r_det"></div>
+      <div>Backward: growth part shrinks by</div><div id="r_back"></div>
+      <div>Now: iteration n, mass value</div><div id="r_now"></div>
+    </div>
+    <div id="cr"><canvas id="crc" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>What is derived vs. assumed</h2>
+    <table>
+      <tr><td>Three primordial components</td><td>your hypothesis</td></tr>
+      <tr><td>Rule: new = all three combined equally; the others carry forward</td><td>assumed (simplest)</td></tr>
+      <tr><td>Growth 1.839286… (tribonacci constant)</td><td>emerges</td></tr>
+      <tr><td>Iteration counts 1, 1, 2, 4, 7, 13, 24…</td><td>emerges</td></tr>
+      <tr><td>Spiral, 124.69° per iteration</td><td>emerges (needs ≥ 3)</td></tr>
+      <tr><td>Growth × contraction = 1 exactly (reciprocal)</td><td>emerges</td></tr>
+      <tr><td>Bounded fractal shape</td><td>emerges</td></tr>
+      <tr><td>Starting values affect the result</td><td>no</td></tr>
+      <tr><td>Link to the continuous two-wave model; physics</td><td>not established</td></tr>
+    </table>
+  </div>
+</div>
+
+<details>
+  <summary>About the mathematics</summary>
+  <p><b>The rule.</b> The state of one iteration is (M, E, Φ): mass, energy, timeless phase. The next iteration is <span class="mono">M′ = M + E + Φ, &nbsp;E′ = M, &nbsp;Φ′ = E</span>. New mass is the confluence of all three. Energy inherits the previous mass, and the timeless phase inherits the previous energy. As a matrix: <span class="mono">[[1,1,1],[1,0,0],[0,1,0]]</span>. The mass values starting from (1, 0, 0) are 1, 1, 2, 4, 7, 13, 24, 44, 81…, which is the tribonacci sequence. The rule says nothing about tribonacci. It is simply what three equally combined components do.</p>
+  <p><b>Why 1.839…</b> Every growth rate of the rule is a root of <span class="mono">λ³ = λ² + λ + 1</span>. That equation is the rule restated. There is one real root, τ = 1.839286755…, and a complex pair μ = −0.4196 ± 0.6063i with |μ| = 0.73735 = 1/√τ.</p>
+  <ul style="color:#c7cfe3">
+  <li><b>Expansion:</b> τ sets growth along one direction.</li>
+  <li><b>Spiral:</b> complex roots mean rotation. Each iteration the state turns by arg μ = 124.689° in a plane while shrinking by |μ|, so time traces a spiral. With two components the roots are real (1.618 and −0.618), and the other part just flips sign back and forth: a zigzag, never a spiral. Three is the smallest number of components that spirals.</li>
+  <li><b>Reciprocal:</b> the product of the roots is exactly 1, because the constant term of the equation is 1. Expansion τ along one direction is exactly cancelled by contraction 1/√τ in each of the other two, so total volume is conserved. Run backward, the growing part shrinks by exactly 1/τ per iteration and the spiral opens by √τ. This is the inverse, reciprocal rate you were looking for, and it is built into the rule.</li>
+  </ul>
+  <p><b>Bounded tribonacci.</b> The substitution <span class="mono">mass → mass·energy, energy → mass·timeless, timeless → mass</span> has the same matrix. Its words have tribonacci lengths: 1, 2, 4, 7, 13, 24… Each step through the endless word adds one unit in one direction. Project those steps onto the contracting plane, so the growth is factored out, and the points never escape a bounded region: the <i>Rauzy fractal</i> (Gérard Rauzy, 1982). It has three interlocking pieces, one per component. So the sequence grows without limit along one direction and stays strictly bounded in the other two.</p>
+  <p><b>The spiral in the 3D view.</b> The axis is the iteration number n, which is the logarithm (base τ) of the growing component, so it advances steadily. The angle and radius come from the state's position in the contracting plane. Between whole iterations the curve uses the matrix raised to fractional powers. That is well defined for three components but not for two, so the 2-component view shows only the separate points. The contracting part of the state is exactly how far the mass value differs from pure τ-growth. That is why the ratios 2, 1.75, 1.857, 1.846, 1.833… overshoot and undershoot as they settle on τ. The overshooting is the spiral.</p>
+  <p><b>What is still assumed.</b> Two things are assumptions: three components, and combining them with equal weight. Unequal weights would give a different constant, so equal weighting, the same even-handed symmetry as the 50/50 balance earlier, is what picks tribonacci. Treating each step as one iteration of the universe, and which component is "mass", are interpretations (relabeling cyclically changes nothing). This is a separate, discrete layer. It is not derived from the continuous two-wave Confluence model, and nothing here involves gravity or measured cosmology.</p>
+</details>
+
+<script>
+"use strict";
+const TAU2 = Math.PI * 2, $ = id => document.getElementById(id);
+const S = { k: 3, init: [1, 0, 0], t: -2, playing: true, dir: 1, spd: 1, rmode: "norm",
+            yaw: -30 * Math.PI / 180, pitch: 18 * Math.PI / 180 };
+const TMIN = -5, TMAX = 9;
+const MASS = [223, 165, 255], ENERGY = [91, 210, 239], GOLD = [255, 201, 77], WHITE = [245, 240, 255], GREEN = [123, 224, 176], GREY = [150, 160, 180];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const mix = (a, b, t) => [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * t));
+const fmt = (x, p = 4) => { const ax = Math.abs(x); return (ax !== 0 && (ax >= 1e5 || ax < 1e-3)) ? x.toExponential(2) : x.toPrecision(p); };
+
+// ---------- complex helpers ----------
+const C = { mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], add: (a, b) => [a[0] + b[0], a[1] + b[1]], sub: (a, b) => [a[0] - b[0], a[1] - b[1]],
+  div: (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; },
+  abs: a => Math.hypot(a[0], a[1]), arg: a => Math.atan2(a[1], a[0]),
+  pow: (a, t) => { const r = Math.pow(Math.hypot(a[0], a[1]), t), th = Math.atan2(a[1], a[0]) * t; return [r * Math.cos(th), r * Math.sin(th)]; } };
+
+// ---------- the rule & its spectrum ----------
+let M = null; // model cache
+function roots(k) { // x^k - x^(k-1) - ... - 1, Durand–Kerner
+  const c = [1, ...Array(k).fill(-1)];
+  let z = []; for (let i = 0; i < k; i++) z.push([0.9 * Math.cos(TAU2 * i / k + 0.4), 0.9 * Math.sin(TAU2 * i / k + 0.4)]);
+  for (let it = 0; it < 600; it++) z = z.map((zi, i) => {
+    let p = [c[0], 0]; for (let j = 1; j <= k; j++) p = C.add(C.mul(p, zi), [c[j], 0]);
+    let q = [1, 0]; z.forEach((zj, j) => { if (j !== i) q = C.mul(q, C.sub(zi, zj)); });
+    return C.sub(zi, C.div(p, q));
+  });
+  return z.map(r => [r[0], Math.abs(r[1]) < 1e-12 ? 0 : r[1]]).sort((a, b) => C.abs(b) - C.abs(a));
+}
+function solve(A, b) { // complex Gaussian elimination
+  const n = b.length, m = A.map((r, i) => [...r.map(x => [...x]), [...b[i]]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (C.abs(m[r][c]) > C.abs(m[p][c])) p = r;
+    [m[c], m[p]] = [m[p], m[c]];
+    for (let r = 0; r < n; r++) if (r !== c) { const f = C.div(m[r][c], m[c][c]); for (let j = c; j <= n; j++) m[r][j] = C.sub(m[r][j], C.mul(f, m[c][j])); }
+  }
+  return m.map((r, i) => C.div(r[n], r[i]));
+}
+function step(x) { const k = x.length, y = Array(k); y[0] = x.reduce((s, v) => s + v, 0); for (let i = 1; i < k; i++) y[i] = x[i - 1]; return y; }
+function unstep(y) { const k = y.length, x = Array(k); for (let i = 0; i < k - 1; i++) x[i] = y[i + 1]; x[k - 1] = y[0] - x.slice(0, k - 1).reduce((s, v) => s + v, 0); return x; }
+function build() {
+  const k = S.k, lam = roots(k), tau = lam[0][0];
+  const x0 = Array.from({ length: k }, (_, i) => i < 3 ? S.init[i] : 0);
+  if (x0.every(v => v === 0)) x0[0] = 1;
+  // eigenvectors of the companion matrix: v = (1, 1/λ, 1/λ², …)
+  const V = lam.map(l => Array.from({ length: k }, (_, i) => C.pow(l, -i)));
+  const A = Array.from({ length: k }, (_, i) => lam.map((_, j) => V[j][i]));
+  const a = solve(A, x0.map(v => [v, 0]));
+  const iPair = lam.findIndex(l => l[1] > 1e-9);           // complex root with positive imaginary part
+  const iNeg = lam.findIndex(l => l[1] === 0 && l[0] < 0);   // negative real root
+  const seq = {}; let x = [...x0]; seq[0] = x;
+  for (let n = 1; n <= 24; n++) { x = step(x); seq[n] = x; }
+  x = [...x0]; for (let n = -1; n >= -12; n--) { x = unstep(x); seq[n] = x; }
+  // left eigenvectors for the Rauzy projection (substitution i → 1,(i+1); last → 1)
+  M = { k, lam, tau, a, iPair, iNeg, seq, x0 };
+  M.rauzy = buildRauzy(k, lam[iPair >= 0 ? iPair : iNeg]);
+}
+function planeAt(t) { // position in the contracting plane (complex number)
+  if (M.iPair >= 0) return C.mul(M.a[M.iPair], C.pow(M.lam[M.iPair], t));
+  const n = Math.round(t), l = M.lam[M.iNeg][0], c = M.a[M.iNeg][0];
+  return [c * Math.pow(l, n), 0];
+}
+function buildRauzy(k, mu) {
+  const u = Array(k); u[k - 1] = [1, 0]; u[0] = mu;
+  for (let j = k - 2; j >= 1; j--) u[j] = C.div(C.add(u[0], u[j + 1]), mu);
+  let w = [0]; while (w.length < 60000) { const nw = []; for (const ch of w) { nw.push(0); if (ch < k - 1) nw.push(ch + 1); } w = nw; }
+  const pts = new Float32Array(w.length * 2), lab = new Uint8Array(w.length); let z = [0, 0];
+  const lens = []; { let ww = [0]; lens.push(1); for (let i = 0; i < 9; i++) { const nw = []; for (const ch of ww) { nw.push(0); if (ch < k - 1) nw.push(ch + 1); } ww = nw; lens.push(ww.length); } }
+  for (let i = 0; i < w.length; i++) { pts[2 * i] = z[0]; pts[2 * i + 1] = z[1]; lab[i] = w[i]; z = C.add(z, u[w[i]]); }
+  return { pts, lab, n: w.length, lens, oneD: Math.abs(mu[1]) < 1e-12 };
+}
+
+// ---------- canvas ----------
+function fit(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv._dirty = true; }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+const compCol = i => [MASS, ENERGY, GOLD, GREY][i];
+
+// ---------- 3D spiral ----------
+function radiusScale() { // so the largest radius in range fits
+  let mx = 1e-12; for (let t = TMIN; t <= TMAX; t += 0.25) mx = Math.max(mx, C.abs(planeAt(t)));
+  return mx;
+}
+function disp(t, rmax, forceTrue) {
+  const z = planeAt(t), r = C.abs(z);
+  if (S.rmode === "norm" && !forceTrue && r > 0) return [z[0] / r * 1.15, z[1] / r * 1.15];
+  return [z[0] / rmax * 1.7, z[1] / rmax * 1.7];
+}
+function draw3D() {
+  const { ctx, w, h } = fit($("c3d"));
+  const cyw = Math.cos(S.yaw), syw = Math.sin(S.yaw), cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+  const DIST = 11, F = Math.min(w * 1.1, h * 2.7), cx = w / 2, cy = h / 2;
+  const P = (x, y, z) => { const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, d = DIST + z2; return [cx + F * x1 / d, cy - F * y1 / d]; };
+  const XS = 9.2 / (TMAX - TMIN), X = t => (t - (TMIN + TMAX) / 2) * XS;
+  const rmax = radiusScale(), line = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+  ctx.setLineDash([4, 6]); ctx.strokeStyle = rgba(GREEN, 0.5); ctx.lineWidth = 1; line(P(X(TMIN) - 0.3, 0, 0), P(X(TMAX) + 0.3, 0, 0)); ctx.setLineDash([]);
+  const ae = P(X(TMAX) + 0.3, 0, 0); ctx.fillStyle = rgba(GREEN, 0.9); ctx.font = "11px system-ui,sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("progression: iteration n (= log_τ of the growing part)", Math.max(170, Math.min(w - 170, (P(X(TMIN), 0, 0)[0] + ae[0]) / 2)), h - 24);
+  // continuous curve
+  ctx.globalCompositeOperation = "lighter";
+  if (M.iPair >= 0) {
+    let prev = null;
+    for (let t = TMIN; t <= TMAX + 1e-9; t += 0.02) {
+      const q = disp(t, rmax), p = P(X(t), q[0], q[1]);
+      if (prev) { ctx.strokeStyle = rgba(mix(MASS, GOLD, (t - TMIN) / (TMAX - TMIN)), 0.9); ctx.lineWidth = 2; line(prev, p); }
+      prev = p;
+    }
+  } else {
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = rgba(GREY, 0.6); ctx.lineWidth = 1.2;
+    for (let n = TMIN; n < TMAX; n++) { const a = disp(n, rmax), b = disp(n + 1, rmax); line(P(X(n), a[0], a[1]), P(X(n + 1), b[0], b[1])); }
+    ctx.setLineDash([]);
+  }
+  // spokes + iteration points
+  ctx.globalCompositeOperation = "source-over";
+  ctx.font = "10.5px system-ui,sans-serif";
+  for (let n = TMIN; n <= TMAX; n++) {
+    const q = disp(n, rmax), p = P(X(n), q[0], q[1]), o = P(X(n), 0, 0);
+    ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 1; line(o, p);
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, TAU2); ctx.fill();
+    const v = M.seq[n] ? M.seq[n][0] : null;
+    if (v !== null) { ctx.fillStyle = "rgba(220,226,240,0.85)"; ctx.textAlign = "center"; ctx.fillText(Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v.toFixed(2), p[0], p[1] - 7); }
+  }
+  // marker
+  const q = disp(S.t, rmax), p = P(X(S.t), q[0], q[1]), o = P(X(S.t), 0, 0);
+  ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(255,201,77,0.7)"; line(o, p); ctx.setLineDash([]);
+  ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, TAU2); ctx.fill();
+  ctx.textAlign = "left"; ctx.fillStyle = "rgba(141,152,181,0.8)";
+  const msg = M.iPair >= 0 ? (S.rmode === "true" ? "Vortex: the spiral tightens by 1/√τ each iteration going forward and opens by √τ going backward."
+                                                : "Normalized: pure recurrence plus progression, 124.69° per iteration.")
+                           : "Two components: no rotation is possible. The deviation only flips sign (zigzag), so there is no spiral.";
+  ctx.fillText(msg, 8, h - 8);
+}
+
+// ---------- down-the-axis view ----------
+function drawDown() {
+  const { ctx, w, h } = fit($("cdown"));
+  const cx = w / 2, cy = h / 2 + 6, R = Math.min(w, h) * 0.42, rmax = radiusScale();
+  const map = z => [cx + z[0] / 1.75 * R, cy - z[1] / 1.75 * R];
+  ctx.strokeStyle = "#232b42"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+  if (M.iPair >= 0) {
+    ctx.beginPath(); let first = true;
+    for (let t = TMIN; t <= TMAX; t += 0.02) { const p = map(disp(t, rmax, true)); first ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); first = false; }
+    ctx.strokeStyle = rgba(GOLD, 0.55); ctx.lineWidth = 1.4; ctx.stroke();
+  }
+  ctx.font = "10px system-ui,sans-serif"; ctx.textAlign = "center";
+  for (let n = TMIN; n <= TMAX; n++) {
+    const p = map(disp(n, rmax, true)), far = Math.hypot(p[0] - cx, p[1] - cy) > 16;
+    ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(p[0], p[1], 2.8, 0, TAU2); ctx.fill();
+    if (far) { ctx.fillStyle = "rgba(200,206,225,0.75)"; ctx.fillText("n=" + n, p[0], p[1] - 6); }
+  }
+  const m = map(disp(S.t, rmax, true)); ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(m[0], m[1], 5, 0, TAU2); ctx.fill();
+  ctx.textAlign = "left"; ctx.fillStyle = "#8d98b5";
+  ctx.fillText(M.iPair >= 0 ? `Each iteration turns ${(C.arg(M.lam[M.iPair]) * 180 / Math.PI).toFixed(2)}°. A logarithmic spiral, nothing tuned.` : "Points flip side to side on a line: no spiral with two components.", 6, 12);
+}
+
+// ---------- Rauzy fractal ----------
+let rzCache = null;
+function drawRauzy() {
+  const cv = $("crz"), { ctx, w, h } = fit(cv);
+  const key = M.k + "|" + w + "|" + h;
+  if (!rzCache || rzCache.key !== key) {
+    const off = document.createElement("canvas"), dpr = window.devicePixelRatio || 1;
+    off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+    const o = off.getContext("2d"); o.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const r = M.rauzy; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (let i = 0; i < r.n; i++) { const x = r.pts[2 * i], y = r.oneD ? r.lab[i] : r.pts[2 * i + 1]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const T = 18, B = 16, sc = r.oneD ? null : Math.min((w - 20) / (x1 - x0), (h - T - B) / (y1 - y0));
+    for (let i = 0; i < r.n; i++) {
+      let X, Y;
+      if (r.oneD) { X = 10 + (r.pts[2 * i] - x0) / (x1 - x0) * (w - 20); Y = T + 20 + r.lab[i] * 26 + ((i * 7919) % 17); }
+      else { X = w / 2 + (r.pts[2 * i] - (x0 + x1) / 2) * sc; Y = T + (h - T - B) / 2 - (r.pts[2 * i + 1] - (y0 + y1) / 2) * sc; }
+      o.fillStyle = rgba(compCol(r.lab[i]), 0.55); o.fillRect(X, Y, 1, 1);
+    }
+    o.font = "10.5px system-ui,sans-serif"; o.fillStyle = "#8d98b5"; o.textAlign = "left";
+    o.fillText(`${r.n.toLocaleString()} steps of the endless word stay inside this region. Word lengths: ${r.lens.slice(0, 9).join(", ")}…`, 6, 12);
+    o.textAlign = "left"; let lx = 6;
+    const names = ["mass", "energy", "timeless", "extra"];
+    for (let i = 0; i < M.k; i++) { o.fillStyle = rgba(compCol(i), 1); o.fillText("■ " + names[i], lx, h - 4); lx += o.measureText("■ " + names[i]).width + 12; }
+    rzCache = { key, off };
+  }
+  ctx.drawImage(rzCache.off, 0, 0, w, h);
+}
+
+// ---------- ratio chart + readouts ----------
+function drawRatio() {
+  const { ctx, w, h } = fit($("crc"));
+  const L = 34, R = 8, T = 14, B = 14, pw = w - L - R, ph = h - T - B;
+  const vals = []; for (let n = 0; n < 16; n++) { const a = M.seq[n][0], b = M.seq[n + 1][0]; if (Math.abs(a) > 1e-9) vals.push([n, b / a]); }
+  const lo = M.tau - 0.35, hi = M.tau + 0.35;
+  const X = n => L + n / 15 * pw, Y = v => T + ph - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * ph;
+  ctx.strokeStyle = rgba(GOLD, 0.6); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(L, Y(M.tau)); ctx.lineTo(L + pw, Y(M.tau)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = rgba(GREEN, 1); ctx.lineWidth = 1.8; ctx.beginPath(); vals.forEach(([n, v], i) => i ? ctx.lineTo(X(n), Y(v)) : ctx.moveTo(X(n), Y(v))); ctx.stroke();
+  ctx.fillStyle = rgba(GREEN, 1); vals.forEach(([n, v]) => { ctx.beginPath(); ctx.arc(X(n), Y(v), 2.2, 0, TAU2); ctx.fill(); });
+  ctx.font = "10px system-ui,sans-serif"; ctx.fillStyle = "#8d98b5"; ctx.textAlign = "left";
+  ctx.fillText("ratio of successive mass values: overshoots, then settles", L, 10);
+  ctx.textAlign = "right"; ctx.fillStyle = rgba(GOLD, 0.9); ctx.fillText(M.tau.toFixed(3), L - 3, Y(M.tau) + 3);
+}
+function readouts() {
+  const pair = M.iPair >= 0 ? M.lam[M.iPair] : null;
+  $("klbl").textContent = M.k === 3 ? "tribonacci" : M.k === 2 ? "Fibonacci (golden ratio)" : "tetranacci";
+  $("r_tau").textContent = M.tau.toFixed(9);
+  $("r_ang").textContent = pair ? (C.arg(pair) * 180 / Math.PI).toFixed(3) + "°" : "none (180° flip)";
+  $("r_rev").textContent = pair ? (360 / (C.arg(pair) * 180 / Math.PI)).toFixed(3) : "—";
+  $("r_con").textContent = "× " + C.abs(pair || M.lam[M.iNeg]).toFixed(6);
+  $("r_det").textContent = M.lam.reduce((p, l) => p * C.abs(l), 1).toFixed(9);
+  $("r_back").textContent = "× " + (1 / M.tau).toFixed(6) + " (= 1/τ)";
+  const n = Math.round(S.t), v = M.seq[n] ? M.seq[n][0] : NaN;
+  $("r_now").textContent = `n = ${n}, ${isNaN(v) ? "—" : (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v.toFixed(3))}`;
+}
+
+// ---------- UI ----------
+function syncOut() {
+  $("m0o").textContent = S.init[0].toFixed(1); $("e0o").textContent = S.init[1].toFixed(1); $("p0o").textContent = S.init[2].toFixed(1);
+  $("spdo").textContent = S.spd.toFixed(2) + "×";
+  $("yawo").textContent = Math.round(S.yaw * 180 / Math.PI) + "°"; $("pito").textContent = Math.round(S.pitch * 180 / Math.PI) + "°";
+  $("p0").disabled = S.k < 3;
+}
+const bind = (id, fn, rebuild) => $(id).addEventListener("input", e => { fn(parseFloat(e.target.value)); if (rebuild) build(); syncOut(); });
+bind("m0", v => S.init[0] = v, true); bind("e0", v => S.init[1] = v, true); bind("p0", v => S.init[2] = v, true);
+bind("spd", v => S.spd = v); bind("yaw", v => S.yaw = v * Math.PI / 180); bind("pit", v => S.pitch = v * Math.PI / 180);
+$("kk").onchange = e => { S.k = parseInt(e.target.value); build(); syncOut(); };
+$("rmode").onchange = e => S.rmode = e.target.value;
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("rev").onclick = () => { S.dir *= -1; $("rev").classList.toggle("on", S.dir < 0); $("rev").textContent = S.dir < 0 ? "Run forward" : "Run backward"; };
+$("rv").onclick = () => { S.yaw = -30 * Math.PI / 180; S.pitch = 18 * Math.PI / 180; $("yaw").value = -30; $("pit").value = 18; syncOut(); };
+$("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+let drag = null; const c3 = $("c3d");
+c3.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; c3.setPointerCapture(e.pointerId); });
+c3.addEventListener("pointermove", e => {
+  if (!drag) return;
+  S.yaw += (e.clientX - drag[0]) * 0.008; S.pitch = Math.max(-1.4, Math.min(1.4, S.pitch + (e.clientY - drag[1]) * 0.008));
+  if (S.yaw > Math.PI) S.yaw -= TAU2; if (S.yaw < -Math.PI) S.yaw += TAU2;
+  drag = [e.clientX, e.clientY]; $("yaw").value = S.yaw * 180 / Math.PI; $("pit").value = S.pitch * 180 / Math.PI; syncOut();
+});
+c3.addEventListener("pointerup", () => drag = null);
+
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (S.playing) { S.t += S.dir * S.spd * dt * 0.8; if (S.t > TMAX) S.t = TMIN; if (S.t < TMIN) S.t = TMAX; }
+  draw3D(); drawDown(); drawRauzy(); drawRatio(); readouts();
+  requestAnimationFrame(frame);
+}
+build(); syncOut(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

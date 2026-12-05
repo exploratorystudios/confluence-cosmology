@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From the Rule to the Two Waves</title>
+<style>
+  :root{--bg:#05070d;--pan:#0b0f1a;--bd:#1c2336;--tx:#cfd6e6;--mut:#8a93a8;--g:#dfa5ff;--s:#5bd2ef;--gold:#ffc94d;--cream:#f1e3b0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 system-ui,Segoe UI,sans-serif}
+  .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;padding:10px;max-width:1500px;margin:auto}
+  h1{grid-column:1/3;margin:2px 2px 0;font-size:18px;font-weight:600;color:var(--cream)}
+  h1 small{font-weight:400;color:var(--mut);font-size:12.5px;margin-left:8px}
+  .panel{background:var(--pan);border:1px solid var(--bd);border-radius:8px;position:relative;overflow:hidden}
+  .panel .t{position:absolute;left:10px;top:6px;color:#9aa4bb;font-size:12px;pointer-events:none;z-index:2}
+  canvas{display:block;width:100%;height:100%}
+  #pPlot{height:430px} #pTurn{height:430px} #pNorm{height:300px}
+  #pTab{height:300px;overflow:auto;padding:28px 8px 6px}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12px}
+  th,td{padding:3px 6px;text-align:right;border-bottom:1px solid #151b2b}
+  th{color:#9aa4bb;font-weight:500;position:sticky;top:-28px;background:var(--pan)}
+  td:first-child,th:first-child{text-align:center}
+  tr.cur td{background:#1a2238;color:#fff}
+  tr.cross td{border-bottom:1px solid #7a6626}
+  .cg{color:var(--g)} .cs{color:var(--s)} .cgo{color:var(--gold)}
+  .bottom{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}
+  .box{background:var(--pan);border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+  .box h3{margin:0 0 8px;font-size:13px;color:var(--cream);font-weight:600}
+  .row{display:grid;grid-template-columns:120px 1fr 48px;align-items:center;gap:8px;margin:5px 0}
+  .row label{color:var(--mut)} .row span{text-align:right;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%}
+  button{background:#121829;color:var(--tx);border:1px solid #2a3350;border-radius:5px;padding:4px 9px;font:inherit;cursor:pointer}
+  .btns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+  #ro div{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed #182036}
+  #ro b{font-weight:500;color:var(--mut)} #ro span{font-variant-numeric:tabular-nums;text-align:right}
+  .dl div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid #151b2b}
+  .tag{font-size:11px;padding:0 6px;border-radius:9px;border:1px solid;white-space:nowrap;height:fit-content}
+  .der{color:#7fd69a;border-color:#2f5a3d} .ass{color:#f0b35a;border-color:#6a4d22} .opn{color:#c59bff;border-color:#4f3a70}
+  details{grid-column:1/3;background:var(--pan);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;color:var(--mut)}
+  details summary{cursor:pointer;color:var(--tx);font-weight:600}
+  details p{margin:8px 0}
+  code{color:#e8d9a8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>From the rule to the two waves <small>how the tribonacci rule's numbers become two wave strengths and a clock</small></h1>
+
+  <div class="panel" id="pPlot"><div class="t">Top: size of each pattern (log scale), crossing once · Bottom: the same two sharing a fixed total, and the space they make</div><canvas id="cPlot"></canvas></div>
+  <div class="panel" id="pTurn"><div class="t">The turning part as an arrow: each step turns it 124.69° and shrinks it to 0.7374</div><canvas id="cTurn"></canvas></div>
+  <div class="panel" id="pTab"><div class="t">Every number the rule makes = growing part + turning part (exactly)</div><table id="tab"></table></div>
+  <div class="panel" id="pNorm"><div class="t">Left: a fixed total, A_g² + A_s² = 1 · Right: the clock (turning angle, last 3 steps)</div><canvas id="cNorm"></canvas></div>
+
+  <div class="bottom">
+    <div class="box"><h3>Controls</h3>
+      <div class="row"><label>Step n</label><input id="n" type="range" min="-8" max="12" step="0.01" value="0"><span id="vn"></span></div>
+      <div class="btns"><button id="prev">◀ step</button><button id="next">step ▶</button><button id="play">▶ Play</button><button id="reset">Reset</button></div>
+      <div class="row"><label>Starting mass</label><input id="m0" type="range" min="0" max="3" step="0.1" value="1"><span id="vm0"></span></div>
+      <div class="row"><label>Starting energy</label><input id="e0" type="range" min="0" max="3" step="0.1" value="1"><span id="ve0"></span></div>
+      <div class="row"><label>Starting timeless</label><input id="p0" type="range" min="0" max="3" step="0.1" value="2"><span id="vp0"></span></div>
+      <p style="color:var(--mut);font-size:12px;margin:6px 0 0">The first three numbers are (mass, energy, timeless); the rule then adds the last three. Changing them moves where the crossing happens, never the rates.</p>
+    </div>
+    <div class="box"><h3>Readouts</h3><div id="ro"></div></div>
+    <div class="box"><h3>What is derived vs. assumed</h3><div class="dl">
+      <div><span>Every number = growing part + turning part (eigen-split)</span><span class="tag der">derived</span></div>
+      <div><span>Growing ×1.8393, turning 124.69° and ×0.7374 per step</span><span class="tag der">derived</span></div>
+      <div><span>Their size ratio grows ×τ<sup>1.5</sup> ≈ 2.494 per step; one crossing</span><span class="tag der">derived</span></div>
+      <div><span>Treat the two patterns as wave strengths sharing a fixed total</span><span class="tag ass">assumed</span></div>
+      <div><span>Use the turning part's angle as the clock (relative phase)</span><span class="tag ass">assumed</span></div>
+      <div><span>Result: overlap = ½ sech(1.5 ln τ · (n − n*)), pinches every 2.887 steps</span><span class="tag der">derived from the above</span></div>
+      <div><span>Which pattern is mass and which is energy</span><span class="tag opn">open</span></div>
+    </div></div>
+  </div>
+
+  <details><summary>What this page shows, and why it matters</summary>
+    <p><b>Three inputs are not three patterns.</b> The rule starts from three numbers (mass, energy, timeless). But any rule of the form "next = sum of the last three" behaves as a sum of three fixed patterns: one that grows by τ = 1.8393 each step, and a pair that together form <b>one turning part</b>, an arrow that rotates 124.69° and shrinks to 0.7374 each step. The table shows the split is exact: every number the rule makes equals the growing part plus the turning part.</p>
+    <p><b>Two patterns become two waves.</b> The two patterns have very different sizes: the growing part rises and the turning part falls, so their ratio grows by τ × (1/0.7374) = τ<sup>1.5</sup> ≈ 2.494 per step, and they cross exactly once. If we treat their sizes as two wave strengths sharing a fixed total (A_g² + A_s² = 1, the quantum rule from chapter 2), their overlap A_g·A_s rises, peaks at the crossing and falls: <code>½ sech(1.5 ln τ · (n − n*))</code>. That's the finite window of the turnaround chapter.</p>
+    <p><b>The turning part's angle is the clock.</b> The growing part points the same way every step; the turning part's arrow turns 124.69° per step. The angle between them is the relative phase θ, so a = A_g·A_s·(1 + cos θ) has a pinch every 360° / 124.69° = 2.887 steps.</p>
+    <p><b>Bounce and turnaround meet at the crossing.</b> In raw size, the crossing is near where the total is smallest (the bounce). In the shared-total picture, the same crossing is where the overlap is largest (the turnaround). Same point, two different quantities.</p>
+    <p><b>Honest boundary:</b> the split and the rates are pure mathematics. Treating the two patterns as normalized wave strengths, and their relative angle as the clock, are the model's assumptions. This page is the explicit link between the discrete rule and the continuous two-wave picture, under those assumptions.</p>
+  </details>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id), TAU=Math.PI*2, D=180/Math.PI;
+const TRIB=(1+Math.cbrt(19+3*Math.sqrt(33))+Math.cbrt(19-3*Math.sqrt(33)))/3;
+const MR=(1-TRIB)/2, MI=Math.sqrt(1/TRIB-MR*MR), MOD=Math.hypot(MR,MI), ARG=Math.atan2(MI,MR), KR=1.5*Math.log(TRIB);
+const G=[223,165,255], SC=[91,210,239], GOLD=[255,201,77];
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const S={n:0,m0:1,e0:1,p0:2,play:false};
+let A=0,BR=0,BI=0; // x_n = A τ^n + 2 Re(B μ^n),  B = BR + i BI
+
+function solve(){ // fit the closed form to the three starting numbers
+  const X=[S.m0,S.e0,S.p0], M=[];
+  for(let k=0;k<3;k++){const r=Math.pow(MOD,k),c=Math.cos(k*ARG)*r,s=Math.sin(k*ARG)*r;M.push([Math.pow(TRIB,k),2*c,-2*s,X[k]]);}
+  for(let i=0;i<3;i++){let p=i;for(let j=i+1;j<3;j++)if(Math.abs(M[j][i])>Math.abs(M[p][i]))p=j;[M[i],M[p]]=[M[p],M[i]];
+    for(let j=0;j<3;j++)if(j!==i){const f=M[j][i]/M[i][i];for(let k=i;k<4;k++)M[j][k]-=f*M[i][k];}}
+  A=M[0][3]/M[0][0];BR=M[1][3]/M[1][1];BI=M[2][3]/M[2][2];
+}
+function seq(n){ // exact integer-step values via the rule itself, both directions
+  const v={0:S.m0,1:S.e0,2:S.p0};
+  for(let k=3;k<=n;k++)v[k]=v[k-1]+v[k-2]+v[k-3];
+  for(let k=-1;k>=n;k--)v[k]=v[k+3]-v[k+2]-v[k+1];
+  return v[n];
+}
+function parts(n){ // growing part g, turning part w (complex), at any real n
+  const g=A*Math.pow(TRIB,n), r=Math.pow(MOD,n), c=Math.cos(n*ARG), s=Math.sin(n*ARG);
+  const wr=2*(BR*c-BI*s)*r, wi=2*(BR*s+BI*c)*r;
+  const wm=Math.hypot(wr,wi), den=Math.hypot(g,wm)||1;
+  const Ag=Math.abs(g)/den, As=wm/den;
+  let th=Math.atan2(wi,wr)-(g<0?Math.PI:0);
+  const env=Ag*As, a=env*(1+Math.cos(th));
+  return {g,wr,wi,wm,Ag,As,th,env,a};
+}
+const nStar=()=>Math.log(Math.hypot(2*BR,2*BI)/Math.abs(A))/KR; // where |g| = |w|
+const f=(v,d=3)=>!isFinite(v)?"∞":Math.abs(v)>=1e5||(Math.abs(v)<1e-3&&v!==0)?v.toExponential(2):v.toFixed(d);
+
+/* ---------- canvases ---------- */
+const CV={};["cPlot","cTurn","cNorm"].forEach(id=>{const c=$(id);CV[id]={c,x:c.getContext("2d"),w:0,h:0};});
+function fit(){const d=devicePixelRatio||1;for(const k in CV){const o=CV[k],r=o.c.getBoundingClientRect();o.w=r.width;o.h=r.height;o.c.width=Math.round(r.width*d);o.c.height=Math.round(r.height*d);o.x.setTransform(d,0,0,d,0,0);}}
+addEventListener("resize",()=>{fit();draw();});
+
+const NMIN=-8,NMAX=12;
+function drawPlot(){
+  const o=CV.cPlot,g=o.x;g.clearRect(0,0,o.w,o.h);
+  const L=52,R=o.w-14,T1=40,B1=o.h*0.47,T2=o.h*0.55,B2=o.h-30;
+  const X=n=>L+(R-L)*(n-NMIN)/(NMAX-NMIN);
+  // top: log10 sizes
+  const lo=-3,hi=4,Y1=v=>B1-(B1-T1)*(Math.log10(Math.max(v,1e-9))-lo)/(hi-lo);
+  g.font="10.5px system-ui";g.fillStyle="#7a849c";g.textAlign="right";g.strokeStyle="rgba(140,150,180,0.15)";g.lineWidth=1;
+  for(let e=lo;e<=hi;e++){const y=Y1(Math.pow(10,e));g.beginPath();g.moveTo(L,y);g.lineTo(R,y);g.stroke();g.fillText("10"+(e<0?"⁻":"")+["⁰","¹","²","³","⁴"][Math.abs(e)],L-5,y+3);}
+  const ns=nStar();
+  // crossing marker
+  g.setLineDash([4,4]);g.strokeStyle="rgba(241,211,107,0.5)";g.beginPath();g.moveTo(X(ns),T1);g.lineTo(X(ns),B2);g.stroke();g.setLineDash([]);
+  g.fillStyle="#f1d36b";g.textAlign="left";g.fillText("crossing n* = "+ns.toFixed(2),X(ns)+5,T1+10);
+  const line=(fn,col,Y,lw=2)=>{g.beginPath();for(let i=0;i<=400;i++){const n=NMIN+(NMAX-NMIN)*i/400,v=fn(n),y=Y(v);i?g.lineTo(X(n),y):g.moveTo(X(n),y);}g.strokeStyle=col;g.lineWidth=lw;g.stroke();};
+  g.save();g.beginPath();g.rect(L,T1,R-L,B1-T1);g.clip();
+  line(n=>Math.abs(parts(n).g),rgba(G,1),Y1);
+  g.setLineDash([6,3]);
+  line(n=>parts(n).wm,rgba(SC,1),Y1);
+  g.setLineDash([]);
+  for(let k=NMIN;k<=NMAX;k++){const v=Math.abs(seq(k));g.beginPath();g.arc(X(k),Y1(v),2.6,0,TAU);g.fillStyle="rgba(240,240,255,0.85)";g.fill();}
+  g.restore();
+  g.textAlign="left";g.font="11px system-ui";
+  g.fillStyle=rgba(G,1);g.fillText("growing part ×1.84 per step",X(NMAX-6.5),Y1(Math.abs(parts(NMAX-6.5).g))-8);
+  g.fillStyle=rgba(SC,1);g.fillText("– – turning part ×0.737 per step",X(NMIN+0.3),Y1(parts(NMIN+0.3).wm)-8);
+  g.fillStyle="#d8dcef";g.fillText("● the rule's numbers (size)",L+6,B1-6);
+  // bottom: normalized strengths, envelope and manifest size
+  const Y2=v=>B2-(B2-T2)*v;
+  g.strokeStyle="rgba(140,150,180,0.15)";g.fillStyle="#7a849c";g.textAlign="right";
+  for(const v of [0,0.5,1]){g.beginPath();g.moveTo(L,Y2(v));g.lineTo(R,Y2(v));g.stroke();g.fillText(v.toFixed(1),L-5,Y2(v)+3);}
+  line(n=>parts(n).Ag**2,rgba(G,0.8),Y2,1.6);
+  g.setLineDash([6,3]);
+  line(n=>parts(n).As**2,rgba(SC,0.95),Y2,1.6);
+  g.setLineDash([]);
+  g.setLineDash([2,4]);line(n=>parts(n).env*2,rgba(GOLD,0.7),Y2,1.3);g.setLineDash([]);
+  line(n=>parts(n).a,rgba(GOLD,1),Y2,2.2);
+  for(let k=NMIN;k<=NMAX;k++){g.beginPath();g.moveTo(X(k),B2);g.lineTo(X(k),B2+4);g.strokeStyle="#55607a";g.stroke();if(k%2===0){g.fillStyle="#7a849c";g.textAlign="center";g.fillText(k,X(k),B2+15);}}
+  g.textAlign="left";g.font="11px system-ui";
+  g.fillStyle=rgba(G,1);g.fillText("A_g² (growing share)",R-150,Y2(0.97));
+  g.fillStyle=rgba(SC,1);g.fillText("– – A_s² (turning share)",L+6,Y2(0.97));
+  g.fillStyle=rgba(GOLD,1);g.fillText("space a = A_g·A_s·(1+cos θ), dotted = 2·A_g·A_s",X(ns)+6,T2+8);
+  g.fillStyle="#7a849c";g.textAlign="center";g.fillText("step n",(L+R)/2,o.h-4);
+  // current step
+  g.strokeStyle="rgba(255,255,255,0.75)";g.beginPath();g.moveTo(X(S.n),T1);g.lineTo(X(S.n),B2);g.stroke();
+  const p=parts(S.n);g.beginPath();g.arc(X(S.n),Y2(p.a),4.5,0,TAU);g.fillStyle="#fff";g.fill();
+}
+function drawTurn(){
+  const o=CV.cTurn,g=o.x;g.clearRect(0,0,o.w,o.h);
+  const cx=o.w/2,cy=o.h*0.55,Rm=Math.min(o.w,o.h)*0.36;
+  // scale so the arrow at the current step has a readable length
+  const p=parts(S.n), sc=Rm/Math.max(p.wm,1e-9)*0.75;
+  g.strokeStyle="rgba(140,150,180,0.18)";g.beginPath();g.moveTo(cx-Rm*1.25,cy);g.lineTo(cx+Rm*1.25,cy);g.moveTo(cx,cy-Rm*1.25);g.lineTo(cx,cy+Rm*1.25);g.stroke();
+  // continuous spiral of the arrow tip over nearby steps
+  g.beginPath();for(let i=0;i<=500;i++){const n=S.n-3+6*i/500,q=parts(n);const x=cx+q.wr*sc,y=cy-q.wi*sc;i?g.lineTo(x,y):g.moveTo(x,y);}
+  g.strokeStyle="rgba(91,210,239,0.35)";g.lineWidth=1.3;g.stroke();
+  // arrows at integer steps around the current one
+  const k0=Math.floor(S.n);
+  for(let k=k0-1;k<=k0+3;k++){const q=parts(k);const x=cx+q.wr*sc,y=cy-q.wi*sc;if(Math.hypot(x-cx,y-cy)>Rm*1.3)continue;
+    const al=k<=S.n?0.9:0.35;g.strokeStyle=rgba(SC,al*0.8);g.lineWidth=1.4;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();
+    g.beginPath();g.arc(x,y,3.5,0,TAU);g.fillStyle=rgba(SC,al);g.fill();g.fillStyle=`rgba(220,230,255,${al})`;g.font="11px system-ui";g.textAlign="center";g.fillText("n="+k,x+(x>=cx?14:-14),y-7);}
+  // current arrow
+  const x=cx+p.wr*sc,y=cy-p.wi*sc;g.strokeStyle="#fff";g.lineWidth=2.4;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();
+  const an=Math.atan2(y-cy,x-cx);g.beginPath();g.moveTo(x,y);g.lineTo(x-10*Math.cos(an-0.4),y-10*Math.sin(an-0.4));g.lineTo(x-10*Math.cos(an+0.4),y-10*Math.sin(an+0.4));g.fillStyle="#fff";g.fill();
+  // growing part direction (always the same)
+  g.strokeStyle=rgba(G,0.9);g.lineWidth=2;g.setLineDash([6,4]);g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+(A>=0?1:-1)*Rm*1.15,cy);g.stroke();g.setLineDash([]);
+  g.fillStyle=rgba(G,1);g.font="11px system-ui";g.textAlign="left";g.fillText("growing part: always this direction →",cx+Rm*0.25,cy+Rm*1.2);
+  g.fillStyle="#9aa4bb";g.fillText("zoomed so the current arrow fits; real length "+f(p.wm),10,o.h-10);
+}
+function drawNorm(){
+  const o=CV.cNorm,g=o.x;g.clearRect(0,0,o.w,o.h);
+  const p=parts(S.n);
+  // left: quarter circle of radius 1
+  const ox=40,oy=o.h-36,R=Math.min(o.w*0.36,o.h-110);
+  g.strokeStyle="rgba(140,150,180,0.35)";g.lineWidth=1;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+R*1.08,oy);g.moveTo(ox,oy);g.lineTo(ox,oy-R*1.08);g.stroke();
+  g.strokeStyle="rgba(241,227,176,0.6)";g.lineWidth=1.6;g.beginPath();g.arc(ox,oy,R,-Math.PI/2,0);g.stroke();
+  const px=ox+p.Ag*R,py=oy-p.As*R;
+  g.strokeStyle=rgba(G,0.9);g.lineWidth=3;g.beginPath();g.moveTo(ox,oy);g.lineTo(px,oy);g.stroke();
+  g.strokeStyle=rgba(SC,0.9);g.beginPath();g.moveTo(ox,oy);g.lineTo(ox,py);g.stroke();
+  g.setLineDash([3,4]);g.strokeStyle="rgba(255,255,255,0.4)";g.lineWidth=1;g.beginPath();g.moveTo(px,oy);g.lineTo(px,py);g.lineTo(ox,py);g.stroke();g.setLineDash([]);
+  g.fillStyle=rgba(GOLD,0.18);g.fillRect(ox,py,px-ox,oy-py);
+  g.beginPath();g.arc(px,py,5,0,TAU);g.fillStyle="#fff";g.fill();
+  g.font="11px system-ui";g.textAlign="left";
+  g.fillStyle=rgba(G,1);g.fillText("A_g = "+p.Ag.toFixed(3),ox+4,oy+15);
+  g.fillStyle=rgba(SC,1);g.save();g.translate(ox-8,oy-4);g.rotate(-Math.PI/2);g.fillText("A_s = "+p.As.toFixed(3),0,0);g.restore();
+  g.fillStyle=rgba(GOLD,1);g.fillText("shaded area = A_g·A_s = "+p.env.toFixed(3)+"  (max 0.5 at the crossing)",ox+4,oy-R-14);
+  g.fillStyle="#cfd6e6";g.fillText("A_g² + A_s² = "+(p.Ag**2+p.As**2).toFixed(4),ox+4,oy-R-30);
+  // right: clock dial
+  const cx=o.w*0.76,cy=o.h*0.54,r=Math.min(o.w*0.19,o.h*0.36);
+  g.strokeStyle="rgba(140,150,180,0.35)";g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke();
+  for(let h=0;h<12;h++){const a=h/12*TAU;g.beginPath();g.moveTo(cx+Math.sin(a)*r*0.9,cy-Math.cos(a)*r*0.9);g.lineTo(cx+Math.sin(a)*r,cy-Math.cos(a)*r);g.stroke();}
+  const k0=Math.floor(S.n),th0=parts(k0-3).th;
+  for(let k=k0-3;k<=k0;k++){const t=parts(k).th-th0,a=t;const x=cx+Math.sin(a)*r*0.8,y=cy-Math.cos(a)*r*0.8;
+    g.beginPath();g.arc(x,y,3.5,0,TAU);g.fillStyle=k===k0-3?"#f1d36b":"rgba(255,201,77,0.75)";g.fill();g.fillStyle="#cfd6e6";g.textAlign="center";g.fillText("n="+k,cx+Math.sin(a)*r*1.18+(k===k0?16:k===k0-3?-16:0),cy-Math.cos(a)*r*1.18+4);}
+  const tc=p.th-th0;g.strokeStyle=rgba(GOLD,1);g.lineWidth=2.6;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(tc)*r*0.7,cy-Math.cos(tc)*r*0.7);g.stroke();
+  g.fillStyle="#9aa4bb";g.textAlign="center";g.font="11px system-ui";
+  g.fillText("+124.69° per step: 3 steps overshoot a full turn by 14.07°",cx,o.h-10);
+}
+function table(){
+  const ns=nStar(),k0=Math.round(S.n);let h="<tr><th>n</th><th>rule's number</th><th class='cg'>growing part</th><th class='cs'>turning part</th><th>sum</th><th class='cs'>turning angle</th><th class='cs'>turning size</th></tr>";
+  for(let k=NMIN;k<=NMAX;k++){const x=seq(k),p=parts(k),sum=p.g+p.wr;let ang=((p.th*D)%360+360)%360;
+    h+=`<tr class="${k===k0?"cur":""}${(k<ns&&k+1>ns)?" cross":""}"><td>${k}</td><td>${f(x,3)}</td><td class="cg">${f(p.g)}</td><td class="cs">${f(p.wr)}</td><td>${f(Math.abs(sum)<1e-9?0:sum,3)}</td><td class="cs">${ang.toFixed(1)}°</td><td class="cs">${f(p.wm)}</td></tr>`;}
+  $("tab").innerHTML=h;
+  const cur=$("tab").querySelector("tr.cur");if(cur&&!S.play){const box=$("pTab");const top=cur.offsetTop-box.clientHeight/2;if(Math.abs(box.scrollTop-top)>40)box.scrollTop=top;}
+}
+function readouts(){
+  const p=parts(S.n),rows=[
+  ["growth per step τ",TRIB.toFixed(6)],["turn per step",(ARG*D).toFixed(3)+"°"],["shrink per step |μ|",MOD.toFixed(4)],
+  ["steps per full turn",(360/(ARG*D)).toFixed(3)],["size ratio per step τ^1.5",Math.pow(TRIB,1.5).toFixed(3)],["check: τ × |μ|²",(TRIB*MOD*MOD).toFixed(6)],
+  ["crossing n* (|g| = |w|)",nStar().toFixed(3)],
+  ["at step n: A_g / A_s",p.Ag.toFixed(3)+" / "+p.As.toFixed(3)],["overlap A_g·A_s",p.env.toFixed(4)],
+  ["½·sech(1.5 ln τ · (n − n*))",(0.5/Math.cosh(KR*(S.n-nStar()))).toFixed(4)],["clock angle θ",(((p.th*D)%360+360)%360).toFixed(1)+"°"],["space a(n)",p.a.toFixed(4)]];
+  $("ro").innerHTML=rows.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join("");
+}
+function draw(){drawPlot();drawTurn();drawNorm();readouts();}
+function sync(){for(const k of ["n","m0","e0","p0"]){$(k).value=S[k];$("v"+k).textContent=(+S[k]).toFixed(k==="n"?2:1);}}
+for(const k of ["n","m0","e0","p0"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;if(k!=="n"){if(S.m0+S.e0+S.p0===0){S[k]=0.1;}solve();table();}else table();sync();draw();});
+$("prev").onclick=()=>{S.n=Math.max(NMIN,Math.ceil(S.n-1-1e-9));sync();table();draw();};
+$("next").onclick=()=>{S.n=Math.min(NMAX,Math.floor(S.n+1+1e-9));sync();table();draw();};
+$("reset").onclick=()=>{Object.assign(S,{n:0,m0:1,e0:1,p0:2,play:false});$("play").textContent="▶ Play";solve();sync();table();draw();};
+$("play").onclick=()=>{S.play=!S.play;$("play").textContent=S.play?"❚❚ Pause":"▶ Play";if(S.play&&S.n>=NMAX-0.01)S.n=NMIN;};
+let last=performance.now(),fr=0;
+function loop(t){const dt=Math.min(0.05,(t-last)/1000);last=t;
+  if(S.play){S.n+=dt*0.9;if(S.n>NMAX){S.n=NMAX;S.play=false;$("play").textContent="▶ Play";}sync();draw();if(fr++%8===0)table();}
+  requestAnimationFrame(loop);}
+solve();fit();sync();table();draw();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

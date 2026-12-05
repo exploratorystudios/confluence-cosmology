@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiral Time Explorer</title>
+<style>
+:root{--bg:#0b0e17;--panel:#121726;--line:#232b42;--text:#dfe6f5;--muted:#8d98b5;--mass:#dfa5ff;--energy:#5bd2ef;--gold:#ffc94d;--green:#7be0b0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;padding:10px 14px;gap:10px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:12px;flex:1}
+button,select{background:#1b2236;color:var(--text);border:1px solid #2f3a58;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+button:hover{background:#242d47}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;height:min(57vh,640px);min-height:340px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.card h2{font-size:12px;font-weight:600;margin:0 0 4px;color:#c3cce3;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 span{font-weight:400;color:var(--muted)}
+.cv{flex:1;min-height:0;position:relative}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#c3d{cursor:grab}#c3d:active{cursor:grabbing}
+.right{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.bottom{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px}
+.ctl{display:grid;grid-template-columns:auto 1fr 58px;gap:3px 8px;align-items:center}
+.ctl label{color:var(--muted);white-space:nowrap}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+.sep{grid-column:1/-1;border-top:1px solid var(--line);margin:3px 0}
+input[type=range]{width:100%;accent-color:#9fb4ff;margin:2px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;align-items:center}
+.chk{color:var(--muted);display:flex;gap:4px;align-items:center;white-space:nowrap}
+.ro{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-variant-numeric:tabular-nums}
+.ro div:nth-child(odd){color:var(--muted)}
+.ro .h{grid-column:1/-1;color:#c3cce3!important;font-weight:600;margin-top:5px}
+.stage{font-size:13.5px;font-weight:600;margin-top:6px}
+.legend{display:flex;gap:10px;font-size:11px;color:var(--muted);font-weight:400;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{color:var(--muted);white-space:nowrap;text-align:right}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;color:#c3cce3;font-weight:600}
+details p{color:#c7cfe3;max-width:1100px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+@media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:270px 270px}.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Spiral Time Explorer</h1>
+  <div class="sub">Two primordial modes, mass and energy. Their relative phase gives <b>recurrence</b>: the angle comes back around every revolution. Their changing balance gives <b>progression</b>: it never repeats. Together they trace a spiral. Nothing extra is assumed: both come from the same two waveforms as the Confluence Explorer. An exploratory model, not established physics.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>3D: emergent time as a spiral
+      <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>mass-dominated</span><span><i class="dot" style="background:var(--energy)"></i>energy-dominated</span><span><i class="dot" style="background:#fff"></i>convergences</span><span>drag to rotate</span></span></h2>
+    <div class="cv"><canvas id="c3d"></canvas></div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>Recurrence: looking down the spiral <span>every revolution overlaid</span></h2>
+      <div class="cv"><canvas id="ctop"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Progression: what tells revolutions apart <span>phase repeats; balance β does not</span></h2>
+      <div class="cv"><canvas id="cpr"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <button id="play">Pause</button>
+      <button id="rv">Reset view</button>
+      <select id="rmode" title="What sets the spiral's radius">
+        <option value="a">Radius = manifest scale a (cardioid turns)</option>
+        <option value="env">Radius = envelope 2A<sub>M</sub>A<sub>E</sub> (smooth helix)</option>
+      </select>
+      <select id="pmode" title="What sets the progression axis">
+        <option value="beta">Progression = balance β (derived)</option>
+        <option value="s">Progression = abstract s (assumed)</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <label for="sep">Initial separation of the modes d</label><input id="sep" type="range" min="0" max="8" step="0.1" value="2"><output id="sepo"></output>
+      <label for="wid">Mode extent σ</label><input id="wid" type="range" min="1.5" max="10" step="0.1" value="4"><output id="wido"></output>
+      <label class="chk" style="grid-column:1/3"><input type="checkbox" id="unb">Unbounded modes (pure frequencies)</label><span></span>
+      <label for="dk">Frequency difference Δk</label><input id="dk" type="range" min="0.4" max="5" step="0.05" value="3"><output id="dko"></output>
+      <label for="bal">Mass / energy balance</label><input id="bal" type="range" min="2" max="98" step="1" value="50"><output id="balo"></output>
+      <label for="phi">Timeless axis: relative phase φ</label><input id="phi" type="range" min="0" max="360" step="1" value="0"><output id="phio"></output>
+      <label for="spd">Traversal speed</label><input id="spd" type="range" min="0" max="3" step="0.05" value="1"><output id="spdo"></output>
+      <div class="sep"></div>
+      <label for="yaw">View: horizontal</label><input id="yaw" type="range" min="-180" max="180" step="1" value="-32"><output id="yawo"></output>
+      <label for="pit">View: vertical</label><input id="pit" type="range" min="-80" max="80" step="1" value="22"><output id="pito"></output>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Readouts</h2>
+    <div class="ro">
+      <div class="h">The spiral as a whole</div>
+      <div>Pitch per revolution Δβ = 2π·d / (Δk·σ²)</div><div id="r_pitch"></div>
+      <div>Revolutions inside the manifest region</div><div id="r_rev"></div>
+      <div>Balance at the convergence centre</div><div id="r_b0"></div>
+      <div class="h">At the moving marker</div>
+      <div>Revolution number</div><div id="r_n"></div>
+      <div>Phase angle θ (repeats)</div><div id="r_th"></div>
+      <div>Balance β = ln(A<sub>E</sub>/A<sub>M</sub>) (never repeats)</div><div id="r_b"></div>
+      <div>Energy share A<sub>E</sub>² / (A<sub>M</sub>² + A<sub>E</sub>²)</div><div id="r_es"></div>
+      <div>Radius</div><div id="r_r"></div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div>
+
+  <div class="card">
+    <h2>What is derived vs. assumed</h2>
+    <table>
+      <tr><td>Phase angle θ repeats every revolution (recurrence)</td><td>derived</td></tr>
+      <tr><td>Balance β changes steadily with s, so it never repeats (progression)</td><td>derived, if d &gt; 0</td></tr>
+      <tr><td>Modes start together or are pure frequencies → flat circle, revolutions indistinguishable</td><td>derived</td></tr>
+      <tr><td>Each turn pinches to a cusp at the convergence (cardioid)</td><td>derived</td></tr>
+      <tr><td>Spiral is finite, because each mode has a limited extent</td><td>assumed constraint</td></tr>
+      <tr><td>β is "time's arrow"; radius is spatial scale</td><td>your hypothesis</td></tr>
+      <tr><td>Entropy, gravity, 3+1 dimensions</td><td>not modeled</td></tr>
+    </table>
+  </div>
+</div>
+
+<details>
+  <summary>About the mathematics</summary>
+  <p><b>Same two modes as before.</b> <span class="mono">ψ<sub>M</sub> = A<sub>M</sub>(s)e<sup>ik<sub>M</sub>s</sup></span>, <span class="mono">ψ<sub>E</sub> = A<sub>E</sub>(s)e<sup>i(k<sub>E</sub>s+φ)</sup></span>, with <span class="mono">A<sub>M</sub> = √p<sub>M</sub>·e<sup>−(s+d/2)²/2σ²</sup></span> and <span class="mono">A<sub>E</sub> = √p<sub>E</sub>·e<sup>−(s−d/2)²/2σ²</sup></span>. The modes start a distance d apart on the abstract axis s.</p>
+  <p><b>Recurrence (the angle).</b> The relative phase <span class="mono">θ = Δk·s + φ</span> sets the angle around the spiral. Because <span class="mono">e<sup>iθ</sup> = e<sup>i(θ+2π)</sup></span>, the phase alone cannot tell one revolution from the next. That is the known problem with periodic clocks in relational quantum time.</p>
+  <p><b>Progression (the axis).</b> The ratio of the two amplitudes does not repeat:<br>
+  <span class="mono">β(s) = ln(A<sub>E</sub>/A<sub>M</sub>) = ½ ln(p<sub>E</sub>/p<sub>M</sub>) + s·d/σ²</span>.<br>
+  The square terms cancel exactly, so β is a straight line in s. Its slope is d/σ², so it exists <i>only if the modes started separate</i>. One end of the spiral is mass-dominated and the other energy-dominated, and they balance at the confluence. With d = 0, or with unbounded modes, β is constant. The spiral then collapses into a flat stack of identical turns: pure recurrence, no arrow. This is the model's answer to "what distinguishes one revolution from the next?" The answer comes from the same two waveforms, with no extra coordinate added.</p>
+  <p><b>Radius.</b> By default the radius is the manifest scale <span class="mono">a = A<sub>M</sub>A<sub>E</sub>(1 + cos θ)</span>. Plotted against the angle θ, <span class="mono">r ∝ 1 + cos θ</span> is a <i>cardioid</i>. So every revolution is a heart-shaped loop whose cusp, where r = 0, is the convergence between iterations. The cusps line up along the axis. Switch to "envelope" for a smooth helix whose radius is the strength of the overlap, 2A<sub>M</sub>A<sub>E</sub>.</p>
+  <p><b>Choosing "abstract s" as the axis</b> gives the shape the spiral had in the Confluence Explorer. That version looks the same but <i>assumes</i> progression. The β version derives it, and it collapses when d = 0.</p>
+  <p><b>Caveats.</b> Calling β the arrow of time is an interpretation. In real physics the arrow is usually tied to entropy, which is not modeled here. Swapping the mass and energy labels flips the arrow, so the direction is a convention. Only the existence of a non-repeating coordinate is derived. Ordinary cosmology also has a matter-dominated era followed by a dark-energy-dominated one. That resemblance is not a prediction of this model. The display clips β beyond ±1.1 so extreme settings stay on screen.</p>
+</details>
+
+<script>
+"use strict";
+const TAU = Math.PI * 2, $ = id => document.getElementById(id);
+const S = { d: 2, sig: 4, unb: false, dk: 3, pM: 0.5, phi: 0, spd: 1, playing: true, u: 0,
+            yaw: -32 * Math.PI / 180, pitch: 22 * Math.PI / 180, rmode: "a", pmode: "beta" };
+const L = 16, XR = 4.4, THR = 0.02, KB = 4.0, BCLIP = 1.1;
+const MASS = [223, 165, 255], ENERGY = [91, 210, 239], WHITE = [245, 240, 255], GREEN = [123, 224, 176], GOLD = [255, 201, 77];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const mix = (a, b, t) => [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * t));
+const fmt = x => { const ax = Math.abs(x); return (ax !== 0 && (ax >= 1e4 || ax < 1e-3)) ? x.toExponential(2) : x.toPrecision(3); };
+
+// ---------- model ----------
+function at(s) {
+  const pE = 1 - S.pM;
+  let AM, AE;
+  if (S.unb) { AM = Math.sqrt(S.pM); AE = Math.sqrt(pE); }
+  else { AM = Math.sqrt(S.pM) * Math.exp(-((s + S.d / 2) ** 2) / (2 * S.sig ** 2)); AE = Math.sqrt(pE) * Math.exp(-((s - S.d / 2) ** 2) / (2 * S.sig ** 2)); }
+  const prod = AM * AE, th = S.dk * s + S.phi;
+  const beta = 0.5 * Math.log(pE / S.pM) + (S.unb ? 0 : s * S.d / (S.sig ** 2)); // exact closed form
+  const a = prod * (1 + Math.cos(th));
+  const R = S.rmode === "a" ? a : 2 * prod;
+  return { s, AM, AE, prod, th, beta, a, R };
+}
+function edge() {
+  const peak = Math.sqrt(S.pM * (1 - S.pM));
+  if (peak <= THR) return 0;
+  if (S.unb) return L;
+  const v = Math.log(peak / THR) - S.d * S.d / (4 * S.sig * S.sig);
+  return v > 0 ? Math.min(L, S.sig * Math.sqrt(v)) : 0;
+}
+const progX = p => S.pmode === "beta" ? Math.max(-BCLIP, Math.min(BCLIP, p.beta)) * KB : p.s * (XR / 9);
+const betaCol = b => mix(MASS, ENERGY, 0.5 + 0.5 * Math.tanh(b * 1.6));
+
+// ---------- canvas ----------
+function fit(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+function samples(e, N) { const out = []; for (let i = 0; i <= N; i++) out.push(at(-e + 2 * e * i / N)); return out; }
+
+// ---------- 3D ----------
+function draw3D(pts, mk) {
+  const { ctx, w, h } = fit($("c3d"));
+  const cyw = Math.cos(S.yaw), syw = Math.sin(S.yaw), cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+  const DIST = 11, F = Math.min(w * 1.1, h * 2.7), cx = w / 2 + 10, cy = h / 2 + 4;
+  const P = (x, y, z) => { const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, d = DIST + z2; return [cx + F * x1 / d, cy - F * y1 / d]; };
+  const RS = 1.9, WALL = -XR - 1.2;
+  const line = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+
+  // end wall (recurrence shadow)
+  ctx.strokeStyle = "rgba(140,152,181,0.22)"; ctx.lineWidth = 1;
+  const c = [[-1.9, -1.9], [1.9, -1.9], [1.9, 1.9], [-1.9, 1.9]].map(q => P(WALL, q[0], q[1]));
+  ctx.beginPath(); c.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.stroke();
+  ctx.fillStyle = "rgba(141,152,181,0.75)"; ctx.font = "11px system-ui,sans-serif"; ctx.textAlign = "center";
+  const wl = P(WALL, 2.05, 0); ctx.fillText("shadow: recurrence", wl[0], wl[1] - 2);
+
+  // progression axis
+  ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(123,224,176,0.5)";
+  line(P(-XR - 0.4, 0, 0), P(XR + 0.4, 0, 0)); ctx.setLineDash([]);
+  const ax0 = P(-XR - 0.4, 0, 0), ax1 = P(XR + 0.4, 0, 0);
+  ctx.fillStyle = rgba(GREEN, 0.9); ctx.textAlign = "center";
+  const axl = S.pmode === "beta" ? "progression β: mass-dominated → energy-dominated" : "abstract axis s (progression assumed)";
+  ctx.fillText(axl, Math.max(150, Math.min(w - 150, (ax0[0] + ax1[0]) / 2)), Math.min(h - 26, Math.max(ax0[1], ax1[1]) + 0) + 0 > h - 40 ? h - 26 : Math.max(ax0[1], ax1[1]) + 0 + 18 + 0);
+
+  ctx.globalCompositeOperation = "lighter";
+  // shadow on the wall
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const p = pts[i], q = pts[i + 1];
+    ctx.strokeStyle = rgba(betaCol(p.beta), 0.22); ctx.lineWidth = 1;
+    line(P(WALL, p.R * RS * Math.cos(p.th), p.R * RS * Math.sin(p.th)), P(WALL, q.R * RS * Math.cos(q.th), q.R * RS * Math.sin(q.th)));
+  }
+  // radial spokes at each cusp/peak to suggest the surface
+  // main spiral
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p = pts[i], q = pts[i + 1], al = Math.min(1, 0.2 + p.prod / 0.12);
+    ctx.strokeStyle = rgba(betaCol(p.beta), 0.95 * al); ctx.lineWidth = 2;
+    line(P(progX(p), p.R * RS * Math.cos(p.th), p.R * RS * Math.sin(p.th)), P(progX(q), q.R * RS * Math.cos(q.th), q.R * RS * Math.sin(q.th)));
+  }
+  // faint guide helix of the envelope (only in cardioid mode)
+  if (S.rmode === "a") {
+    ctx.lineWidth = 0.8;
+    for (let i = 0; i < pts.length - 1; i += 2) {
+      const p = pts[i], q = pts[Math.min(pts.length - 1, i + 2)];
+      ctx.strokeStyle = rgba(WHITE, 0.07);
+      line(P(progX(p), 2 * p.prod * RS * Math.cos(p.th), 2 * p.prod * RS * Math.sin(p.th)), P(progX(q), 2 * q.prod * RS * Math.cos(q.th), 2 * q.prod * RS * Math.sin(q.th)));
+    }
+  }
+  ctx.globalCompositeOperation = "source-over";
+  // convergence cusps (θ = π mod 2π)
+  const e = edge();
+  for (let m = Math.ceil((S.dk * -e + S.phi - Math.PI) / TAU); m <= Math.floor((S.dk * e + S.phi - Math.PI) / TAU); m++) {
+    const s = (Math.PI + m * TAU - S.phi) / S.dk, p = at(s), r = p.R * RS;
+    const q = P(progX(p), r * Math.cos(p.th), r * Math.sin(p.th));
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, TAU); ctx.fill();
+  }
+  // marker
+  const r = mk.R * RS, mp = P(progX(mk), r * Math.cos(mk.th), r * Math.sin(mk.th)), mo = P(progX(mk), 0, 0);
+  ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 1; line(mo, mp); ctx.setLineDash([]);
+  ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(mp[0], mp[1], 5.5, 0, TAU); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(mo[0], mo[1], 3, 0, TAU); ctx.fill();
+  const ws = P(WALL, r * Math.cos(mk.th), r * Math.sin(mk.th)); ctx.fillStyle = rgba(GOLD, 0.8); ctx.beginPath(); ctx.arc(ws[0], ws[1], 3.5, 0, TAU); ctx.fill();
+  // timeless axis at confluence centre (β = ½ln(pE/pM), i.e. s = 0)
+  const c0 = at(0), cx0 = progX(c0);
+  ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(200,170,255,0.4)"; line(P(cx0, -1.9, 0), P(cx0, 1.9, 0)); ctx.setLineDash([]);
+  const tl = P(cx0, 2.0, 0); ctx.fillStyle = "rgba(210,190,255,0.85)"; ctx.textAlign = "center"; ctx.fillText("confluence centre · timeless axis φ", tl[0], tl[1] - 4);
+  ctx.textAlign = "left"; ctx.fillStyle = "rgba(141,152,181,0.75)";
+  ctx.fillText("Angle = relative phase θ (repeats).  Distance along axis = balance β (never repeats).  Radius = manifest scale.", 8, h - 8);
+  if (e === 0) { ctx.textAlign = "center"; ctx.fillStyle = "#c3cce3"; ctx.font = "14px system-ui,sans-serif"; ctx.fillText("The modes no longer overlap: no spiral, no time", w / 2, h / 2); }
+}
+
+// ---------- top view (recurrence) ----------
+function drawTop(pts, mk) {
+  const { ctx, w, h } = fit($("ctop"));
+  const cx = w / 2, cy = h / 2 + 4, R = Math.min(w, h) * 0.42 / (S.rmode === "a" ? 1.0 : 1.0);
+  const m = Math.max(1e-6, ...pts.map(p => p.R)), k = R / Math.max(m, 0.3);
+  ctx.strokeStyle = "#232b42"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx - R - 8, cy); ctx.lineTo(cx + R + 8, cy); ctx.moveTo(cx, cy - R - 8); ctx.lineTo(cx, cy + R + 8); ctx.stroke();
+  ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p = pts[i], q = pts[i + 1];
+    ctx.strokeStyle = rgba(betaCol(p.beta), 0.5); ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(cx + p.R * k * Math.cos(p.th), cy - p.R * k * Math.sin(p.th)); ctx.lineTo(cx + q.R * k * Math.cos(q.th), cy - q.R * k * Math.sin(q.th)); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(cx + mk.R * k * Math.cos(mk.th), cy - mk.R * k * Math.sin(mk.th), 5, 0, TAU); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, TAU); ctx.fill();
+  ctx.font = "10.5px system-ui,sans-serif"; ctx.fillStyle = "#8d98b5"; ctx.textAlign = "left";
+  ctx.fillText(S.rmode === "a" ? "Each turn is a cardioid; its cusp at the centre is a convergence." : "Each turn is a circle whose size is the overlap strength.", 6, 12);
+  ctx.fillText("Angle 0° = peak of an iteration, 180° = convergence", 6, h - 6);
+}
+
+// ---------- progression plot ----------
+function drawProg(pts, mk) {
+  const { ctx, w, h } = fit($("cpr"));
+  const Lm = 36, Rm = 34, T = 16, B = 22, pw = w - Lm - Rm, ph = h - T - B;
+  if (pts.length < 2) return;
+  const r0 = pts[0].th / TAU, r1 = pts[pts.length - 1].th / TAU;
+  const bmin = Math.min(...pts.map(p => p.beta)), bmax = Math.max(...pts.map(p => p.beta));
+  const bspan = Math.max(0.5, bmax - bmin), bmid = (bmax + bmin) / 2;
+  const X = r => Lm + (r - r0) / Math.max(1e-9, r1 - r0) * pw;
+  const YB = b => T + ph / 2 - (b - bmid) / (bspan * 1.15) * ph;
+  const YT = t => T + ph - t / TAU * ph;
+  ctx.strokeStyle = "#232b42"; ctx.lineWidth = 1; ctx.font = "10.5px system-ui,sans-serif";
+  ctx.strokeRect(Lm, T, pw, ph);
+  ctx.textAlign = "center"; ctx.fillStyle = "#8d98b5";
+  for (let n = Math.ceil(r0); n <= Math.floor(r1); n++) { const x = X(n); ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke(); }
+  ctx.fillText("revolutions of the relative phase →", Lm + pw / 2, h - 5);
+  // wrapped phase sawtooth
+  ctx.strokeStyle = "rgba(255,201,77,0.55)"; ctx.lineWidth = 1.3; ctx.beginPath();
+  let prev = null;
+  for (const p of pts) { const t = ((p.th % TAU) + TAU) % TAU, x = X(p.th / TAU), y = YT(t); if (prev !== null && t < prev) ctx.moveTo(x, y); else if (prev === null) ctx.moveTo(x, y); else ctx.lineTo(x, y); prev = t; }
+  ctx.stroke();
+  // beta line
+  ctx.strokeStyle = rgba(GREEN, 1); ctx.lineWidth = 2.2; ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(X(p.th / TAU), YB(p.beta)) : ctx.moveTo(X(p.th / TAU), YB(p.beta))); ctx.stroke();
+  // marker
+  const xm = X(mk.th / TAU); ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xm, T); ctx.lineTo(xm, T + ph); ctx.stroke();
+  ctx.fillStyle = rgba(GREEN, 1); ctx.beginPath(); ctx.arc(xm, YB(mk.beta), 4, 0, TAU); ctx.fill();
+  ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(xm, YT(((mk.th % TAU) + TAU) % TAU), 3.5, 0, TAU); ctx.fill();
+  ctx.textAlign = "left"; ctx.fillStyle = rgba(GREEN, 1); ctx.fillText("β = ln(A_E/A_M), balance (never repeats)", Lm + 4, T - 4);
+  ctx.fillStyle = rgba(GOLD, 0.9); ctx.textAlign = "right"; ctx.fillText("phase θ mod 360° (repeats)", Lm + pw, T - 4);
+  ctx.fillStyle = "#8d98b5"; ctx.fillText("360°", Lm + pw + 30, T + 8); ctx.fillText("0°", Lm + pw + 30, T + ph);
+  ctx.textAlign = "right"; ctx.fillStyle = rgba(GREEN, 0.8);
+  ctx.fillText(fmt(bmid + bspan * 0.5 * 0.87), Lm - 3, YB(bmid + bspan * 0.5 * 0.87) + 3); ctx.fillText(fmt(bmid - bspan * 0.5 * 0.87), Lm - 3, YB(bmid - bspan * 0.5 * 0.87) + 3);
+}
+
+// ---------- readouts ----------
+function readouts(e, mk) {
+  const pitch = S.unb ? 0 : TAU * S.d / (S.dk * S.sig ** 2);
+  $("r_pitch").textContent = fmt(pitch) + (pitch === 0 ? " (flat)" : "");
+  $("r_rev").textContent = e > 0 ? (S.unb ? "endless" : fmt(2 * e * S.dk / TAU)) : "0";
+  const b0 = at(0); $("r_b0").textContent = "β = " + fmt(b0.beta);
+  $("r_n").textContent = Math.round(mk.th / TAU);
+  $("r_th").textContent = ((((mk.th % TAU) + TAU) % TAU) * 180 / Math.PI).toFixed(1) + "°";
+  $("r_b").textContent = fmt(mk.beta);
+  $("r_es").textContent = (100 * mk.AE ** 2 / (mk.AM ** 2 + mk.AE ** 2)).toFixed(1) + "%";
+  $("r_r").textContent = fmt(mk.R);
+  const st = $("stage");
+  if (e === 0) { st.textContent = "No overlap: the modes exist, but no spiral and no time manifest."; st.style.color = "#c3b4ff"; }
+  else if (pitch === 0) { st.textContent = "Pure recurrence: every revolution is identical (e^{iθ} = e^{i(θ+2π)}). There is no arrow."; st.style.color = rgba(GOLD, 1); }
+  else { st.textContent = "Recurrence with progression: each revolution has its own balance β, so it can be told apart from the others."; st.style.color = rgba(GREEN, 1); }
+}
+
+// ---------- UI ----------
+function syncOut() {
+  $("sepo").textContent = S.d.toFixed(1); $("wido").textContent = S.unb ? "∞" : S.sig.toFixed(1); $("wid").disabled = S.unb;
+  $("dko").textContent = S.dk.toFixed(2); $("balo").textContent = Math.round(S.pM * 100) + "/" + Math.round((1 - S.pM) * 100);
+  $("phio").textContent = Math.round(S.phi * 180 / Math.PI) + "°"; $("spdo").textContent = S.spd.toFixed(2) + "×";
+  $("yawo").textContent = Math.round(S.yaw * 180 / Math.PI) + "°"; $("pito").textContent = Math.round(S.pitch * 180 / Math.PI) + "°";
+}
+const bind = (id, fn) => $(id).addEventListener("input", e => { fn(parseFloat(e.target.value)); syncOut(); });
+bind("sep", v => S.d = v); bind("wid", v => S.sig = v); bind("dk", v => S.dk = v); bind("bal", v => S.pM = v / 100);
+bind("phi", v => S.phi = v * Math.PI / 180); bind("spd", v => S.spd = v);
+bind("yaw", v => S.yaw = v * Math.PI / 180); bind("pit", v => S.pitch = v * Math.PI / 180);
+$("unb").onchange = e => { S.unb = e.target.checked; syncOut(); };
+$("rmode").onchange = e => S.rmode = e.target.value;
+$("pmode").onchange = e => S.pmode = e.target.value;
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("rv").onclick = () => { S.yaw = -32 * Math.PI / 180; S.pitch = 22 * Math.PI / 180; $("yaw").value = -32; $("pit").value = 22; syncOut(); };
+$("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+let drag = null; const c3 = $("c3d");
+c3.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; c3.setPointerCapture(e.pointerId); });
+c3.addEventListener("pointermove", e => {
+  if (!drag) return;
+  S.yaw += (e.clientX - drag[0]) * 0.008; S.pitch = Math.max(-1.4, Math.min(1.4, S.pitch + (e.clientY - drag[1]) * 0.008));
+  if (S.yaw > Math.PI) S.yaw -= TAU; if (S.yaw < -Math.PI) S.yaw += TAU;
+  drag = [e.clientX, e.clientY]; $("yaw").value = S.yaw * 180 / Math.PI; $("pit").value = S.pitch * 180 / Math.PI; syncOut();
+});
+c3.addEventListener("pointerup", () => drag = null);
+
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  const e = edge();
+  // marker travels across the manifest region (u in [0,1)), then replays
+  if (S.playing) S.u = (S.u + S.spd * dt * 0.045) % 1;
+  const pts = e > 0 ? samples(e, 2400) : [];
+  const mk = at(e > 0 ? -e + 2 * e * S.u : 0);
+  draw3D(pts, mk); drawTop(pts, mk); drawProg(pts, mk); readouts(e, mk);
+  requestAnimationFrame(frame);
+}
+syncOut(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

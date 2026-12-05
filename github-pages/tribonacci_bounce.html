@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tribonacci Bounce Explorer</title>
+<style>
+:root{--bg:#0b0e17;--panel:#121726;--line:#232b42;--text:#dfe6f5;--muted:#8d98b5;--exp:#ffa24c;--con:#4cc3ff;--gold:#ffc94d;--green:#7be0b0;--mass:#c08cff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;padding:10px 14px;gap:10px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:12px;flex:1}
+button{background:#1b2236;color:var(--text);border:1px solid #2f3a58;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+button:hover{background:#242d47}
+button.on{border-color:var(--gold);color:#ffe7b0}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;height:min(57vh,640px);min-height:340px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.card h2{font-size:12px;font-weight:600;margin:0 0 4px;color:#c3cce3;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 span{font-weight:400;color:var(--muted)}
+.cv{flex:1;min-height:0;position:relative}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#c3d{cursor:grab}#c3d:active{cursor:grabbing}
+.right{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.bottom{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
+.ctl{display:grid;grid-template-columns:auto 1fr 52px;gap:3px 8px;align-items:center}
+.ctl label{color:var(--muted);white-space:nowrap}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+.sep{grid-column:1/-1;border-top:1px solid var(--line);margin:3px 0}
+input[type=range]{width:100%;accent-color:#9fb4ff;margin:2px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;align-items:center}
+.ro{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-variant-numeric:tabular-nums}
+.ro div:nth-child(odd){color:var(--muted)}
+.stage{font-size:14px;font-weight:600;margin-top:6px}
+.legend{display:flex;gap:10px;font-size:11px;color:var(--muted);font-weight:400;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{color:var(--muted);white-space:nowrap;text-align:right}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;color:#c3cce3;font-weight:600}
+details p{color:#c7cfe3;max-width:1100px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+@media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:270px 270px}.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tribonacci Bounce Explorer</h1>
+  <div class="sub">One tribonacci history, no switches. Going back in time it spirals and contracts. It reaches a minimum, the bounce. Going forward it expands by τ. An optional finite reach adds a turnaround, giving expansion → contraction. An exploratory model, not established physics.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>3D: size of the universe-state along time, with the phase spiral on its surface
+      <span class="legend"><span><i class="dot" style="background:var(--con)"></i>contracting</span><span><i class="dot" style="background:var(--exp)"></i>expanding</span><span><i class="dot" style="background:#fff"></i>bounce / turnaround</span><span><i class="dot" style="background:var(--gold)"></i>phase spiral</span><span>drag to rotate</span></span></h2>
+    <div class="cv"><canvas id="c3d"></canvas></div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>Size over time (log scale) <span>straight lines = constant rates</span></h2>
+      <div class="cv"><canvas id="csz"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Mass value each iteration <span>pure rule; sign = which side of the spiral</span></h2>
+      <div class="cv"><canvas id="cms"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <button id="play">Pause</button>
+      <button id="rev">Play backward</button>
+      <button id="env">Finite reach: off</button>
+      <button id="rv">Reset view</button>
+    </div>
+    <div class="ctl">
+      <label for="spd">Speed</label><input id="spd" type="range" min="0" max="3" step="0.05" value="1"><output id="spdo"></output>
+      <label for="wd">Finite reach width</label><input id="wd" type="range" min="2" max="12" step="0.1" value="5"><output id="wdo"></output>
+      <label for="nc">Finite reach centre</label><input id="nc" type="range" min="-8" max="8" step="0.1" value="-2"><output id="nco"></output>
+      <div class="sep"></div>
+      <label for="yaw">View: horizontal</label><input id="yaw" type="range" min="-180" max="180" step="1" value="-28"><output id="yawo"></output>
+      <label for="pit">View: vertical</label><input id="pit" type="range" min="-80" max="80" step="1" value="20"><output id="pito"></output>
+    </div>
+    <div style="color:var(--muted);font-size:11.5px;margin-top:6px">With finite reach off, the bounce comes from the rule alone. Turning it on multiplies the size by the bounded overlap from the Confluence model. Expansion then peaks and turns into contraction. That turnaround is assumed, not derived.</div>
+  </div>
+
+  <div class="card">
+    <h2>Readouts</h2>
+    <div class="ro">
+      <div>Bounce (minimum size) at iteration</div><div id="r_b"></div>
+      <div>Turnaround (maximum size) at iteration</div><div id="r_t"></div>
+      <div>Contraction per step, spiral era (1/√τ)</div><div id="r_c"></div>
+      <div>Expansion per step, growth era (τ)</div><div id="r_e"></div>
+      <div>Growth × contraction² (volume)</div><div id="r_v"></div>
+      <div>Now: iteration, size</div><div id="r_now"></div>
+      <div>Now: share held by the spiral</div><div id="r_sh"></div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div>
+
+  <div class="card">
+    <h2>What is derived vs. assumed</h2>
+    <table>
+      <tr><td>Rule: three components combined equally</td><td>assumed (as before)</td></tr>
+      <tr><td>Contraction while spiralling (backward in time)</td><td>emerges</td></tr>
+      <tr><td>Bounce at a minimum size</td><td>emerges</td></tr>
+      <tr><td>Expansion by exactly τ = 1.839…</td><td>emerges</td></tr>
+      <tr><td>Contraction × expansion balance (volume = 1)</td><td>emerges</td></tr>
+      <tr><td>Spiral fades as expansion takes over</td><td>emerges</td></tr>
+      <tr><td>Turnaround: expansion → contraction</td><td>needs finite reach (assumed)</td></tr>
+    </table>
+  </div>
+</div>
+
+<details>
+  <summary>About the mathematics</summary>
+  <p><b>Same rule as the Tribonacci Emergence Explorer.</b> The state (M, E, Φ) is updated by <span class="mono">M′ = M+E+Φ, E′ = M, Φ′ = E</span>. Run backward, the rule is <span class="mono">M = E′, E = Φ′, Φ = M′ − E′ − Φ′</span>. Starting from (1, 0, 0), forward mass values are 1, 1, 2, 4, 7, 13, 24… Backward they are 0, 0, 1, −1, 0, 2, −3, 1, 4, −8, 5, 7, −20, 18, 9, −47… They grow in size while flipping sign, which is the spiral seen edge-on.</p>
+  <p><b>Why one history contains both.</b> Every state splits into two parts. The <i>growing part</i> scales by τ = 1.839 per step. The <i>spiral part</i> rotates 124.69° and scales by |μ| = 1/√τ = 0.737 per step. Going forward the growing part wins. Going backward the spiral part wins, and its size grows by √τ per step back in time, which is contraction when read forward. The total size is smallest where the two parts are comparable. That minimum is the bounce, and it is where the history changes character from spiralling to expanding. Because τ·|μ|² = 1 exactly, the spiral's area shrinks by exactly as much as the growing direction stretches.</p>
+  <p><b>Why a turnaround needs something more.</b> The size here is a sum of exponentials, and such a sum can have a minimum but never a maximum. So expansion → contraction cannot come from this rule alone. <i>Finite reach</i> multiplies the size by a bell-shaped envelope <span class="mono">e<sup>−(n−n<sub>c</sub>)²/2w²</sup></span>, the bounded overlap from the Confluence model. Expansion then slows, peaks and becomes contraction. That gives a full arc: spiral contraction → bounce → τ-expansion → turnaround → contraction. The envelope is an assumption. Its width and centre are free choices.</p>
+  <p><b>Display.</b> The tube radius is the <i>logarithm</i> of size, so constant rates show as straight, cone-like sides. Without that, sizes from 0.001 to 1000 would not fit on screen. The gold spiral sits on the tube at the angle of the spiral part. It is bright where the spiral holds a large share of the state and fades where the growing part dominates. The mass panel shows the pure rule, with finite reach off, because the envelope changes the values.</p>
+</details>
+
+<script>
+"use strict";
+const TP = Math.PI * 2, $ = id => document.getElementById(id);
+const S = { t: -14, playing: true, dir: 1, spd: 1, env: false, w: 5, nc: -2, yaw: -28 * Math.PI / 180, pitch: 20 * Math.PI / 180 };
+const NMIN = -16, NMAX = 16;
+const EXP = [255, 162, 76], CON = [76, 195, 255], WHITE = [245, 240, 255], GOLD = [255, 201, 77], GREEN = [123, 224, 176];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const fmt = (x, p = 4) => { const ax = Math.abs(x); return (ax !== 0 && (ax >= 1e5 || ax < 1e-3)) ? x.toExponential(2) : x.toPrecision(p); };
+const C = { mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div: (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; },
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1]], abs: a => Math.hypot(a[0], a[1]), arg: a => Math.atan2(a[1], a[0]),
+  pow: (a, t) => { const r = Math.pow(Math.hypot(a[0], a[1]), t), th = Math.atan2(a[1], a[0]) * t; return [r * Math.cos(th), r * Math.sin(th)]; } };
+
+// ---------- spectrum of the tribonacci rule (exact closed forms) ----------
+const TAU = (1 + Math.cbrt(19 + 3 * Math.sqrt(33)) + Math.cbrt(19 - 3 * Math.sqrt(33))) / 3;
+const MU = [(1 - TAU) / 2, Math.sqrt(1 / TAU - ((1 - TAU) / 2) ** 2)];   // complex root, positive imaginary part
+// x0 = (1,0,0) = a1·v(τ) + 2·Re(aμ·v(μ)),  v(λ) = (1, 1/λ, 1/λ²)
+// Solve with the three eigenvectors (real τ, μ, conj μ) via complex elimination.
+function solve3() {
+  const lam = [[TAU, 0], MU, [MU[0], -MU[1]]];
+  const A = [0, 1, 2].map(i => lam.map(l => C.pow(l, -i)));
+  const b = [[1, 0], [0, 0], [0, 0]], m = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < 3; c++) { for (let r = 0; r < 3; r++) if (r !== c) { const f = C.div(m[r][c], m[c][c]); for (let j = c; j <= 3; j++) m[r][j] = C.sub(m[r][j], C.mul(f, m[c][j])); } }
+  return m.map((r, i) => C.div(r[3], r[i]));
+}
+const COEF = solve3(), A1 = COEF[0][0], AMU = COEF[1];
+function parts(t) { // growing vector, spiral vector (real 3-vectors) and spiral angle
+  const g = [0, 1, 2].map(i => A1 * Math.pow(TAU, t - i));
+  const sp = [0, 1, 2].map(i => 2 * C.mul(AMU, C.pow(MU, t - i))[0]);
+  return { g, sp, ang: C.arg(C.mul(AMU, C.pow(MU, t))) };
+}
+const norm = v => Math.hypot(v[0], v[1], v[2]);
+const envAt = t => S.env ? Math.exp(-((t - S.nc) ** 2) / (2 * S.w * S.w)) : 1;
+function at(t) {
+  const p = parts(t), x = [0, 1, 2].map(i => p.g[i] + p.sp[i]);
+  const raw = norm(x), size = raw * envAt(t), gs = norm(p.g), ss = norm(p.sp);
+  return { t, x, size, ang: p.ang, share: ss / (gs + ss) };
+}
+// integer sequence (exact, pure rule)
+const SEQ = {}; { let x = [1, 0, 0]; SEQ[0] = x; for (let n = 1; n <= NMAX; n++) { x = [x[0] + x[1] + x[2], x[0], x[1]]; SEQ[n] = x; } x = [1, 0, 0]; for (let n = -1; n >= NMIN; n--) { x = [x[1], x[2], x[0] - x[1] - x[2]]; SEQ[n] = x; } }
+
+// ---------- sampled history ----------
+let H = null;
+function sample() {
+  const N = 900, pts = [];
+  for (let i = 0; i <= N; i++) pts.push(at(NMIN + (NMAX - NMIN) * i / N));
+  const L = pts.map(p => Math.log(Math.max(p.size, 1e-300)));
+  // smooth over one spiral period (2.887 iterations) so the spiral's wiggles don't count as turning points
+  const win = Math.round(360 / 124.689 / (NMAX - NMIN) * N / 2), Sm = L.map((_, i) => { let a = 0, c = 0; for (let j = Math.max(0, i - win); j <= Math.min(N, i + win); j++) { a += L[j]; c++; } return a / c; });
+  const mins = [], maxs = [];
+  for (let i = win + 1; i < N - win - 1; i++) { if (Sm[i] < Sm[i - 1] && Sm[i] <= Sm[i + 1]) mins.push(i); if (Sm[i] > Sm[i - 1] && Sm[i] >= Sm[i + 1]) maxs.push(i); }
+  const lo = Math.min(...L), hi = Math.max(...L);
+  H = { pts, L, Sm, lo, hi, mins, maxs };
+}
+function radius(Lv) { const span = Math.max(1e-9, H.hi - H.lo); return 0.12 + 1.55 * (Lv - H.lo) / span; }
+
+// ---------- canvas ----------
+function fit(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+
+// ---------- 3D ----------
+function draw3D() {
+  const { ctx, w, h } = fit($("c3d"));
+  const cyw = Math.cos(S.yaw), syw = Math.sin(S.yaw), cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+  const DIST = 11, F = Math.min(w * 1.1, h * 2.7), cx = w / 2, cy = h / 2;
+  const P = (x, y, z) => { const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, d = DIST + z2; return [cx + F * x1 / d, cy - F * y1 / d]; };
+  const XS = 9.4 / (NMAX - NMIN), X = t => (t - (NMIN + NMAX) / 2) * XS;
+  const line = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+  ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(140,152,181,0.35)"; ctx.lineWidth = 1; line(P(X(NMIN) - 0.3, 0, 0), P(X(NMAX) + 0.3, 0, 0)); ctx.setLineDash([]);
+  const pts = H.pts, N = pts.length - 1, NP = 32, rings = [];
+  ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i <= N; i += 6) {
+    const p = pts[i], r = radius(H.L[i]), x = X(p.t);
+    const j = Math.min(N, i + 1), grow = H.L[j] - H.L[Math.max(0, i - 1)];
+    const col = grow >= 0 ? EXP : CON;
+    const ring = []; for (let k = 0; k < NP; k++) { const q = k / NP * TP; ring.push(P(x, r * Math.cos(q), r * Math.sin(q))); }
+    rings.push({ ring, col });
+    if ((i / 6) % 2 === 0) { ctx.strokeStyle = rgba(col, 0.22); ctx.lineWidth = 1; ctx.beginPath(); ring.forEach((pp, k) => k ? ctx.lineTo(pp[0], pp[1]) : ctx.moveTo(pp[0], pp[1])); ctx.closePath(); ctx.stroke(); }
+  }
+  for (let m = 0; m < 12; m++) { const k = Math.round(m * NP / 12); for (let i = 0; i < rings.length - 1; i++) { ctx.strokeStyle = rgba(rings[i].col, 0.4); ctx.lineWidth = 1; line(rings[i].ring[k], rings[i + 1].ring[k]); } }
+  // phase spiral on the surface
+  for (let i = 0; i < N; i++) {
+    const p = pts[i], q = pts[i + 1], r1 = radius(H.L[i]) * 1.01, r2 = radius(H.L[i + 1]) * 1.01;
+    ctx.strokeStyle = rgba(GOLD, Math.min(1, 0.08 + 1.1 * p.share)); ctx.lineWidth = 2;
+    line(P(X(p.t), r1 * Math.cos(p.ang), r1 * Math.sin(p.ang)), P(X(q.t), r2 * Math.cos(q.ang), r2 * Math.sin(q.ang)));
+  }
+  ctx.globalCompositeOperation = "source-over";
+  // bounce & turnaround rings
+  const mark = (i, label) => {
+    if (i < 0) return; const p = pts[i], r = radius(H.L[i]);
+    ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = 2.2; ctx.beginPath();
+    for (let k = 0; k <= 48; k++) { const q = k / 48 * TP, pp = P(X(p.t), r * Math.cos(q), r * Math.sin(q)); k ? ctx.lineTo(pp[0], pp[1]) : ctx.moveTo(pp[0], pp[1]); } ctx.stroke();
+    const lp = P(X(p.t), -r - 0.25, 0); ctx.fillStyle = "#fff"; ctx.font = "600 11px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText(label, lp[0], lp[1] + 12);
+  };
+  H.mins.forEach(i => mark(i, "bounce")); H.maxs.forEach(i => mark(i, "turnaround"));
+  // marker
+  const m = at(S.t), Lm = Math.log(Math.max(m.size, 1e-300)), rm = radius(Lm) * 1.01, mp = P(X(S.t), rm * Math.cos(m.ang), rm * Math.sin(m.ang));
+  ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(mp[0], mp[1], 6, 0, TP); ctx.fill();
+  ctx.font = "11px system-ui,sans-serif"; ctx.fillStyle = "rgba(141,152,181,0.85)";
+  const e0 = P(X(NMIN), 0, 0), e1 = P(X(NMAX), 0, 0);
+  ctx.textAlign = "left"; ctx.fillText("past", Math.max(6, Math.min(w - 40, e0[0] - 30)), e0[1] - 8);
+  ctx.fillText("future", Math.max(6, Math.min(w - 50, e1[0] + 6)), e1[1] - 8);
+  ctx.fillStyle = "rgba(141,152,181,0.75)";
+  ctx.fillText("Tube radius = log(size). The gold spiral is bright where the spiral part dominates and fades where τ-growth dominates.", 8, h - 8);
+}
+
+// ---------- size plot ----------
+function drawSize() {
+  const { ctx, w, h } = fit($("csz"));
+  const L = 40, R = 10, T = 14, B = 20, pw = w - L - R, ph = h - T - B;
+  const X = t => L + (t - NMIN) / (NMAX - NMIN) * pw, Y = v => T + ph - (v - H.lo) / Math.max(1e-9, H.hi - H.lo) * ph;
+  ctx.strokeStyle = "#232b42"; ctx.lineWidth = 1; ctx.strokeRect(L, T, pw, ph);
+  ctx.fillStyle = "#8d98b5"; ctx.font = "10.5px system-ui,sans-serif"; ctx.textAlign = "center";
+  for (let n = -15; n <= NMAX; n += 5) { ctx.fillText(n, X(n), h - 5); }
+  ctx.textAlign = "right";
+  for (let e = Math.ceil(H.lo / Math.LN10); e <= Math.floor(H.hi / Math.LN10); e += Math.max(1, Math.round((H.hi - H.lo) / Math.LN10 / 4))) { const y = Y(e * Math.LN10); ctx.fillText("10" + (e < 0 ? "⁻" : "") + String(Math.abs(e)).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join(""), L - 4, y + 3); ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke(); }
+  const pts = H.pts;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const up = H.L[i + 1] >= H.L[i]; ctx.strokeStyle = rgba(up ? EXP : CON, 1); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X(pts[i].t), Y(H.L[i])); ctx.lineTo(X(pts[i + 1].t), Y(H.L[i + 1])); ctx.stroke();
+  }
+  // reference slopes
+  if (!S.env) {
+    const ref = (t0, slope, col, txt) => { const t1 = t0 + 4; ctx.setLineDash([4, 4]); ctx.strokeStyle = rgba(col, 0.6); ctx.lineWidth = 1; const y0 = H.L[Math.round((t0 - NMIN) / (NMAX - NMIN) * (pts.length - 1))] + 0.6; ctx.beginPath(); ctx.moveTo(X(t0), Y(y0)); ctx.lineTo(X(t1), Y(y0 + slope * 4)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = rgba(col, 0.9); ctx.textAlign = "left"; ctx.fillText(txt, X(t0) + 4, Y(y0) - 6); };
+    ref(-14, -0.5 * Math.log(TAU), CON, "× 1/√τ per step");
+    ref(7, Math.log(TAU), EXP, "× τ per step");
+  }
+  const dotAt = (i, lbl) => { if (i < 0) return; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(pts[i].t), Y(H.L[i]), 4, 0, TP); ctx.fill(); ctx.textAlign = "center"; ctx.fillText(lbl, X(pts[i].t), Y(H.L[i]) + (lbl === "bounce" ? 15 : -8)); };
+  ctx.font = "600 10.5px system-ui,sans-serif"; H.mins.forEach(i => dotAt(i, "bounce")); H.maxs.forEach(i => dotAt(i, "turnaround"));
+  const m = at(S.t); ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(S.t), T); ctx.lineTo(X(S.t), T + ph); ctx.stroke();
+  ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(X(S.t), Y(Math.log(m.size)), 4, 0, TP); ctx.fill();
+}
+
+// ---------- mass bars ----------
+function drawMass() {
+  const { ctx, w, h } = fit($("cms"));
+  const L = 10, R = 10, T = 14, B = 18, pw = w - L - R, ph = h - T - B, mid = T + ph / 2;
+  const bw = pw / (NMAX - NMIN + 1), X = n => L + (n - NMIN) * bw + bw / 2;
+  const mx = Math.log10(1 + Math.max(...Object.values(SEQ).map(v => Math.abs(v[0]))));
+  ctx.strokeStyle = "#232b42"; ctx.beginPath(); ctx.moveTo(L, mid); ctx.lineTo(L + pw, mid); ctx.stroke();
+  ctx.font = "9.5px system-ui,sans-serif"; ctx.textAlign = "center";
+  for (let n = NMIN; n <= NMAX; n++) {
+    const v = SEQ[n][0], hh = Math.log10(1 + Math.abs(v)) / mx * (ph / 2 - 10), col = n >= 0 ? EXP : CON;
+    ctx.fillStyle = rgba(col, Math.round(S.t) === n ? 1 : 0.6);
+    if (v >= 0) ctx.fillRect(X(n) - bw * 0.35, mid - hh, bw * 0.7, hh); else ctx.fillRect(X(n) - bw * 0.35, mid, bw * 0.7, hh);
+    if (Math.abs(n) % 2 === 0 || bw > 26) { ctx.fillStyle = "rgba(200,206,225,0.8)"; ctx.fillText(v, X(n), v >= 0 ? mid - hh - 3 : mid + hh + 10); }
+  }
+  ctx.fillStyle = "#8d98b5"; ctx.textAlign = "left"; ctx.font = "10.5px system-ui,sans-serif";
+  ctx.fillText("← past: grows while flipping sign (spiral)", L, 10); ctx.textAlign = "right"; ctx.fillText("future: tribonacci 1, 1, 2, 4, 7, 13… →", L + pw, 10);
+  ctx.textAlign = "center"; ctx.fillText("bar height on log scale", L + pw / 2, h - 4);
+}
+
+// ---------- readouts ----------
+function readouts() {
+  const tl = a => a.map(i => H.pts[i].t.toFixed(1)).join(", ");
+  $("r_b").textContent = H.mins.length ? tl(H.mins) : "none in range";
+  $("r_t").textContent = H.maxs.length ? tl(H.maxs) : (S.env ? "none in range" : "none (needs finite reach)");
+  $("r_c").textContent = "× " + (1 / Math.sqrt(TAU)).toFixed(6);
+  $("r_e").textContent = "× " + TAU.toFixed(6);
+  $("r_v").textContent = (TAU * (1 / Math.sqrt(TAU)) ** 2).toFixed(9);
+  const m = at(S.t); $("r_now").textContent = `n = ${S.t.toFixed(1)}, ${fmt(m.size)}`;
+  $("r_sh").textContent = (m.share * 100).toFixed(1) + "%";
+  const i = Math.round((S.t - NMIN) / (NMAX - NMIN) * (H.pts.length - 1)), j = Math.min(H.pts.length - 1, i + 1), k = Math.max(0, i - 1);
+  const grow = (H.Sm[j] - H.Sm[k]) * S.dir;
+  let lbl, col;
+  const near = arr => arr.some(idx => Math.abs(H.pts[idx].t - S.t) < 0.5);
+  if (near(H.mins)) { lbl = "Bounce: contraction turns into expansion"; col = WHITE; }
+  else if (near(H.maxs)) { lbl = "Turnaround: expansion turns into contraction"; col = WHITE; }
+  else if (grow >= 0) { lbl = m.share > 0.5 ? "Expanding (spiral-dominated)" : "Expanding (τ-growth dominated)"; col = EXP; }
+  else { lbl = m.share > 0.5 ? "Contracting while spiralling" : "Contracting (growth part shrinking by 1/τ)"; col = CON; }
+  $("stage").textContent = lbl + (S.dir < 0 ? "  (playing backward)" : ""); $("stage").style.color = rgba(col, 1);
+}
+
+// ---------- UI ----------
+function syncOut() {
+  $("spdo").textContent = S.spd.toFixed(2) + "×"; $("wdo").textContent = S.w.toFixed(1); $("nco").textContent = S.nc.toFixed(1);
+  $("wd").disabled = $("nc").disabled = !S.env;
+  $("yawo").textContent = Math.round(S.yaw * 180 / Math.PI) + "°"; $("pito").textContent = Math.round(S.pitch * 180 / Math.PI) + "°";
+}
+const bind = (id, fn, re) => $(id).addEventListener("input", e => { fn(parseFloat(e.target.value)); if (re) sample(); syncOut(); });
+bind("spd", v => S.spd = v); bind("wd", v => S.w = v, true); bind("nc", v => S.nc = v, true);
+bind("yaw", v => S.yaw = v * Math.PI / 180); bind("pit", v => S.pitch = v * Math.PI / 180);
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("rev").onclick = () => { S.dir *= -1; $("rev").classList.toggle("on", S.dir < 0); $("rev").textContent = S.dir < 0 ? "Play forward" : "Play backward"; };
+$("env").onclick = () => { S.env = !S.env; $("env").classList.toggle("on", S.env); $("env").textContent = "Finite reach: " + (S.env ? "on" : "off"); sample(); syncOut(); };
+$("rv").onclick = () => { S.yaw = -28 * Math.PI / 180; S.pitch = 20 * Math.PI / 180; $("yaw").value = -28; $("pit").value = 20; syncOut(); };
+$("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+let drag = null; const c3 = $("c3d");
+c3.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; c3.setPointerCapture(e.pointerId); });
+c3.addEventListener("pointermove", e => {
+  if (!drag) return;
+  S.yaw += (e.clientX - drag[0]) * 0.008; S.pitch = Math.max(-1.4, Math.min(1.4, S.pitch + (e.clientY - drag[1]) * 0.008));
+  if (S.yaw > Math.PI) S.yaw -= TP; if (S.yaw < -Math.PI) S.yaw += TP;
+  drag = [e.clientX, e.clientY]; $("yaw").value = S.yaw * 180 / Math.PI; $("pit").value = S.pitch * 180 / Math.PI; syncOut();
+});
+c3.addEventListener("pointerup", () => drag = null);
+
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (S.playing) { S.t += S.dir * S.spd * dt * 1.1; if (S.t > NMAX) S.t = NMIN; if (S.t < NMIN) S.t = NMAX; }
+  draw3D(); drawSize(); drawMass(); readouts();
+  requestAnimationFrame(frame);
+}
+// self-check: the closed form must reproduce the exact integer states
+(() => { for (const n of [-6, 0, 5, 10]) { const x = at(n).x, s = SEQ[n]; if (x.some((v, i) => Math.abs(v - s[i]) > 1e-6 * (1 + Math.abs(s[i])))) console.error("closed-form mismatch at n=" + n, x, s); } })();
+sample(); syncOut(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

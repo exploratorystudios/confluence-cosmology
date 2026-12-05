@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Confluence Cosmology — the whole journey</title>
+<style>
+  :root{--bg:#05070d;--pan:#0b0f1a;--bd:#1c2336;--tx:#cfd6e6;--mut:#8a93a8;--gold:#f1d36b;--cream:#f1e3b0;
+        --der:#7fd69a;--ass:#f0b35a;--tst:#7cc4ff;--ref:#ef7f7f;--opn:#c59bff}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13.5px/1.5 system-ui,Segoe UI,sans-serif;overflow:hidden}
+  .app{display:grid;grid-template-columns:250px 1fr 360px;grid-template-rows:52px 1fr;height:100vh}
+  .app.nocard{grid-template-columns:250px 1fr 0}
+  .app.focus{grid-template-columns:0 1fr 0}
+  header{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid var(--bd);background:#070a13}
+  header h1{font-size:16px;margin:0;font-weight:600;color:var(--cream);white-space:nowrap}
+  header .sub{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .sp{flex:1}
+  button,select{background:#121829;color:var(--tx);border:1px solid #2a3350;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+  button:hover{border-color:#4a5682}
+  button.on{background:#2a2410;border-color:#7a6626;color:var(--gold)}
+  .tour{display:flex;align-items:center;gap:6px}
+  .bar{width:110px;height:5px;background:#1a2033;border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--gold)}
+  nav{border-right:1px solid var(--bd);overflow-y:auto;padding:8px 0;background:#070a12}
+  nav .act{color:#69728a;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px 4px}
+  nav a{display:flex;gap:8px;align-items:baseline;padding:6px 14px;color:var(--tx);text-decoration:none;border-left:3px solid transparent;cursor:pointer}
+  nav a:hover{background:#0e1322}
+  nav a.cur{background:#121a2c;border-left-color:var(--gold)}
+  nav a .n{color:#69728a;font-variant-numeric:tabular-nums;min-width:18px}
+  nav a.seen .n{color:var(--der)}
+  main{position:relative;overflow:hidden;background:#04060b}
+  #stage{position:absolute;inset:0;transition:opacity .35s}
+  #stage.fade{opacity:0}
+  #frameWrap{position:absolute;left:0;top:0;transform-origin:0 0}
+  #frameWrap iframe{border:0;display:block;background:var(--bg)}
+  #inner{position:absolute;inset:0;overflow:auto;display:none}
+  #map{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:default}
+  aside{border-left:1px solid var(--bd);overflow-y:auto;padding:14px 16px 30px;background:#080b14}
+  .app.nocard aside,.app.focus aside,.app.focus nav{display:none}
+  aside h2{margin:0 0 2px;font-size:17px;color:var(--cream);font-weight:600}
+  aside .file{color:#69728a;font-size:11.5px;margin-bottom:10px;word-break:break-all}
+  aside .file a{color:#8ab4ff}
+  aside h4{margin:14px 0 5px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9aa4bb}
+  aside p{margin:0 0 8px}
+  aside ol{margin:0;padding-left:20px}
+  aside ol li{margin:0 0 6px}
+  .eq{background:#0e1424;border:1px solid #1f2842;border-radius:6px;padding:8px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#eadba6;margin:6px 0 8px;white-space:pre-wrap}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;margin:0 4px 4px 0;border:1px solid}
+  .t-der{color:var(--der);border-color:#2f5a3d} .t-ass{color:var(--ass);border-color:#6a4d22}
+  .t-tst{color:var(--tst);border-color:#2a4a66} .t-ref{color:var(--ref);border-color:#6a2f2f} .t-opn{color:var(--opn);border-color:#4f3a70}
+  .lead{color:#dfe5f2;font-size:14px}
+  .hint{color:var(--mut);font-size:12px}
+  .kbd{border:1px solid #2a3350;border-radius:4px;padding:0 5px;font-size:11px;color:#aab}
+  /* ledger */
+  .ledger{max-width:1100px;margin:26px auto;padding:0 26px 40px}
+  .ledger h2{color:var(--cream);font-weight:600;margin:0 0 6px}
+  .ledger table{width:100%;border-collapse:collapse;margin-top:14px}
+  .ledger td,.ledger th{border-bottom:1px solid #182036;padding:9px 10px;vertical-align:top;text-align:left}
+  .ledger th{color:#9aa4bb;font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .ledger td:first-child{color:#e5e9f3;width:30%}
+  .ledger td a{color:#8ab4ff;cursor:pointer}
+  .ledger .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0 4px;font-size:13px}
+  .ledger .chain span{background:#0e1424;border:1px solid #1f2842;border-radius:14px;padding:3px 10px}
+  .ledger .chain b{color:#69728a;font-weight:400}
+  .teach{background:#0c1220;border:1px solid #1d2742;border-radius:8px;padding:4px 12px 8px;margin:10px 0 6px}
+  .teach h4{color:#f1e3b0}
+  .teach .core{color:#eef1f8;font-weight:500}
+  .teach ul{margin:0 0 6px;padding-left:18px}
+  .teach li{margin:0 0 6px}
+  .teach li.sub{list-style:circle;margin-left:16px}
+  .teach .qs li{color:#cfe0ff}
+  .teach .watch{color:#f0c38a}
+  .sep{border-top:1px solid #1c2336;margin-top:16px!important;padding-top:12px}
+  .notes{max-width:900px;margin:22px auto;padding:0 26px 60px}
+  .notes .nhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .notes h2{color:var(--cream);font-weight:600;margin:0}
+  .notes section{margin-top:22px;border-top:1px solid #1c2336;padding-top:10px}
+  .notes h3{margin:0 0 4px;font-size:16px}
+  .notes h3 a{color:#f1e3b0;cursor:pointer;text-decoration:none}
+  .notes h3 small{color:#69728a;font-weight:400;font-size:12px;margin-left:6px}
+  .notes .teach{background:transparent;border:0;padding:0}
+  @media print{
+    html,body{overflow:visible;height:auto;background:#fff;color:#111}
+    header,nav,aside{display:none!important}
+    .app{display:block;height:auto}
+    main,#stage,#inner{position:static!important;overflow:visible!important;background:#fff}
+    #map,#frameWrap{display:none!important}
+    .notes{max-width:none;margin:0;padding:0}
+    .notes button{display:none}
+    .notes h2,.notes h3 a,.teach h4{color:#000}
+    .notes h3 small,.hint{color:#555}
+    .teach .core,.teach .qs li{color:#111}
+    .teach .watch{color:#7a3d00}
+    .notes section{break-inside:avoid-page;border-top:1px solid #bbb}
+    code{color:#333}
+  }
+  .plain .need{color:#b8c2d8}
+  .plain ol{margin:0 0 6px;padding-left:20px}
+  .plain ol li{margin:0 0 6px}
+  .plain .say li{color:#e6ebf5}
+  .plain .qa{margin:0 0 8px}
+  .plain .qa b{color:#cfe0ff;font-weight:500}
+  .gloss{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+  .gloss dt{color:#f1e3b0;font-weight:500}
+  .gloss dd{margin:0;color:#cfd6e6}
+  .modes{display:flex;gap:0;margin:10px 0 0}
+  .modes button{border-radius:0;padding:4px 12px;font-size:12.5px}
+  .modes button:first-child{border-radius:6px 0 0 6px}
+  .modes button:last-child{border-radius:0 6px 6px 0}
+  .modes button+button{border-left:0}
+  .mid .nums{background:#0e1424;border:1px solid #1f2842;border-radius:6px;padding:7px 10px;color:#eadba6}
+  .mid ol li{margin:0 0 7px}
+  details.onpage{margin-top:14px;border-top:1px solid #1c2336;padding-top:10px}
+  details.onpage summary{cursor:pointer;color:#9aa4bb;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  @media print{ .modes{display:none} .gloss dt{color:#000} .gloss dd,.plain .say li,.plain .need,.plain .qa b{color:#111} }
+  .flow{border:1px solid #23304f;border-radius:8px;margin:10px 0 4px;overflow:hidden}
+  .flow div{padding:6px 10px;border-top:1px solid #182036;font-size:12.8px}
+  .flow div:first-child{border-top:0}
+  .flow .fl{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7f8aa6;font-weight:600}
+  .flow .lead2{background:#121a2e}
+  .flow .lead2 .fl{color:#f1d36b}
+  .flow ul{margin:2px 0 0;padding-left:18px}
+  .flow li{margin:0 0 3px}
+  .ctrls{margin-top:12px}
+  .ctrls h4{color:#f1e3b0}
+  .ctl{border-left:2px solid #2a3350;padding:3px 0 3px 10px;margin:0 0 9px;font-size:12.8px}
+  .ctl .cn{color:#eef1f8;font-weight:600}
+  .ctl i{color:#9aa4bb;font-style:normal}
+  .ctl .cw{color:#cfe0ff}
+  .ladder ol{padding-left:24px;margin:0}
+  .ladder li{margin:0 0 8px}
+  .ladder a{color:#f1e3b0;cursor:pointer}
+  .ladder span{color:#b8c2d8;font-size:12.8px}
+  @media print{ .flow .fl,.ctl i{color:#444} .flow .lead2{background:#f3f0e0} .flow .lead2 .fl,.ladder a{color:#000} .ctl .cn,.ctl .cw,.ladder span{color:#111} .ctl{border-left-color:#999} .flow{border-color:#bbb} .flow div{border-top-color:#ddd} }
+  .script p{margin:0 0 9px;color:#e6ebf5;line-height:1.6}
+  .script .sd{color:#8fb3ff;font-style:italic;font-size:12.5px}
+  @media print{ .script p{color:#111} .script .sd{color:#335} }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <h1>Confluence Cosmology</h1>
+    <span class="sub" id="crumb"></span>
+    <span class="sp"></span>
+    <button id="prev" title="Previous (←)">◀</button>
+    <button id="next" title="Next (→)">▶</button>
+    <span class="tour"><button id="tourBtn" title="Auto-advance through the chapters">▶ Auto tour</button>
+      <select id="tourSec" title="Seconds per chapter"><option>30</option><option selected>45</option><option>60</option><option>90</option></select>
+      <span class="bar"><i id="tourBar"></i></span></span>
+    <button id="fitBtn" class="on" title="Shrink the embedded page so the whole dashboard fits">Fit page</button>
+    <button id="cardBtn" title="Show or hide the teaching card (C)">Card</button>
+    <button id="focusBtn" title="Visualization only (F)">Focus</button>
+    <button id="notesBtn" title="All teaching notes on one printable page (N)">Teaching notes</button>
+    <button id="openBtn" title="Open this visualization in its own tab">Open ↗</button>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main">
+    <div id="stage">
+      <canvas id="map"></canvas>
+      <div id="frameWrap"><iframe id="frame" title="visualization"></iframe></div>
+      <div id="inner"></div>
+    </div>
+  </main>
+  <aside id="card"></aside>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const T=(c,s)=>`<span class="tag t-${c}">${s}</span>`;
+const DER=s=>T("der","derived · "+s), ASS=s=>T("ass","assumed · "+s), TST=s=>T("tst","tested · "+s), REF=s=>T("ref","refuted · "+s), OPN=s=>T("opn","open · "+s);
+
+/* ------------------------------------------------------------------ chapters */
+const CH=[
+{act:"Start here",id:"map",title:"The map of the idea",kind:"map",
+ lead:"One idea, built step by step. Each box is an idea; the arrows show what led to what. Click a box to jump there.",
+ body:`<h4>The hypothesis in one breath</h4>
+<p>Primordial <b>mass</b> and <b>energy</b> are timeless quantum modes in a field that has no space and no time (<b>0 = zero extent</b>). Where the modes <b>overlap</b>, space and time appear (<b>1 = something</b>). Time comes out as a <b>spiral</b>; an equal three-part rule makes the <b>tribonacci</b> constant emerge; the universe <b>bounces</b>, and with normalized modes it also <b>turns around</b>, giving a finite universe inside an unbounded range. Finally <b>1/0</b> and <b>0/1</b> show how ∞ and 0 can be two poles of one finite circle.</p>
+<h4>Colour key</h4>
+<p>${T("der","derived")} comes out of the math without being put in · ${T("ass","assumed")} an input choice · ${T("tst","tested")} checked numerically · ${T("ref","refuted")} checked and found false · ${T("opn","open")} not yet solved.</p>
+<h4>How to use this page</h4>
+<ol><li>Go through the chapters in order (<span class="kbd">→</span> / <span class="kbd">←</span>), or press <b>Auto tour</b>.</li>
+<li>Every visualization is live: drag to rotate, use its sliders. The card on the right tells you what to try.</li>
+<li><b>Fit page</b> shrinks a dashboard so all of it is visible; turn it off to see it at full size and scroll. <b>Focus</b> hides everything but the visualization.</li></ol>`},
+
+{act:"I · A cyclic universe",id:"cyclic",title:"The cyclic universe",src:"cyclic_universe_explorer.html",
+ lead:"Where it started: a universe that grows, stops, shrinks and bounces back, again and again.",
+ body:`<h4>What you're seeing</h4>
+<p>The 3D tube is the <b>size of the universe a(t)</b> along cosmic time, iteration after iteration. Top right is a(t) as a plain graph; below it, the <b>phase portrait</b>: expansion rate H against size a, which traces a closed loop when the cycle repeats.</p>
+<div class="eq">a(t) follows a cyclic Friedmann-like law
+→ cosine-shaped growth and collapse between a minimum and a maximum
+H = ȧ / a   (expansion rate)</div>
+<h4>Try this</h4>
+<ol><li>Drag <b>Turnaround maximum a</b> and <b>Convergence minimum a</b>: the loop in the phase portrait stretches and squeezes.</li>
+<li>Raise <b>Growth per iteration (entropy)</b>: each cycle is a bit bigger, so the loop becomes a spiral outward.</li>
+<li>Use <b>Next iteration ⏭</b> and <b>Reverse time</b>.</li>
+<li>Look at the <b>quantum branch weights</b>: expansion vs contraction as two weighted branches with a relative phase φ, the seed of the two-mode idea.</li></ol>
+<h4>Status</h4><p>${ASS("the cyclic law, its minimum and maximum")} Everything later tries to make these <i>come out</i> instead of being put in.</p>`},
+
+{act:"II · Two timeless waves",id:"qphase",title:"Two possibilities, one angle",src:"quantum_phase_explorer_v3.html",
+ lead:"One tiny quantum thing that is a mix of two possibilities at once. What decides the outcome is the angle between them.",
+ body:`<h4>What you're seeing</h4>
+<p>The <b>Bloch sphere</b> is a map of every possible state of one two-state quantum system. The north pole is pure |A⟩, the south pole pure |B⟩, and the equator is an equal mix. Going around the equator changes only the <b>relative phase φ</b>. The amber line is the <b>measurement direction</b>; the chart shows the chance of each outcome as the angle between them changes.</p>
+<div class="eq">|ψ⟩ = (|A⟩ + e^{iφ}|B⟩) / √2
+P(+) = [1 + cos(φ − β)] / 2
+P(−) = 1 − P(+)        (always adds to 1)</div>
+<h4>Try this</h4>
+<ol><li>Click the presets <b>0°, 90°, 180°</b> with the measurement reference at 0°: the chance of (+) goes 100%, 50%, 0%.</li>
+<li>Move φ and β <i>together</i>: the probabilities don't change. Only the <b>difference</b> matters.</li>
+<li>Drag the sphere to rotate it: nothing changes. Where you look from is not physics.</li>
+<li>Compare with chapter 3's formula: the same <b>1 + cos</b> appears in a = A_M·A_E·(1 + cos θ).</li></ol>
+<h4>Status</h4><p>${DER("standard quantum mechanics: the 1 + cos rule and the total of 100%")} ${ASS("reading |A⟩ and |B⟩ as matter and energy precursors (the page itself says this is provisional)")}</p>`},
+
+{act:"II · Two timeless waves",id:"modes",title:"Mass and energy make space and time",src:"confluence_explorer.html",hash:"src=gauss&clk=0&hel=1",
+ lead:"Two ingredients, mass and energy, imagined as waves that exist outside space and time. Where the waves add up, space appears.",
+ body:`<h4>What you're seeing</h4>
+<p>Each mode is a <b>complex helix</b> along the confluence axis. Where they overlap, they interfere, and the strength of that interference is the <b>manifest size of space-time</b>, drawn as the tube. The phasor panel shows the two waves as arrows at the probe point.</p>
+<div class="eq">a = A_M · A_E · (1 + cos θ)
+θ = the relative phase of the two modes
+φ = the "timeless axis": a phase with no time in it</div>
+<h4>Try this</h4>
+<ol><li>The page opens in <b>Modes: Gaussian</b>, the first version of the idea, with the two ingredient waves shown and the time spiral off.</li>
+<li>Switch on <b>time spiral (clock)</b>: a gold clock appears on the tube, made by the same overlap. That is chapter 4's subject.</li>
+<li>Drag <b>Separation of the modes</b>: no overlap, no space-time.</li>
+<li>Sweep <b>Timeless axis φ</b>: the bulbs and pinches slide along. φ itself is not time; the waves have no clock of their own.</li></ol>
+<h4>Status</h4><p>${ASS("modes are waves that interfere")} ${ASS("Gaussian shape (finite reach)")} ${DER("space-time size from overlap")}</p>`},
+
+{act:"III · Spiral time",id:"spiral",title:"Time is a spiral",src:"spiral_time_explorer.html",
+ lead:"When the two waves combine, something repeats, and anything that repeats is a clock. Here's that clock, drawn as a spiral.",
+ body:`<h4>What you're seeing</h4>
+<p>The 3D curve is <b>emergent time</b>: the phase θ goes around, and the radius is the manifest size, so each turn is a <b>cardioid</b> (big where the modes agree, pinched to a point where they cancel). Top right looks straight <b>down the spiral</b> (recurrence); bottom right shows what makes turns distinguishable (progression).</p>
+<div class="eq">angle  = θ (relative phase)
+radius = a = A_M A_E (1 + cos θ)   → cardioid turns
+height = β = ln(A_E / A_M)          → the mass/energy balance</div>
+<h4>Try this</h4>
+<ol><li>Toggle <b>Progression = balance β (derived)</b> vs <b>abstract s (assumed)</b>. With β, the spiral climbs because the balance between mass and energy shifts; nothing outside is needed.</li>
+<li>Toggle <b>Radius = manifest scale a</b> vs <b>envelope 2A</b> to see the cardioid turns vs smooth rings.</li>
+<li>Rotate to look down the axis: each turn lands nearly on the last, which is <i>recurrence</i>.</li></ol>
+<h4>Status</h4><p>${DER("spiral time from the phase")} ${DER("progression from the balance β")} ${ASS("the abstract s option, kept for comparison")}</p>`},
+
+{act:"IV · Tribonacci emerges",id:"trib",title:"An equal three-part rule makes tribonacci",src:"tribonacci_emergence.html",
+ lead:"A fair rule: mass, energy and a third timeless part each get an equal say in every step. A special number, 1.84, comes out by itself.",
+ body:`<h4>The rule</h4>
+<div class="eq">next = mass + energy + timeless
+(each step adds the last three)
+
+growth   τ = 1.839286755…   (tribonacci constant)
+spiral   |μ| = 1/√τ,  turn = 124.689° per step
+τ · |μ|² = 1   (det = 1: the reciprocal pair)</div>
+<h4>Try this</h4>
+<ol><li>Change the <b>starting mass, energy, timeless</b> sliders. The ratio chart always settles on τ: it doesn't depend on where you start. That is what "emerges" means here.</li>
+<li>Switch to <b>2 components</b>: no spiral, just a flip back and forth. With <b>3</b> the spiral appears; <b>4</b> also spirals. <b>A spiral needs at least three parts.</b></li>
+<li>Look at the <b>Rauzy fractal</b>: the bounded part of the tribonacci rule, a finite shape that the infinite sequence fills.</li>
+<li>Try <b>Radius: true scale (vortex)</b> and the down-view.</li></ol>
+<h4>Status</h4><p>${DER("τ from the equal three-part rule")} ${DER("spiral needs ≥ 3 parts")} ${DER("det = 1 reciprocal pair")} ${ASS("three equal parts")} ${REF("the vortex view does not turn tribonacci into Fibonacci; checked, the angles and ratios stay tribonacci")}</p>`},
+
+{act:"V · Bounce and turnaround",id:"bounce",title:"The bounce emerges",src:"tribonacci_bounce.html",
+ lead:"Run the rule forward and backward. Somewhere in the middle the universe is at its smallest: a bounce, with nobody adding it.",
+ body:`<h4>Why it bounces</h4>
+<p>The rule has a growing part (τ per step) and a spiral part that <i>shrinks</i> forward (1/√τ per step), so it <i>grows</i> going backward. Forward, the first wins; backward, the second wins. In between, the total is smallest: <b>the bounce</b>. The gold curve on the tube is the phase spiral.</p>
+<div class="eq">size ≈ c₁ τⁿ + c₂ τ^(−n/2) · (spiral)
+forward grows by τ,  backward by √τ  → asymmetric</div>
+<h4>Try this</h4>
+<ol><li>Play forward and <b>backward</b>; watch the size panel (log scale) dip and climb.</li>
+<li>Turn on <b>Finite reach</b>: now there's also a <b>turnaround</b> (maximum), but only because a reach was imposed.</li></ol>
+<h4>Why a turnaround can't emerge here</h4>
+<p>A sum of growing exponentials is <b>log-convex</b>: it can have a minimum, never a maximum. So the raw rule can bounce but can never turn around unless something bounds it. Chapter 8 shows the bound that comes from the modes themselves.</p>
+<h4>Status</h4><p>${DER("the bounce")} ${DER("no maximum without a bound (log-convexity)")} ${ASS("the finite-reach envelope, when switched on")}</p>`},
+
+{act:"V · Bounce and turnaround",id:"bridge",title:"From the rule to two waves",src:"rule_to_waves_bridge.html",
+ lead:"How do the rule's whole numbers (1, 1, 2, 4, 7…) become two waves and a clock? Split every number into a growing part and a turning part.",
+ body:`<h4>What you're seeing</h4>
+<p><b>Top left:</b> the size of the growing part (purple, up) and the turning part (blue, down) on a log scale, with the rule's actual numbers as white dots. They cross once. <b>Bottom left:</b> the same two treated as wave strengths sharing a fixed total; the gold curve is the space they make together. <b>Top right:</b> the turning part as an arrow. <b>Table:</b> every number the rule makes = growing part + turning part, exactly.</p>
+<div class="eq">x_n = A·τ^n + 2·Re(B·μ^n)
+τ = 1.8393     μ = 0.7374 at 124.69°
+A_g² + A_s² = 1  →  overlap = ½ sech(1.5 ln τ · (n − n*))</div>
+<h4>Try this</h4>
+<ol><li>Step through n and read the table: the "sum" column always matches the rule's number.</li>
+<li>Watch the arrow (top right): each step turns 124.69° and gets shorter. The growing part always points the same way.</li>
+<li>Compare the readouts "overlap A_g·A_s" and "½·sech(...)": they agree to every digit.</li>
+<li>Change the starting numbers: the crossing moves, the rates never change.</li></ol>
+<h4>Status</h4><p>${DER("the split into two parts and their rates (standard linear algebra)")} ${ASS("treating the two parts as wave strengths sharing a fixed total, and their angle as the clock")} ${OPN("which part is mass and which is energy")}</p>`},
+
+{act:"V · Bounce and turnaround",id:"turn",title:"The turnaround emerges: a finite universe",src:"confluence_explorer.html",hash:"src=trib&clk=1&hel=0",
+ lead:"Let the two parts share a fixed total. Then the universe grows, reaches a biggest size and shrinks, all on its own.",
+ body:`<h4>What changed</h4>
+<p>If the parts are <b>quantum modes</b>, their amplitudes are normalized, so their squares always add to 1. As one grows the other must shrink, so their overlap rises, peaks and falls: a <b>finite manifest region</b> with a turnaround, no envelope added.</p>
+<div class="eq">A_g² + A_s² = 1   (growing part, spiral part)
+overlap = ½ · sech(1.5 · ln τ · t)
+beat period = 2.887 iterations</div>
+<h4>Try this</h4>
+<ol><li>Keep <b>Modes: tribonacci rule (all emergent)</b>. The bright tube is the manifest universe: it starts, swells, and ends.</li>
+<li>Sweep <b>φ</b> and watch the gold <b>time spiral</b> on the tube. Where space <b>pinches</b>, time <b>races</b> (the clock-rate spikes); where space bulges, time runs evenly.</li>
+<li>Move <b>Mass / energy balance</b>: the window slides; its width doesn't.</li>
+<li>Compare <b>Gaussian</b> mode, where the reach had to be assumed.</li></ol>
+<h4>Status</h4><p>${DER("turnaround and a finite window")} ${TST("time pinches where space pinches: verified from the combined-wave phase rate")} ${ASS("the parts act as normalized quantum modes")}</p>`},
+
+{act:"VI · 1/0, 0/1 and something",id:"inv",title:"1/0, 0/1 and 0/0: dividing by zero, and the circle that fixes it",src:"one_over_zero_explorer.html",hash:"src=inv&recip=1",
+ lead:"Why can't you divide by zero? And how does bending the number line into a circle fix it?",
+ body:`<h4>What you're seeing</h4>
+<p>The bottom of the circle is <b>0</b>, the top is <b>∞</b>. A dashed ray from ∞ through the moving point lands on the ordinary number line: that's the value. The 3D cylinder is the same circle with time running along it.</p>
+<div class="eq">x → 1/x   flips the circle upside down
+0 ↔ ∞ swap,  +1 and −1 stay put
+0 : 1 = 0,   1 : 0 = ∞,   0 : 0 = no point at all</div>
+<h4>Try this</h4>
+<ol><li>Watch the point pass <b>through the top</b>: on the strip below, the ordinary line tears; the circle angle just goes through ±180°, which are the same place.</li>
+<li>Note it bounces between ±1 and never reaches 0: 1/x is x, mirrored.</li>
+<li><b>Show the flip</b> is on: the hollow point is x itself. When x passes through 0 = 0/1 at the bottom, 1/x passes through ∞ = 1/0 at the top, at the same moment. The readouts show their product is always 1.</li></ol>
+<h4>Status</h4><p>${DER("standard math (the projective line)")} Note: 1/x² goes to +∞ from both sides, and 0/0 can come out as anything, so not every division by zero is this two-sided kind.</p>`},
+
+{act:"VI · 1/0, 0/1 and something",id:"pinch",title:"The time pinch is a 1/0",src:"one_over_zero_explorer.html",hash:"src=pinch&beta=0.12",
+ lead:"At the squeezed spots, the clock's speed works like dividing by almost zero.",
+ body:`<div class="eq">clock rate at a pinch =
+  (ω_M·A_M − ω_E·A_E) / (A_M − A_E)</div>
+<p>As mass and energy approach balance, the bottom goes to zero. <b>Which</b> infinity depends on which mode is ahead: energy ahead → +∞, mass ahead → −∞.</p>
+<h4>Try this</h4>
+<ol><li>Tick <b>auto-sweep β through 0</b>. Watch the <b>pinch peak</b> diamond on the circle: it walks over the ∞ point instead of jumping.</li>
+<li>Drag β to −0.08, then +0.08: the spikes flip from blue (−) to orange (+).</li>
+<li>The phasor panel shows why: at the pinch the arrows oppose and the white sum arrow is nearly zero, so a tiny wobble turns it fast.</li></ol>
+<h4>Status</h4><p>${DER("the exact pinch formula")} ${TST("the sign flip as β crosses 0")} Honest limit: for any β ≠ 0 the rate stays finite and returns on the same side; only changing the balance carries it through ∞.</p>`},
+
+{act:"VI · 1/0, 0/1 and something",id:"bnc",title:"Crunch and bang are one point",src:"one_over_zero_explorer.html",hash:"src=bounce",
+ lead:"At a bounce, the universe's growth rate shoots off to infinity and comes back from the other side.",
+ body:`<h4>What you're seeing</h4>
+<p>On the ordinary line that is a tear. On the circle it is <b>steady winding</b>: the point goes round and round, crossing ∞ once per half-cycle, and the 3D history becomes a <b>spiral</b> around the cylinder.</p>
+<div class="eq">a = sin ωt  (size reaching zero; |sin ωt| gives the same H)
+H = ω · cot ωt</div>
+<h4>Try this</h4>
+<ol><li>Watch the gold dots on the strip: each one is a step through ∞, crunch and bang at the same point.</li>
+<li>Rotate the 3D view to look along the cylinder: the history is a helix, another spiral of time.</li></ol>
+<h4>Status</h4><p>${ASS("the size actually reaches zero")} ${ASS("+∞ and −∞ glued into one point")}</p>`},
+
+{act:"VI · 1/0, 0/1 and something",id:"some",title:"0 = zero extent, 1 = something, ∞ × 0 = finite",src:"one_over_zero_explorer.html",hash:"src=pinch&beta=0.3",
+ lead:"Zero, one and infinity: what each one means in this idea, and how infinity times zero can make something real.",
+ body:`<h4>The pieces</h4>
+<div class="eq">0 = 0/1 : the field, zero extent (like a point)
+∞ = 1/0 : the same relation read the other way
+1       : A_M² + A_E² = 1, conserved
+1/0 × 0/1 = 0/0 : any value, set by how the
+                  infinity and the zero are tied</div>
+<p>If the infinity and the zero are <b>exact reciprocals</b>, their product is exactly 1: (1/x)·(x/1) = 1. The model's rule supplies such a tie (τ · |μ|² = 1), which is why the overlap comes out <b>finite</b>.</p>
+<h4>Try this</h4>
+<ol><li>Find the <b>1 = something</b> block in the phasor panel: move β and the mass/energy split changes while the total stays 1.0000.</li>
+<li>Look at the circle labels: 0 = 0/1 at the bottom, ∞ = 1/0 on top. Turning the circle over swaps them.</li></ol>
+<h4>Status</h4><p>${DER("A_M² + A_E² = 1 holds exactly")} ${DER("∞ × 0 is finite when the two are reciprocal")} ${ASS("reading 0 as the field and 1 as existence: an interpretation")} ${OPN("why this particular reciprocal rule (three equal parts)?")}</p>`},
+
+{act:"Summary",id:"ledger",title:"Ledger: what emerged, what was assumed",kind:"ledger",
+ lead:"Every claim in the tour, sorted into what we put in and what came out.",body:`<p>The table lists each result with its status and links back to the chapter that shows it. The single open question at the bottom is where the next step lies.</p><p class="hint">Tip: <b>Auto tour</b> loops back to the map after this chapter.</p>`}
+];
+
+/* ------------------------------------------------------------------ teaching notes */
+// For each chapter: the core idea in one sentence, plain-language bullets, questions to ask, and a common misunderstanding.
+const TEACH={
+qphase:{core:"A two-state quantum system: the chance of each outcome depends only on the relative angle between the state and the measurement, following 1 + cos(angle), and the two chances always total 100%.",
+ pts:[
+ "<b>The state:</b> |ψ⟩ = (|A⟩ + e^{iφ}|B⟩)/√2, an equal superposition. The phase φ is the angle around the sphere's equator.",
+ "<b>The Bloch sphere:</b> every possible state of a two-level system is one point on it. Poles = pure |A⟩ or |B⟩; equator = 50/50 mixes that differ only in relative phase.",
+ "<b>The rule:</b> P(+) = [1 + cos(φ − β)]/2, P(−) = 1 − P(+). Only φ − β appears. Absolute phase and viewing angle are unobservable; relations are physical.",
+ "<b>Link to the model:</b> the factor (1 + cos θ) is exactly the interference factor in a = A_M·A_E·(1 + cos θ) (chapter 3). The model reuses this rule with mass and energy as the two states.",
+ "<b>Normalization:</b> P(+) + P(−) = 1 at every angle. This is the same constraint as A_M² + A_E² = 1 (chapters 8 and 12).",
+ "<b>Unequal mixes:</b> this page uses equal amplitudes only. With a lopsided mix, the state moves off the equator toward a pole and the swing of the probabilities shrinks to 2√(p_A p_B). That's the \"balance visibility\" readout on the confluence page.",
+ "<b>Angle doubling:</b> for polarized light, a 90° turn of a filter corresponds to 180° on the Bloch sphere. That's why the polarizer demo goes dark at 90°."],
+ ask:["Why can't the absolute phase φ be measured, only φ − β?","If the two chances must add to 100%, what happens to (−) as (+) grows?"],
+ watch:"The β on this page is the <b>measurement direction</b>. It is not the mass/energy balance β used in chapters 4 and 10. Same letter, different thing."},
+map:{core:"Space and time are not a stage the universe sits on. In this model they are produced, by two timeless waves overlapping.",
+ pts:[
+ "<b>The big question:</b> where do space and time come from? Most physics starts with them already there. This model tries to build them.",
+ "<b>The starting ingredients:</b> two waves, one of mass and one of energy, that exist outside space and time. \"Timeless\" means each has a <i>phase</i> (a position around a cycle) but no clock ticking and no location.",
+ "<b>The key move:</b> where the two waves overlap and reinforce, space and time appear. How much space there is depends on how strongly they reinforce.",
+ "<b>Analogy:</b> two musical notes slightly out of tune. Each alone is a steady tone. Together they make <i>beats</i>, swells of loud and quiet. In this model the universe is the beats.",
+ "<b>The rest of the map</b> asks one question after another: what rule do the waves follow? That leads to tribonacci, a bounce, a turnaround, a finite universe, and finally 1/0.",
+ "<b>The colours are the lesson:</b> for every claim, ask \"was this put in, or did it come out?\" Green came out of the math. Amber was put in. That habit is how science separates a result from a wish.",
+ "<b>Status:</b> this is an exploratory model with real mathematics, not established physics. Present it as a guided thought experiment."],
+ ask:["What do you think existed \"before\" time? Can that question even make sense?","If space is made from something, what would \"no space\" look like?"],
+ watch:"Students may hear \"timeless\" as \"frozen\". Frozen still implies time standing still. Timeless means time doesn't apply at all."},
+
+cyclic:{core:"The starting picture: a universe that grows, stops, shrinks and bounces, over and over.",
+ pts:[
+ "<b>Scale factor a(t):</b> how stretched the universe is compared to a reference. a = 2 means every distance between galaxies is twice as large.",
+ "<b>Expansion rate H = ȧ / a:</b> the <i>percentage</i> growth rate. It's positive when growing, negative when shrinking, and zero at the turnaround (the top of the cycle).",
+ "<b>The 3D tube:</b> radius = size of the universe, length = time. Bulges are big phases; the narrow necks are bounces.",
+ "<b>The phase portrait</b> (H plotted against a) turns a repeating process into a closed loop. One lap is one cycle. This is a powerful general tool: anything that repeats draws a loop.",
+ "<b>Growth per iteration (entropy):</b> real cyclic models have a known problem: disorder piles up, so each cycle comes out bigger. On the plot the loop becomes an outward spiral.",
+ "<b>Quantum branch weights:</b> expansion and contraction treated as two possibilities, each with a weight and a relative phase. This is the seed of the two-wave idea in the next chapter.",
+ "<b>The catch:</b> the minimum and maximum here are dials someone set. Nothing <i>explains</i> why it turns around. The rest of the tour tries to make that come out on its own."],
+ ask:["Why is H a better measure than just \"how fast a changes\"?","What would make an expanding universe stop and come back?"],
+ watch:"The universe isn't expanding <i>into</i> anything. a measures how distances between things stretch."},
+
+modes:{core:"Two timeless waves, mass and energy. Where they reinforce, there's space-time; where they cancel, space nearly vanishes.",
+ pts:[
+ "<b>Each helix is a wave</b> drawn in 3D. Going around is its phase; going along is the confluence axis, the line the waves are laid out on. That axis is <i>not</i> space.",
+ "<b>The overlap formula a = A_M · A_E · (1 + cos θ)</b> has two parts:",
+ "&nbsp;&nbsp;• <b>A_M · A_E:</b> both waves must be present. If either strength is zero, the product is zero: no universe.",
+ "&nbsp;&nbsp;• <b>(1 + cos θ):</b> runs from 0 to 2. In step (θ = 0) gives double; opposite (θ = 180°) cancels to zero.",
+ "<b>Bulbs</b> are where the waves reinforce. <b>Pinches</b> are where they cancel, and manifest space almost disappears.",
+ "<b>The phasor panel</b> draws each wave as an arrow: length = strength, angle = phase. Put the arrows tip to tail and the result is the combined wave. Engineers use the same arrows for AC electricity; physicists use them for quantum waves.",
+ "<b>φ, the timeless axis,</b> is an offset between the two waves. Sweeping it slides the bulbs along, but nothing is happening <i>in time</i>, because time hasn't been made yet.",
+ "<b>Gaussian mode</b> gives the waves a bell-shaped fade, so they have a finite reach. That's an assumption; chapter 8 removes it."],
+ ask:["The two waves have no clock, so where does the gold time spiral come from? (From their overlap, the same place space comes from.)","Why does the formula multiply A_M and A_E instead of adding them?"],
+ watch:"The tube is not a universe moving through time. It's a map of where manifest space-time exists."},
+
+spiral:{core:"A clock is something that cycles. Here the cycle is the relative phase of the two waves; add a slow drift and the cycle becomes a spiral.",
+ pts:[
+ "<b>Every clock is a cycle:</b> a pendulum, a quartz crystal, an orbit. Here the cycling thing is θ, the relative phase between mass and energy. One turn is one tick of emergent time.",
+ "<b>A pure cycle has no history.</b> If every turn were identical, you couldn't tell the first from the tenth. Something must change slowly between turns. That change is the <i>progression</i>.",
+ "<b>Progression β = ln(A_E / A_M)</b> is the balance between energy and mass. As the balance shifts, the spiral climbs. β = 0 means perfect balance.",
+ "<b>Why a logarithm:</b> it turns ratios into distances. Going from half as much energy to equal is the same size step as from equal to twice as much.",
+ "<b>Radius = manifest size.</b> Each turn traces a <b>cardioid</b> (heart shape): wide when the waves agree, shrinking to a point where they cancel. Time's spiral is pinched once every turn.",
+ "<b>Looking down the axis:</b> the turns land almost on top of one another, which is called <i>recurrence</i>. The universe nearly repeats, but not exactly.",
+ "<b>The \"abstract s\" option</b> is there for honesty: it shows the alternative where the progression is simply assumed instead of coming from β.",
+ "<b>Takeaway:</b> spiral time = a cycle + a drift."],
+ ask:["Is a spiral \"cyclic\" or \"linear\"? (Both: it's a cycle that goes somewhere.)","What in your own life is cyclic but never quite repeats?"],
+ watch:"The spiral's height is not time. Time is the turning; height is the balance β, which tells turns apart."},
+
+trib:{core:"Give mass, energy and the timeless phase an equal say in each next step, and the tribonacci constant 1.8393 appears on its own.",
+ pts:[
+ "<b>The rule:</b> each new number is the sum of the previous three: 1, 1, 2, 4, 7, 13, 24, 44, 81… It's Fibonacci's rule with three terms instead of two.",
+ "<b>Why three equal parts:</b> mass, energy and the timeless phase each contribute equally. Equal means nothing is tuned.",
+ "<b>Emergence, demonstrated:</b> divide each number by the one before. The ratio settles to 1.8393… <i>whatever starting numbers you choose</i>. Have the class move the sliders. The constant comes from the rule, not the inputs.",
+ "<b>What's inside the rule:</b> it has three built-in behaviours (eigenvalues). One grows by τ = 1.8393 each step. The other two form a pair that <b>rotates 124.69° per step</b> while shrinking by 1/√τ. That rotation is the spiral.",
+ "<b>The time spiral's rate:</b> 360° / 124.689° = <b>2.887 steps per turn</b>. That isn't a whole number, so turns never repeat exactly (every 3 steps overshoot by 14.07°). Per step the spiral part shrinks ×0.7374 and the growing part grows ×1.8393; their ratio grows ×τ^1.5 = 2.494, which is the rate the balance shifts in chapter 8.",
+ "<b>Why two parts can't spiral:</b> with only two parts (Fibonacci), both behaviours are ordinary numbers. They can grow, shrink or flip sign, but they can't <i>rotate</i>. Rotation needs a pair of complex numbers, and that needs at least three parts.",
+ "<b>τ × (1/√τ)² = 1:</b> the growth and the shrinkage balance exactly (det = 1, the reciprocal pair). Practically, the rule loses no information and can be run backward exactly.",
+ "<b>The Rauzy fractal:</b> the sequence's wobble around its main growth stays forever inside a bounded fractal shape. An infinite process is confined to a finite region, which foreshadows chapter 12.",
+ "<b>A refuted claim, kept on purpose:</b> in the true-scale \"vortex\" view, the pattern looked like it turned into Fibonacci. We tested it, and the ratios and angles stay tribonacci. Patterns can fool the eye; checking is the job."],
+ ask:["Why does the ratio settle to the same number from any start?","What changes if one part gets twice the say? (It's no longer tribonacci, and no longer \"untuned\".)"],
+ watch:"Tribonacci isn't inserted anywhere. The only input is \"add the last three\"."},
+
+bounce:{core:"Run the three-part rule both forward and backward. The size of the universe has a minimum: a bounce nobody put in.",
+ pts:[
+ "<b>Two ingredients:</b> a growing part (×τ ≈ 1.84 per step forward) and a spiralling part that shrinks forward (×1/√τ), and therefore <i>grows</i> going backward.",
+ "<b>Forward in time</b> the first part wins. <b>Backward</b> the second part wins. Somewhere in between, the total is as small as it gets: <b>the bounce</b>.",
+ "<b>Analogy:</b> two hillsides meeting form a valley floor. Neither hill \"makes\" the floor; it's where they cross.",
+ "<b>Nothing was added</b> to cause the bounce. It's a consequence of the rule run in both directions.",
+ "<b>It's lopsided:</b> forward grows by about 1.84 per step, backward by about 1.36 (√τ). The two sides of the bounce are distinguishable, which gives a built-in direction.",
+ "<b>The log-scale panel:</b> each step up the axis is a multiplication. Exponential growth becomes a straight line, so the bounce shows as a V-like dip.",
+ "<b>Why no turnaround here:</b> add up growing exponentials and, on a log scale, the curve always bends upward (log-convex). It can have valleys but never peaks. A maximum needs something that caps the growth.",
+ "<b>The Finite reach toggle</b> adds such a cap by hand. It produces a turnaround, but it's labelled assumed."],
+ ask:["Why can a sum of growing things have a minimum but not a maximum?","What would a creature on the far side of the bounce think \"forward\" means?"],
+ watch:"The bounce here is a minimum size, not size zero. The universe never shrinks to a point in this chapter."},
+
+bridge:{core:"Every number the tribonacci rule makes splits exactly into a growing part (×τ per step) and a turning part (turns 124.69°, shrinks ×0.7374). Those two parts are the two waves of the next chapter; their angle is the clock.",
+ pts:[
+ "<b>Eigen-decomposition:</b> x_n = A·τ^n + B·μ^n + B̄·μ̄^n. The complex pair combines into one real \"turning part\" 2·Re(B·μ^n), so the rule's three patterns form <b>two</b> physical parts, not three.",
+ "<b>Three inputs ≠ three patterns.</b> The starting numbers (mass, energy, timeless) only set the coefficients A and B. The rates τ and μ belong to the rule alone.",
+ "<b>Size ratio:</b> |g|/|w| grows by τ/|μ| = τ^1.5 ≈ 2.494 per step, so ln of the ratio rises linearly (0.914 per step) and crosses zero once, at n*.",
+ "<b>Normalization (the assumption):</b> A_g = |g|/√(g² + |w|²), A_s = |w|/√(g² + |w|²). Then A_g·A_s = ½ sech(1.5 ln τ · (n − n*)) exactly. That's the finite window.",
+ "<b>The clock (the second assumption):</b> θ = arg(w) relative to the fixed direction of g, advancing 124.69° per step. a = A_g·A_s·(1 + cos θ) pinches every 2.887 steps.",
+ "<b>Bounce and turnaround at one point:</b> the crossing n* is near the minimum of the raw total (the bounce, chapter 6) and is exactly the maximum of the normalized overlap (the turnaround, chapter 8).",
+ "<b>Fibonacci contrast:</b> with two parts the second eigenvalue is real (−0.618): it flips but doesn't turn, so there'd be no clock."],
+ ask:["Why do three starting numbers give only two physical parts?","Why does changing the starting numbers move the crossing but not its width?"],
+ watch:"The split and the rates are pure math. Calling the parts \"waves sharing a fixed total\" and the angle \"the clock\" are the model's choices. Mass/energy labels stay open."},
+
+turn:{core:"Treat mass and energy as quantum waves sharing a fixed total. Then expansion, turnaround and contraction all come out, and the universe is a finite window.",
+ pts:[
+ "<b>The one new ingredient:</b> the strengths are <i>normalized</i>: their squares add to 1. Think of a fixed budget split between the two parts.",
+ "<b>Naming:</b> on this page the two modes are the rule's <i>growing part</i> (×τ) and <i>spiral part</i> (×1/√τ, turning). Which one is mass and which is energy is labelled <i>not established</i>. Don't present it as settled.",
+ "<b>Consequence:</b> as the rule pushes one up, the other must come down. Their product, the overlap, <b>rises, peaks when they're equal, then falls</b>. The peak is the turnaround, and it follows from the budget, not from a dial.",
+ "<b>Shape of the window:</b> overlap = ½ · sech(1.5 · ln τ · t). It's bell-like with exponential tails: never exactly zero, but significant only in a finite stretch. That's a finite universe inside an unbounded range.",
+ "<b>Reading the picture:</b> the bright tube is the manifest universe: it begins, swells and ends. The gold curve on its surface is emergent time.",
+ "<b>Time pinches:</b> where space pinches, the combined-wave arrow is short, so small changes swing it around fast and the clock races. Where space bulges, the clock is steady. This was checked numerically.",
+ "<b>Beat period 2.887 iterations</b> = 360°/124.689°, the tribonacci rotation per step. It's the spacing between pinches, and the clock's turning rate. Nothing here is tuned.",
+ "<b>Balance drift:</b> the growing:spiral ratio multiplies by τ^1.5 ≈ 2.494 per step, i.e. log-balance rises 1.5·ln τ per step. That one rate gives the sech envelope its width, so the universe's lifetime (≈ 8.6 iterations at the page's visibility threshold) is set by τ alone.",
+ "<b>The Mass / energy balance slider</b> slides the window along; its <i>width</i> doesn't change. The size of the universe is fixed by τ, not by a setting.",
+ "<b>The single assumption to flag:</b> the parts behave as normalized quantum modes. Everything else in this chapter emerges."],
+ ask:["Why does a fixed budget force a peak?","In this chapter, what sets how long the universe lasts?"],
+ watch:"Contraction is not time running backward. Clocks keep advancing; it's space that shrinks."},
+
+inv:{core:"1/0 is undefined because 1/x heads to +∞ from one side and −∞ from the other. Bend the number line into a circle and those are one point.",
+ pts:[
+ "<b>Why undefined:</b> divide 1 by smaller and smaller positive numbers and you get huge positive results. Use small negative numbers and you get huge negative results. Two different destinations means no single answer, so it's left undefined.",
+ "<b>The fix:</b> bend the number line into a circle so its two ends meet at the top. Call that point ∞. Now +∞ and −∞ are the same place, and 1/0 = ∞ is a real point.",
+ "<b>How the circle maps to numbers:</b> draw a straight line from the top through any point on the circle and down to the number line. Where it lands is that point's value. Points near the top land very far out.",
+ "<b>Reciprocal = turning the circle upside down:</b> 0 and ∞ swap places, while +1 and −1 stay put.",
+ "<b>A finite space containing infinity:</b> the circle has a definite size, yet ∞ is one of its points. There is no contradiction.",
+ "<b>What stays undefined:</b> 0/0 can come out as anything. And 1/x² goes to +∞ from both sides, with no flip. Not every division by zero is the same kind.",
+ "<b>The cylinder</b> is this same circle with time running along it. The gold line on top is ∞.",
+ "<b>Division as undoing multiplication:</b> a/b is the n with n·b = a. 0/1 = 0 (unique); 1/0 has no n since n·0 = 0 ≠ 1; 0/0 is satisfied by every n (indeterminate). Three different situations.",
+ "<b>Projective coordinates:</b> write a ratio as a pair [a : b]. [0 : 1] = 0, [1 : 0] = ∞, and [0 : 0] isn't a point at all. The circle is the set of all pairs other than [0 : 0], up to scaling.",
+ "<b>Stereographic map:</b> angle from the bottom θ = 2·arctan x. The reciprocal sends θ → 180° − θ (for x > 0): a reflection across the horizontal diameter, fixing ±1 and swapping 0 ↔ ∞.",
+ "<b>Model link:</b> the energy:mass ratio lives on this circle. Pure mass = [0 : 1], pure energy = [1 : 0], balance = [1 : 1]. Swapping the roles of mass and energy is exactly the reciprocal flip, and the Bloch sphere's polar angle is this same θ."],
+ ask:["If you walk off the right end of the number line, where do you come back?","Why does 0/0 stay undefined even on the circle?","Why are 0/1 and 1/0 \"partners\" while 0/0 has no partner?"],
+ watch:"This doesn't make 1/0 an ordinary number you can do arithmetic with. It's one extra point, and ∞ × 0 is still undefined."},
+
+pinch:{core:"At a pinch, the clock rate of the combined wave is a number divided by the difference between the two waves' strengths: a literal 1/0 as balance approaches.",
+ pts:[
+ "<b>At a pinch</b> the mass and energy arrows point in opposite directions, so the combined arrow is their <i>difference</i> and very short.",
+ "<b>The formula</b> clock rate = (ω_M·A_M − ω_E·A_E) / (A_M − A_E) has the difference of strengths on the bottom. As they approach balance, you divide by almost zero.",
+ "<b>Analogy:</b> turning something near its pivot. A tiny sideways nudge near the centre swings the direction around enormously.",
+ "<b>The sign:</b> which wave is slightly stronger decides which infinity. Energy ahead sends it toward +∞ (orange); mass ahead sends it toward −∞ (blue). They're a mass-leaning and an energy-leaning infinity.",
+ "<b>On the circle</b> the pinch-peak marker passes smoothly over the ∞ point as β crosses 0. On the ordinary number line, that same moment is a jump from −∞ to +∞.",
+ "<b>When it's actually undefined:</b> for any imbalance the rate is large but finite. Only at perfect balance is it undefined, and the phase jumps half a turn.",
+ "<b>Blue = backward clock:</b> in a narrow band of balance, the rate dips negative. The clock runs briefly backward (at most half a turn) and always makes it up within the same beat."],
+ ask:["Why does the combined arrow turn fastest when it's shortest?","What decides whether the spike is +∞ or −∞?"],
+ watch:"\"Clock rate goes to infinity\" happens at one instant at one place. It doesn't mean infinite time passes."},
+
+bnc:{core:"H = ȧ/a has the size on the bottom. If the size reaches zero, H leaves at −∞ and returns at +∞. On the circle, the crunch and the bang are the same point. A bounce at a non-zero size turns H around through 0 instead.",
+ pts:[
+ "<b>H divides by size.</b> As size heads to zero, H heads to infinity: −∞ while shrinking into it, +∞ while growing out of it.",
+ "<b>The assumption:</b> the size actually reaches zero. (Whether it then \"goes negative\" doesn't matter: a = sin ωt and a = |sin ωt| give exactly the same H = ω·cot ωt.)",
+ "<b>On the ordinary line</b> this is a tear. <b>On the circle</b> it's steady winding round and round, crossing ∞ once each half-cycle.",
+ "<b>The 3D view</b> turns the history into a helix around the cylinder: another spiral of time.",
+ "<b>Link to the Janus point</b> (a real cosmology idea): in a bounce, the arrow of time points <i>away</i> from the bounce on both sides. Our past would be the other side's future.",
+ "<b>Two ways to turn around:</b> at a bounce with a non-zero minimum size (the tribonacci bounce), ȧ = 0 so H = 0: H turns around <b>through zero</b>. Only if the size reaches zero does H turn around <b>through ∞</b>. That mirrors the two edges of the backward-clock window in chapter 10."],
+ ask:["Why does reaching zero size send H through infinity, while a bounce at a small non-zero size sends it through zero?","If crunch and bang are one point, is there a \"before\" the bang?"],
+ watch:"This chapter assumes the size reaches zero. The tribonacci bounce of chapter 6 never does, so there H turns around through 0, not through ∞."},
+
+some:{core:"0 is the timeless field, which is zero extent and not nothing. 1 is manifest existence, which is conserved. ∞ × 0 can be finite when the two are tied reciprocally.",
+ pts:[
+ "<b>0 = zero extent, not nothing.</b> A geometric point has no length, no area and no duration, yet it exists: it has a location and can be counted. The timeless field is \"something with zero size\".",
+ "<b>1 = something.</b> A_M² + A_E² = 1 at every moment. Manifest existence is a fixed total, and β only changes how it's divided between mass and energy, like a pie that's always whole while its slices change.",
+ "<b>∞ = 1/0</b> is the same relationship read the other way round. 0/1 sits at the bottom of the circle, 1/0 at the top, and flipping the circle swaps them.",
+ "<b>1/0 × 0/1 = 0/0.</b> \"Infinity times zero\" is indeterminate: the answer depends entirely on <i>how</i> the infinity and the zero are tied together.",
+ "<b>Tied reciprocally, the answer is exactly 1:</b> (1/x) × x = 1 for every x, however small. The tribonacci rule supplies such a tie (τ · |μ|² = 1). That's why the overlap comes out <b>finite</b>.",
+ "<b>Math vs interpretation:</b> the conserved 1 and the reciprocal tie are math. Reading 0 as \"the field\" and 1 as \"existence\" is an interpretation laid on top. Teach both, and label which is which.",
+ "<b>The open question:</b> why this particular reciprocal rule, three equal parts? That's where the model still has a gap."],
+ ask:["Can something exist and have zero size? Give an example.","Why can ∞ × 0 come out as any number?"],
+ watch:"\"0 = nothing\" contradicts \"the field is something\". Use \"0 = zero extent\" consistently."},
+
+ledger:{core:"Every claim, sorted by whether it was derived, assumed, tested, refuted or left open.",
+ pts:[
+ "<b>Derived</b> means: given the assumptions, the math forces it. Nobody chose it.",
+ "<b>The assumed list is short:</b> the waves interfere; three equal parts; normalized quantum modes; size reaching zero (chapter 11 only); and the 0 / 1 interpretation.",
+ "<b>Tested</b> means checked numerically: the time pinch and the sign flip at balance.",
+ "<b>Refuted</b> is there on purpose. A claim that looked right (tribonacci becoming Fibonacci in the vortex view) failed the test, and that's science working.",
+ "<b>Open:</b> why three equal parts? It's the invitation to whoever picks this up next.",
+ "<b>Classroom exercise:</b> hide the Status column and have students sort the claims themselves, then compare."],
+ ask:["Which assumption, if removed, would collapse the most results?","What experiment or observation could test any of this?"],
+ watch:"\"Derived\" means derived <i>within the model</i>. It doesn't mean confirmed about the real universe."}
+};
+function teachHTML(id,full){const t=TEACH[id];if(!t)return"";
+  return `<div class="teach"><h4>${full?"":"Teaching notes · "}In plain words</h4><p class="core">${t.core}</p><ul>${t.pts.map(p=>p.startsWith("&nbsp;")?`<li class="sub">${p.replace(/^(&nbsp;)+•\s*/,"")}</li>`:`<li>${p}</li>`).join("")}</ul>
+  <h4>Questions to ask</h4><ul class="qs">${t.ask.map(q=>`<li>${q}</li>`).join("")}</ul>
+  <h4>Watch out for</h4><p class="watch">${t.watch}</p></div>`;}
+function notesHTML(){
+  return `<div class="notes"><div class="nhead"><h2>Teaching notes: the whole tour</h2><button onclick="window.print()">Print / save as PDF</button></div>
+  <p class="hint">One section per chapter, in tour order. Each starts with what it <b>builds on</b> and the question it <b>leads to</b>, and ends with <b>what every control means</b>. <b>Plain words</b>: an everyday picture, a hands-on demonstration, a script and simple answers, with no math. <b>Explained</b>: the real ideas reasoned step by step, with worked numbers and light notation. <b>With math</b>: the equations and technical detail. Click a chapter title to open it.</p>
+  ${modeBar()}<section>${ladderHTML()}</section>${MODE==="plain"?`<section><h3>Words to know</h3>${glossaryHTML()}</section>`:""}
+  ${CH.map((c,i)=>`<section><h3><a data-go="${i}">${i}. ${c.title}</a> <small>${c.act}${c.src?" · "+c.src:""}</small></h3>${flowHTML(c.id)}${notesBlock(c.id,true)}${controlsHTML(c.id)}</section>`).join("")}</div>`;
+}
+
+/* ------------------------------------------------------------------ plain-words layer (no math) */
+// picture: an everyday image · demo: something to do with objects · say: a script in short sentences · qa: likely questions with simple answers
+const PLAIN={
+qphase:{picture:"Polarized sunglasses. Hold two pairs one behind the other and look at a bright window. Turn one pair slowly: the view gets darker, and at a quarter turn it's almost black. Turn further and it brightens again. How much light gets through depends only on the <b>angle between</b> the two lenses, not on which way you're facing.",
+ need:"Two pairs of polarized sunglasses, or one pair and a phone or laptop screen (most screens give off polarized light).",
+ demo:["Look at a phone screen through polarized sunglasses. Slowly tilt your head (or the glasses) sideways.","At one angle the screen looks normal. A quarter turn later it goes dark. Keep turning and it comes back.","Now turn the phone and the glasses <i>together</i>: nothing changes. Only the angle <b>between</b> them matters.","Tie it to the screen: the purple arrow is the light (the state), the amber line is the sunglasses (the measurement). When they line up, everything gets through (100%). When they're opposite, nothing does (0%). Halfway, half.","Point out that whatever doesn't get through is blocked, so \"through\" and \"blocked\" always add up to all of the light: 100%."],
+ say:["In the quantum world, one tiny thing can be in a mix of two possibilities at the same time.","The mix has an angle, a direction, like the arrow on the sphere.","When you check it, the chance of each result depends only on the angle between the arrow and the direction you check in.","Lined up: certain. Opposite: impossible. In between: a chance in between.","And the two chances always add up to 100%. Something always happens.","Hold on to this rule. Next chapter, the two possibilities become mass and energy, and the same rule decides where space appears."],
+ qa:[["Is the thing really in two states at once?","That's how quantum physics describes it before you check, and it's been tested many times. What it \"really\" is underneath is still debated."],["Why doesn't turning the sphere change anything?","Turning the sphere is just walking around to look from another side. The angle between the arrow and the amber line stays the same."]]},
+map:{picture:"Two people clapping at <b>almost</b> the same speed. Sometimes their claps land together and sound loud; a little later they alternate and blur; then they land together again. In this idea, the universe is like those moments when the claps line up.",
+ need:"Two people (or two phones playing slightly different tones; a free online tone generator at 440 and 443 works).",
+ demo:["Ask two volunteers to clap steadily, one a tiny bit faster than the other.","Have everyone listen for the moments the claps land together: a strong double clap.","Point out that neither clapper is doing anything special at those moments. The strong beat comes from the <i>combination</i>.","With phones: play both tones together. You'll hear a slow \"wah-wah-wah\" swell. That swell isn't in either tone; it's made by the two together."],
+ say:["Most explanations of the universe start with space and time already there, like a stage.","This idea asks: what if the stage itself is made?","Picture two very simple ingredients, one we call mass and one we call energy. They're like two hums, existing outside space and time.","Where the two hums line up and reinforce each other, space and time appear. Where they cancel, there's almost nothing.","Everything in the tour is about one question: what happens when these two ingredients combine?"],
+ qa:[["Is this proven?","No. It's an idea being explored carefully. The tour shows which parts follow from the idea and which parts were simply assumed."],["What's \"outside time\"?","Something that doesn't tick, age or move from moment to moment. Think of the rules of chess: they don't happen at any particular time."]]},
+
+cyclic:{picture:"A ball thrown straight up. It rises, slows, stops for an instant at the top, and falls back. Now imagine it bouncing off the floor and doing it again, forever. That's the cyclic universe: grow, stop, shrink, bounce.",
+ need:"A balloon and a marker; optionally a swing or a pendulum (a weight on a string).",
+ demo:["Draw dots all over a half-blown balloon. Blow it up more: every dot moves away from every other dot, and no dot is the centre. That's what \"the universe expands\" means.","Let some air out: every dot moves closer. That's contraction.","Swing the pendulum. It's fastest at the bottom and stops for an instant at each end. Those stops are the \"turnarounds\".","Point out that you had to <i>choose</i> how high to start the swing. On this page, the biggest and smallest sizes are also choices someone set."],
+ say:["The tube on screen is the size of the universe as time goes by: fat where it's big, narrow where it bounces.","The loop on the right is like a picture of the swing: how fast it's going at each position. One loop is one complete cycle.","This was the starting picture. Its weakness is that someone had to set how big and how small the universe gets.","The rest of the tour tries to make those turning points happen <b>on their own</b>."],
+ qa:[["What does the universe expand into?","Nothing. Like the dots on the balloon, the distances between things grow. There's no outside edge."],["Why would it ever stop growing?","On this page, only because someone set a limit. Later chapters find a reason."]]},
+
+modes:{picture:"Drop two pebbles into a still pond. Their ripples spread and cross. Where two crests meet, the water jumps high. Where a crest meets a dip, the water goes flat. In this idea, space is the high water and the flat spots are where space nearly disappears.",
+ need:"A tray or bath of water and two small stones. Or noise-cancelling headphones if anyone has them.",
+ demo:["Drop both stones at once, a hand-width apart. Watch where the ripples cross: tall bumps in some places, calm lines in others.","Explain: same water, same ripples. Whether you get a big wave or nothing depends only on whether they arrive <i>in step</i>.","Noise-cancelling headphones do this on purpose: they play the noise back flipped, so peaks meet dips and the sound cancels.","Use two pencils as the arrows on screen. Each pencil is one wave: length is how strong it is, direction is where it is in its cycle. Put one pencil's end at the other's tip. The gap from start to finish is the combined wave."],
+ say:["The two coloured spirals are the two waves: mass and energy.","Where they're in step, they build each other up, and that's where space and time exist on screen: the fat parts of the tube.","Where they're out of step, they cancel, and space pinches almost to nothing.","The waves themselves have no clock. But switch on the time spiral and a gold clock appears on the tube, made by the same overlap that makes space. That's the next chapter."],
+ qa:[["Isn't that gold spiral time? I thought there was no time here.","The two <i>ingredient</i> waves have no time. The gold spiral is time being <i>made</i> where they overlap, exactly like space. Chapter 4 looks at it closely."],["Are these real waves, like water?","They're described with the same mathematics as waves, but they're not waves <i>in</i> anything. They're the ingredients."]]},
+
+spiral:{picture:"A spiral staircase. Every floor you're back at the same spot on the circle, but one floor higher. Or the seasons: spring comes back every year, but each spring you're a year older. That's spiral time: going around and moving on at the same time.",
+ need:"A Slinky (spring toy), or a strip of paper wound around a pencil.",
+ demo:["Hold the Slinky stretched out sideways. From the side it's a coil climbing along.","Now look straight down one end: it looks like a single circle. Every loop sits on top of the last.","Explain: the circle is the repeating part (like a clock face); the stretch is the part that moves on (like a calendar).","Squash the Slinky in one spot: the loops crowd together. That's like the pinches, where the turns of time get squeezed."],
+ say:["Anything that repeats can be a clock: a heartbeat, a pendulum, the Earth turning.","In this idea, the two waves slipping past each other is the repeating thing. Each time they go around, that's one tick of time.","But if every tick were identical, you couldn't tell yesterday from today. Something has to slowly change.","What slowly changes here is the balance: a little more energy, a little less mass. That drift stretches the circle into a spiral."],
+ qa:[["So is time a circle or a line?","Both. It goes around like a circle and moves on like a line. A spiral is exactly that."],["What makes this turn different from the last one?","The balance between mass and energy has shifted a little since then."]]},
+
+trib:{picture:"Two people can only push a ball back and forth between them. Three people standing in a triangle can pass it <b>around</b>. To get anything that goes round and round, a spiral, you need at least three.",
+ need:"A ball and three volunteers. A calculator or phone for the number game.",
+ demo:["Two volunteers pass the ball: it can only go back and forth.","Add a third, in a triangle, and have them always pass to the left. Now the ball travels <i>around</i>. That turning is where the spiral comes from.","Number game: the class picks any three starting numbers, say 2, 5, 1. Each new number is the last three added together: 2, 5, 1 → 8 → 14 → 23 → 45…","After about ten steps, divide the newest number by the one before it on the calculator. It's about 1.84.","Repeat with completely different starting numbers. It's still about 1.84. Nobody chose that number. It comes from the rule \"add the last three\".","<b>Draw the time spiral by hand</b> (a ruler and protractor, or a clock face): draw a line 8 cm long from the centre. Turn 125° (on a clock face, a bit more than 4 hours) and draw the next line three-quarters as long (6 cm). Turn another 125°, draw 4.5 cm. Keep going. A spiral appears, and every third line lands just <i>past</i> where the first one started, never exactly on it."],
+ say:["Here's a simple fair rule: mass, energy and the timeless part each get an equal say in what comes next.","Follow that rule and a particular growth rate, about 1.84 times per step, appears by itself. It's called the tribonacci number.","It doesn't matter where you start. The rule always settles on the same number. That's what we mean by <b>emerge</b>.","Because there are three parts, the pattern doesn't just grow; it also turns. That turning is the spiral of time.","With only two parts it can't turn, just like two people can't pass a ball <i>around</i>."],
+ qa:[["Why 1.84 and not 2?","Each new number is the sum of the last three, but those were smaller and growing, so the total ends up a bit less than double."],["Was the number 1.84 put in?","No. Only \"add the last three\". The 1.84 comes out."]]},
+
+bounce:{picture:"Stand between two lamps in a dark room. Walk toward one: it gets brighter, and the other gets dimmer behind you. Somewhere in between, the total light on you is lowest. Nobody put a dark spot there; it's just where the two lamps trade places. That's the bounce.",
+ need:"Two lamps or phone torches at opposite ends of a dark room (or two people humming at opposite ends).",
+ demo:["Have a volunteer walk slowly from one lamp to the other while the class watches how lit their face is.","Near either lamp: bright. In between: dimmest. That dim spot is the bounce.","Point out that neither lamp has a dim spot. It comes from the two together.","Then: if the lamps could only ever get brighter as you approach, could the total ever have a <i>brightest</i> point in the middle? No. You'd need something that limits them."],
+ say:["The rule from the last chapter has two parts. One grows as you go forward in time. The other grows as you go backward.","Go far forward and the first part is huge. Go far back and the second part is huge.","In the middle, both are small, so the universe is at its smallest. That's the bounce, and nobody had to put it there.","But a turnaround, a biggest size, can't happen this way. Things that only ever grow can make a lowest point but never a highest one. That needs something extra, coming next."],
+ qa:[["Does the universe shrink to nothing at the bounce?","No. Here it reaches a smallest size and grows again."],["Why are the two sides different?","One part grows faster than the other, so the universe grows faster on one side of the bounce than the other."]]},
+
+bridge:{picture:"Two runners on a track. One runs in a straight line and speeds up every lap. The other runs in circles, getting tired and slowing. Early on, the circler is ahead; later, the sprinter is way ahead. There's exactly one moment when they're level. Every number the rule makes is just where these two runners are, added together.",
+ need:"A clock face (drawn is fine) and a pencil. Optionally two volunteers.",
+ demo:["Write the rule's numbers on the board: 1, 1, 2, 4, 7, 13, 24. Ask: is this one pattern or two mixed together?","Reveal: two. A growing part that gets 1.84 times bigger each step, plus a small part that wobbles and shrinks. Show the table on screen: the two always add up to the rule's number exactly.","Clock demo: put the pencil at 12 o'clock and move it on by just over four hours (124.7°) each step: 12, about 4, about 8, back near 12 but a little past. That's the turning part. Just under three steps per lap.","Two volunteers: one steps forward a bit more each turn (the growing part), one walks in a shrinking circle (the turning part). When are they 'balanced'? Once, in the middle. That's where the universe will be biggest."],
+ say:["The rule's numbers look like one simple list, but they're two patterns added together.","One pattern grows, the other turns like a clock hand and shrinks.","Those two patterns are the two waves we'll build space from, and the clock hand is our clock.","They're balanced only once. That moment will turn out to be the biggest the universe gets."],
+ qa:[["Where did the third part go? The rule had three.","The rule starts with three numbers, but its behaviour has only two parts: one grows, and one turns. The turning part needs two numbers to describe it (how big and which way it points), so three numbers become two parts."],["Is the growing part mass, and the turning part energy?","Maybe, but nothing here decides it. We leave it open on purpose."]]},
+
+turn:{picture:"You have 10 coins to split between two jars. Your score is the coins in one jar <b>times</b> the coins in the other. All 10 in one jar: 10 × 0 = 0. Split 5 and 5: 25. Move coins across one at a time and the score rises, peaks, then falls. That rise, peak and fall is the universe: expansion, turnaround, contraction.",
+ need:"10 coins (or sweets) and two cups. Optionally a loop of string.",
+ demo:["Start with all 10 coins in the \"energy\" cup. Score: 10 × 0 = 0. No universe.","Move one coin to the \"mass\" cup: 9 × 1 = 9. Then 8 × 2 = 16, 7 × 3 = 21, 6 × 4 = 24, 5 × 5 = 25. The universe is growing.","Keep going: 4 × 6 = 24, 3 × 7 = 21… back down to 0. The universe shrinks and fades.","The peak, the turnaround, happened because the total was fixed. Nobody set a maximum.","String version: tie a loop of string and hold it as a rectangle with four fingers. A square encloses the most area; squash it flat and the area goes to nothing, while the string's length never changes."],
+ say:["The new idea: the two ingredients share a fixed total, like a budget. If one goes up, the other must go down.","(On this page the two ingredients are called the <i>growing part</i> and the <i>turning part</i> of the rule. Which one is mass and which is energy is deliberately left open.)","Space and time come from them <i>together</i>. That's biggest when they're balanced and fades when either one runs out.","So the universe grows, reaches a biggest size and shrinks, all because the total is fixed. No limit had to be added.","That gives a universe that begins, swells and ends: a finite universe.","One more thing to look for: where space is pinched thin, time races; where space is fat, time runs steadily."],
+ qa:[["Which one is mass and which is energy?","The page doesn't say, on purpose. The math works either way, and that question is still open."],["What's the \"fixed total\"?","It comes from quantum physics. There, the chances of all the possibilities always add up to exactly 100%, one whole."],["Does time run backward when the universe shrinks?","No. Clocks keep going forward. It's space that shrinks."]]},
+
+inv:{picture:"Shine a torch at a wall and slowly tilt it upward. The spot of light slides up the wall, faster and faster, and when the torch points parallel to the wall the spot is gone, off to infinity. Keep tilting and the spot comes back from the <b>other</b> end. The torch only turned a little; the spot went \"all the way out\" and returned from the opposite side.",
+ need:"A torch (phone light) and a long wall or floor. A pizza or paper circle for the sharing example.",
+ demo:["Sharing: one pizza shared by 4 people is a quarter each. By 2, a half. By 1, the whole pizza. By half a person… two pizzas each? By a tiny fraction of a person, an enormous amount. By zero people, the question stops making sense. That's why dividing by zero is \"undefined\".","<b>Three kinds of sharing:</b> zero pizza shared by one person: they get zero. Fine (that's 0/1). One pizza shared by zero people: impossible, no answer (that's 1/0). Zero pizza shared by zero people: any answer \"works\", so it's meaningless (that's 0/0).","<b>Flip cards:</b> write pairs on cards, 2 and ½, 10 and 1/10, 100 and 1/100. Each pair are flips of each other; the bigger one gets, the smaller its partner gets. Then ask: what's the partner of 1? (Itself.) What's the partner of 0? Its partner would be bigger than every number: ∞. So 0/1 and 1/0 are partners.","Torch: stand near a long wall and point the torch at the wall in front of you. Slowly turn it to the right: the spot runs off along the wall, faster and faster, toward \"infinity\".","Keep turning past parallel. The spot comes back from the far <i>left</i>. Right-infinity and left-infinity turned out to be the same direction of the torch.","The torch's turning is the circle on screen. The spot on the wall is the ordinary number line. One smooth turn of the torch covers the whole infinite wall."],
+ say:["Dividing by smaller and smaller numbers gives bigger and bigger answers.","Come at zero from the positive side and you head to plus infinity. From the negative side, minus infinity. Two different answers, so we call it undefined.","But bend the number line into a circle, like the torch's turning, and the two ends meet at a single point. Plus infinity and minus infinity are the same place.","So the circle is a finite thing, but it has infinity in it as an ordinary point."],
+ qa:[["So can we divide by zero now?","Only in this special sense: 1 divided by 0 lands on the single point called infinity. Zero divided by zero still has no answer."],["Is infinity a number?","On the circle, it's one point. You still can't do ordinary arithmetic with it."]]},
+
+pinch:{picture:"Walk past a friend standing still, and keep looking at them. If you pass far away, your head turns slowly. If you pass very close, your head whips around. Walk straight through where they stand and your head would have to flip all the way round in an instant. Pass on their left and you turn one way; pass on their right and you turn the other way.",
+ need:"Two volunteers in an open space.",
+ demo:["One volunteer stands still. The other walks past in a straight line, keeping their eyes fixed on them.","Far pass: the walker's head turns gently.","Close pass: the head whips around quickly at the moment of passing.","Pass on the left, then on the right: the head turns in <i>opposite</i> directions. One is the \"plus infinity\" side, the other the \"minus infinity\" side.","Explain: on screen, the white arrow is the walker's line of sight. At a pinch, the arrow is very short, so it's a \"close pass\", and time (the arrow's turning) races."],
+ say:["At a pinch, mass and energy almost cancel, so the combined wave is tiny.","When something tiny wobbles, its direction swings around fast, like your head when you pass close to someone.","That fast swing is time racing at the pinch.","Which way it races, toward plus or minus infinity, depends on which ingredient is slightly stronger, like passing on the left or the right.","And there's a narrow zone where the swing goes briefly backward, then catches up. Time never loses ground overall."],
+ qa:[["Does time really go infinitely fast?","Only at one instant if the balance is perfect. Otherwise it gets very fast and settles down again."],["Can it go backward?","Briefly, by a small amount in a narrow range, and it always catches up within the same cycle."]]},
+
+bnc:{picture:"Walk north until you reach the North Pole. Take one more step and you're walking <b>south</b>, without ever turning around. At the pole, \"north\" flips to \"south\". The crunch and the bang are like the pole: one point where \"shrinking\" flips into \"growing\".",
+ need:"A globe or a ball with a marker.",
+ demo:["Draw a line up the globe through the North Pole and down the other side.","Walk your finger up the line: heading north the whole time.","Pass the pole: same straight line, but now you're heading south. Nothing turned. The pole just flipped what \"north\" means.","Compare: the universe heading into the crunch is \"shrinking\". Pass through that point and it's \"growing\". One point, two descriptions."],
+ say:["The expansion rate measures growth relative to size.","When the size heads to zero, that measurement shoots off to minus infinity as it shrinks in, then comes back from plus infinity as it grows out.","On the circle picture, that's a smooth trip through one point.","Some cosmologists think this way about the Big Bang: time's arrow points <i>away</i> from the bounce on both sides. Each side thinks it's going forward."],
+ qa:[["What's on the other side of the bounce?","In this picture, another universe whose time also runs away from the bounce. Their \"forward\" is our \"backward\"."],["Could we travel there?","Nothing in this model allows crossing. It only describes how the two sides relate."]]},
+
+some:{picture:"A loaf of bread. Cut it into 10 slices, then 100 thinner ones, then 1000 even thinner ones. More slices, each thinner, but always exactly one whole loaf. Push it to the limit: infinitely many slices, each of zero thickness, still make one loaf. Infinity times zero, tied together properly, gives one.",
+ need:"A loaf of bread (or a block of clay and a knife), and a map with a city marked by a dot.",
+ demo:["Point to a city's dot on the map. The dot has a location but no real size; it stands for something that definitely exists. That's \"zero extent\": something, with no size.","Cut the clay into 2 pieces, then 4, then 8. Count the pieces and notice each is thinner. Together they're always the same block.","Explain: number of slices <i>times</i> thickness of each = the whole. When one goes up, the other goes down in exact step. That locking together is why infinity times zero can be a finite amount.","Back to the coins: the total in the two jars is always 10. Here the total is always \"one whole\". That's what \"1 = something\" means."],
+ say:["Zero here doesn't mean nothing. It means no size: like a point on a map, it's there but takes up no room.","One means something that exists: a whole that's always kept whole while it shifts between mass and energy.","Infinity divided the other way round is the same relationship, seen from the other side.","When an infinity and a zero are locked together like slices and thickness, they make something finite: a whole universe.","What we can't yet explain is <i>why</i> the locking follows this particular rule. That's the open question."],
+ qa:[["Isn't zero just nothing?","Not here. A point has zero size but still exists, and that's the meaning used."],["Can infinity times zero really make one?","Only when the two are tied together, like slices and thickness. Untied, it could be anything."]]},
+
+ledger:{picture:"A recipe. Some things you put in: flour, eggs, sugar. Some things come out that you never added: a rise, a crust, a smell. A good cook knows which is which. This page is the recipe card for the whole idea.",
+ need:"Cards with each claim written on one, and five labelled piles: \"put in\", \"came out\", \"checked\", \"failed the check\", \"don't know yet\".",
+ demo:["Hand out the claim cards. In small groups, students sort them into the five piles.","Reveal the page's answers and discuss the differences.","Highlight the \"failed the check\" pile: a pattern that looked true but wasn't. That's not embarrassing; it's science working.","End on the \"don't know yet\" card. That's where the next person's thinking starts."],
+ say:["The ingredients we put in are few: two waves that combine, three equal parts, a fixed total.","Out of those came: time as a spiral, the 1.84 growth rate, the bounce, the turnaround, and a finite universe.","One idea we tested and threw out.","And one question is still open: why three equal parts?"],
+ qa:[["Does \"came out\" mean it's true about the real universe?","No. It means it follows from the starting ingredients. Whether the ingredients are right is a separate question."],["How could anyone test this?","That's a great open question. A good next step would be to find something this idea predicts that we could observe."]]}
+};
+const GLOSSARY=[
+ ["Wave","Something that repeats in a cycle: up and down, round and round, loud and soft."],
+ ["Phase","Where something is in its cycle, like the position of a clock hand or the time of day."],
+ ["Frequency","How fast something cycles: how many times it goes round per tick."],
+ ["Amplitude / strength","How big the wave is: how far the swing goes."],
+ ["In step / out of step","Two waves peaking together (in step) build up; one peaking while the other dips (out of step) cancel."],
+ ["Ratio","How many times bigger one thing is than another."],
+ ["Balance","Here, how the fixed total is split between mass and energy."],
+ ["Emerge","To come out of a rule by itself, without being put in."],
+ ["Reciprocal","Flipped over: the reciprocal of 2 is one half, of 10 is one tenth."],
+ ["Infinity","Bigger than any number you can name; on the circle picture, one single point."],
+ ["Undefined","No single answer exists, usually because two different answers compete."],
+ ["Finite","Has a size: it starts and stops somewhere."]];
+function plainHTML(id,full){const t=PLAIN[id];if(!t)return"";
+  return `<div class="teach plain"><h4>${full?"":"Teaching notes · "}Picture it</h4><p class="core">${t.picture}</p>
+  <h4>Show it</h4><p class="need"><b>You need:</b> ${t.need}</p><ol>${t.demo.map(d=>`<li>${d}</li>`).join("")}</ol>
+  <h4>Say it like this (read aloud)</h4>${SCRIPTS[id]?scriptHTML(id):`<ul class="say">${t.say.map(s=>`<li>${s}</li>`).join("")}</ul>`}
+  <h4>If they ask…</h4>${t.qa.map(([q,a])=>`<p class="qa"><b>“${q}”</b><br>${a}</p>`).join("")}</div>`;}
+function glossaryHTML(){return `<div class="teach plain"><h4>Words to know (no math needed)</h4><dl class="gloss">${GLOSSARY.map(([w,d])=>`<dt>${w}</dt><dd>${d}</dd>`).join("")}</dl></div>`;}
+
+let MODE=(location.hash.match(/mode=(plain|mid|math)/)||[])[1]||localStorage.getItem("hubMode")||"mid";
+function setMode(m){MODE=m;try{localStorage.setItem("hubMode",m);}catch(e){}
+  if(cur>=0){const k=cur;cur=-3;go(k,true,true);}else if($("inner").querySelector(".notes"))showNotes(true);}
+function modeBar(){return `<div class="modes"><button class="${MODE==="plain"?"on":""}" onclick="setMode('plain')" title="Everyday pictures, demonstrations and a script; no math">Plain words</button><button class="${MODE==="mid"?"on":""}" onclick="setMode('mid')" title="The real ideas, reasoned step by step, with worked numbers">Explained</button><button class="${MODE==="math"?"on":""}" onclick="setMode('math')" title="Equations and technical detail">With math</button></div>`;}
+function notesBlock(id,full){return MODE==="plain"?plainHTML(id,full):MODE==="mid"?midHTML(id,full):teachHTML(id,full);}
+/* ------------------------------------------------------------------ read-aloud scripts (replace the bullet lists) */
+// Paragraphs separated by blank lines; [square brackets] are stage directions.
+const SCRIPTS={
+map:`[Show the map.] Here's the big question we're going to work on: where do space and time come from? Most science starts with space and time already there, like a stage that everything happens on. This idea asks something bolder: what if the stage itself is made?
+
+We'll start with just two ingredients. Call one mass and the other energy. Picture them as two steady hums that exist outside space and time. They don't age, and they aren't anywhere in particular. They just are.
+
+When two hums are almost the same, you hear something new: a slow swell, loud, quiet, loud. Nobody is making that swell on purpose; it comes from the two hums together. The idea is that space and time are like that swell.
+
+[Point along the boxes.] Every box on this map is one step in that story, and each one is coloured to show whether we chose it or whether it came out of the math by itself. Keep asking that question as we go: did we put it in, or did it come out?`,
+
+cyclic:`[Show the tube.] Let's start with what we're trying to explain. This tube is the size of the universe as time goes on, from left to right. Where the tube is fat, the universe is big. Where it's narrow, the universe is small.
+
+Watch it grow, slow down and stop growing. That's the turnaround. Then it shrinks, until it bounces and starts growing again. [Point to the loop.] The loop on the right shows the same thing another way: how fast it's growing at each size. One trip around the loop is one whole cycle.
+
+Here's the problem. [Move the Turnaround maximum slider.] I can choose how big it gets. [Move the Convergence minimum slider.] I can choose how small it gets. Someone has to set those numbers. Nothing in this picture explains <i>why</i> the universe would stop growing, or why it would bounce.
+
+So that's our challenge for the rest of the tour: can we find ingredients that make the turnaround and the bounce happen all by themselves?`,
+
+qphase:`[Show the sphere.] Before we get to mass and energy, we need one rule from quantum physics. It's simple, and everything after this uses it.
+
+In the quantum world, one tiny thing can be a mix of two possibilities at once. The purple arrow shows the mix. [Point to the amber line.] The amber line is the direction we check in, like which way you hold a pair of sunglasses.
+
+Watch what happens to the chances. [Click 0°.] Arrow and line pointing the same way: the answer is certain, 100%. [Click 90°.] At right angles: fifty-fifty. [Click 180°.] Pointing opposite ways: zero.
+
+So the only thing that matters is the angle between them. [Drag the sphere around.] Turning the whole sphere changes nothing, because the angle between them stays the same. And look at the two boxes: they always add up to 100%. Something always happens.
+
+Remember this: in step means more, out of step means less, and the total always stays the same. In the next chapter, the two possibilities become mass and energy.`,
+
+modes:`[Show the two coloured spirals.] Now the two possibilities become our two ingredients: mass here, and energy here. Each one is drawn as a spiral, because a wave goes round and round as it repeats.
+
+Remember the rule from the last chapter: in step, they build each other up; out of step, they cancel. [Point to a fat part of the tube.] Where the two waves are in step, they build up, and that's where space exists: the fat part of the tube. [Point to a narrow part.] Where they're out of step, they cancel, and space squeezes down almost to nothing.
+
+[Drag Separation of the modes up.] If I pull the two waves apart, so they're not in the same place, they can't combine, and the tube disappears. No overlap, no space.
+
+One more thing. [Tick "time spiral (clock)".] A gold spiral just appeared on the tube. That's a clock, and it comes from exactly the same overlap that makes space. The two waves on their own don't tick. Together, they make both space and time. That gold spiral is what we look at next.`,
+
+spiral:`[Show the spiral.] What is a clock, really? It's anything that repeats: a pendulum swinging, a heart beating, the Earth turning. Each repeat is a tick.
+
+When our two waves combine, they slide in and out of step, over and over. That repeating is a clock. [Trace one turn with your finger.] Each time round is one tick of time.
+
+But here's a puzzle. If every tick were exactly the same, you couldn't tell today from yesterday. Time would just go in circles. Something has to change a little each time round.
+
+What changes is the mix: each time round there's a little more of one ingredient and a little less of the other. That slow shift lifts each turn a bit above the last, so time doesn't just go in circles. It goes round <i>and</i> forward, like a spiral staircase.
+
+[Tick "Unbounded modes".] Watch: if I stop the mix from changing, the spiral flattens into one circle, going round forever with no history. [Untick it.] Let the mix change, and the staircase comes back.
+
+On this page, I set how fast the spiral turns with a slider. In the next chapter, a simple rule sets the speed for us, and the speed it picks is special.`,
+
+trib:`[Show the spiral.] Here's a simple, fair rule. We have three parts: mass, energy and a third, timeless part. At each step, all three get an equal say: the next amount is the last three added together. That's the whole rule.
+
+[Point to the ratio chart, or play the number game.] Follow it, and something comes out that nobody put in: the numbers always end up growing by about 1.84 times per step, no matter what you start with. That number has a name: the tribonacci number.
+
+Now the part that matters most for time. Because there are three parts, the rule doesn't just grow. It turns. [Point to the view looking down the spiral.] Every step, the spiral turns 124.7 degrees, a little more than a third of a circle. On a clock face, that's moving the hand forward just over four hours. So it takes just under three steps, 2.89, to go all the way round once. That's the speed of the time spiral, and the rule chose it, not us.
+
+And because 2.89 isn't a whole number, the spiral never lands on exactly the same spot twice. Each lap is nudged a little past the last one.
+
+While it turns, the turning part shrinks to about three-quarters of its size each step, and the growing part grows 1.84 times. Those balance perfectly: grow once, shrink twice, and you're back to exactly one. Nothing is lost, which means the rule can run backward too. That's the next chapter.`,
+
+bounce:`[Show the size graph.] Let's run our rule both ways, forward and backward.
+
+The rule has two parts. One part grows every step forward, about 1.84 times bigger each step. The other part, the turning part, shrinks going forward, so going backward, it grows.
+
+[Play forward.] Far in the future, the growing part is huge. [Play backward.] Far in the past, the turning part is huge. Somewhere in the middle both are small, and that's where the universe is at its smallest. [Point to the dip.] That's a bounce.
+
+Nobody added the bounce. It's simply where one part hands over to the other, like the dimmest spot between two lamps.
+
+But notice what we <i>don't</i> get: a biggest point. Things that only ever grow can make a lowest point, but never a highest one. [Turn on Finite reach.] I can force a turnaround by adding a limit by hand, but then I'm choosing it again.
+
+So here's the question: can something hold the growth back without anyone choosing a limit?`,
+
+bridge:`[Show the table.] Last chapter, the rule gave us a bounce. But the rule is just a list of numbers: 1, 1, 2, 4, 7, 13. How do we get waves and a clock out of that?
+
+Here's the trick. Each of those numbers is really two things added together. [Point to the two coloured columns.] One part grows: it gets about 1.84 times bigger every step. The other part turns, like a clock hand, and shrinks a little each step. Add them up and you get the rule's number, exactly, every time. [Point to the sum column.]
+
+You might ask: the rule started with three numbers, so where did the third part go? The turning part needs two numbers to describe it: how long the hand is, and which way it points. So three numbers become two parts.
+
+[Point to the arrow.] Watch the turning part. Each step it turns 124.7 degrees and gets a bit shorter. That's the clock from chapter 5, now with something to hold.
+
+[Point to the top graph.] Now compare the two sizes. Going back in time, the turning part is bigger. Going forward, the growing part takes over. They're equal exactly once. [Point to the crossing line.]
+
+Now the one assumption. Let's treat these two parts as two waves sharing a fixed total, the same "always adds to one" rule from chapter 2. [Point to the gold curve.] Then the space they make together rises, peaks right at the crossing, and fades. That's next chapter's finite universe, and here you can see exactly where it comes from.`,
+
+turn:`[Show the tube.] Here's the one new idea: the two parts share a fixed total, like pocket money split between two jars. If one jar gets more, the other must get less.
+
+Space comes from the two parts together. It's biggest when they're balanced, and it fades when either one runs out. So as the rule moves money from one jar to the other, the universe grows, reaches its biggest size when the jars are equal, then shrinks and fades. [Trace the tube from left to right.] A beginning, a turnaround and an end, and nobody set a limit. It came from the fixed total.
+
+Now look at the gold clock. It turns at the tribonacci speed from chapter 5: 124.7 degrees each step, so once around every 2.89 steps. That's why the squeezed spots, the pinches, come every 2.89 steps.
+
+The rule also shifts the balance at a fixed rate: each step, one part gains on the other by about two and a half times. That fixed rate decides how long the universe lasts. [Move the Mass / energy balance slider.] I can slide the universe along, but I can't make it longer or shorter. The tribonacci rule sets its lifetime.
+
+[Move the probe to a narrow spot.] One last thing: where space gets squeezed thin, the clock races. Where space is fat, it ticks steadily.`,
+
+inv:`Let's take a short detour into numbers, because we're about to need it.
+
+[Hold up a pizza, real or imagined.] Share one pizza among four people: a quarter each. Among two: a half each. Among one person: the whole pizza. Among half a person: two pizzas' worth. The fewer people, the bigger each share. Share it among zero people, and the question stops making sense. That's why dividing by zero is called undefined.
+
+There's a second reason. Come at zero from the positive side, and the answers race off to plus infinity. Come from the negative side, and they race off to minus infinity. Two different answers, so no single answer.
+
+[Show the circle.] Now here's a trick. Bend the number line round into a circle, so its two ends meet at the top. Plus infinity and minus infinity become the same point. [Point to the dot passing over the top.] Watch: the point goes up one side, over the top and down the other, smoothly. On the straight line that looked like a tear. On the circle, it's just a point on a loop.
+
+So a circle, which is a finite thing, can hold infinity as a single point.
+
+Now flip it. [Point to the hollow point.] Every number has a partner: its flip. Two and a half are partners. Ten and a tenth are partners. The bigger one gets, the smaller its partner gets. And on the circle, flipping is just turning the circle upside down. [Point to the purple mirror line.] One and minus one sit right on the mirror, so they're their own partners. They stay put.
+
+So what's the partner of zero? It's the top of the circle: infinity. Zero over one, and one over zero, are mirror images. [Point to both points.] Watch: every time the hollow point passes through zero at the bottom, the solid point passes through infinity at the top, at exactly the same moment.
+
+One case is left over: zero divided by zero. Any answer would work, so there's no answer at all, and it has no place on the circle. Keep that in mind; it comes back in chapter 12.`,
+
+pinch:`[Show the arrows panel.] Remember the squeezed spots, where the clock races? Let's see why.
+
+At a squeezed spot, the mass arrow and the energy arrow point opposite ways. They nearly cancel, so the combined arrow, the white one, is tiny.
+
+[Have a volunteer walk past you while watching you.] Think of walking past a friend while keeping your eyes on them. Pass far away and your head turns slowly. Pass very close and your head whips round. The white arrow is like your line of sight: when it's tiny, it whips round fast. That fast turning is the clock racing.
+
+Which way does it whip? If mass is slightly stronger, one way. If energy is slightly stronger, the other way. [Tick auto-sweep.] Watch the diamond on the circle as the balance changes. It climbs one side toward infinity, and instead of breaking, it goes right over the top and comes down the other side.
+
+That's dividing by almost zero, happening inside our universe. And in a narrow range, the clock even ticks backward for a moment, but it always catches up again.`,
+
+bnc:`[Show the circle.] Here's another place where we divide by zero: at a bounce.
+
+The growth rate of the universe measures growth compared to size. As the size heads toward zero, that rate heads toward infinity: minus infinity while it shrinks in, plus infinity while it grows back out.
+
+[Point to the dot winding round.] On the circle, that's one smooth trip over the top. The crunch and the bang are the same point.
+
+[Hold up a globe.] It's like walking over the North Pole. You walk north, north, north, you pass the pole, and now you're walking south without ever turning around. At the pole, "north" simply turns into "south".
+
+Some cosmologists think about the Big Bang this way. Time's arrow points away from the bounce on both sides, so people on the other side would feel time moving forward too. Their forward is our backward.
+
+To be honest about it: this picture assumes the size actually reaches zero. The bounce from our rule, a few chapters back, never quite does. There the universe stops shrinking at a small size, the growth rate passes calmly through zero instead of infinity, and then it grows. Two ways to turn around: through zero, or through infinity.`,
+
+some:`[Show the "1 = something" bar.] Let's pin down what zero and one mean in this idea.
+
+Zero doesn't mean "nothing" here. [Point to a dot on a map.] Think of the dot that marks a city on a map. It has a place, but it takes up no room. That's what we mean by zero: the timeless field exists, but it has no size and no duration.
+
+One means "something exists". [Move the Balance slider.] Watch the bar: the colours shift between mass and energy, but the total always stays exactly one. Something always exists; only the mix changes.
+
+Now, infinity times zero. [Hold up a loaf, or mime slicing.] Cut a loaf into ten slices, then a hundred thinner slices, then a thousand thinner still. More slices, each thinner, but always exactly one loaf. Infinitely many slices of zero thickness still make one loaf. When an infinity and a zero are tied together like that, they make something real and finite.
+
+Our rule ties them together in that way, which is why the universe comes out finite. What we still can't say is <i>why</i> the rule has three equal parts. That's the open question.`,
+
+ledger:`[Show the table.] Let's finish like a cook checking a recipe: what did we put in, and what came out?
+
+We put in very little: two ingredients that combine like waves, a rule where three parts have an equal say, and a fixed total shared between the parts.
+
+Out came a lot: time as a spiral, a growth of 1.84 and a turning speed of 124.7 degrees per step, a bounce, a turnaround, a finite universe, and a clock that races where space is thin.
+
+[Point to the refuted row.] One idea we tested and threw out. That's not a failure; that's science working.
+
+[Point to the open question.] And one question is still waiting: why three equal parts? That's where the next person's thinking begins. Maybe yours.`
+};
+function scriptHTML(id){const s=SCRIPTS[id];if(!s)return"";
+  return `<div class="script">${s.split(/\n\s*\n/).map(p=>`<p>${p.replace(/\[([^\]]+)\]/g,'<span class="sd">[$1]</span>')}</p>`).join("")}</div>`;}
+
+/* ------------------------------------------------------------------ "Explained" layer: between plain words and full math */
+// idea: the concept in real terms · steps: the reasoning, in order · numbers: a worked example · link: why it matters in the model
+const MID={
+map:{idea:`The model proposes that space and time are not a fixed background. They are produced where two timeless quantum waves, one for mass and one for energy, overlap and interfere. The tour builds this one step at a time, and each chapter fixes a gap the previous one left open.`,
+ steps:[
+ `Start from a familiar picture: a cyclic universe. Its turning points are put in by hand.`,
+ `Borrow one established rule from quantum mechanics: two possibilities combine with a relative angle (phase), and outcomes follow 1 + cos(angle).`,
+ `Apply that rule to two waves, mass and energy. Where they reinforce, space exists; where they cancel, it nearly vanishes.`,
+ `The repeating in-step / out-of-step pattern is a clock. A slow change in the mix turns that clock into a spiral.`,
+ `A rule with three equal parts sets the clock's speed (124.7° per step) and the growth (×1.84 per step) without any tuning.`,
+ `Run in both directions, the rule bounces. With a fixed total shared between the parts, it also turns around, which gives a finite universe.`,
+ `The places where quantities blow up (pinches, bounces) are divisions by zero. They are handled by bending the number line into a circle.`,
+ `0, 1 and ∞ get precise roles: 0 is zero extent, 1 is the conserved total, ∞ is 1/0. The last chapter sorts every claim into derived or assumed.`],
+ numbers:`Colour code used everywhere: green = derived (follows from the assumptions), amber = assumed (an input), blue = tested numerically, red = tested and refuted, violet = open.`,
+ link:`At every chapter, ask the same two questions: what was chosen, and what followed from it?`},
+
+cyclic:{idea:`Cosmologists describe the size of the universe with a <b>scale factor</b> a(t): how large distances are now compared with a reference time. Its rate of change relative to its size, <b>H = (da/dt) / a</b>, is the Hubble rate, a percentage growth rate.`,
+ steps:[
+ `a = 2 means every large-scale distance is twice what it was at the reference time. There's no centre and no edge; distances stretch.`,
+ `H is a <i>relative</i> rate. If a grows from 1.00 to 1.01 in one unit of time, H ≈ 0.01, i.e. 1% per unit, whatever the absolute size.`,
+ `At the <b>turnaround</b> the size is at its maximum, so da/dt = 0 and H = 0, then H turns negative.`,
+ `At the <b>bounce</b> the size is at its minimum, and H passes from negative back to positive.`,
+ `Plotting H against a (a phase portrait) turns a repeating history into a closed loop. One lap is one cycle; a growing cycle makes the loop spiral outward.`,
+ `"Growth per iteration" represents entropy build-up: in many real cyclic models each cycle ends larger than the last (a problem first noted by Tolman).`],
+ numbers:`With the defaults, minimum a = 0.2 and maximum a = 2.5, the universe changes size by a factor of 12.5 every cycle.`,
+ link:`Both turning points are dials here. The rest of the tour tries to derive the bounce (chapter 6) and the turnaround (chapter 8) instead of setting them.`},
+
+qphase:{idea:`A two-state quantum system (a qubit) can be in a combination of states |A⟩ and |B⟩. An equal mix with relative phase φ is written |ψ⟩ = (|A⟩ + e<sup>iφ</sup>|B⟩)/√2. Measuring it along a direction β gives the result "+" with probability <b>P(+) = (1 + cos(φ − β)) / 2</b>.`,
+ steps:[
+ `Each component has amplitude 1/√2. Probabilities are amplitudes squared: ½ + ½ = 1. Probabilities always total 1.`,
+ `The relative phase φ is the angle between the two components. On the Bloch sphere it's the position around the equator.`,
+ `A measurement compares the state's direction with the measurement direction. Only the difference φ − β matters, so rotating everything together changes nothing.`,
+ `The factor (1 + cos) is <b>interference</b>: amplitudes add when in step and cancel when opposite.`,
+ `An unequal mix (say 80% / 20%) moves the state toward a pole. The probabilities then swing less, by a factor 2√(p<sub>A</sub>p<sub>B</sub>).`],
+ numbers:`φ − β = 0° → (1 + 1)/2 = 100%. 90° → (1 + 0)/2 = 50%. 120° → (1 − 0.5)/2 = 25%. 180° → 0%. For an 80/20 mix the swing is 2√(0.8 × 0.2) = 0.8 instead of 1.`,
+ link:`The model reuses both facts: (1 + cos θ) decides where space appears (chapter 3), and "the total is always 1" becomes the fixed total that produces the turnaround (chapter 8).`},
+
+modes:{idea:`Two waves are laid out along an abstract line s (not space, not time). Each has a strength that varies along s and a phase that advances along s. The manifest size at each point is <b>a(s) = A<sub>M</sub>(s) · A<sub>E</sub>(s) · (1 + cos θ(s))</b>.`,
+ steps:[
+ `A<sub>M</sub> · A<sub>E</sub>: both waves must be present at the same s. In Gaussian mode each strength is a bell curve, so the product is large only where the two bells overlap.`,
+ `θ(s) = Δk · s + φ is the relative phase. Δk is how much faster one wave's phase advances than the other's.`,
+ `(1 + cos θ) is 2 where the waves are in step and 0 where they're opposite, the same factor as in chapter 2.`,
+ `So bulbs form where θ ≈ 0 and pinches where θ = 180°. Consecutive pinches are 360°/Δk apart along s.`,
+ `The overall overlap of two bells with centres d apart and width σ is e<sup>−d²/4σ²</sup> (shown in the readouts).`,
+ `φ shifts every bulb along without changing its shape, so φ is not time. The ingredient waves have no clock of their own.`,
+ `But θ cycling along s <i>is</i> a repeating pattern: that's the time spiral, examined in chapter 4.`],
+ numbers:`d = 2, σ = 4: overlap = e<sup>−4/64</sup> ≈ 0.94. Δk = 1.6 radians per unit: pinches every 2π/1.6 ≈ 3.9 units of s.`,
+ link:`Space's size comes from the overlap; time's ticks come from θ cycling. Both come from the same two waves.`},
+
+spiral:{idea:`Time is identified with the cycling relative phase θ: each full 360° is one tick. History comes from the drift of the balance <b>β = ln(A<sub>E</sub> / A<sub>M</sub>)</b>, which makes each tick different from the last.`,
+ steps:[
+ `One full turn of θ = one bulb plus one pinch = one tick of emergent time.`,
+ `If the mix never changed, every tick would be identical. That's recurrence without history (tick "Unbounded modes" to see it).`,
+ `With the two waves' centres a distance d apart, β changes steadily along s: β(s) = ½ ln(p<sub>E</sub>/p<sub>M</sub>) + s·d/σ². Every turn sits at a slightly different balance.`,
+ `Drawing angle = θ, height = β and radius = a gives a spiral. Each turn is a <b>cardioid</b>, because a ∝ 1 + cos θ is the cardioid shape r = 1 + cos θ.`,
+ `The climb per turn (pitch) is 2π·d/(Δk·σ²). With d = 0 there's no climb, and the spiral collapses to a circle.`,
+ `Using a logarithm makes the balance symmetric: twice as much energy (β = +0.69) and twice as much mass (β = −0.69) are equal steps either side of balance.`],
+ numbers:`Defaults d = 2, σ = 4, Δk = 3: pitch = 2π × 2 / (3 × 16) ≈ 0.26 units of β per turn.`,
+ link:`Here the clock speed (Δk) and the climb (d, σ) are dials. In chapter 5 the tribonacci rule fixes them.`},
+
+trib:{idea:`The rule x<sub>n+1</sub> = x<sub>n</sub> + x<sub>n−1</sub> + x<sub>n−2</sub> gives every part an equal say. A linear rule like this behaves as a sum of three fixed patterns (its eigenvalues): one real growth factor <b>τ = 1.8393</b>, and a pair that <b>turns 124.69° and shrinks to 0.7374 each step</b>.`,
+ steps:[
+ `Starting 1, 1, 2: 4, 7, 13, 24, 44, 81, 149… Ratios of neighbours: 1.83, 1.85, 1.84… settling on τ.`,
+ `Why the start doesn't matter: the τ pattern grows fastest, so after a few steps it dominates whatever mix you started with.`,
+ `The other two patterns form a rotation: each step the leftover part is multiplied by 0.7374 and turned 124.69°. That rotation is the spiral.`,
+ `<b>Speed of the time spiral:</b> 360° / 124.69° = 2.887 steps per turn. It isn't a whole number, so turns never repeat exactly. Every 3 steps overshoot a full turn by 14.07°.`,
+ `With two parts (Fibonacci) the factors are 1.618 and −0.618, both ordinary numbers: they can grow or flip sign, but not rotate. Rotation needs a complex pair, which needs at least three parts.`,
+ `Multiply all three factors: τ × 0.7374 × 0.7374 = 1.000 (the determinant). Growth and shrinkage balance exactly, so the rule can be run backward without losing information.`,
+ `The Rauzy fractal is the bounded shape traced by the sequence's leftover wobble: an infinite process confined to a finite region.`],
+ numbers:`τ = 1.8393, 0.7374² = 0.5437, and 1.8393 × 0.5437 = 1.0000. Steps per turn: 2.887. Overshoot after 3 steps: 3 × 124.69° − 360° = 14.07°.`,
+ link:`The clock speed and growth that were dials in chapter 4 are now fixed by the rule. The shrinking part becomes the key to the bounce (chapter 6).`},
+
+bounce:{idea:`The size follows roughly c₁·τ<sup>n</sup> + c₂·(0.7374)<sup>n</sup>. The first term grows going forward. The second shrinks going forward, so it grows going backward, by √τ = 1.356 per step. The total therefore has a minimum: a bounce.`,
+ steps:[
+ `10 steps forward: τ<sup>10</sup> ≈ 443, while 0.7374<sup>10</sup> ≈ 0.047. The growing part dominates.`,
+ `10 steps backward: τ<sup>−10</sup> ≈ 0.0023, while 0.7374<sup>−10</sup> ≈ 21. The turning part dominates.`,
+ `Where the two are comparable, the total is smallest. That's the bounce, and no term was added to create it.`,
+ `The two sides differ: ×1.84 per step forward but ×1.36 per step backward. That gives the bounce a built-in direction.`,
+ `<b>No turnaround:</b> the logarithm of a sum of growing exponentials always curves upward (log-convexity). Such a curve can have a lowest point but never a highest one.`,
+ `The "Finite reach" switch multiplies by a bell curve, which creates a maximum, but that bell curve is an assumption.`],
+ numbers:`τ<sup>10</sup> = 443, τ<sup>5</sup> = 21.0 (the backward growth over 10 steps), τ<sup>−10</sup> = 0.0023.`,
+ link:`A turnaround needs something that bounds the growth without being imposed. Chapter 8 finds it in the fixed total.`},
+
+bridge:{idea:`The tribonacci rule behaves as a sum of fixed patterns. One grows by <b>τ = 1.8393</b> per step; the other two form a single <b>turning part</b> that rotates <b>124.69°</b> and shrinks to <b>0.7374</b> each step. Every number the rule makes is exactly growing part + turning part. These two parts become the two waves of the next chapter, and the turning part's angle becomes the clock.`,
+ steps:[
+ `Start 1, 1, 2 and the rule gives 4, 7, 13, 24… At step 4 the growing part is 7.078 and the turning part is −0.078: together, exactly 7.`,
+ `Three starting numbers but two parts: the turning part is a pair of complex patterns, which together need two numbers (length and direction). So mass, energy and timeless set <i>how much</i> of each part there is, while the rule alone sets the rates.`,
+ `The growing part always points the same way. The turning part's arrow rotates 124.69° per step, so the angle between them cycles: one full turn per 2.887 steps.`,
+ `Their sizes change at different rates: ×1.84 versus ×0.737. So their ratio grows by 1.84 / 0.737 = 2.494 (= τ<sup>1.5</sup>) per step, and they cross exactly once.`,
+ `<b>Assumption 1:</b> treat the two sizes as wave strengths sharing a fixed total, A<sub>g</sub>² + A<sub>s</sub>² = 1 (the quantum rule from chapter 2). Their overlap A<sub>g</sub>·A<sub>s</sub> then rises, peaks at ½ at the crossing, and falls: ½ sech(1.5 ln τ · (n − n*)).`,
+ `<b>Assumption 2:</b> use the angle between them as the clock θ. Then space = A<sub>g</sub>·A<sub>s</sub>·(1 + cos θ), with a pinch every 2.887 steps.`,
+ `The crossing does two jobs: it's near the smallest raw total (the bounce of chapter 6) and it's exactly the largest normalized overlap (the turnaround of chapter 8).`],
+ numbers:`Ratio per step: 1.8393 / 0.7374 = 2.494. Starting 1, 1, 2 the crossing is at n* ≈ −0.52. At n = 0: A<sub>g</sub> = 0.850, A<sub>s</sub> = 0.527, overlap 0.448; the formula ½ sech(1.5 × 0.608 × 0.52) gives 0.448 too.`,
+ link:`This is the explicit link between the discrete rule and the continuous two-wave picture. The split and rates are derived; the fixed total and the clock are the model's assumptions, now stated in one place.`},
+
+turn:{idea:`Treat the rule's two parts as quantum amplitudes with a fixed total: <b>A<sub>g</sub>² + A<sub>s</sub>² = 1</b>. Their ratio r = A<sub>g</sub>/A<sub>s</sub> grows by τ<sup>1.5</sup> ≈ 2.49 each step, so A<sub>g</sub> = r/√(1+r²) and A<sub>s</sub> = 1/√(1+r²). The overlap is their product: <b>r/(1+r²) = ½ sech(ln r)</b>.`,
+ steps:[
+ `ln r rises by 1.5 × ln τ ≈ 0.914 every step.`,
+ `The product is largest, ½, when r = 1 (balance), and falls off exponentially on both sides. That's a rise, a peak and a fall: the turnaround, with no limit imposed.`,
+ `Above the page's visibility threshold, this window lasts about 8.6 iterations. That's the finite universe.`,
+ `The clock's relative phase advances 124.69° per step, so pinches recur every 2.887 steps (the beat period).`,
+ `At a pinch the combined wave is nearly zero, so its phase turns fastest there: the clock races where space is thin (chapter 10 shows the exact formula).`,
+ `The balance slider moves where r = 1 happens. The window's width depends only on τ, so the lifetime is fixed by the rule.`,
+ `Naming: on this page the two parts are the "growing part" and the "spiral part". Which one is mass and which energy is left open.`],
+ numbers:`3 steps from the peak: ln r = 2.74, sech(2.74) ≈ 0.128, overlap ≈ 0.064, about 13% of the peak value of 0.5.`,
+ link:`The only new assumption is the fixed total (quantum normalization). Everything else in this chapter follows from it and the rule.`},
+
+inv:{idea:`Division a ÷ b asks: <b>which number, multiplied by b, gives a?</b> For 0 ÷ 1 there is exactly one answer (0). For 1 ÷ 0 there is no answer. For 0 ÷ 0 every number is an answer. Bending the number line into a circle gives 1/0 a single home, ∞, and shows 0 and ∞ as mirror partners.`,
+ steps:[
+ `<b>Division undoes multiplication.</b> 6 ÷ 3 = 2 because 2 × 3 = 6.`,
+ `<b>0 ÷ 1 = 0</b>, because 0 × 1 = 0. One clean answer: nothing shared among one is nothing.`,
+ `<b>1 ÷ 0 has no answer:</b> we'd need a number n with n × 0 = 1, but n × 0 = 0 for every n.`,
+ `<b>0 ÷ 0 has too many answers:</b> n × 0 = 0 is true for every n. So it's "indeterminate", a different problem from 1 ÷ 0.`,
+ `<b>Approaching zero:</b> 1/0.1 = 10, 1/0.01 = 100, 1/0.001 = 1000, heading to +∞. From the negative side, 1/(−0.001) = −1000, heading to −∞. The two sides disagree, which is a second reason no single value fits at 0.`,
+ `<b>The circle:</b> stand a circle on the number line, touching it at 0. Draw a straight line from the circle's top point through the circle to any number x on the line. Where it crosses the circle is x's position (the angle from the bottom is 2·arctan x). Huge positive numbers land just right of the top, huge negative numbers just left of it. Add the top point itself, and call it ∞.`,
+ `On that circle, +∞ and −∞ are one point, so 1/x passes smoothly through ∞ as x passes through 0. Nothing tears.`,
+ `<b>The flip:</b> x → 1/x turns the circle upside down, mirroring it across the horizontal line through +1 and −1. So 2 ↔ ½, 10 ↔ 0.1, and <b>0 ↔ ∞, i.e. 0/1 ↔ 1/0</b>. The points +1 and −1 are their own reciprocals, so they stay put. Tick "show the flip" to watch x and 1/x mirror each other.`,
+ `<b>Still undefined:</b> 0/0 (no point on the circle) and ∞ × 0. Different pairings give different answers: (1/x)·x = 1, (1/x)·x² → 0, (1/x²)·x → ∞.`,
+ `Not every division by zero flips sign: 1/x² goes to +∞ from both sides.`],
+ numbers:`Positions on the circle: x = 0 → bottom (0°); x = 1 → 90°; x = −1 → −90°; x = 10 → 168.6°; x → ±∞ → the top (180°). Reciprocal pairs sit at mirror angles: 10 at 168.6° and 0.1 at 11.4° add up to 180°.`,
+ link:`In the model, the ratio of energy to mass lives on this circle. Pure mass is 0/1 (the bottom), pure energy is 1/0 (the top), and balance is 1/1 (the side). Swapping mass and energy is exactly the flip. The time pinch (chapter 10) and the bounce (chapter 11) are both divisions by nearly zero. The Bloch sphere of chapter 2 is this same circle spun into a sphere, with 0 and ∞ as its poles.`},
+
+pinch:{idea:`The combined wave is z = A<sub>M</sub>e<sup>iω<sub>M</sub>t</sup> + A<sub>E</sub>e<sup>iω<sub>E</sub>t</sup>, and the clock rate is how fast its phase turns. At a pinch the two terms point opposite ways, and the rate simplifies to <b>(ω<sub>M</sub>A<sub>M</sub> − ω<sub>E</sub>A<sub>E</sub>) / (A<sub>M</sub> − A<sub>E</sub>)</b>.`,
+ steps:[
+ `In general the rate is a weighted mix of the two frequencies. Its weights depend on the angle between the two arrows.`,
+ `When the arrows are exactly opposite, the expression factorizes, and the bottom becomes the <b>difference</b> of the amplitudes.`,
+ `As mass and energy approach balance, that difference goes to zero. It's a genuine 1/(nearly 0).`,
+ `The sign depends on which is bigger. Mass ahead makes the bottom positive (and with ω<sub>E</sub>A<sub>E</sub> > ω<sub>M</sub>A<sub>M</sub> the top negative), giving −∞. Energy ahead gives +∞.`,
+ `On the circle, as β crosses 0, the pinch's peak value runs from −∞ through the single point ∞ to +∞, a continuous path.`,
+ `For β between ln(ω<sub>M</sub>/ω<sub>E</sub>) and 0, the rate briefly goes negative: a short backward run of the clock (at most half a turn), always made up within the same beat.`],
+ numbers:`ω<sub>M</sub> = 1, ω<sub>E</sub> = 2, β = 0.12: A<sub>M</sub> = 0.664, A<sub>E</sub> = 0.748. Rate = (0.664 − 1.496)/(0.664 − 0.748) = (−0.832)/(−0.084) ≈ 9.8, matching the page's readout.`,
+ link:`The 1/0 of chapter 9 is literally inside the model's clock, and which infinity you get is decided by whether mass or energy leads.`},
+
+bnc:{idea:`H = ȧ/a has the size on the bottom. A turnaround from shrinking to growing can happen in two ways: <b>through 0</b> (a smooth bounce at a non-zero size, where ȧ = 0) or <b>through ∞</b> (when the size actually reaches 0).`,
+ steps:[
+ `If the size has a non-zero minimum, then at that moment ȧ = 0, so H = 0. H passes calmly from negative to positive through zero. That's the tribonacci bounce of chapter 6.`,
+ `If the size reaches zero, then near that moment a ≈ 0 while ȧ ≠ 0, so H → −∞ while shrinking in and +∞ while growing out.`,
+ `The page uses a = sin ωt, giving H = ω·cot ωt. (a = |sin ωt| gives exactly the same H, so whether the size "goes negative" doesn't matter. What matters is reaching zero.)`,
+ `On the circle, cot ωt decreases steadily, so the point winds round in one direction and crosses ∞ once per half cycle. Crunch and bang are one point.`,
+ `Reading: time's arrow points away from such a bounce on both sides (the "Janus point" idea).`],
+ numbers:`At ωt = 0.1: H = ω·cot(0.1) ≈ 10ω. At ωt = 0.01: ≈ 100ω. At ωt = −0.01: ≈ −100ω. The same two-sided blow-up as 1/x.`,
+ link:`Two doorways again, through 0 and through ∞, just like the two edges of the backward-clock window in chapter 10.`},
+
+some:{idea:`Three numbers get precise roles. <b>0</b> = zero extent (the timeless field: no size, no duration, yet a definite state). <b>1</b> = the conserved total, A<sub>M</sub>² + A<sub>E</sub>² = 1. <b>∞</b> = 1/0, the same relationship read the other way round.`,
+ steps:[
+ `Zero extent is not non-existence: a point has a location but zero length, area and duration.`,
+ `The total of 1 never changes; only the split between mass and energy does (watch the bar on the page).`,
+ `1/0 × 0/1 is "∞ × 0", which is indeterminate: its value depends on how the infinity and the zero are tied together.`,
+ `If they're exact reciprocals the product is exactly 1: (1/ε) × ε = 1 for every ε > 0, however small.`,
+ `Untied, anything can happen: (1/ε) × ε² → 0, while (1/ε²) × ε → ∞.`,
+ `The model supplies a reciprocal tie: τ × |μ|² = 1 in the rule, and the ratio r against 1/r in the overlap. That's why the overlap comes out finite (½ sech).`],
+ numbers:`Slicing a loaf: 10 slices × 1/10 thick = 1 loaf; 1000 × 1/1000 = 1; n × 1/n = 1 for every n.`,
+ link:`What stays open is <i>why</i> the reciprocal rule has three equal parts. Reading 0 as "the field" and 1 as "existence" is an interpretation laid on top of the math.`},
+
+ledger:{idea:`Each claim in the tour is sorted by where it comes from.`,
+ steps:[
+ `<b>Derived:</b> follows mathematically from the stated assumptions. Nobody chose it.`,
+ `<b>Assumed:</b> an input. The list is short: the waves interfere, three equal parts, a fixed total, and the 0 / 1 interpretation.`,
+ `<b>Tested:</b> checked numerically (the time pinch, the sign flip at balance).`,
+ `<b>Refuted:</b> tested and found false (tribonacci turning into Fibonacci in the vortex view).`,
+ `<b>Open:</b> not yet answered (why three equal parts).`],
+ numbers:`Exercise: hide the Status column and have students classify the claims, then compare with the table.`,
+ link:`"Derived" means derived within the model. It is not a claim about the real universe until something is predicted and observed.`}
+};
+function midHTML(id,full){const t=MID[id];if(!t)return"";
+  return `<div class="teach mid"><h4>${full?"":"Teaching notes · "}The idea</h4><p class="core">${t.idea}</p>
+  <h4>Step by step</h4><ol>${t.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
+  <h4>Worked numbers</h4><p class="nums">${t.numbers}</p>
+  <h4>Why it matters here</h4><p>${t.link}</p></div>`;}
+
+/* ------------------------------------------------------------------ concept flow + controls */
+// Written in everyday words. FLOW: what you need from before, what's new, and the question that leads to the next chapter.
+const FLOW={
+qphase:{builds:"Chapter 1's \"quantum branch weights\": two possibilities with an angle between them.",newc:["A quantum thing can be a <b>mix of two possibilities</b> at the same time.","The chance of each result depends only on the <b>angle between</b> them, not on where you look from.","The chances always <b>add up to 100%</b>.","The chance follows a smooth up-and-down curve (\"1 + cos\"). The same curve decides where space appears in the next chapter."],leads:"What if the two possibilities were <b>mass</b> and <b>energy</b>, spread out as waves? Then this same in-step / out-of-step rule would decide where space appears."},
+map:{builds:"Nothing. This is the overview.",newc:["The big question: where do space and time come from?"],leads:"First, let's look at what we're trying to explain: a universe that grows, stops growing, shrinks, and bounces back."},
+cyclic:{builds:"Nothing. This is the starting picture.",newc:["The universe has a <b>size</b>, and the size can change.","<b>Expansion rate</b>: how fast it's growing (or shrinking).","<b>Turnaround</b>: the moment it stops growing and starts shrinking.","<b>Bounce</b>: the moment it stops shrinking and starts growing again."],leads:"In this picture, a person chose when it turns around and when it bounces. Could something make that happen <b>on its own</b>?"},
+modes:{builds:"The universe has a size (chapter 1); two possibilities adding up or cancelling depending on their angle (chapter 2).",newc:["A <b>wave</b> is something that repeats, over and over.","Two waves can <b>add up</b> (when they rise together) or <b>cancel out</b> (when one rises as the other falls).","In this idea, space exists where the mass wave and the energy wave add up."],leads:"The two waves themselves don't tick or age. But when they combine, something starts to repeat, like a clock. Is that where time comes from?"},
+spiral:{builds:"Two waves adding up and cancelling (chapter 3).",newc:["<b>A clock is anything that repeats</b>: a heartbeat, a pendulum, a spinning Earth.","The two waves sliding past each other repeat, so they make a clock.","Each time round is slightly different, so time doesn't just go in circles. It goes round <b>and</b> forward, like a spiral staircase."],leads:"What's making the waves slide and the mix change? Is there one simple rule behind it?"},
+trib:{builds:"Time going round and forward (chapter 4).",newc:["A simple, fair rule: each new step is the last three steps added together.","Follow it, and the numbers always grow by about <b>1.84 times</b> per step, from any starting numbers. Nobody chose 1.84; it comes out of the rule.","Because there are <b>three</b> parts, the pattern also turns round, which gives the spiral. Two parts can't do that.","<b>The speed of the time spiral:</b> each step it turns 124.7°, a bit more than a third of a circle, so it goes round once every <b>2.89 steps</b>. Because that isn't a whole number, it never lands on the same spot twice.","Each step the turning part shrinks to about three-quarters, while the growing part grows 1.84 times. Those balance exactly."],leads:"This rule has a part that grows and a part that shrinks. What happens to the size of the universe when both act at once?"},
+bounce:{builds:"The rule's growing part and shrinking part (chapter 5).",newc:["Going forward, one part wins. Going backward, the other part wins.","In between, the universe is at its smallest. That's a <b>bounce</b>, and nobody added it.","But things that only grow can't make a <b>biggest</b> point. Something would have to hold the growth back."],leads:"We got a bounce for free, but not a turnaround. What could hold the growth back without someone setting a limit?"},
+bridge:{builds:"The tribonacci rule and its turn of 124.7° per step (chapter 5), and the bounce (chapter 6).",newc:["Every number the rule makes is <b>two parts added together</b>: one that grows ×1.84 per step and one that <b>turns</b> 124.7° and shrinks each step.","Three starting numbers, but only <b>two parts</b>: the turning part needs two numbers to describe it (size and direction).","The growing part overtakes the turning part exactly <b>once</b>.","If the two parts share a <b>fixed total</b>, their overlap rises, peaks at that crossing and falls.","The turning part's angle is the <b>clock</b>."],leads:"Put those two waves into the full picture of space. What does a universe built from them look like?"},
+turn:{builds:"The rule's two parts and its clock (chapters 5 and 7), and the missing turnaround (chapter 6).",newc:["The two parts share a <b>fixed total</b>, like a budget: if one gets more, the other gets less.","Space exists where they overlap, so it grows, peaks when they're equal, and fades. That peak is the <b>turnaround</b>.","So the universe has a beginning, a biggest moment and an end: it's <b>finite</b>.","Where space gets squeezed thin, the clock speeds up.","The clock turns at the tribonacci speed, 124.7° per step, so the squeezed spots come every <b>2.89 steps</b>. The balance shifts by about 2.5 times per step, and that fixed rate sets how long the universe lasts."],leads:"At the squeezed spots, the clock's speed shoots toward infinity, as if we were dividing by zero. What does dividing by zero really mean?"},
+inv:{builds:"Just ordinary numbers. This chapter is a math tool, placed right where we need it.",newc:["<b>0/1 = 0</b> is fine: nothing shared among one is nothing.","<b>1/0</b> has no answer, because coming from one side you get <b>plus</b> infinity and from the other side <b>minus</b> infinity.","<b>0/0</b> is a different problem: every answer fits, so none does.","Bend the number line into a circle, and plus infinity and minus infinity become the <b>same point</b>, ∞.","Flipping a number (2 ↔ ½) turns the circle upside down, so <b>0 and ∞ are flip partners</b>: 0/1 and 1/0 are mirror images."],leads:"Does the clock at a squeezed spot behave the same way? Does it pass through that infinity point?"},
+pinch:{builds:"The squeezed spots (chapter 8), and the number circle (chapter 9).",newc:["At a squeezed spot, the clock's speed is like 1 divided by (almost) zero.","Whether it heads to plus or minus infinity depends on which wave is slightly stronger, mass or energy.","On the circle, it passes smoothly through the infinity point instead of breaking."],leads:"If the clock passes through infinity at a squeezed spot, does the universe do the same at a bounce?"},
+bnc:{builds:"The expansion rate (chapter 1), and the number circle (chapter 9).",newc:["At a bounce, the expansion rate flips from minus infinity to plus infinity.","On the circle that's one point, so the crunch and the bang are the same moment seen from two sides."],leads:"If infinity is a single point on the circle, what do zero and one mean in this idea?"},
+some:{builds:"The fixed total (chapter 8), the rule's balance (chapter 5), and the circle (chapter 9).",newc:["<b>Zero</b> here means \"takes up no space\", not \"doesn't exist\", like a dot on a map.","<b>One</b> means \"something exists\": a whole that stays whole while its parts shift.","Infinity times zero can make a definite amount, if the two are tied together."],leads:"We've built a lot. Which parts did we choose, and which parts came out by themselves?"},
+ledger:{builds:"Everything.",newc:["Sorting \"what we put in\" from \"what came out\"."],leads:"Why three equal parts? That's the question nobody has answered yet."}
+};
+// CONTROLS: [name, what it does, what it stands for, what to watch]. Everyday words.
+const CONTROLS={
+qphase:[
+ ["Relative phase φ (and the 0° / 90° / 180° / 270° buttons)","Turns the purple arrow around the sphere's middle.","The angle of the mix between the two possibilities, |A⟩ and |B⟩.","Try 0°, then 90°, then 180°: the (+) chance goes 100% → 50% → 0%."],
+ ["Measurement reference β","Turns the amber line: the direction you check in.","How you ask the question, like which way the sunglasses face. (Not the same β as the mass/energy balance in later chapters.)","Move φ and β by the same amount: the chances don't change. Only the angle between them matters."],
+ ["Outcome (+) / (−) boxes","The chance of each result.","What you'd actually see, if you checked many times.","They always add up to 100%."],
+ ["View azimuth / elevation (or drag)","Turns the sphere so you see it from another side.","Only changes the view.","Rotate it all the way: the chances never move."],
+ ["Reset controls","Puts everything back to the start.","",""]],
+map:[
+ ["◀ ▶ (or arrow keys)","Go to the previous or next chapter.","The chapters are in the order the ideas build on each other.",""],
+ ["Auto tour","Moves to the next chapter by itself after a set number of seconds.","Handy for presenting.",""],
+ ["Fit page","Shrinks the picture so it all fits on screen.","Only changes the view.","Turn it off if the text is too small."],
+ ["Card / Focus","Hide this side panel, or hide everything except the picture.","Only changes the view.",""],
+ ["Teaching notes","Shows every chapter's notes on one page you can print.","",""]],
+cyclic:[
+ ["Phase within iteration","Where you are in one cycle. 0° is the bounce (smallest). 180° is the turnaround (biggest).","Like the position of a swing: back, middle, front, middle, back.","Drag it slowly and watch the white dot move around the loop."],
+ ["Convergence minimum","The smallest the universe gets.","A limit a <b>person chose</b>. Chapter 6 gets a bounce without choosing.","Make it smaller and the narrow parts of the tube get thinner."],
+ ["Turnaround maximum","The biggest the universe gets.","A limit a <b>person chose</b>. Chapter 8 gets a turnaround without choosing.","Make it bigger and the fat parts of the tube grow."],
+ ["Growth per iteration","How much bigger each new cycle is than the one before.","Leftover \"mess\" (entropy) building up from cycle to cycle.","Turn it up and each bulge is bigger than the last."],
+ ["Previous / Next / Reverse","Jump one cycle, or run it backward.","Played backward, the picture looks just as sensible.",""],
+ ["Expansion weight","How much \"growing\" vs \"shrinking\" is in the mix. 50% means equal.","An early version of the two ingredients idea.","Very uneven mixes make the pattern underneath fainter."],
+ ["Relative phase φ","How the two possibilities line up with each other.","An early version of how mass and energy line up.","Slide it and the pattern underneath gets stronger and weaker."],
+ ["Speed · View sliders","How fast it plays, and which angle you see it from.","Only changes the view.",""]],
+modes:[
+ ["Modes menu","Chooses the version. <b>Gaussian</b> is this chapter's version: each wave fades out at its edges. <b>Tribonacci</b> is chapter 8's version.","Which version of the idea you're looking at.","This chapter opens in Gaussian."],
+ ["Show: space-time tube","Shows the result: where space exists.","The \"high water\" where the two waves add up.",""],
+ ["Show: mode helices","Shows the two ingredient waves themselves (on for this chapter).","Mass and energy, before they combine.","See how the tube is fat where both spirals are strong."],
+ ["Show: time spiral","Shows the clock the overlap makes (off for this chapter).","The bridge to chapter 4.","Switch it on: a gold spiral appears on the tube. Time comes from the same overlap as space."],
+ ["Show: combined wave","Shows the two waves added together.","",""],
+ ["Separation of the modes","How far apart the two waves sit.","To make space, mass and energy have to be in the same place.","Push it up until the tube disappears: no overlap, no space."],
+ ["Mode extent σ","How spread out each wave is.","How far each ingredient reaches.","Wider waves overlap more, so the tube gets longer."],
+ ["Unbounded modes","Makes the waves go on forever instead of fading.","Ingredients with no edges.","The tube never starts or ends."],
+ ["Frequency difference Δk","How differently the two waves repeat.","How quickly they slide in and out of step.","Turn it up and you get more, shorter bulges."],
+ ["Mass / energy balance","How the total is split between mass and energy. 50/50 is equal.","The recipe: how much of each ingredient.","Equal gives the most space. Uneven gives less."],
+ ["Timeless axis φ","Shifts one wave against the other.","A direction that isn't space and isn't time.","The bulges slide along, but no time passes."],
+ ["Flux sweep speed","Slides φ automatically.","Just an animation.","Set it to 0 to stop it and slide by hand."],
+ ["Probe position s","Picks one spot to look at closely. The arrow panel shows that spot.","Your magnifying glass.","Put it where the tube is thin: the two arrows point opposite ways."],
+ ["View sliders","Which angle you see it from.","Only changes the view.",""]],
+spiral:[
+ ["Radius menu","<b>Manifest scale:</b> each turn shows the real size, squeezed to a point once per turn. <b>Envelope:</b> a smooth outline without the squeezes.","What size each turn of time shows.","Switch between them to see where the squeezes are."],
+ ["Progression menu","<b>Balance β:</b> the spiral climbs because the mix of mass and energy slowly changes. <b>Abstract s:</b> it climbs along an invented line.","What makes each turn different from the last.","They look alike. The difference is whether anything had to be invented."],
+ ["Initial separation d","How far apart the two waves start.","This is <b>what makes the mix change</b> as you go along, so it sets how much the spiral climbs each turn.","Set it to 0 and the spiral stops climbing."],
+ ["Mode extent σ","How spread out each wave is.","Wider waves change the mix more slowly.","Wider gives more turns, closer together."],
+ ["Unbounded modes","Makes the waves go on forever.","The mix never changes.","The spiral flattens into one circle repeating forever: time with no history. A great moment to pause and discuss."],
+ ["Frequency difference Δk","How fast the waves slide past each other.","How fast the clock ticks.","Higher gives more turns."],
+ ["Mass / energy balance","The starting mix.","Where the perfectly balanced turn sits.","The fattest turns move up or down."],
+ ["Timeless axis φ","Shifts one wave against the other.","Where each turn starts.","The whole spiral rotates."],
+ ["Speed · Views","How fast it plays, and the viewing angle.","Only changes the view.",""]],
+trib:[
+ ["Components menu","How many parts the rule adds together: 2, 3 or 4.","How many ingredients get an equal say.","2: no spiral, just flip-flopping. 3: the spiral and 1.84. 4: about 1.93, also a spiral."],
+ ["Radius menu","<b>Normalized:</b> every turn drawn the same size, so you can see the turning. <b>True scale:</b> turns drawn at their real, growing size.","Seeing the turning vs seeing the growing.","The turn per step (about a third of a circle) is the same either way."],
+ ["Starting mass / energy / timeless","The three numbers the rule starts from.","Where the three ingredients begin.","The growth (1.84) and the turning angle <b>never change</b>. Only the starting position does. That's what \"comes out by itself\" means."],
+ ["Pause · Run backward","Stop, or run the rule in reverse.","The rule can be undone exactly.","Run backward and the turning part grows. That's the start of chapter 6."],
+ ["Speed · Views","How fast it plays, and the viewing angle.","Only changes the view.",""]],
+bounce:[
+ ["Play / Play backward","Run the rule forward or backward.","Which way you travel through the steps.","Watch the size graph dip to its lowest point (the bounce) and climb again."],
+ ["Finite reach: on/off","Adds a limit that fades the universe out at both ends.","A limit a <b>person chose</b>.","With it on, a biggest point (turnaround) appears. With it off, never."],
+ ["Finite reach width","How long the limit lets the universe last (only when on).","The chosen lifetime.","Wider pushes the turnaround further away."],
+ ["Finite reach centre","Where the limit is placed (only when on).","Where the chosen lifetime sits.","Move it and the turnaround moves with it."],
+ ["Speed · Views","How fast it plays, and the viewing angle.","Only changes the view.",""]],
+bridge:[
+ ["Step n","Which step of the rule you're looking at. It can run between whole steps to make the motion smooth.","Steps of the rule (later: emergent time).","Drag it and watch the white line move across the plots and the arrow turn."],
+ ["◀ step / step ▶ / Play","Jump one whole step, or run smoothly.","","Step from 0 to 3: the arrow turns roughly a third of a circle each step and ends just past where it started."],
+ ["Starting mass / energy / timeless","The first three numbers the rule starts from.","The initial mix.","The crossing moves, but the rates (1.84, 124.69°, 0.7374) never change. The rule owns the rates."],
+ ["Table","Each step's number, split into its two parts.","The proof that the split is exact.","The \"sum\" column always equals the rule's number."],
+ ["Readouts","The rule's fixed rates, and the overlap compared with the formula ½ sech.","","The two overlap numbers agree at every step."]],
+turn:[
+ ["Modes menu","<b>Tribonacci</b> for this chapter: the rule decides everything.","The rule's two parts sharing a fixed total.","Four sliders turn grey. The rule sets them, so nobody can tune them. That's the point."],
+ ["Mass / energy balance","How the fixed total is split at the start.","Where along the line the universe happens.","The universe <b>slides</b> along, but it stays the same length. The rule sets how long it lasts."],
+ ["Timeless axis φ","Shifts one part against the other.","A direction that isn't space and isn't time.","The bulges move; the universe's start and end stay put."],
+ ["Flux sweep speed","Slides φ automatically (this is the looping GIF).","Just an animation.",""],
+ ["Probe position s","Picks one spot to look at closely.","Your magnifying glass for the clock.","On a thin spot, the clock races. On a fat spot, it runs steadily."],
+ ["Show: time spiral","The gold spiral: the clock.","Time, made by the same overlap that makes space.","Its turns crowd together where the tube is thin."],
+ ["View sliders","Which angle you see it from.","Only changes the view.",""]],
+inv:[
+ ["Source menu","What goes on the circle. <b>Plain 1/x</b> for this chapter.","",""],
+ ["Show the flip: x ↔ 1/x","Adds a hollow point for the flip partner, plus the purple mirror line through +1 and −1.","Flipping a number turns the circle upside down.","When the hollow point is at 0 (bottom), the solid point is at ∞ (top). The readout \"value × x\" is always 1."],
+ ["ω","How fast x swings back and forth through zero.","How often we divide by zero.","Faster means more trips through infinity."],
+ ["Circle scale","Which number sits at the left and right of the circle.","A zoom. It doesn't change the math.",""],
+ ["Speed · Pause · Clear trail","Animation controls.","Only changes the view.",""]],
+pinch:[
+ ["Source menu","<b>Time pinch</b> for this chapter: the clock's speed at the squeezed spots.","",""],
+ ["Balance β","Which wave is stronger. 0 means exactly equal. Above 0, energy is stronger; below 0, mass is.","The mix of the two ingredients.","Near 0 the spikes get sharper. Cross 0 and they flip from one side to the other."],
+ ["ω<sub>M</sub>, ω<sub>E</sub>","How fast each wave repeats. In quantum physics, faster means more energy.","Each ingredient's own rhythm.","The difference sets how often squeezes happen."],
+ ["Auto-sweep β","Slowly moves the balance back and forth through equal.","The mix drifting.","The diamond walks right over the infinity point at the top."],
+ ["Circle scale","A zoom only.","",""],
+ ["Speed · Pause · Clear trail","Animation controls.","Only changes the view.",""]],
+bnc:[
+ ["Source menu","<b>Bounce</b> for this chapter: the expansion rate when the size reaches zero.","",""],
+ ["ω","How fast the universe goes through crunch and bang.","","Each gold dot on the strip is one trip through infinity."],
+ ["Circle scale · Speed · Pause","Zoom and animation controls.","Only changes the view.",""]],
+some:[
+ ["Balance β","How the whole is split between mass and energy.","How \"something\" is shared out.","The <b>1 = something</b> bar changes its colours, but the total always stays 1."],
+ ["Other controls","Same as chapter 10.","",""]],
+ledger:[]
+};
+function flowHTML(id){const f=FLOW[id];if(!f)return"";
+  return `<div class="flow"><div><span class="fl">You need from before</span> ${f.builds}</div><div><span class="fl">What's new here</span><ul>${f.newc.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="lead2"><span class="fl">This leads to the next question</span> ${f.leads}</div></div>`;}
+function controlsHTML(id){const c=CONTROLS[id];if(!c||!c.length)return"";
+  return `<div class="ctrls"><h4>What the controls do</h4>${c.map(([n,w,i,x])=>`<div class="ctl"><div class="cn">${n}</div><div>${w}</div>${i?`<div><i>Stands for:</i> ${i}</div>`:""}${x?`<div class="cw"><i>Try:</i> ${x}</div>`:""}</div>`).join("")}</div>`;}
+function ladderHTML(){return `<div class="ladder"><h4>How each idea leads to the next</h4><ol start="0">${CH.map((c,i)=>`<li><a data-go="${i}"><b>${c.title}</b></a><br><span>${FLOW[c.id]?FLOW[c.id].leads:""}</span></li>`).join("")}</ol></div>`;}
+
+/* ------------------------------------------------------------------ ledger */
+const LEDGER=[
+ ["Interference follows 1 + cos(relative angle); chances total 100%","der","standard quantum mechanics","qphase"],
+ ["Space-time size from overlap of two modes","der","a = A_M A_E (1 + cos θ)","modes"],
+ ["Time as a spiral; progression by the balance β","der","no external clock needed","spiral"],
+ ["Tribonacci constant τ = 1.8393","der","from three equal parts, any starting values","trib"],
+ ["A spiral needs at least three parts","der","two parts only flip; three or more rotate","trib"],
+ ["Reciprocal pair, det = 1","der","τ · (1/√τ)² = 1","trib"],
+ ["Bounce (a minimum size)","der","growing and shrinking parts trade dominance","bounce"],
+ ["No turnaround without a bound","der","sums of growing exponentials are log-convex","bounce"],
+ ["Every rule number = growing part + turning part; ratio ×τ^1.5 per step","der","eigen-decomposition of the rule","bridge"],
+ ["Treat the two parts as waves sharing a fixed total; their angle is the clock","ass","the link from rule to waves","bridge"],
+ ["Turnaround and a finite manifest window","der","from normalized modes: overlap = ½ sech(1.5 ln τ · t)","turn"],
+ ["Time pinches where space pinches","tst","combined-wave phase rate, checked numerically","turn"],
+ ["Pinch clock rate is a 1/0","der","(ω_M A_M − ω_E A_E)/(A_M − A_E)","pinch"],
+ ["Sign of the infinity flips with which mode leads","tst","β crossing 0","pinch"],
+ ["A_M² + A_E² = 1 (\"1 = something\" conserved)","der","normalization","some"],
+ ["∞ × 0 is finite when the two are reciprocal","der","(1/x)·(x/1) = 1","some"],
+ ["The cyclic law itself (chapter 1)","ass","later replaced by emergent bounce + turnaround","cyclic"],
+ ["Modes interfere like waves","ass","the founding assumption","modes"],
+ ["The two quantum states are matter and energy precursors","ass","an identification; standard QM does not make it","qphase"],
+ ["Three equal parts: mass, energy, timeless phase","ass","the rule's input","trib"],
+ ["Parts act as normalized quantum modes","ass","needed for the turnaround","turn"],
+ ["Size actually reaches zero; +∞ and −∞ glued","ass","for the crunch = bang picture (a non-zero bounce turns H around through 0 instead)","bnc"],
+ ["0 = the field (zero extent), 1 = existence","ass","an interpretation laid on the math","some"],
+ ["Vortex view converts tribonacci to Fibonacci","ref","tested: ratios and angles stay tribonacci","trib"],
+ ["Why this reciprocal rule, and not another?","opn","the remaining gap","some"]];
+const LBL={der:"derived",ass:"assumed",tst:"tested",ref:"refuted",opn:"open"};
+function ledgerHTML(){
+  return `<div class="ledger"><h2>Ledger: what emerged, what was assumed</h2>
+  <div class="hint">Click a chapter link to see the result live.</div>
+  <div class="chain"><span>field · 0</span><b>→</b><span>quantum phase</span><b>→</b><span>two modes</span><b>→</b><span>overlap · 1</span><b>→</b><span>spiral time</span><b>→</b><span>three parts → τ</span><b>→</b><span>det = 1</span><b>→</b><span>bounce</span><b>→</b><span>two parts → two waves</span><b>→</b><span>normalized → turnaround</span><b>→</b><span>finite window in ∞</span><b>→</b><span>1/0 · 0/1</span></div>
+  <table><tr><th>Claim</th><th>Status</th><th>How</th><th>See</th></tr>
+  ${LEDGER.map(([c,s,h,ch])=>{const i=CH.findIndex(x=>x.id===ch);return `<tr><td>${c}</td><td>${T(s,LBL[s])}</td><td class="hint">${h}</td><td><a data-go="${i}">${i}. ${CH[i].title}</a></td></tr>`}).join("")}
+  </table></div>`;
+}
+
+/* ------------------------------------------------------------------ concept map */
+const NODES=[
+ {k:"cyc", t:"Cyclic universe", s:"where it began", x:.10,y:.16,c:"ass",ch:"cyclic"},
+ {k:"qph", t:"Quantum phase", s:"two possibilities, one angle", x:.12,y:.34,c:"der",ch:"qphase"},
+ {k:"fld", t:"Timeless field", s:"0 = zero extent", x:.10,y:.56,c:"ass",ch:"some"},
+ {k:"mm",  t:"Mass mode", s:"timeless wave", x:.27,y:.38,c:"ass",ch:"modes"},
+ {k:"em",  t:"Energy mode", s:"timeless wave", x:.27,y:.66,c:"ass",ch:"modes"},
+ {k:"ovl", t:"Overlap → space & time", s:"1 = something", x:.45,y:.52,c:"der",ch:"modes"},
+ {k:"spi", t:"Spiral time", s:"phase + balance β", x:.45,y:.20,c:"der",ch:"spiral"},
+ {k:"tri", t:"Three equal parts", s:"→ τ = 1.8393", x:.64,y:.20,c:"der",ch:"trib"},
+ {k:"det", t:"Reciprocal pair", s:"τ · |μ|² = 1", x:.82,y:.20,c:"der",ch:"trib"},
+ {k:"bnc", t:"Bounce", s:"minimum size", x:.82,y:.44,c:"der",ch:"bounce"},
+ {k:"brg", t:"Rule → two waves", s:"growing + turning part", x:.64,y:.36,c:"der",ch:"bridge"},
+ {k:"trn", t:"Normalized modes", s:"→ turnaround", x:.64,y:.56,c:"der",ch:"turn"},
+ {k:"win", t:"Finite universe", s:"window inside ∞", x:.64,y:.80,c:"der",ch:"turn"},
+ {k:"pin", t:"Time pinch = 1/0", s:"+∞ / −∞ by which mode leads", x:.82,y:.68,c:"tst",ch:"pinch"},
+ {k:"inf", t:"1/0 and 0/1", s:"∞ and 0: poles of one circle", x:.40,y:.84,c:"der",ch:"inv"},
+ {k:"fin", t:"∞ × 0 → finite", s:"when reciprocal", x:.20,y:.84,c:"der",ch:"some"},
+ {k:"opn", t:"Why this rule?", s:"the open question", x:.90,y:.90,c:"opn",ch:"ledger"}];
+const EDGES=[["cyc","qph"],["qph","mm"],["qph","em"],["qph","ovl"],["fld","mm"],["fld","em"],["mm","ovl"],["em","ovl"],["ovl","spi"],["spi","tri"],["tri","det"],["det","bnc"],
+ ["ovl","trn"],["tri","brg"],["det","brg"],["brg","trn"],["trn","win"],["trn","pin"],["bnc","pin"],["pin","inf"],["inf","fin"],["fin","win"],["det","fin"],["win","opn"],["det","opn"]];
+const CC={der:"#7fd69a",ass:"#f0b35a",tst:"#7cc4ff",ref:"#ef7f7f",opn:"#c59bff"};
+let mapHover=-1,mapT0=performance.now(),mapBoxes=[];
+function drawMap(now){
+  const c=$("map");if(c.style.display==="none")return;
+  const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+  const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  const t=(now-mapT0)/1000;
+  // background: faint spiral of time
+  g.save();g.translate(w*.5,h*.5);g.strokeStyle="rgba(241,211,107,0.06)";g.lineWidth=1.2;g.beginPath();
+  for(let i=0;i<=900;i++){const a=i*0.06+t*0.15,r=4+i*0.55*(Math.min(w,h)/900);const x=r*Math.cos(a),y=r*Math.sin(a)*0.62;i?g.lineTo(x,y):g.moveTo(x,y);}
+  g.stroke();g.restore();
+  const P=k=>{const n=NODES.find(n=>n.k===k);return [n.x*w,n.y*h];};
+  // edges with flowing particles
+  EDGES.forEach(([a,b],ei)=>{const [x1,y1]=P(a),[x2,y2]=P(b);
+    const hl=mapHover>=0&&(NODES[mapHover].k===a||NODES[mapHover].k===b);
+    g.strokeStyle=hl?"rgba(241,211,107,0.55)":"rgba(140,155,190,0.22)";g.lineWidth=hl?1.8:1.2;
+    g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+    for(let k=0;k<3;k++){const f=((t*0.22+k/3+ei*0.137)%1);const x=x1+(x2-x1)*f,y=y1+(y2-y1)*f;
+      g.beginPath();g.arc(x,y,hl?2.6:1.9,0,Math.PI*2);g.fillStyle=hl?"rgba(241,211,107,0.95)":"rgba(200,210,240,0.55)";g.fill();}});
+  // nodes
+  mapBoxes=[];
+  NODES.forEach((n,i)=>{const [x,y]=[n.x*w,n.y*h];g.font="600 13px system-ui";const tw=g.measureText(n.t).width;
+    g.font="11.5px system-ui";const sw=g.measureText(n.s).width;const bw=Math.max(tw,sw)+24,bh=42;
+    const pulse=0.5+0.5*Math.sin(t*1.6+i);const col=CC[n.c];
+    g.fillStyle=i===mapHover?"#16203a":"#0d1322";g.strokeStyle=col;g.lineWidth=i===mapHover?2.2:1.2;
+    g.shadowColor=col;g.shadowBlur=i===mapHover?16:4+4*pulse;
+    const rx=x-bw/2,ry=y-bh/2;g.beginPath();g.roundRect?g.roundRect(rx,ry,bw,bh,9):g.rect(rx,ry,bw,bh);g.fill();g.stroke();g.shadowBlur=0;
+    g.textAlign="center";g.fillStyle="#eef1f8";g.font="600 13px system-ui";g.fillText(n.t,x,y-3);
+    g.fillStyle=col;g.font="11.5px system-ui";g.fillText(n.s,x,y+13);
+    mapBoxes.push([rx,ry,bw,bh,i]);});
+  g.textAlign="left";g.fillStyle="#69728a";g.font="12px system-ui";
+  g.fillText("Click a box to open its chapter.  Colours: green derived · amber assumed · blue tested · violet open",16,h-14);
+}
+function mapHit(e){const r=$("map").getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  for(const [bx,by,bw,bh,i] of mapBoxes)if(x>=bx&&x<=bx+bw&&y>=by&&y<=by+bh)return i;return -1;}
+$("map").addEventListener("mousemove",e=>{mapHover=mapHit(e);$("map").style.cursor=mapHover>=0?"pointer":"default";});
+$("map").addEventListener("click",e=>{const i=mapHit(e);if(i>=0){stopTour();go(CH.findIndex(c=>c.id===NODES[i].ch));}});
+
+/* ------------------------------------------------------------------ navigation */
+let cur=-1,loadN=0;const seen=new Set();
+function buildNav(){let h="",act="";
+  CH.forEach((c,i)=>{if(c.act!==act){act=c.act;h+=`<div class="act">${act}</div>`;}
+    h+=`<a data-i="${i}" id="nav${i}"><span class="n">${i}</span><span>${c.title}</span></a>`;});
+  $("nav").innerHTML=h;
+  $("nav").querySelectorAll("a").forEach(a=>a.onclick=()=>{stopTour();go(+a.dataset.i);});}
+function url(c){return c.src+"?hub="+(++loadN)+(c.hash?"#"+c.hash:"");}
+function go(i,fromTour,instant){
+  i=(i+CH.length)%CH.length;if(i===cur)return;
+  const c=CH[i],st=$("stage");if(cur>=0&&!instant)st.classList.add("fade");
+  setTimeout(()=>{
+    cur=i;seen.add(i);location.hash="ch="+c.id;
+    document.querySelectorAll("nav a").forEach(a=>{const k=+a.dataset.i;a.classList.toggle("cur",k===i);a.classList.toggle("seen",seen.has(k)&&k!==i);});
+    $("nav"+i).scrollIntoView({block:"nearest"});
+    $("crumb").textContent=`${c.act} · ${i}. ${c.title}`;
+    const isFrame=!!c.src;
+    $("map").style.display=c.kind==="map"?"block":"none";
+    $("inner").style.display=c.kind==="ledger"?"block":"none";
+    $("frameWrap").style.display=isFrame?"block":"none";
+    if(isFrame){if(!(instant&&$("frame").dataset.ch===c.id)){$("frame").src=url(c);$("frame").dataset.ch=c.id;}}else{$("frame").src="about:blank";$("frame").dataset.ch="";}
+    if(c.kind==="ledger"){$("inner").innerHTML=ledgerHTML();$("inner").querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>{stopTour();go(+a.dataset.go);});}
+    $("openBtn").disabled=!isFrame;
+    $("card").innerHTML=`<h2>${i}. ${c.title}</h2>`+(c.src?`<div class="file">${c.src}${c.hash?" · "+c.hash.replace(/&/g," · "):""}</div>`:`<div class="file">&nbsp;</div>`)+
+      `<p class="lead">${c.lead}</p>${flowHTML(c.id)}${c.id==="map"?ladderHTML():""}${modeBar()}${notesBlock(c.id)}${MODE==="plain"&&c.id==="map"?glossaryHTML():""}${controlsHTML(c.id)}`+
+      (MODE==="plain"?`<details class="onpage"><summary>On the page: controls and math</summary>${c.body}</details>`:`<h4 class="sep">On the page</h4>${c.body}`)+
+      `<p class="hint" style="margin-top:16px">${i>0?`◀ ${CH[i-1].title}`:""}${i>0&&i<CH.length-1?"  ·  ":""}${i<CH.length-1?`${CH[i+1].title} ▶`:""}</p>`;
+    $("card").scrollTop=0;$("card").querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{stopTour();go(+x.dataset.go);});
+    layout();st.classList.remove("fade");
+    if(!fromTour)resetTourClock();
+  },(cur<0||instant)?0:300);
+}
+function showNotes(instant){stopTour();const st=$("stage");if(cur>=0&&instant!==true)st.classList.add("fade");
+  setTimeout(()=>{cur=-1;location.hash="notes";
+    document.querySelectorAll("nav a").forEach(a=>a.classList.remove("cur"));
+    $("crumb").textContent="Teaching notes · the whole tour";
+    $("map").style.display="none";$("frameWrap").style.display="none";$("frame").src="about:blank";$("frame").dataset.ch="";
+    $("inner").style.display="block";$("inner").innerHTML=notesHTML();$("inner").scrollTop=0;
+    $("inner").querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>go(+a.dataset.go));
+    $("openBtn").disabled=true;
+    $("card").innerHTML=`<h2>Teaching notes</h2><div class="file">&nbsp;</div><p class="lead">Every chapter's notes on one page.</p><p>Use <b>Print / save as PDF</b> for a handout: the printout contains only the notes, in black on white.</p><p class="hint">Click any chapter title, or use the list on the left, to go back to the live tour.</p>`;
+    st.classList.remove("fade");},instant===true?0:300);}
+$("notesBtn").onclick=()=>showNotes();
+$("prev").onclick=()=>{stopTour();go(cur-1);};
+$("next").onclick=()=>{stopTour();go(cur+1);};
+$("openBtn").onclick=()=>{const c=CH[cur];if(c.src)window.open(c.src+(c.hash?"?o=1#"+c.hash:""),"_blank");};
+
+/* ------------------------------------------------------------------ layout / fit */
+const PAGE_W=1400;
+let fit=true;
+function layout(){
+  const m=$("main"),W=m.clientWidth,H=m.clientHeight,f=$("frame"),wrap=$("frameWrap");
+  if(fit&&W<PAGE_W){const s=W/PAGE_W;wrap.style.transform=`scale(${s})`;f.style.width=PAGE_W+"px";f.style.height=(H/s)+"px";}
+  else{wrap.style.transform="none";f.style.width=W+"px";f.style.height=H+"px";}
+}
+window.addEventListener("resize",layout);
+$("fitBtn").onclick=()=>{fit=!fit;$("fitBtn").classList.toggle("on",fit);layout();};
+function toggleCard(){const a=$("app");a.classList.remove("focus");a.classList.toggle("nocard");$("cardBtn").classList.toggle("on",!a.classList.contains("nocard"));$("focusBtn").classList.remove("on");setTimeout(layout,0);}
+function toggleFocus(){const a=$("app");a.classList.toggle("focus");$("focusBtn").classList.toggle("on",a.classList.contains("focus"));setTimeout(layout,0);}
+$("cardBtn").onclick=toggleCard;$("focusBtn").onclick=toggleFocus;$("cardBtn").classList.add("on");
+
+/* ------------------------------------------------------------------ auto tour */
+let touring=false,tourStart=0;
+function resetTourClock(){tourStart=performance.now();}
+function stopTour(){if(!touring)return;touring=false;$("tourBtn").classList.remove("on");$("tourBtn").textContent="▶ Auto tour";$("tourBar").style.width="0";}
+$("tourBtn").onclick=()=>{touring=!touring;$("tourBtn").classList.toggle("on",touring);$("tourBtn").textContent=touring?"❚❚ Touring":"▶ Auto tour";resetTourClock();};
+function tick(now){
+  if(touring){const dur=+$("tourSec").value*1000,f=(now-tourStart)/dur;$("tourBar").style.width=Math.min(100,f*100)+"%";
+    if(f>=1){resetTourClock();go(cur+1,true);}}
+  drawMap(now);requestAnimationFrame(tick);
+}
+
+/* ------------------------------------------------------------------ keys + start */
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+  if(e.key==="ArrowRight"){stopTour();go(cur+1);}else if(e.key==="ArrowLeft"){stopTour();go(cur-1);}
+  else if(e.key==="c"||e.key==="C")toggleCard();else if(e.key==="n"||e.key==="N")showNotes(true);else if(e.key==="f"||e.key==="F")toggleFocus();});
+buildNav();
+{const m=location.hash.match(/ch=(\w+)/),i=m?CH.findIndex(c=>c.id===m[1]):0;if(location.hash.startsWith("#notes")){go(0);setTimeout(()=>showNotes(true),50);}else go(i<0?0:i);}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

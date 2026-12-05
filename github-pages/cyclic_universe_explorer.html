@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclic Universe Explorer</title>
+<style>
+:root{--bg:#0b0e17;--panel:#121726;--line:#232b42;--text:#dfe6f5;--muted:#8d98b5;--exp:#ffa24c;--con:#4cc3ff;--q:#b48cff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;padding:10px 14px;gap:10px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:12px;flex:1}
+button{background:#1b2236;color:var(--text);border:1px solid #2f3a58;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+button:hover{background:#242d47}
+button.on{border-color:var(--q);color:#e6dcff}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;height:min(57vh,640px);min-height:340px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.card h2{font-size:12px;font-weight:600;margin:0 0 4px;color:#c3cce3;letter-spacing:.02em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 span{font-weight:400;color:var(--muted)}
+.cv{flex:1;min-height:0;position:relative}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#c3d{cursor:grab}
+#c3d:active{cursor:grabbing}
+.right{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.bottom{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.ctl{display:grid;grid-template-columns:auto 1fr 54px;gap:3px 8px;align-items:center}
+.ctl label{color:var(--muted);white-space:nowrap}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+.sep{grid-column:1/-1;border-top:1px solid var(--line);margin:3px 0}
+input[type=range]{width:100%;accent-color:#9fb4ff;margin:2px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.ro{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-variant-numeric:tabular-nums}
+.ro div:nth-child(odd){color:var(--muted)}
+.stage{font-size:15px;font-weight:600;margin-bottom:2px}
+.note{color:var(--muted);font-size:11.5px;margin-top:5px}
+.bar{height:12px;background:#0d1120;border-radius:4px;overflow:hidden;margin:1px 0 5px}
+.bar i{display:block;height:100%}
+.qrow{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.qrow span:first-child{color:var(--muted)}
+#cq{height:92px;position:relative;margin-top:4px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;color:#c3cce3;font-weight:600}
+details p,details li{color:#c7cfe3;max-width:1100px}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:400}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+@media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:270px 270px}.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cyclic Universe Explorer</h1>
+  <div class="sub">One universe, successive iterations: expansion → turnaround → contraction → convergence (bounce) → expansion … extending without end in both directions of time. An exploratory model, not established cosmology.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>3D: scale of the universe along cosmic time <span class="legend"><span><i class="dot" style="background:var(--exp)"></i>expanding</span><span><i class="dot" style="background:var(--con)"></i>contracting</span><span><i class="dot" style="background:#fff"></i>turning points</span><span>drag to rotate</span></span></h2>
+    <div class="cv"><canvas id="c3d"></canvas></div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>Scale factor a(t) <span>window scrolls with time; continues forever both ways</span></h2>
+      <div class="cv"><canvas id="cat"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Phase portrait: expansion rate H vs scale a <span>same volume ↔ equal &amp; opposite rates</span></h2>
+      <div class="cv"><canvas id="cph"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <button id="play">Pause</button>
+      <button id="prev">⏮ Previous iteration</button>
+      <button id="next">Next iteration ⏭</button>
+      <button id="rev">Reverse time</button>
+      <button id="rv">Reset view</button>
+    </div>
+    <div class="ctl">
+      <label for="sp">Playback speed</label><input id="sp" type="range" min="0.1" max="3" step="0.05" value="1"><output id="spo"></output>
+      <label for="ph">Phase within iteration</label><input id="ph" type="range" min="0" max="360" step="0.5" value="50"><output id="pho"></output>
+      <div class="sep"></div>
+      <label for="amin">Convergence minimum a<sub>min</sub></label><input id="amin" type="range" min="0.05" max="0.9" step="0.01" value="0.2"><output id="amino"></output>
+      <label for="amax">Turnaround maximum a<sub>max</sub></label><input id="amax" type="range" min="1.2" max="4" step="0.05" value="2.5"><output id="amaxo"></output>
+      <label for="gr">Growth per iteration (entropy)</label><input id="gr" type="range" min="0" max="25" step="1" value="0"><output id="gro"></output>
+      <div class="sep"></div>
+      <label for="yaw">View: horizontal</label><input id="yaw" type="range" min="-180" max="180" step="1" value="-28"><output id="yawo"></output>
+      <label for="pit">View: vertical</label><input id="pit" type="range" min="-80" max="80" step="1" value="18"><output id="pito"></output>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Current state <span id="dirlbl">time running forward</span></h2>
+    <div class="stage" id="stage">—</div>
+    <div class="ro">
+      <div>Iteration</div><div id="r_n"></div>
+      <div>Phase in iteration θ</div><div id="r_th"></div>
+      <div>Scale factor a</div><div id="r_a"></div>
+      <div>Relative volume a³</div><div id="r_v"></div>
+      <div>Matter density ρ<sub>m</sub> ∝ a⁻³</div><div id="r_rm"></div>
+      <div>Radiation density ρ<sub>r</sub> ∝ a⁻⁴</div><div id="r_rr"></div>
+      <div>Expansion rate H (units of ω)</div><div id="r_h"></div>
+      <div>Mirror state, same a</div><div id="r_mh"></div>
+      <div>Peak scale this iteration</div><div id="r_pk"></div>
+    </div>
+    <div class="note" id="dirnote"></div>
+  </div>
+
+  <div class="card">
+    <h2>Quantum branch weights <span>separate, illustrative</span></h2>
+    <div class="ctl">
+      <label for="pe">Expansion weight</label><input id="pe" type="range" min="0" max="100" step="1" value="50"><output id="peo"></output>
+      <label for="phi">Relative phase φ</label><input id="phi" type="range" min="0" max="360" step="1" value="90"><output id="phio"></output>
+    </div>
+    <div style="margin-top:6px">
+      <div class="qrow"><span>P(expanding branch)</span><span id="q_e"></span></div>
+      <div class="bar"><i id="b_e" style="background:var(--exp)"></i></div>
+      <div class="qrow"><span>P(contracting branch)</span><span id="q_c"></span></div>
+      <div class="bar"><i id="b_c" style="background:var(--con)"></i></div>
+      <div class="qrow"><span>⟨H⟩ at current a</span><span id="q_h"></span></div>
+      <div class="qrow"><span>√⟨H²⟩ at current a</span><span id="q_h2"></span></div>
+    </div>
+    <div id="cq"><canvas id="cqc" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+  </div>
+</div>
+
+<details>
+  <summary>About the mathematics (and what this model does not claim)</summary>
+  <p><b>Expansion law.</b> The model uses an effective cyclic Friedmann-type equation with ω = 1:</p>
+  <p class="mono">H² = (ȧ/a)² = ω² (a − a<sub>min</sub>)(a<sub>max</sub> − a) / a²</p>
+  <p>Its exact solution is <span class="mono">a(t) = a<sub>min</sub> + (a<sub>max</sub> − a<sub>min</sub>)(1 − cos ωt)/2</span>. The rate ȧ is zero at a = a<sub>min</sub> (the convergence or bounce) and at a = a<sub>max</sub> (the turnaround). Those turning points come from the equation itself rather than being drawn in. Because only H² appears, every scale a has two allowed rates, +H and −H. Those are the expanding and contracting halves of each iteration, and the phase portrait shows them as mirror images.</p>
+  <p><b>Time symmetry.</b> The equation is unchanged under t → −t. Press <i>Reverse time</i>: every expansion becomes a contraction and vice versa, yet the sequence of iterations looks the same. Neither direction is built in. That fits your intuition that expansion and contraction are equally valid at a convergence point.</p>
+  <p><b>Growth per iteration.</b> Optional. Richard Tolman (1934) showed that if entropy rises in each cycle, successive cycles get larger. With growth above 0, iteration n peaks at a<sub>min</sub> + (a<sub>max</sub> − a<sub>min</sub>)(1+g)<sup>n</sup>. Going forward this gives an open, non-repeating chain. Going backward the cycles shrink toward a<sub>min</sub>, which is a real problem for cyclic models claiming an infinite past.</p>
+  <p><b>Quantum panel.</b> The illustrative state is |Ψ⟩ = √p<sub>E</sub>|expanding⟩ + e<sup>iφ</sup>√p<sub>C</sub>|contracting⟩. Branch probabilities are p<sub>E</sub> and p<sub>C</sub>. The mean rate is ⟨H⟩ = (p<sub>E</sub> − p<sub>C</sub>)|H| and the spread is √⟨H²⟩ = |H|, so at 50/50 the average rate is zero but the rate is not. The small graph shows interference-basis probabilities P<sub>±</sub> = ½(1 ± 2√(p<sub>E</sub>p<sub>C</sub>) cos φ), plotted from −90° to 270° so the complete figure-eight appears. This panel is <i>not</i> derived from the bounce model. Linking the two would require a quantum cosmology.</p>
+  <p><b>Limits.</b> The cyclic law is assumed, not derived from matter and radiation content. Ordinary general relativity with ordinary matter does not bounce. Real bounce mechanisms are studied in loop quantum cosmology (effective equation H² ∝ ρ(1 − ρ/ρ<sub>c</sub>); Ashtekar, Pawlowski &amp; Singh, 2006) and in the Steinhardt–Turok cyclic model (2002). Superpositions of expanding and contracting branches are discussed in e.g. Rotondo &amp; Nambu (2018). Densities are normalized to a = 1, and the 3D tube radius is the scale factor a, not a picture of real space.</p>
+</details>
+
+<script>
+"use strict";
+const TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+const S = { t: 50 / 360 * TAU, playing: true, dir: 1, speed: 1, amin: 0.2, amax: 2.5, growth: 0,
+            yaw: -28 * Math.PI / 180, pitch: 18 * Math.PI / 180, pE: 0.5, phi: Math.PI / 2 };
+const W = 1.75 * TAU;           // half-width of the visible time window
+const XR = 4.2;                 // half-length of the 3D tube in world units
+const EXP = [255, 162, 76], CON = [76, 195, 255], WHITE = [245, 240, 255];
+
+// ---------- model ----------
+function amp(n) { return (S.amax - S.amin) * Math.pow(1 + S.growth, n); }
+function state(t) {
+  const n = Math.floor(t / TAU), th = t - n * TAU, A = amp(n);
+  const a = S.amin + A * (1 - Math.cos(th)) / 2;
+  const adot = A * Math.sin(th) / 2;
+  return { n, th, A, a, adot, H: adot / a, peak: S.amin + A };
+}
+function stageOf(th) {
+  const f = th / TAU;
+  if (f < 0.04 || f > 0.96) return ["Convergence (bounce)", WHITE];
+  if (Math.abs(f - 0.5) < 0.04) return ["Turnaround (maximum)", WHITE];
+  return f < 0.5 ? ["Expanding", EXP] : ["Contracting", CON];
+}
+function rateColor(s) { // s in [-1,1]
+  const k = Math.pow(Math.min(1, Math.abs(s)), 0.55), c = s >= 0 ? EXP : CON;
+  return [0, 1, 2].map(i => Math.round(WHITE[i] + (c[i] - WHITE[i]) * k));
+}
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function fmt(x) {
+  const ax = Math.abs(x);
+  if (ax !== 0 && (ax >= 1e4 || ax < 1e-3)) return x.toExponential(2);
+  return x.toPrecision(3);
+}
+
+// ---------- canvas helper ----------
+function fit(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+
+// sample the visible window once per frame (shared by plots)
+function sampleWindow(N) {
+  const pts = []; let amaxW = 0, hmaxW = 1e-9;
+  for (let i = 0; i <= N; i++) {
+    const t = S.t - W + 2 * W * i / N, st = state(t);
+    pts.push({ t, ...st });
+    amaxW = Math.max(amaxW, st.a); hmaxW = Math.max(hmaxW, Math.abs(st.H));
+  }
+  return { pts, amaxW, hmaxW };
+}
+
+// ---------- 3D ----------
+const particles = [];
+for (let i = 0; i < 260; i++) {
+  let x, y, z; do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; z = Math.random() * 2 - 1; } while (x * x + y * y + z * z > 1);
+  particles.push([x * 0.18, y, z]);
+}
+function draw3D(win) {
+  const { ctx, w, h } = fit($("c3d"));
+  const cyw = Math.cos(S.yaw), syw = Math.sin(S.yaw), cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+  const DIST = 10, F = Math.min(w * 1.12, h * 3.0), cx = w / 2, cy = h / 2;
+  const P = (x, y, z) => {
+    const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
+    const y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, d = DIST + z2;
+    return [cx + F * x1 / d, cy - F * y1 / d];
+  };
+  const R = 1.35 / win.amaxW;
+  const fade = x => Math.max(0, 1 - Math.pow(Math.abs(x) / XR, 2.6));
+  const NR = 150, NP = 40, NM = 12;
+
+  // axis
+  ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(140,152,181,0.35)"; ctx.lineWidth = 1;
+  let a0 = P(-XR - 0.4, 0, 0), a1 = P(XR + 0.4, 0, 0);
+  ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.globalCompositeOperation = "lighter";
+  const rings = [];
+  for (let i = 0; i <= NR; i++) {
+    const t = S.t - W + 2 * W * i / NR, st = state(t), x = (t - S.t) / W * XR, r = st.a * R;
+    const col = rateColor(st.H / win.hmaxW), al = fade(x);
+    const pts = [];
+    for (let j = 0; j < NP; j++) { const q = j / NP * TAU; pts.push(P(x, r * Math.cos(q), r * Math.sin(q))); }
+    rings.push({ pts, col, al });
+    if (i % 2 === 0 && al > 0.01) {
+      ctx.strokeStyle = rgba(col, 0.32 * al); ctx.lineWidth = 1;
+      ctx.beginPath(); pts.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.stroke();
+    }
+  }
+  // meridians
+  ctx.lineWidth = 1.2;
+  for (let m = 0; m < NM; m++) {
+    const j = Math.round(m * NP / NM);
+    for (let i = 0; i < NR; i++) {
+      const A = rings[i], B = rings[i + 1], al = Math.min(A.al, B.al);
+      if (al < 0.01) continue;
+      ctx.strokeStyle = rgba(A.col, 0.55 * al);
+      ctx.beginPath(); ctx.moveTo(A.pts[j][0], A.pts[j][1]); ctx.lineTo(B.pts[j][0], B.pts[j][1]); ctx.stroke();
+    }
+  }
+  // convergence (bounce) rings
+  ctx.font = "11px system-ui,sans-serif"; ctx.textAlign = "center";
+  for (let k = Math.ceil((S.t - W) / TAU); k <= Math.floor((S.t + W) / TAU); k++) {
+    const x = (k * TAU - S.t) / W * XR, al = fade(x), r = S.amin * R;
+    if (al < 0.02) continue;
+    ctx.strokeStyle = rgba(WHITE, 0.9 * al); ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let j = 0; j <= NP; j++) { const q = j / NP * TAU, p = P(x, r * Math.cos(q), r * Math.sin(q)); j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+    ctx.stroke();
+    const lp = P(x, -r - 0.32, 0);
+    ctx.fillStyle = rgba([200, 205, 225], 0.8 * al); ctx.fillText("convergence", lp[0], lp[1] + 10);
+  }
+  // "now" ring + matter cloud
+  const now = state(S.t), rn = now.a * R, [, ncol] = stageOf(now.th);
+  ctx.strokeStyle = rgba(WHITE, 0.95); ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let j = 0; j <= 64; j++) { const q = j / 64 * TAU, p = P(0, rn * Math.cos(q), rn * Math.sin(q)); j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+  ctx.stroke();
+  const bright = Math.min(1, 0.25 + 0.75 * Math.pow(S.amin / now.a, 0.6));
+  ctx.fillStyle = rgba(ncol, 0.75 * bright);
+  for (const q of particles) { const p = P(q[0] * rn, q[1] * rn * 0.92, q[2] * rn * 0.92); ctx.fillRect(p[0] - 1, p[1] - 1, 2, 2); }
+  ctx.globalCompositeOperation = "source-over";
+  const np = P(0, rn + 0.18, 0);
+  ctx.fillStyle = "#fff"; ctx.font = "600 12px system-ui,sans-serif"; ctx.fillText("now", np[0], np[1] - 4);
+  // end hints
+  ctx.font = "11px system-ui,sans-serif"; ctx.fillStyle = "rgba(141,152,181,0.85)";
+  const e0 = P(-XR - 0.3, 0, 0), e1 = P(XR + 0.3, 0, 0);
+  const hint = (txt, p) => {
+    const tw = ctx.measureText(txt).width, x = Math.max(8, Math.min(w - 8 - tw, p[0] - tw / 2));
+    const y = Math.max(16, Math.min(h - 24, p[1] - 8));
+    ctx.textAlign = "left"; ctx.fillText(txt, x, y);
+  };
+  hint("… earlier iterations", e0); hint("later iterations …", e1);
+  ctx.textAlign = "left"; ctx.fillStyle = "rgba(141,152,181,0.7)";
+  ctx.fillText("Ring radius = scale factor a.  Each pinch is a convergence; each bulge is one iteration.", 8, h - 8);
+}
+
+// ---------- a(t) plot ----------
+function drawAt(win) {
+  const { ctx, w, h } = fit($("cat"));
+  const L = 38, Rm = 10, T = 14, B = 22, pw = w - L - Rm, ph = h - T - B;
+  const ymax = win.amaxW * 1.12;
+  const X = t => L + (t - (S.t - W)) / (2 * W) * pw, Y = a => T + ph - a / ymax * ph;
+  ctx.strokeStyle = "#232b42"; ctx.lineWidth = 1; ctx.fillStyle = "#8d98b5"; ctx.font = "10.5px system-ui,sans-serif";
+  ctx.textAlign = "right";
+  const step = ymax > 6 ? 2 : ymax > 3 ? 1 : 0.5;
+  for (let v = 0; v <= ymax; v += step) { const y = Y(v); ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke(); ctx.fillText(v.toFixed(step < 1 ? 1 : 0), L - 5, y + 3); }
+  ctx.save(); ctx.translate(11, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.fillText("a", 0, 0); ctx.restore();
+  // a_min line
+  ctx.setLineDash([3, 4]); ctx.strokeStyle = "rgba(245,240,255,0.3)";
+  ctx.beginPath(); ctx.moveTo(L, Y(S.amin)); ctx.lineTo(L + pw, Y(S.amin)); ctx.stroke(); ctx.setLineDash([]);
+  // filled curve
+  const pts = win.pts;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p = pts[i], q = pts[i + 1], c = rateColor(p.H / win.hmaxW);
+    ctx.fillStyle = rgba(c, 0.13);
+    ctx.beginPath(); ctx.moveTo(X(p.t), Y(0)); ctx.lineTo(X(p.t), Y(p.a)); ctx.lineTo(X(q.t), Y(q.a)); ctx.lineTo(X(q.t), Y(0)); ctx.fill();
+    ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X(p.t), Y(p.a)); ctx.lineTo(X(q.t), Y(q.a)); ctx.stroke();
+  }
+  // markers + labels
+  ctx.textAlign = "center";
+  for (let k = Math.floor((S.t - W) / TAU) - 1; k <= Math.ceil((S.t + W) / TAU); k++) {
+    const tb = k * TAU, tt = k * TAU + Math.PI;
+    if (tb >= S.t - W && tb <= S.t + W) {
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(tb), Y(S.amin), 3.5, 0, TAU); ctx.fill();
+    }
+    if (tt >= S.t - W && tt <= S.t + W) {
+      ctx.fillStyle = "rgba(255,255,255,0.75)"; ctx.beginPath(); ctx.arc(X(tt), Y(S.amin + amp(k)), 2.5, 0, TAU); ctx.fill();
+      ctx.fillStyle = "#8d98b5"; ctx.fillText("iteration " + k, X(tt), h - 6);
+    }
+  }
+  // now line
+  const now = state(S.t);
+  ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(X(S.t), T); ctx.lineTo(X(S.t), T + ph); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(S.t), Y(now.a), 4.5, 0, TAU); ctx.fill();
+  ctx.font = "10.5px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#8d98b5";
+  ctx.fillText("● convergence (bounce)   · turnaround", L + 4, T + 8);
+}
+
+// ---------- phase portrait ----------
+function drawPhase() {
+  const { ctx, w, h } = fit($("cph"));
+  const now = state(S.t);
+  const ks = [now.n - 2, now.n - 1, now.n, now.n + 1];
+  let amx = 0, hmx = 1e-9;
+  const loops = ks.map(k => {
+    const arr = [];
+    for (let i = 0; i <= 240; i++) { const st = state(k * TAU + i / 240 * TAU * 0.99999); arr.push(st); amx = Math.max(amx, st.a); hmx = Math.max(hmx, Math.abs(st.H)); }
+    return { k, arr };
+  });
+  const L = 42, Rm = 12, T = 12, B = 22, pw = w - L - Rm, ph = h - T - B;
+  const xm = amx * 1.08, ym = hmx * 1.15;
+  const X = a => L + a / xm * pw, Y = H => T + ph / 2 - H / ym * ph / 2;
+  ctx.strokeStyle = "#232b42"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(L + pw, Y(0)); ctx.moveTo(L, T); ctx.lineTo(L, T + ph); ctx.stroke();
+  ctx.fillStyle = "#8d98b5"; ctx.font = "10.5px system-ui,sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("scale factor a →", L + pw / 2, h - 5);
+  ctx.textAlign = "left";
+  ctx.fillStyle = rgba(EXP, 0.9); ctx.fillText("H > 0  expanding", L + 6, T + 10);
+  ctx.fillStyle = rgba(CON, 0.9); ctx.fillText("H < 0  contracting", L + 6, T + ph - 4);
+  ctx.fillStyle = "#8d98b5"; ctx.textAlign = "right"; ctx.fillText("0", L - 5, Y(0) + 3);
+  for (const lp of loops) {
+    const cur = lp.k === now.n, al = cur ? 1 : 0.22;
+    for (let i = 0; i < lp.arr.length - 1; i++) {
+      const p = lp.arr[i], q = lp.arr[i + 1];
+      ctx.strokeStyle = rgba(p.H >= 0 ? EXP : CON, al); ctx.lineWidth = cur ? 2 : 1.2;
+      ctx.beginPath(); ctx.moveTo(X(p.a), Y(p.H)); ctx.lineTo(X(q.a), Y(q.H)); ctx.stroke();
+    }
+  }
+  // current + mirror
+  const x = X(now.a), y1 = Y(now.H), y2 = Y(-now.H);
+  ctx.setLineDash([3, 4]); ctx.strokeStyle = "rgba(255,255,255,0.45)";
+  ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y1, 4.5, 0, TAU); ctx.fill();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y2, 4.5, 0, TAU); ctx.stroke();
+  ctx.fillStyle = "#c3cce3"; ctx.textAlign = x > L + pw * 0.6 ? "right" : "left";
+  const dx = x > L + pw * 0.6 ? -9 : 9;
+  ctx.fillText("now", x + dx, y1 + 4);
+  ctx.fillStyle = "#8d98b5"; ctx.fillText("mirror: same a, opposite H", x + dx, y2 + 4);
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(S.amin), Y(0), 3, 0, TAU); ctx.fill();
+}
+
+// ---------- quantum ----------
+function drawQuantum(now) {
+  const pE = S.pE, pC = 1 - pE, absH = Math.abs(now.H);
+  $("q_e").textContent = (pE * 100).toFixed(1) + "%"; $("b_e").style.width = pE * 100 + "%";
+  $("q_c").textContent = (pC * 100).toFixed(1) + "%"; $("b_c").style.width = pC * 100 + "%";
+  $("q_h").textContent = fmt((pE - pC) * absH) + " ω";
+  $("q_h2").textContent = fmt(absH) + " ω";
+  const { ctx, w, h } = fit($("cqc"));
+  const L = 6, Rm = 6, T = 14, B = 12, pw = w - L - Rm, ph = h - T - B, vis = 2 * Math.sqrt(pE * pC);
+  const X = d => L + (d + 90) / 360 * pw, Y = p => T + ph - p * ph;
+  ctx.fillStyle = "#8d98b5"; ctx.font = "10.5px system-ui,sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("Interference basis P± vs φ  (−90° … 270°)", L, 10);
+  ctx.strokeStyle = "#232b42"; ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(L + pw, Y(0)); ctx.moveTo(L, Y(1)); ctx.lineTo(L + pw, Y(1)); ctx.stroke();
+  for (const [sgn, col] of [[1, [180, 140, 255]], [-1, [120, 230, 200]]]) {
+    ctx.strokeStyle = rgba(col, 0.95); ctx.lineWidth = 1.8; ctx.beginPath();
+    for (let d = -90; d <= 270; d += 2) { const p = 0.5 * (1 + sgn * vis * Math.cos(d * Math.PI / 180)); d === -90 ? ctx.moveTo(X(d), Y(p)) : ctx.lineTo(X(d), Y(p)); }
+    ctx.stroke();
+  }
+  let d = S.phi * 180 / Math.PI; if (d > 270) d -= 360;
+  const pp = 0.5 * (1 + vis * Math.cos(S.phi)), pm = 1 - pp;
+  ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.beginPath(); ctx.moveTo(X(d), T); ctx.lineTo(X(d), T + ph); ctx.stroke();
+  ctx.fillStyle = "#b48cff"; ctx.beginPath(); ctx.arc(X(d), Y(pp), 3.5, 0, TAU); ctx.fill();
+  ctx.fillStyle = "#78e6c8"; ctx.beginPath(); ctx.arc(X(d), Y(pm), 3.5, 0, TAU); ctx.fill();
+  ctx.textAlign = "right"; ctx.fillStyle = "#c3cce3";
+  ctx.fillText(`P+ ${(pp * 100).toFixed(0)}%  P− ${(pm * 100).toFixed(0)}%`, w - 6, 10);
+}
+
+// ---------- readouts ----------
+function readouts(now) {
+  const [lbl, col] = stageOf(now.th);
+  const el = $("stage"); el.textContent = lbl; el.style.color = rgba(col, 1);
+  $("r_n").textContent = now.n;
+  $("r_th").textContent = (now.th * 180 / Math.PI).toFixed(1) + "°";
+  $("r_a").textContent = fmt(now.a);
+  $("r_v").textContent = fmt(now.a ** 3);
+  $("r_rm").textContent = fmt(now.a ** -3);
+  $("r_rr").textContent = fmt(now.a ** -4);
+  $("r_h").textContent = (now.H >= 0 ? "+" : "") + fmt(now.H);
+  $("r_mh").textContent = "H = " + (now.H > 0 ? "−" : "+") + fmt(Math.abs(now.H));
+  $("r_pk").textContent = fmt(now.peak);
+  $("dirlbl").textContent = S.dir > 0 ? "time running forward" : "time running backward";
+  $("dirnote").textContent = S.dir > 0
+    ? "At each convergence the same scale allows +H or −H. Expansion and contraction are equally valid solutions there."
+    : "Reversed: what was expansion now plays as contraction. The equation is symmetric under t → −t, so neither direction is preferred.";
+}
+
+// ---------- UI ----------
+function syncOut() {
+  $("spo").textContent = S.speed.toFixed(2) + "×";
+  $("amino").textContent = S.amin.toFixed(2);
+  $("amaxo").textContent = S.amax.toFixed(2);
+  $("gro").textContent = Math.round(S.growth * 100) + "%";
+  $("yawo").textContent = Math.round(S.yaw * 180 / Math.PI) + "°";
+  $("pito").textContent = Math.round(S.pitch * 180 / Math.PI) + "°";
+  $("peo").textContent = Math.round(S.pE * 100) + "%";
+  $("phio").textContent = Math.round(S.phi * 180 / Math.PI) + "°";
+}
+const bind = (id, fn) => $(id).addEventListener("input", e => { fn(parseFloat(e.target.value)); syncOut(); });
+bind("sp", v => S.speed = v);
+bind("ph", v => { const n = Math.floor(S.t / TAU); S.t = n * TAU + Math.min(v, 359.99) * Math.PI / 180; });
+bind("amin", v => S.amin = v);
+bind("amax", v => S.amax = v);
+bind("gr", v => S.growth = v / 100);
+bind("yaw", v => S.yaw = v * Math.PI / 180);
+bind("pit", v => S.pitch = v * Math.PI / 180);
+bind("pe", v => S.pE = v / 100);
+bind("phi", v => S.phi = v * Math.PI / 180);
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("prev").onclick = () => S.t -= TAU;
+$("next").onclick = () => S.t += TAU;
+$("rev").onclick = () => { S.dir *= -1; $("rev").classList.toggle("on", S.dir < 0); };
+$("rv").onclick = () => { S.yaw = -28 * Math.PI / 180; S.pitch = 18 * Math.PI / 180; $("yaw").value = -28; $("pit").value = 18; syncOut(); };
+$("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+
+// drag-to-rotate
+let drag = null;
+const c3 = $("c3d");
+c3.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; c3.setPointerCapture(e.pointerId); });
+c3.addEventListener("pointermove", e => {
+  if (!drag) return;
+  S.yaw += (e.clientX - drag[0]) * 0.008;
+  S.pitch = Math.max(-1.4, Math.min(1.4, S.pitch + (e.clientY - drag[1]) * 0.008));
+  if (S.yaw > Math.PI) S.yaw -= TAU; if (S.yaw < -Math.PI) S.yaw += TAU;
+  drag = [e.clientX, e.clientY];
+  $("yaw").value = S.yaw * 180 / Math.PI; $("pit").value = S.pitch * 180 / Math.PI; syncOut();
+});
+c3.addEventListener("pointerup", () => drag = null);
+
+// ---------- loop ----------
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (S.playing) S.t += S.dir * S.speed * dt * 0.9;
+  const now = state(S.t);
+  if (document.activeElement !== $("ph")) $("ph").value = now.th * 180 / Math.PI;
+  $("pho").textContent = Math.round(now.th * 180 / Math.PI) + "°";
+  const win = sampleWindow(420);
+  draw3D(win); drawAt(win); drawPhase(); drawQuantum(now); readouts(now);
+  requestAnimationFrame(frame);
+}
+syncOut();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

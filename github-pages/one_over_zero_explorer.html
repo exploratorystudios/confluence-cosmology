@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>1/0 — Two Infinities, One Point</title>
+<style>
+  :root{--bg:#05070d;--pan:#0b0f1a;--bd:#1c2336;--tx:#cfd6e6;--mut:#8a93a8;--pos:#ffae42;--neg:#4fc3ff;--inf:#f1d36b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 system-ui,Segoe UI,sans-serif}
+  .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;padding:10px;max-width:1500px;margin:auto}
+  h1{grid-column:1/3;margin:2px 2px 0;font-size:18px;font-weight:600;color:#f1e3b0}
+  h1 small{font-weight:400;color:var(--mut);font-size:13px;margin-left:8px}
+  .panel{background:var(--pan);border:1px solid var(--bd);border-radius:8px;position:relative;overflow:hidden}
+  .panel .t{position:absolute;left:10px;top:6px;color:#9aa4bb;font-size:12px;pointer-events:none;z-index:2}
+  canvas{display:block;width:100%;height:100%}
+  #p3d{height:560px;cursor:grab}
+  #p3d:active{cursor:grabbing}
+  .rc{display:grid;grid-template-rows:1fr 1fr;gap:10px;height:560px}
+  #pt{grid-column:1/3;height:240px}
+  .bottom{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px}
+  .box{background:var(--pan);border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+  .box h3{margin:0 0 8px;font-size:13px;color:#f1e3b0;font-weight:600}
+  .row{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:8px;margin:5px 0}
+  .row label{color:var(--mut)}
+  .row span{text-align:right;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%}
+  select,button{background:#121829;color:var(--tx);border:1px solid #2a3350;border-radius:5px;padding:4px 8px;font:inherit}
+  button{cursor:pointer}
+  .chk{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .chk label{color:var(--mut)}
+  #ro div{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed #182036}
+  #ro div b{font-weight:500;color:var(--mut)}
+  #ro div span{font-variant-numeric:tabular-nums;text-align:right}
+  .note{color:var(--mut);font-size:12.5px}
+  .note p{margin:0 0 7px}
+  .pos{color:var(--pos)} .neg{color:var(--neg)} .inf{color:var(--inf)}
+  code{color:#e8d9a8;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>1/0 — two infinities, one point <small>the number line bent into a circle, where +∞ and −∞ are the same place</small></h1>
+
+  <div class="panel" id="p3d"><div class="t">3D · history wrapped on the circle, time running along the cylinder (drag to rotate) — gold seam on top = ∞</div><canvas id="c3d"></canvas></div>
+  <div class="rc">
+    <div class="panel"><div class="t">Projective circle · ray from ∞ through the point lands on the ordinary number line</div><canvas id="ccir"></canvas></div>
+    <div class="panel"><div class="t" id="srcTitle">Source</div><canvas id="csrc"></canvas></div>
+  </div>
+  <div class="panel" id="pt"><div class="t">Same history two ways · top: ordinary number line (spikes fly off-scale) · bottom: angle on the circle (±180° are the same point, ∞)</div><canvas id="ctime"></canvas></div>
+
+  <div class="bottom">
+    <div class="box">
+      <h3>Controls</h3>
+      <div class="row"><label>Source</label>
+        <select id="src" style="grid-column:2/4">
+          <option value="pinch">Time pinch: clock rate of mass+energy wave</option>
+          <option value="bounce">Bounce: Hubble rate H = ȧ/a</option>
+          <option value="inv">Plain 1/x as x swings through 0</option>
+        </select></div>
+      <div class="row" id="rowB"><label>Balance β = ln(A<sub>E</sub>/A<sub>M</sub>)</label><input id="beta" type="range" min="-1.5" max="1.5" step="0.005"><span id="vbeta"></span></div>
+      <div class="row"><label id="lwM">ω<sub>M</sub> (mass)</label><input id="wM" type="range" min="0.2" max="4" step="0.05"><span id="vwM"></span></div>
+      <div class="row" id="rowE"><label>ω<sub>E</sub> (energy)</label><input id="wE" type="range" min="0.2" max="4" step="0.05"><span id="vwE"></span></div>
+      <div class="row"><label>Speed</label><input id="spd" type="range" min="0.1" max="3" step="0.05"><span id="vspd"></span></div>
+      <div class="row"><label>Circle scale s ×</label><input id="sc" type="range" min="0.25" max="4" step="0.05"><span id="vsc"></span></div>
+      <div class="chk">
+        <label id="lsw"><input type="checkbox" id="sweep"> auto-sweep β through 0</label>
+        <label id="lrc"><input type="checkbox" id="recip"> show the flip: x ↔ 1/x</label>
+        <button id="play">Pause</button><button id="clr">Clear trail</button>
+      </div>
+    </div>
+    <div class="box"><h3>Readouts</h3><div id="ro"></div></div>
+    <div class="box note" id="notes"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2;
+const S={src:"pinch",beta:0.12,sweep:false,recip:false,wM:1,wE:2,spd:1,sc:1,play:true,yaw:-0.62,pitch:0.30};
+const W=14;          // seconds of history kept
+const H=1/400;       // simulation substep
+let T=0, BUF=[], crossings=0, crossUp=0, crossDn=0, sw0=0;
+
+/* ---------- the quantities ---------- */
+function amps(){const e=Math.exp(S.beta),a=1/Math.sqrt(1+e*e);return [a,e*a];}
+function base(){return S.src==="pinch"?(S.wM+S.wE)/2:S.src==="bounce"?S.wM:1;}
+function scl(){return base()*S.sc;}
+function rate(t){
+  if(S.src==="pinch"){
+    // clock rate = d/dt arg( A_M e^{iω_M t} + A_E e^{iω_E t} )
+    const [a,b]=amps(), c=Math.cos((S.wE-S.wM)*t);
+    const num=S.wM*a*a+S.wE*b*b+(S.wM+S.wE)*a*b*c, den=a*a+b*b+2*a*b*c;
+    return num/den;
+  }
+  if(S.src==="bounce"){const w=S.wM;return w*Math.cos(w*t)/Math.sin(w*t);}   // a=sin(ωt), H=ȧ/a
+  return 1/Math.sin(S.wM*t);                                                   // x=sin(ωt), 1/x
+}
+const ang=r=>2*Math.atan(r/scl());              // number line → circle, (−π,π); ±π = ∞
+function peakTrough(){const [a,b]=amps();return [(S.wM*a-S.wE*b)/(a-b),(S.wM*a+S.wE*b)/(a+b)];}
+const fmt=(v,d=3)=>!isFinite(v)?"∞":Math.abs(v)>1e5?(v>0?"+":"−")+"huge":(v<0?"−":"")+Math.abs(v).toFixed(d);
+const col=(r,al)=>r>=0?`rgba(255,174,66,${al})`:`rgba(79,195,255,${al})`;
+
+/* ---------- canvases ---------- */
+const CV={};
+function setup(id){const c=$(id);CV[id]={c,x:c.getContext("2d"),w:0,h:0};}
+["c3d","ccir","csrc","ctime"].forEach(setup);
+function fit(){const d=window.devicePixelRatio||1;
+  for(const k in CV){const o=CV[k],r=o.c.getBoundingClientRect();o.w=r.width;o.h=r.height;
+    o.c.width=Math.round(r.width*d);o.c.height=Math.round(r.height*d);o.x.setTransform(d,0,0,d,0,0);}}
+window.addEventListener("resize",fit);
+
+/* ---------- 3D cylinder ---------- */
+const DIST=7.2, L=2.4, R=1;
+function proj(x,y,z,o){
+  const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);
+  let X=cy*x+sy*z,Z=-sy*x+cy*z;let Y=cp*y-sp*Z;Z=sp*y+cp*Z;
+  const F=Math.min(o.w,o.h)*1.55,f=F/(DIST+Z);
+  return [o.w/2+X*f,o.h*0.53-Y*f,Z];
+}
+const cylPt=(th,t)=>[R*Math.sin(th),-R*Math.cos(th),((t-T)/W)*2*L+L];
+function draw3d(){
+  const o=CV.c3d,g=o.x;g.clearRect(0,0,o.w,o.h);
+  // rings
+  for(let k=0;k<=8;k++){const z=-L+2*L*k/8;g.beginPath();
+    for(let i=0;i<=72;i++){const a=TAU*i/72,p=proj(R*Math.sin(a),-R*Math.cos(a),z,o);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);}
+    g.strokeStyle=k===8?"rgba(200,210,235,0.35)":"rgba(120,135,170,0.13)";g.lineWidth=1;g.stroke();}
+  // longitude lines
+  const lon=[[0,"0 = zero extent","rgba(160,175,205,0.45)"],[Math.PI/2,"+s","rgba(255,174,66,0.25)"],[-Math.PI/2,"−s","rgba(79,195,255,0.25)"],[Math.PI,"∞","rgba(241,211,107,0.9)"]];
+  for(const [a,lab,c] of lon){const p0=proj(R*Math.sin(a),-R*Math.cos(a),-L,o),p1=proj(R*Math.sin(a),-R*Math.cos(a),L,o);
+    g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.strokeStyle=c;g.lineWidth=a===Math.PI?2:1;
+    if(a===Math.PI)g.setLineDash([6,4]);g.stroke();g.setLineDash([]);
+    const q=proj(1.22*R*Math.sin(a),-1.22*R*Math.cos(a),L,o);g.fillStyle=c.replace(/[\d.]+\)$/,"1)");
+    g.font=a===Math.PI?"600 14px system-ui":"12px system-ui";g.textAlign="center";g.fillText(a===Math.PI?"∞ = 1/0  (+∞ = −∞)":lab,q[0],q[1]+4);}
+  // axis + time label
+  const a0=proj(0,0,-L,o),a1=proj(0,0,L,o);g.beginPath();g.moveTo(a0[0],a0[1]);g.lineTo(a1[0],a1[1]);
+  g.strokeStyle="rgba(140,150,180,0.18)";g.stroke();
+  g.fillStyle="#6f7890";g.font="11px system-ui";g.textAlign="center";
+  g.fillText("past",a0[0],a0[1]+16);g.fillText("now",a1[0],a1[1]+(a1[1]>a0[1]?18:-10));
+  // curve, in chunks so alpha can fade with age
+  const n=BUF.length;if(n<2)return;
+  const P=BUF.map(b=>cylPt(ang(b.r),b.t)).map(p=>proj(p[0],p[1],p[2],o));
+  const CH=24;
+  for(let s=0;s<n-1;s+=CH){
+    const age=(T-BUF[s].t)/W,al=Math.max(0.08,1-age)*0.95;
+    let cur=null;g.lineWidth=2.1;
+    for(let i=s;i<Math.min(n-1,s+CH);i++){
+      const sg=BUF[i].r>=0;
+      if(sg!==cur){if(cur!==null)g.stroke();g.beginPath();g.moveTo(P[i][0],P[i][1]);g.strokeStyle=col(sg?1:-1,al);cur=sg;}
+      g.lineTo(P[i+1][0],P[i+1][1]);
+    }
+    g.stroke();
+  }
+  // current point + spoke
+  const b=BUF[n-1],th=ang(b.r),c3=cylPt(th,b.t),p=proj(c3[0],c3[1],c3[2],o),ax=proj(0,0,c3[2],o);
+  g.beginPath();g.moveTo(ax[0],ax[1]);g.lineTo(p[0],p[1]);g.strokeStyle="rgba(255,255,255,0.5)";g.lineWidth=1;g.stroke();
+  g.beginPath();g.arc(p[0],p[1],5.5,0,TAU);g.fillStyle=col(b.r,1);g.fill();g.strokeStyle="#fff";g.stroke();
+}
+
+/* ---------- projective circle ---------- */
+function drawCircle(){
+  const o=CV.ccir,g=o.x;g.clearRect(0,0,o.w,o.h);
+  const rho=Math.min(o.w*0.24,o.h*0.27),cx=o.w/2,cy=o.h*0.55,ly=cy+rho,s=scl();
+  // number line + ticks
+  g.strokeStyle="rgba(170,180,205,0.5)";g.lineWidth=1;g.beginPath();g.moveTo(0,ly);g.lineTo(o.w,ly);g.stroke();
+  g.font="10.5px system-ui";g.textAlign="center";
+  const step=s<=0.6?0.25:s<=1.5?0.5:s<=3?1:2;
+  for(let k=-40;k<=40;k++){const r=k*step,x=cx+2*rho*r/s;if(x<4||x>o.w-4)continue;
+    g.beginPath();g.moveTo(x,ly-3);g.lineTo(x,ly+3);g.stroke();
+    if(k%2===0){g.fillStyle=r>0?"#c98a3a":r<0?"#3d93c0":"#aab";g.fillText((+r.toFixed(2)).toString(),x,ly+15);}}
+  g.fillStyle="#6f7890";g.textAlign="left";g.fillText("ordinary number line →  off to +∞",o.w-190,ly+30);
+  g.textAlign="right";g.fillText("−∞ ←",60,ly+30);
+  // circle halves
+  g.lineWidth=2;
+  g.beginPath();g.arc(cx,cy,rho,Math.PI/2,-Math.PI/2,true);g.strokeStyle="rgba(255,174,66,0.35)";g.stroke();
+  g.beginPath();g.arc(cx,cy,rho,Math.PI/2,Math.PI*1.5,false);g.strokeStyle="rgba(79,195,255,0.35)";g.stroke();
+  // pinch: locus of the pinch peak as β runs over all values, and current peak/trough
+  if(S.src==="pinch"){
+    g.setLineDash([2,4]);g.strokeStyle="rgba(230,230,255,0.55)";g.lineWidth=1.3;g.beginPath();
+    const sb=S.beta;let first=true,prev=null;
+    for(let i=0;i<=600;i++){S.beta=-6+12*i/600;if(Math.abs(S.beta)<1e-9)S.beta=1e-9;
+      const th=ang(peakTrough()[0]),x=cx+rho*Math.sin(th)*1.12,y=cy+rho*Math.cos(th)*1.12;
+      if(first||(prev!==null&&Math.abs(th-prev)>Math.PI))g.moveTo(x,y);else g.lineTo(x,y);first=false;prev=th;}
+    S.beta=sb;g.stroke();g.setLineDash([]);
+    const [pk,tr]=peakTrough();
+    for(const [v,lab] of [[pk,"pinch peak"],[tr,"trough"]]){
+      const th=ang(v),x=cx+rho*Math.sin(th)*1.12,y=cy+rho*Math.cos(th)*1.12;
+      g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=col(v,0.95);g.fillRect(-4,-4,8,8);g.restore();
+      g.fillStyle="#cfd6e6";g.font="11px system-ui";g.textAlign=Math.sin(th)>=0?"left":"right";
+      g.fillText(lab,x+(Math.sin(th)>=0?9:-9),y+(Math.cos(th)>0?12:-4));}
+    g.fillStyle="#6f7890";g.textAlign="left";g.fillText("dotted: where the pinch peak sits for every β",8,o.h-8);
+  }
+  // labels
+  g.fillStyle="#f1d36b";g.font="600 13px system-ui";g.textAlign="center";g.fillText("∞ = 1/0",cx,cy-rho-10);
+  g.font="11px system-ui";g.fillStyle="#b9a457";g.fillText("+∞ and −∞ meet here",cx,cy-rho-30);
+  g.fillStyle="#c3c9da";g.fillText("0 = 0/1",cx,cy+rho-24);g.fillStyle="#8a93a8";g.fillText("zero extent (the field)",cx,cy+rho-10);
+  g.fillStyle="#c98a3a";g.fillText("+",cx+rho+12,cy+4);g.fillStyle="#3d93c0";g.fillText("−",cx-rho-12,cy+4);
+  const N=[cx,cy-rho];g.beginPath();g.arc(N[0],N[1],4,0,TAU);g.fillStyle="#f1d36b";g.fill();
+  // trail
+  const n=BUF.length;if(!n)return;
+  g.lineWidth=2.4;
+  for(let i=Math.max(1,n-1400);i<n;i++){const a=BUF[i-1],b=BUF[i],t1=ang(a.r),t2=ang(b.r);
+    const al=0.08+0.85*(1-(n-i)/1400);g.strokeStyle=col(b.r,al);g.beginPath();
+    if(Math.abs(t2-t1)>Math.PI){continue;} // the step went through ∞: the circle is continuous, nothing to draw
+    g.moveTo(cx+rho*Math.sin(t1),cy+rho*Math.cos(t1));g.lineTo(cx+rho*Math.sin(t2),cy+rho*Math.cos(t2));g.stroke();}
+  // current point, projection ray
+  const r=BUF[n-1].r,th=ang(r),P=[cx+rho*Math.sin(th),cy+rho*Math.cos(th)],qx=cx+2*rho*Math.tan(th/2);
+  g.setLineDash([5,4]);g.strokeStyle="rgba(241,211,107,0.55)";g.lineWidth=1;g.beginPath();g.moveTo(N[0],N[1]);
+  const far=Math.abs(qx-cx)>4*o.w?(cx+Math.sign(qx-cx)*4*o.w):qx;
+  const yy=Math.abs(qx-cx)>4*o.w?N[1]+(ly-N[1])*(far-cx)/(qx-cx):ly;g.lineTo(far,yy);g.stroke();g.setLineDash([]);
+  if(qx>-10&&qx<o.w+10){g.beginPath();g.arc(qx,ly,4,0,TAU);g.fillStyle=col(r,1);g.fill();}
+  g.beginPath();g.arc(P[0],P[1],6,0,TAU);g.fillStyle=col(r,1);g.fill();g.strokeStyle="#fff";g.lineWidth=1.2;g.stroke();
+  g.fillStyle="#e6ebf5";g.font="12px system-ui";g.textAlign="left";
+  g.fillText("value = "+fmt(r,2),10,ly-12);
+  if(S.recip&&S.src==="inv"){
+    // the reciprocal turns the circle upside down: a mirror across the horizontal line through +1 and -1
+    g.setLineDash([3,5]);g.strokeStyle="rgba(197,155,255,0.75)";g.lineWidth=1.2;g.beginPath();g.moveTo(cx-rho-36,cy);g.lineTo(cx+rho+36,cy);g.stroke();g.setLineDash([]);
+    g.fillStyle="#c59bff";g.font="11px system-ui";g.textAlign="left";g.fillText("mirror: value ↔ 1/value",cx+rho+14,cy-8);
+    for(const v of [1,-1]){const t=ang(v),x=cx+rho*Math.sin(t),y=cy+rho*Math.cos(t);g.beginPath();g.arc(x,y,4.5,0,TAU);g.fillStyle="#c59bff";g.fill();
+      g.fillStyle="#d9c4ff";g.textAlign=v>0?"left":"right";g.fillText((v>0?"+1":"−1")+" stays put",x+(v>0?10:-10),y+16);}
+    const r2=1/r,t2=ang(r2),Q=[cx+rho*Math.sin(t2),cy+rho*Math.cos(t2)];
+    g.setLineDash([2,3]);g.strokeStyle="rgba(197,155,255,0.8)";g.beginPath();g.moveTo(P[0],P[1]);g.lineTo(Q[0],Q[1]);g.stroke();g.setLineDash([]);
+    g.beginPath();g.arc(Q[0],Q[1],6,0,TAU);g.strokeStyle="#c59bff";g.lineWidth=2.2;g.stroke();
+    g.fillStyle="#d9c4ff";g.font="12px system-ui";g.textAlign="left";g.fillText("x = 1/value = "+fmt(r2,2)+"  (hollow)",10,ly-28);
+  }
+}
+
+/* ---------- source panel ---------- */
+function drawSrc(){
+  const o=CV.csrc,g=o.x;g.clearRect(0,0,o.w,o.h);
+  if(S.src==="pinch"){
+    const [a,b]=amps(),u=Math.min(o.w,o.h)*0.33,cx=o.w*0.38,cy=o.h*0.55;
+    g.strokeStyle="rgba(140,150,180,0.15)";g.beginPath();g.arc(cx,cy,u,0,TAU);g.stroke();
+    g.beginPath();g.moveTo(cx-u*1.1,cy);g.lineTo(cx+u*1.1,cy);g.moveTo(cx,cy-u*1.1);g.lineTo(cx,cy+u*1.1);g.stroke();
+    const pM=[a*Math.cos(S.wM*T),a*Math.sin(S.wM*T)],pE=[b*Math.cos(S.wE*T),b*Math.sin(S.wE*T)];
+    const sx=v=>cx+v[0]*u,sy=v=>cy-v[1]*u,z=[pM[0]+pE[0],pM[1]+pE[1]];
+    // sum-tip trail
+    g.beginPath();for(let k=0;k<=240;k++){const t=T-k*0.02;const q=[a*Math.cos(S.wM*t)+b*Math.cos(S.wE*t),a*Math.sin(S.wM*t)+b*Math.sin(S.wE*t)];
+      k?g.lineTo(sx(q),sy(q)):g.moveTo(sx(q),sy(q));}
+    g.strokeStyle="rgba(230,230,255,0.22)";g.lineWidth=1;g.stroke();
+    const arrow=(x0,y0,x1,y1,c,w)=>{g.strokeStyle=c;g.fillStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+      const an=Math.atan2(y1-y0,x1-x0);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-8*Math.cos(an-0.4),y1-8*Math.sin(an-0.4));
+      g.lineTo(x1-8*Math.cos(an+0.4),y1-8*Math.sin(an+0.4));g.fill();};
+    arrow(cx,cy,sx(pM),sy(pM),"#e58b8b",2.2);
+    arrow(sx(pM),sy(pM),sx(z),sy(z),"#8bd6a0",2.2);
+    arrow(cx,cy,sx(z),sy(z),"#ffffff",1.6);
+    const tx=o.w*0.72,Y0=o.h*0.30-Math.max(0,o.h*0.30+214-o.h+8);g.font="12px system-ui";g.textAlign="left";
+    g.fillStyle="#e58b8b";g.fillText("mass mode  A_M = "+a.toFixed(3),tx,Y0);
+    g.fillStyle="#8bd6a0";g.fillText("energy mode A_E = "+b.toFixed(3),tx,Y0+18);
+    g.fillStyle="#fff";g.fillText("combined |z| = "+Math.hypot(z[0],z[1]).toFixed(3),tx,Y0+36);
+    g.fillStyle="#8a93a8";g.fillText("clock rate = how fast",tx,Y0+62);g.fillText("the white arrow turns",tx,Y0+77);
+    g.fillText("pinch = arrows opposed,",tx,Y0+100);g.fillText("white arrow near 0",tx,Y0+115);
+    const y1=Y0+146,bw=Math.max(80,Math.min(160,o.w-tx-14)),a2=a*a,b2=b*b;
+    g.fillStyle="#f1e3b0";g.font="600 12px system-ui";g.fillText("1 = something",tx,y1);
+    g.font="12px system-ui";g.fillStyle="#cfd6e6";g.fillText("A_M² + A_E² = "+(a2+b2).toFixed(4),tx,y1+17);
+    g.fillStyle="#e58b8b";g.fillRect(tx,y1+25,bw*a2,10);g.fillStyle="#8bd6a0";g.fillRect(tx+bw*a2,y1+25,bw*b2,10);
+    g.strokeStyle="#f1e3b0";g.lineWidth=1;g.strokeRect(tx-0.5,y1+24.5,bw+1,11);
+    g.fillStyle="#8a93a8";g.font="11px system-ui";g.fillText("mass "+(100*a2).toFixed(1)+"%  ·  energy "+(100*b2).toFixed(1)+"%",tx,y1+50);
+    g.fillText("conserved: only the split moves",tx,y1+64);
+  } else {
+    // plot a(t) or x(t) over the history window
+    const x0=40,x1=o.w-14,y0=o.h*0.56,A=o.h*0.30,w=S.wM;
+    g.strokeStyle="rgba(160,170,200,0.3)";g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.stroke();
+    g.beginPath();for(let i=0;i<=400;i++){const t=T-W+W*i/400,v=Math.sin(w*t),X=x0+(x1-x0)*i/400,Y=y0-A*v;i?g.lineTo(X,Y):g.moveTo(X,Y);}
+    g.strokeStyle="#d8dcef";g.lineWidth=1.8;g.stroke();
+    // zeros
+    for(let k=Math.ceil(w*(T-W)/Math.PI);k*Math.PI<=w*T;k++){const t=k*Math.PI/w,X=x0+(x1-x0)*(t-T+W)/W;
+      g.beginPath();g.arc(X,y0,4,0,TAU);g.fillStyle="#f1d36b";g.fill();}
+    const v=Math.sin(w*T);g.beginPath();g.arc(x1,y0-A*v,5,0,TAU);g.fillStyle=col(rate(T),1);g.fill();
+    g.fillStyle="#8a93a8";g.font="12px system-ui";g.textAlign="left";
+    g.fillText(S.src==="bounce"?"size  a(t) = sin(ωt)   (signed: passes through zero)":"x(t) = sin(ωt)",x0,o.h-14);
+    g.fillStyle="#f1d36b";g.fillText("●  zero → the plotted ratio passes through ∞",x0,o.h*0.20+6);
+  }
+}
+
+/* ---------- time strips ---------- */
+function drawTime(){
+  const o=CV.ctime,g=o.x;g.clearRect(0,0,o.w,o.h);
+  const x0=58,x1=o.w-12,top=24,mid=o.h*0.56,bot=o.h-14,s=scl(),CL=4*s;
+  const X=t=>x0+(x1-x0)*(t-T+W)/W;
+  const Y1=r=>{const h=(mid-10-top)/2,c=top+h;return c-h*Math.max(-1,Math.min(1,r/CL));};
+  const Y2=th=>{const h=(bot-mid-8)/2,c=mid+8+h;return c-h*th/Math.PI;};
+  // frames & labels
+  g.font="10.5px system-ui";g.textAlign="right";g.fillStyle="#8a93a8";
+  g.strokeStyle="rgba(140,150,180,0.25)";g.lineWidth=1;
+  for(const [r,l] of [[CL,"+"+(+CL.toFixed(2))],[0,"0"],[-CL,"−"+(+CL.toFixed(2))]]){g.beginPath();g.moveTo(x0,Y1(r));g.lineTo(x1,Y1(r));g.stroke();g.fillText(l,x0-6,Y1(r)+4);}
+  for(const [th,l,c] of [[Math.PI,"∞ (180°)","#f1d36b"],[Math.PI/2,"+s","#8a93a8"],[0,"0","#8a93a8"],[-Math.PI/2,"−s","#8a93a8"],[-Math.PI,"∞ (−180°)","#f1d36b"]]){
+    g.beginPath();g.moveTo(x0,Y2(th));g.lineTo(x1,Y2(th));g.strokeStyle=Math.abs(th)===Math.PI?"rgba(241,211,107,0.45)":"rgba(140,150,180,0.2)";
+    g.setLineDash(Math.abs(th)===Math.PI?[5,4]:[]);g.stroke();g.setLineDash([]);g.fillStyle=c;g.fillText(l,x0-6,Y2(th)+4);}
+  const n=BUF.length;if(n<2)return;
+  const stride=Math.max(1,Math.floor(n/2400));
+  g.lineWidth=1.6;
+  for(let i=stride;i<n;i+=stride){const a=BUF[i-stride],b=BUF[i];const t1=ang(a.r),t2=ang(b.r);
+    if(Math.abs(t2-t1)>Math.PI){ // went through ∞: mark it on both strips
+      const xx=X(b.t);g.fillStyle="#f1d36b";g.beginPath();g.arc(xx,Y2(Math.PI),3,0,TAU);g.arc(xx,Y2(-Math.PI),3,0,TAU);g.fill();continue;}
+    g.strokeStyle=col(b.r,0.9);
+    g.beginPath();g.moveTo(X(a.t),Y1(a.r));g.lineTo(X(b.t),Y1(b.r));g.stroke();
+    g.beginPath();g.moveTo(X(a.t),Y2(t1));g.lineTo(X(b.t),Y2(t2));g.stroke();}
+}
+
+/* ---------- readouts & notes ---------- */
+function readouts(){
+  const r=BUF.length?BUF[BUF.length-1].r:NaN,th=ang(r)*180/Math.PI,rows=[];
+  rows.push(["value now",`<span class="${r>=0?"pos":"neg"}">${fmt(r)}</span>`]);
+  rows.push(["angle on circle",`${th.toFixed(1)}°  (±180° = ∞)`]);
+  rows.push(["circle scale s",scl().toFixed(3)]);
+  if(S.src==="pinch"){const [a,b]=amps(),[pk,tr]=peakTrough();
+    rows.push(["β",S.beta.toFixed(3)+(Math.abs(S.beta)<0.0025?"  ← balance":"")]);
+    rows.push(["A_M  /  A_E",a.toFixed(4)+"  /  "+b.toFixed(4)]);
+    rows.push(["1 = something: A_M²+A_E²",`<span style="color:#f1e3b0">${(a*a+b*b).toFixed(4)}</span>`]);
+    rows.push(["split  mass · energy",`${(100*a*a).toFixed(1)}% · ${(100*b*b).toFixed(1)}%`]);
+    rows.push(["pinch peak (ω_M·A_M − ω_E·A_E)/(A_M − A_E)",`<span class="${pk>=0?"pos":"neg"}">${Math.abs(S.beta)<1e-6?"∞ (½-turn phase jump)":fmt(pk)}</span>`]);
+    rows.push(["trough (ω_M·A_M + ω_E·A_E)/(A_M + A_E)",fmt(tr)]);
+    rows.push(["dominant mode",S.beta>0?'<span class="pos">energy → peak on + side</span>':S.beta<0?'<span class="neg">mass → peak on − side</span>':"neither"]);
+  } else rows.push(["passes through ∞ every",(Math.PI/S.wM).toFixed(3)+" s"]);
+  if(S.src==="inv"){rows.push(["x (the flip partner, 1/value)",fmt(1/r)]);rows.push(["value × x",fmt(r*(1/r))+"  (always 1)"]);}
+  rows.push(["steps through ∞ (total)",`${crossings}  <small style="color:#6f7890">(+→− ${crossDn}, −→+ ${crossUp})</small>`]);
+  $("ro").innerHTML=rows.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join("");
+}
+const NOTES={
+pinch:`<h3>Time pinch: a 1/0 built from two modes</h3>
+<p>The clock rate is how fast the combined wave <code>A_M e^{iω_M t} + A_E e^{iω_E t}</code> turns. At a pinch the two arrows point opposite ways, and the rate simplifies <b>exactly</b> to <code>(ω_M A_M − ω_E A_E)/(A_M − A_E)</code>. The bottom is the amplitude <i>difference</i>, so it is a genuine 1/(something → 0).</p>
+<p>Drag β toward 0 and the spikes sharpen. <b>Cross 0</b> and they flip side: <span class="neg">mass slightly ahead</span> sends the peak toward −∞, <span class="pos">energy slightly ahead</span> sends it toward +∞. On the circle, the diamond doesn't jump; it walks over the gold point. Turn on auto-sweep to watch that happen.</p>
+<p class="note">Honest limit: for any β ≠ 0 the rate stays finite and comes back on the same side. Only <i>changing the balance</i> carries it through ∞. At exactly β = 0 the rate is undefined at the pinch, and the phase jumps by half a turn instead.</p>`,
+bounce:`<h3>Bounce: H = ȧ/a with the size passing through zero</h3>
+<p>With a size that reaches zero, <code>a = sin ωt</code> (or |sin ωt|, which gives the same H), <code>H = ω·cot ωt</code>. Each time a hits 0, H plunges to −∞ and comes straight back from +∞.</p>
+<p>On the ordinary line that is a tear. On the circle it is <b>steady winding</b>: the point goes round and round in one direction, crossing ∞ once per half-cycle, and the 3D history becomes a <b>spiral</b> around the cylinder. Crunch and bang are the same point on the circle.</p>
+<p class="note">Assumed, not derived: that the size actually <b>reaches zero</b>, and that +∞ and −∞ are glued. (a = |sin ωt| gives exactly the same H, so whether the size "goes negative" doesn't matter.) A bounce at a non-zero minimum size, like the tribonacci bounce, turns H around <b>through 0</b>, not through ∞: two different ways to turn around.</p>`,
+inv:`<h3>Plain 1/x: why 1/0 is undefined</h3>
+<p>As x swings through 0, 1/x leaves at +∞ and returns at −∞ (or the reverse). The two one-sided limits disagree, so the line has no single value to put at x = 0.</p>
+<p>The circle fixes that by adding <b>one</b> unsigned point, ∞. Then x → 1/x is a smooth symmetry: it swaps 0 and ∞ and keeps ±1 fixed. Here the point <b>oscillates through ∞</b>, bouncing between ±1 without ever reaching 0, which is the mirror image of x itself.</p>
+<p>Tick <b>show the flip</b>: the hollow point is x itself, the mirror image of 1/x across the line through ±1. When x passes through <b>0 = 0/1</b> at the bottom, 1/x passes through <b>∞ = 1/0</b> at the top, at the same instant. Their product is always 1.</p>
+<p class="note">Compare: 1/x² goes to +∞ from both sides (no flip), and 0/0 can come out as anything. Not every “division by zero” is the two-sided kind.</p>`};
+
+const LEGEND=`<p style="border-top:1px solid #1c2336;padding-top:7px;margin-top:4px"><b style="color:#f1e3b0">Labels.</b> <b>0 = 0/1</b>: zero <i>extent</i>, the atemporal, aspatial field. It is still something, the way a point is something with no length or duration. <b>∞ = 1/0</b>: the same relationship read the other way round. Turning the circle upside down (x → 1/x) swaps them.</p>`;
+const LEG1=`<p><b style="color:#f1e3b0">1 = something.</b> The two mode amplitudes always satisfy <code>A_M² + A_E² = 1</code>, so manifest existence is a conserved 1 and β only changes how it is split between mass and energy. This 1 is the total, not the clock-rate value 1 on the number line.</p>`;
+/* ---------- controls ---------- */
+const ctrls=[["beta",2,v=>v.toFixed(3)],["wM",1,v=>v.toFixed(2)],["wE",1,v=>v.toFixed(2)],["spd",1,v=>v.toFixed(2)+"×"],["sc",1,v=>v.toFixed(2)]];
+function syncUI(){for(const [k,,f] of ctrls){$(k).value=S[k];$("v"+k).textContent=f(S[k]);}
+  const p=S.src==="pinch";$("rowB").style.display=$("rowE").style.display=$("lsw").style.display=p?"":"none";$("lrc").style.display=S.src==="inv"?"":"none";$("recip").checked=S.recip;
+  $("lwM").innerHTML=p?"ω<sub>M</sub> (mass)":"ω";
+  $("srcTitle").textContent=p?"Phasors · mass mode + energy mode = combined wave":S.src==="bounce"?"Source · signed size a(t); H = ȧ/a":"Source · x(t) swinging through 0";
+  $("notes").innerHTML=NOTES[S.src]+LEGEND+(p?LEG1:"");}
+for(const [k] of ctrls)$(k).addEventListener("input",e=>{S[k]=+e.target.value;if(k==="beta"){S.sweep=false;$("sweep").checked=false;}syncUI();});
+$("src").addEventListener("change",e=>{S.src=e.target.value;BUF=[];crossings=crossUp=crossDn=0;syncUI();});
+$("recip").addEventListener("change",e=>{S.recip=e.target.checked;});
+$("sweep").addEventListener("change",e=>{S.sweep=e.target.checked;
+  if(S.sweep){const q=Math.max(-1,Math.min(1,S.beta/0.6));sw0=T-Math.asin(q)*50/TAU;}});
+$("play").onclick=()=>{S.play=!S.play;$("play").textContent=S.play?"Pause":"Play";};
+$("clr").onclick=()=>{BUF=[];crossings=crossUp=crossDn=0;};
+// drag rotate
+{let d=null;const c=$("c3d");
+ c.addEventListener("pointerdown",e=>{d=[e.clientX,e.clientY,S.yaw,S.pitch];c.setPointerCapture(e.pointerId);});
+ c.addEventListener("pointermove",e=>{if(!d)return;S.yaw=d[2]+(e.clientX-d[0])*0.008;S.pitch=Math.max(-1.45,Math.min(1.45,d[3]+(e.clientY-d[1])*0.008));});
+ c.addEventListener("pointerup",()=>d=null);}
+
+/* ---------- loop ---------- */
+function step(dt){
+  const n=Math.max(1,Math.ceil(dt/H));
+  for(let i=0;i<n;i++){
+    T+=dt/n;
+    if(S.sweep&&S.src==="pinch")S.beta=0.6*Math.sin((T-sw0)*TAU/50);
+    const r=rate(T);if(!isFinite(r))continue;
+    if(BUF.length){const p=BUF[BUF.length-1].r,a1=ang(p),a2=ang(r);
+      if(Math.abs(a2-a1)>Math.PI){crossings++;if(p>0)crossDn++;else crossUp++;}}
+    BUF.push({t:T,r});
+  }
+  let k=0;while(k<BUF.length&&BUF[k].t<T-W)k++;if(k)BUF.splice(0,k);
+}
+let last=performance.now(),fr=0;
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(S.play){step(dt*S.spd);if(S.sweep){$("beta").value=S.beta;$("vbeta").textContent=S.beta.toFixed(3);}}
+  draw3d();drawCircle();drawSrc();drawTime();
+  if(fr++%6===0)readouts();
+  requestAnimationFrame(frame);
+}
+{const m=location.hash.match(/src=(\w+)/);if(m&&NOTES[m[1]]){S.src=m[1];$("src").value=m[1];}
+ const b=location.hash.match(/beta=(-?[\d.]+)/);if(b)S.beta=+b[1];
+ if(/recip=1/.test(location.hash))S.recip=true;}
+syncUI();fit();
+step(W*0.999);  // prefill history so the page opens with a full trail
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

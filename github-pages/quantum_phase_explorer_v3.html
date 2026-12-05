@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Phase Explorer | Compact Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b30;--line:#29354e;--text:#eef2ff;--muted:#a5b2cd;--purple:#c4a0ff;--amber:#ffbf69;--blue:#7dbfff;--plus:#5fe1ce;--minus:#ff947d;--view:#b4c3dc}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#172641,var(--bg) 60%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}main{max-width:1600px;margin:auto;padding:clamp(16px,3vw,44px)}header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}h1{font-size:clamp(28px,3vw,46px);letter-spacing:-.04em;margin:5px 0 8px}h2{font-size:19px;letter-spacing:-.015em;margin:0 0 12px}p{margin:0;line-height:1.55}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.muted{color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);gap:20px;align-items:stretch}.panel{border:1px solid var(--line);border-radius:20px;background:rgba(19,27,48,.94);padding:22px;min-width:0}.sphere-panel{display:flex;flex-direction:column;min-height:650px}canvas{display:block;width:100%}#sphere{flex:1;min-height:450px;height:clamp(450px,62vh,780px);cursor:grab;touch-action:none}#sphere:active{cursor:grabbing}#chart{height:260px}.legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:8px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.controls{display:grid;gap:18px}.control label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600}.control output{font-variant-numeric:tabular-nums;font-size:18px;color:var(--purple)}.control input{width:100%;accent-color:var(--purple);margin:12px 0 2px}.control.measure input{accent-color:var(--amber)}.control.measure output{color:var(--amber)}.control.view input{accent-color:var(--view)}.control.view output{color:var(--view)}.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.buttons{display:flex;gap:8px;flex-wrap:wrap}button{background:#202d47;border:1px solid #3a4b68;border-radius:9px;padding:9px 13px;color:var(--text);font:inherit;font-size:13px;cursor:pointer}button:hover{background:#2b3c59}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.primary{background:#7850b9;border-color:#9e75e1}.primary:hover{background:#9166d1}.results{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{background:#0e1729;border:1px solid var(--line);border-radius:13px;padding:14px}.number{font-size:clamp(27px,3vw,42px);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.15;margin:8px 0 12px}.bar{height:8px;background:#28334a;border-radius:8px;overflow:hidden}.bar span{height:100%;display:block;border-radius:8px;transition:width .08s}.rule{border:0;border-top:1px solid var(--line);margin:20px 0}.equation{font-family:Cambria,Georgia,serif;font-size:clamp(17px,1.8vw,22px);line-height:1.6;padding:10px 0;overflow-wrap:anywhere}.notes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.notes p{font-size:14px;color:var(--muted)}.hint{text-align:center;color:var(--muted);font-size:13px}.viewlabel{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.viewlabel h2{margin:0}.tag{font-size:11px;color:var(--blue);border:1px solid #344963;border-radius:30px;padding:5px 9px}.footer{margin-top:16px;color:var(--muted);font-size:12px}@media(max-width:1000px){.layout{grid-template-columns:1fr}.sphere-panel{min-height:0}#sphere{height:550px;min-height:350px}.notes{grid-template-columns:1fr}}@media(max-width:520px){.panel{padding:15px}#sphere{height:390px;min-height:300px}#chart{height:220px}.legend{gap:8px}.results{gap:8px}.result{padding:10px}}:fullscreen{overflow:auto} @media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+
+/* Full-width phase plot; separate from the narrow controls panel. */
+.phase-panel{margin-top:20px}.phase-panel #chart{height:clamp(250px,37vw,440px)}.phase-panel .legend{margin:16px 0 0}.phase-panel .hint{margin-top:8px}.phase-panel .muted{margin-top:8px}.phase-panel .viewlabel{margin-bottom:8px}.phase-panel .chart-note{max-width:1000px;margin:15px auto 0;text-align:center;font-size:14px;color:var(--muted)}@media(max-width:520px){.phase-panel #chart{height:250px}}
+
+/* V3: viewport-aware two-panel dashboard. Original phase mathematics retained. */
+main{max-width:1800px;padding:12px 18px}header{align-items:center;margin-bottom:10px;gap:8px}h1{font-size:clamp(23px,2.25vw,34px);margin:1px 0 2px}.eyebrow{font-size:10px;letter-spacing:.13em}header .muted{font-size:12px}header button{padding:7px 11px}.layout{grid-template-columns:minmax(0, .95fr) minmax(0,1.4fr);gap:10px;align-items:stretch}.panel{padding:12px 15px;border-radius:14px}h2{font-size:15px;margin-bottom:7px}.tag{font-size:10px;padding:3px 7px}.sphere-panel,.phase-panel{display:flex;flex-direction:column;min-height:0;margin:0}.phase-panel .viewlabel{margin:0}.phase-panel .muted{margin:4px 0 0;font-size:12px}#sphere,.phase-panel #chart{flex:none;min-height:0;height:clamp(165px,calc(100vh - 395px),480px);width:100%}.legend,.phase-panel .legend{gap:5px 13px;font-size:11px;margin:4px 0}.hint,.phase-panel .hint{font-size:11px;margin:2px 0;line-height:1.35}.phase-panel .hint{margin-top:2px}.control-panel{grid-column:1/-1}.control-panel>h2{margin:0 0 8px}.controls{display:grid;grid-template-columns:1.2fr 1fr .85fr .85fr 1.6fr;gap:12px;align-items:start}.control label{font-size:12px;gap:4px}.control output{font-size:15px}.control input{margin:7px 0 1px}.ticks{font-size:10px}.control .buttons{gap:4px}.control .buttons button{font-size:11px;padding:4px 7px}.probability-group h2{font-size:12px;margin:0 0 4px}.results{gap:6px}.result{border-radius:8px;padding:7px 8px}.result .muted{font-size:11px}.number{font-size:clamp(20px,2.1vw,32px);margin:2px 0 6px}.bar{height:5px}.notes-drawer{margin-top:10px;padding:9px 15px;font-size:12px;color:var(--muted)}.notes-drawer summary{cursor:pointer;color:var(--text);font-weight:600}.notes-drawer .notes{margin:12px 0;gap:16px}.notes-drawer .notes p{font-size:13px}.notes-drawer>p{font-size:12px}.footer{margin-top:6px;font-size:10px}
+@media(min-width:1050px) and (max-height:650px){main{padding:8px 12px}header{margin-bottom:7px}.panel{padding:9px 12px}.layout{gap:8px}#sphere,.phase-panel #chart{height:clamp(150px,calc(100vh - 375px),310px)}.notes-drawer{margin-top:7px;padding:6px 12px}.footer{margin-top:3px}}
+@media(max-width:1049px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.probability-group{grid-column:1/-1}.results{max-width:480px}#sphere,.phase-panel #chart{height:clamp(180px,36vh,350px)}}
+@media(max-width:680px){.layout{grid-template-columns:1fr}header .muted{max-width:95vw}#sphere,.phase-panel #chart{height:250px}.control-panel{grid-column:auto}.notes-drawer .notes{grid-template-columns:1fr}}
+.trace-key {display:inline-block;width:19px;margin-right:5px;vertical-align:middle;border-top:3px solid currentColor}
+.trace-key.minus {border-top-style:dashed}
+.trace-key.selected {border-top:1px dashed #eef2ff}
+.trace-key.plus {color:var(--plus)}
+.trace-key.minus {color:var(--minus)}
+.result-plus {border-color:#5fe1ce64}
+.result-minus {border-color:#ff947d64}
+#plus {color:var(--plus)}
+#minus {color:var(--minus)}
+#plusBar {background:var(--plus)}
+#minusBar {background:repeating-linear-gradient(105deg,var(--minus) 0 5px,#a34f47 5px 7px)}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">Interactive quantum mechanics</div><h1>Quantum Phase Explorer</h1><p class="muted">A two-state quantum system in abstract state space — no physical distance or elapsed time on the sphere.</p></div><div class="buttons"><button id="fullscreen" type="button">⛶ Full screen</button><button id="reset" type="button">Reset controls</button></div></header>
+<div class="layout">
+<section class="panel sphere-panel"><div class="viewlabel"><h2>3D Bloch sphere</h2><span class="tag">Equal superposition</span></div>
+<canvas id="sphere" role="img" aria-label="Rotatable Bloch sphere showing a quantum state vector and measurement axis. Use the azimuth and elevation sliders or drag to rotate."></canvas>
+<div class="legend"><span><i class="dot" style="background:var(--purple)"></i>Quantum state</span><span><i class="dot" style="background:var(--amber)"></i>Measurement axis (+/−)</span><span><i class="dot" style="background:var(--blue)"></i>Phase arc</span></div><p class="hint">Click and drag to rotate in three dimensions. Rotation does not affect the measurement probabilities.</p></section>
+<section class="panel phase-panel"><div class="viewlabel"><h2>Complementary probabilities — full figure-eight view</h2><span class="tag">One complete phase cycle</span></div>
+<p class="muted" id="difference">Relative measurement angle: 90°</p>
+<canvas id="chart" role="img" aria-label="Complementary outcome probabilities over relative measurement angles minus 90 to 270 degrees, forming two complete lobes meeting at 90 degrees."></canvas>
+<div class="legend"><span><i class="trace-key plus"></i>Outcome (+)</span><span><i class="trace-key minus"></i>Outcome (−)</span><span><i class="trace-key selected"></i>Selected angle</span></div>
+<p class="hint">Horizontal axis: relative measurement angle φ − β, not elapsed time. −90° and 270° represent the same phase.</p></section>
+<section class="panel control-panel"><h2>Quantum controls</h2><div class="controls">
+<div class="control"><label for="phase">Relative phase φ <output id="phaseOut">90°</output></label><input type="range" min="0" max="360" step="1" value="90" id="phase"><div class="ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div><div class="buttons" style="margin-top:8px" id="presets"><button data-phase="0">0°</button><button data-phase="90">90°</button><button data-phase="180">180°</button><button data-phase="270">270°</button></div></div>
+<div class="control measure"><label for="basis">Measurement reference β <output id="basisOut">0°</output></label><input type="range" min="0" max="360" step="1" value="0" id="basis"><div class="ticks"><span>0°</span><span>180°</span><span>360°</span></div></div>
+<div class="control view"><label for="azimuth">View azimuth <output id="azimuthOut">35°</output></label><input type="range" min="0" max="360" step="1" value="35" id="azimuth"></div>
+<div class="control view"><label for="elevation">View elevation <output id="elevationOut">23°</output></label><input type="range" min="-85" max="85" step="1" value="23" id="elevation"></div>
+<div class="probability-group"><h2>Observable probabilities</h2><div class="results"><div class="result result-plus"><div class="muted">Outcome (+)</div><div class="number" id="plus">50.0%</div><div class="bar"><span id="plusBar" style="width:50%"></span></div></div><div class="result result-minus"><div class="muted">Outcome (−)</div><div class="number" id="minus">50.0%</div><div class="bar"><span id="minusBar" style="width:50%"></span></div></div></div></div></div>
+</section></div><details class="panel notes-drawer"><summary>Mathematics &amp; connection to atemporal cosmogenesis</summary><div class="notes"><div><h2>The mathematics</h2><div class="equation">|ψ⟩ = (|A⟩ + e<sup>iφ</sup>|B⟩) / √2<br>P(+) = [1 + cos(φ − β)] / 2<br>P(−) = 1 − P(+)</div><p>The sphere uses an equal-amplitude coherent superposition and an equatorial measurement basis. Phase and measurement reference change probabilities; camera rotation only changes the view.</p></div><div><h2>Connection to atemporal cosmogenesis</h2><p>The axes represent an abstract two-level quantum state, not a physical location or a clock. You may provisionally think of |A⟩ and |B⟩ as hypothetical matter and energy precursors, but standard quantum mechanics does not identify them that way. This explorer compares possible states, not an evolution in primordial time. It does not demonstrate the emergence of spacetime or cosmic expansion.</p><p style="margin-top:10px">Try phase 0°, 90°, and 180° with the measurement reference set to 0°. Then rotate the view and observe that the probabilities stay the same.</p></div></div><p>The two probabilities sum to 100% at every angle. Their complementary shapes form two complete lobes over this shifted 360° interval. The figure-eight is a graphical consequence of the equations and phase convention, not evidence of an infinite or timeless universe.</p></details>
+<p class="footer">Standalone offline visualization · No external libraries or network requests · All angles displayed in degrees.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), D=Math.PI/180;
+const theme = getComputedStyle(document.documentElement);
+const colors = Object.fromEntries(['purple','amber','blue','muted','text','plus','minus'].map(
+  name => [name, theme.getPropertyValue('--' + name).trim()]
+));
+const ids=['phase','basis','azimuth','elevation'];
+function read(){return Object.fromEntries(ids.map(id=>[id,Number($(id).value)]));}
+function geometry(canvas){const rect=canvas.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height),d=Math.min(window.devicePixelRatio||1,3);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return {c,w,h};}
+function line(c,a,b,color,width=1,dash=[]){c.beginPath();c.setLineDash(dash);c.strokeStyle=color;c.lineWidth=width;c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);}
+function text(c,s,x,y,color=colors.muted,size=13,align='center',weight=400){c.font=`${weight} ${size}px system-ui, sans-serif`;c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y);}
+function dot(c,p,r,color){c.beginPath();c.arc(p[0],p[1],r,0,2*Math.PI);c.fillStyle=color;c.fill();}
+function diamond(c, [x,y], size, color) {
+  c.beginPath();
+  c.moveTo(x, y-size); c.lineTo(x+size,y); c.lineTo(x,y+size); c.lineTo(x-size,y); c.closePath();
+  c.strokeStyle=color; c.lineWidth=1.8; c.stroke();
+}
+function drawSphere(s){const {c,w,h}=geometry($('sphere')),cx=w/2,cy=h/2, R=Math.max(10,Math.min(w/2-42,h/2-25)), az=s.azimuth*D, el=s.elevation*D;
+function proj(x,y,z){const a=x*Math.cos(az)-y*Math.sin(az),b=x*Math.sin(az)+y*Math.cos(az);return [cx+R*a,cy+R*(b*Math.sin(el)-z*Math.cos(el)),b*Math.cos(el)+z*Math.sin(el)];}
+function circleAt(fn,front,color,width=1){c.beginPath();let pen=false;for(let i=0;i<=180;i++){const p=proj(...fn(i/180*2*Math.PI));if((p[2]>=-1e-9)===front){if(pen)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1]);pen=true;}else pen=false;}c.strokeStyle=color;c.lineWidth=width;c.setLineDash(front?[]:[3,5]);c.stroke();c.setLineDash([]);}
+const grad=c.createRadialGradient(cx-R*.34,cy-R*.42,R*.06,cx,cy,R);grad.addColorStop(0,'#263a5a');grad.addColorStop(.6,'#1c2946');grad.addColorStop(1,'#111a30');c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.fillStyle=grad;c.fill();
+const circles=[];for(const lat of [-60,-30,30,60])circles.push(t=>[Math.cos(lat*D)*Math.cos(t),Math.cos(lat*D)*Math.sin(t),Math.sin(lat*D)]);for(const lon of [0,30,60,90,120,150])circles.push(t=>[Math.sin(t)*Math.cos(lon*D),Math.sin(t)*Math.sin(lon*D),Math.cos(t)]);const equator=t=>[Math.cos(t),Math.sin(t),0];
+for(const front of [false,true]){for(const fn of circles)circleAt(fn,front,front?'#8190ac55':'#8190ac30');circleAt(equator,front,front?'#8190ac85':'#8190ac50',1.25);}
+c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.strokeStyle='#8190ac88';c.lineWidth=1.2;c.stroke();
+for(const [v,l] of [[[1,0,0],'X'],[[0,1,0],'Y'],[[0,0,1],'|A⟩'],[[0,0,-1],'|B⟩']]){const p=proj(...v);line(c,[cx,cy],p,'#a5b2cd55',1,[4,5]);const q=[cx+(p[0]-cx)*1.12,cy+(p[1]-cy)*1.12];text(c,l,q[0],q[1],colors.muted,12,'center',600);}
+for(const deg of [0,90,180,270]){const p=proj(1.18*Math.cos(deg*D),1.18*Math.sin(deg*D),0);if(Math.abs(p[0]-cx)+Math.abs(p[1]-cy)>R*.28)text(c,deg+'°',p[0],p[1],colors.blue,11);}
+const m=proj(Math.cos(s.basis*D),Math.sin(s.basis*D),0), n=proj(-Math.cos(s.basis*D),-Math.sin(s.basis*D),0), state=proj(Math.cos(s.phase*D),Math.sin(s.phase*D),0);
+line(c,n,m,colors.amber,2.4,[7,5]);
+diamond(c,m,6,colors.amber);
+diamond(c,n,5,colors.amber);
+let delta=((s.phase-s.basis+540)%360)-180;c.beginPath();for(let i=0;i<=100;i++){const angle=(s.basis+delta*i/100)*D,p=proj(.76*Math.cos(angle),.76*Math.sin(angle),0);if(i===0)c.moveTo(p[0],p[1]);else c.lineTo(p[0],p[1]);}c.strokeStyle=colors.blue;c.lineWidth=2.8;c.stroke();
+line(c,[cx,cy],state,colors.purple,4,state[2]<0?[7,4]:[]);const glow=c.createRadialGradient(state[0],state[1],1,state[0],state[1],22);glow.addColorStop(0,'#c4a0ff88');glow.addColorStop(1,'#c4a0ff00');dot(c,state,22,glow);dot(c,state,7,colors.purple);dot(c,[cx,cy],3,colors.text);text(c,'ψ',state[0]+(state[0]>=cx?13:-13),state[1]-13,colors.purple,19,'center',700);
+}
+function drawChart(s,p){
+ const {c,w,h}=geometry($('chart')), l=w<500?49:67,r=w-(w<500?27:45),t=15,b=h-28,lo=-90,hi=270;
+ const x=a=>l+(r-l)*(a-lo)/(hi-lo),y=v=>b-(b-t)*v;
+ const fs=w<500?10:12;
+ for(let i=0;i<=4;i++){const val=i/4;line(c,[l,y(val)],[r,y(val)],'#8190ac33',1,[3,5]);text(c,`${i*25}%`,l-9,y(val),colors.muted,fs,'right');}
+ for(let a=lo;a<=hi;a+=90){line(c,[x(a),t],[x(a),b],a===90?'#8190ac55':'#8190ac22',1,a===90?[3,5]:[]);text(c,a+'°',x(a),b+14,colors.muted,fs);}
+ // Use the relative phase itself as the coordinate so the entire figure-eight remains in view when beta changes.
+ const v=(a,sign)=>(1+sign*Math.cos(a*D))/2;
+ for (const [sign, color, dash] of [[1,colors.plus,[]],[-1,colors.minus,[8,5]]]) {
+   c.beginPath();
+   for (let i=0;i<=720;i++) {
+     const a=lo+(hi-lo)*i/720;
+     if (i===0) c.moveTo(x(a),y(v(a,sign)));
+     else c.lineTo(x(a),y(v(a,sign)));
+   }
+   c.setLineDash(dash);
+   c.strokeStyle=color;
+   c.lineWidth=w<500?2.5:3.2;
+   c.lineCap='round';
+   c.lineJoin='round';
+   c.stroke();
+ }
+ c.setLineDash([]);
+ for(const a of [lo,90,hi]){c.beginPath();c.arc(x(a),y(.5),3.5,0,2*Math.PI);c.fillStyle=colors.text;c.fill();}
+ const angle=(((s.phase-s.basis-lo)%360+360)%360)+lo;
+ line(c,[x(angle),t],[x(angle),b],'#eef2ff88',1.3,[5,5]);
+ diamond(c,[x(angle),y(1-p)],8,colors.minus);
+ dot(c,[x(angle),y(p)],4.5,colors.plus);
+}
+let pending=false;function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;render();});}}
+function render(){const s=read(),p=Math.max(0,Math.min(1,(1+Math.cos((s.phase-s.basis)*D))/2));for(const id of ids)$(id+'Out').textContent=s[id]+'°';$('plus').textContent=(100*p).toFixed(1)+'%';$('minus').textContent=(100*(1-p)).toFixed(1)+'%';$('plusBar').style.width=(100*p)+'%';$('minusBar').style.width=(100*(1-p))+'%';$('difference').textContent='Relative measurement angle: '+(((s.phase-s.basis)%360+360)%360)+'°';drawSphere(s);drawChart(s,p);}
+for(const id of ids)$(id).addEventListener('input',schedule);$('presets').addEventListener('click',e=>{if(e.target.dataset.phase!==undefined){$('phase').value=e.target.dataset.phase;schedule();}});$('reset').addEventListener('click',()=>{for(const [id,v] of Object.entries({phase:90,basis:0,azimuth:35,elevation:23}))$(id).value=v;schedule();});
+$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Use your browser’s full-screen command (usually F11).');}catch(e){alert('Full screen is unavailable. Try F11 in your browser.');}});document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen';schedule();});
+const sphere=$('sphere');let drag=null;sphere.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,az:Number($('azimuth').value),el:Number($('elevation').value)};sphere.setPointerCapture(e.pointerId);});sphere.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;$('azimuth').value=((Math.round(drag.az+(e.clientX-drag.x)*.45)%360)+360)%360;$('elevation').value=Math.max(-85,Math.min(85,Math.round(drag.el-(e.clientY-drag.y)*.45)));schedule();});for(const evt of ['pointerup','pointercancel','lostpointercapture'])sphere.addEventListener(evt,()=>{drag=null;});
+window.addEventListener('resize',schedule);if(window.ResizeObserver){const observer=new ResizeObserver(schedule);observer.observe(sphere);observer.observe($('chart'));}render();
+</script></body></html>
