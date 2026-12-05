@@ -53,8 +53,8 @@
       <h3>Controls</h3>
       <div class="row"><label>Source</label>
         <select id="src" style="grid-column:2/4">
-          <option value="pinch">Time pinch: clock rate of mass+energy wave</option>
-          <option value="bounce">Bounce: Hubble rate H = ȧ/a</option>
+          <option value="pinch">Phase rate of the combined wave</option>
+          <option value="bounce">Toy expansion rate H = ȧ/a</option>
           <option value="inv">Plain 1/x as x swings through 0</option>
         </select></div>
       <div class="row" id="rowB"><label>Balance β = ln(A<sub>E</sub>/A<sub>M</sub>)</label><input id="beta" type="range" min="-1.5" max="1.5" step="0.005"><span id="vbeta"></span></div>
@@ -88,17 +88,26 @@ function base(){return S.src==="pinch"?(S.wM+S.wE)/2:S.src==="bounce"?S.wM:1;}
 function scl(){return base()*S.sc;}
 function rate(t){
   if(S.src==="pinch"){
-    // clock rate = d/dt arg( A_M e^{iω_M t} + A_E e^{iω_E t} )
-    const [a,b]=amps(), c=Math.cos((S.wE-S.wM)*t);
-    const num=S.wM*a*a+S.wE*b*b+(S.wM+S.wE)*a*b*c, den=a*a+b*b+2*a*b*c;
-    return num/den;
+    // Instantaneous phase rate with the chosen amplitudes held fixed.
+    if (S.wM === S.wE) return S.wM;
+    const [a,b] = amps(), halfCos = Math.cos((S.wE-S.wM)*t/2);
+    if (S.beta === 0) return Math.abs(halfCos)<1e-12 ? NaN : (S.wM+S.wE)/2;
+    const den = (a-b)**2 + 4*a*b*halfCos**2;
+    return (S.wM+S.wE)/2 + (S.wM-S.wE)*(a*a-b*b)/(2*den);
   }
   if(S.src==="bounce"){const w=S.wM;return w*Math.cos(w*t)/Math.sin(w*t);}   // a=sin(ωt), H=ȧ/a
   return 1/Math.sin(S.wM*t);                                                   // x=sin(ωt), 1/x
 }
 const ang=r=>2*Math.atan(r/scl());              // number line → circle, (−π,π); ±π = ∞
-function peakTrough(){const [a,b]=amps();return [(S.wM*a-S.wE*b)/(a-b),(S.wM*a+S.wE*b)/(a+b)];}
-const fmt=(v,d=3)=>!isFinite(v)?"∞":Math.abs(v)>1e5?(v>0?"+":"−")+"huge":(v<0?"−":"")+Math.abs(v).toFixed(d);
+function oppositionRate(beta) {
+  if (S.wM === S.wE || beta === 0) return NaN;
+  return S.wM - (S.wM-S.wE)*Math.exp(beta)/Math.expm1(beta);
+}
+function alignmentRate() {
+  const [a,b] = amps();
+  return (S.wM*a+S.wE*b)/(a+b);
+}
+const fmt=(v,d=3)=>Number.isNaN(v)?"undefined":!isFinite(v)?(v<0?"−∞":"+∞"):Math.abs(v)>1e5?(v>0?"+":"−")+"huge":(v<0?"−":"")+Math.abs(v).toFixed(d);
 const col=(r,al)=>r>=0?`rgba(255,174,66,${al})`:`rgba(79,195,255,${al})`;
 
 /* ---------- canvases ---------- */
@@ -175,25 +184,26 @@ function drawCircle(){
   g.beginPath();g.arc(cx,cy,rho,Math.PI/2,-Math.PI/2,true);g.strokeStyle="rgba(255,174,66,0.35)";g.stroke();
   g.beginPath();g.arc(cx,cy,rho,Math.PI/2,Math.PI*1.5,false);g.strokeStyle="rgba(79,195,255,0.35)";g.stroke();
   // pinch: locus of the pinch peak as β runs over all values, and current peak/trough
-  if(S.src==="pinch"){
+  if(S.src==="pinch" && S.wM!==S.wE){
     g.setLineDash([2,4]);g.strokeStyle="rgba(230,230,255,0.55)";g.lineWidth=1.3;g.beginPath();
-    const sb=S.beta;let first=true,prev=null;
-    for(let i=0;i<=600;i++){S.beta=-6+12*i/600;if(Math.abs(S.beta)<1e-9)S.beta=1e-9;
-      const th=ang(peakTrough()[0]),x=cx+rho*Math.sin(th)*1.12,y=cy+rho*Math.cos(th)*1.12;
+    let first=true,prev=null;
+    for(let i=0;i<=600;i++){const beta=-6+12*i/600;
+      if (beta === 0) continue;
+      const th=ang(oppositionRate(beta)),x=cx+rho*Math.sin(th)*1.12,y=cy+rho*Math.cos(th)*1.12;
       if(first||(prev!==null&&Math.abs(th-prev)>Math.PI))g.moveTo(x,y);else g.lineTo(x,y);first=false;prev=th;}
-    S.beta=sb;g.stroke();g.setLineDash([]);
-    const [pk,tr]=peakTrough();
-    for(const [v,lab] of [[pk,"pinch peak"],[tr,"trough"]]){
+    g.stroke();g.setLineDash([]);
+    for(const [v,lab] of [[oppositionRate(S.beta),"at opposition"],[alignmentRate(),"at alignment"]]){
+      if (!Number.isFinite(v)) continue;
       const th=ang(v),x=cx+rho*Math.sin(th)*1.12,y=cy+rho*Math.cos(th)*1.12;
       g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=col(v,0.95);g.fillRect(-4,-4,8,8);g.restore();
       g.fillStyle="#cfd6e6";g.font="11px system-ui";g.textAlign=Math.sin(th)>=0?"left":"right";
       g.fillText(lab,x+(Math.sin(th)>=0?9:-9),y+(Math.cos(th)>0?12:-4));}
-    g.fillStyle="#6f7890";g.textAlign="left";g.fillText("dotted: where the pinch peak sits for every β",8,o.h-8);
+    g.fillStyle="#6f7890";g.textAlign="left";g.fillText("dotted: phase rate at opposition as β varies",8,o.h-8);
   }
   // labels
-  g.fillStyle="#f1d36b";g.font="600 13px system-ui";g.textAlign="center";g.fillText("∞ = 1/0",cx,cy-rho-10);
+  g.fillStyle="#f1d36b";g.font="600 13px system-ui";g.textAlign="center";g.fillText("∞ · projective point [1:0]",cx,cy-rho-10);
   g.font="11px system-ui";g.fillStyle="#b9a457";g.fillText("+∞ and −∞ meet here",cx,cy-rho-30);
-  g.fillStyle="#c3c9da";g.fillText("0 = 0/1",cx,cy+rho-24);g.fillStyle="#8a93a8";g.fillText("zero extent (the field)",cx,cy+rho-10);
+  g.fillStyle="#c3c9da";g.fillText("0 · projective point [0:1]",cx,cy+rho-10);
   g.fillStyle="#c98a3a";g.fillText("+",cx+rho+12,cy+4);g.fillStyle="#3d93c0";g.fillText("−",cx-rho-12,cy+4);
   const N=[cx,cy-rho];g.beginPath();g.arc(N[0],N[1],4,0,TAU);g.fillStyle="#f1d36b";g.fill();
   // trail
@@ -213,9 +223,11 @@ function drawCircle(){
   g.fillStyle="#e6ebf5";g.font="12px system-ui";g.textAlign="left";
   g.fillText("value = "+fmt(r,2),10,ly-12);
   if(S.recip&&S.src==="inv"){
-    // the reciprocal turns the circle upside down: a mirror across the horizontal line through +1 and -1
-    g.setLineDash([3,5]);g.strokeStyle="rgba(197,155,255,0.75)";g.lineWidth=1.2;g.beginPath();g.moveTo(cx-rho-36,cy);g.lineTo(cx+rho+36,cy);g.stroke();g.setLineDash([]);
-    g.fillStyle="#c59bff";g.font="11px system-ui";g.textAlign="left";g.fillText("mirror: value ↔ 1/value",cx+rho+14,cy-8);
+    // Reciprocal exchange is a horizontal reflection only at scale 1.
+    if (s === 1) {
+      g.setLineDash([3,5]);g.strokeStyle="rgba(197,155,255,0.75)";g.lineWidth=1.2;g.beginPath();g.moveTo(cx-rho-36,cy);g.lineTo(cx+rho+36,cy);g.stroke();g.setLineDash([]);
+      g.fillStyle="#c59bff";g.font="11px system-ui";g.textAlign="left";g.fillText("mirror at scale 1",cx+rho+14,cy-8);
+    }
     for(const v of [1,-1]){const t=ang(v),x=cx+rho*Math.sin(t),y=cy+rho*Math.cos(t);g.beginPath();g.arc(x,y,4.5,0,TAU);g.fillStyle="#c59bff";g.fill();
       g.fillStyle="#d9c4ff";g.textAlign=v>0?"left":"right";g.fillText((v>0?"+1":"−1")+" stays put",x+(v>0?10:-10),y+16);}
     const r2=1/r,t2=ang(r2),Q=[cx+rho*Math.sin(t2),cy+rho*Math.cos(t2)];
@@ -248,27 +260,27 @@ function drawSrc(){
     g.fillStyle="#e58b8b";g.fillText("mass mode  A_M = "+a.toFixed(3),tx,Y0);
     g.fillStyle="#8bd6a0";g.fillText("energy mode A_E = "+b.toFixed(3),tx,Y0+18);
     g.fillStyle="#fff";g.fillText("combined |z| = "+Math.hypot(z[0],z[1]).toFixed(3),tx,Y0+36);
-    g.fillStyle="#8a93a8";g.fillText("clock rate = how fast",tx,Y0+62);g.fillText("the white arrow turns",tx,Y0+77);
+    g.fillStyle="#8a93a8";g.fillText("phase rate = how fast",tx,Y0+62);g.fillText("the white arrow turns",tx,Y0+77);
     g.fillText("pinch = arrows opposed,",tx,Y0+100);g.fillText("white arrow near 0",tx,Y0+115);
     const y1=Y0+146,bw=Math.max(80,Math.min(160,o.w-tx-14)),a2=a*a,b2=b*b;
-    g.fillStyle="#f1e3b0";g.font="600 12px system-ui";g.fillText("1 = something",tx,y1);
+    g.fillStyle="#f1e3b0";g.font="600 12px system-ui";g.fillText("Normalized total",tx,y1);
     g.font="12px system-ui";g.fillStyle="#cfd6e6";g.fillText("A_M² + A_E² = "+(a2+b2).toFixed(4),tx,y1+17);
     g.fillStyle="#e58b8b";g.fillRect(tx,y1+25,bw*a2,10);g.fillStyle="#8bd6a0";g.fillRect(tx+bw*a2,y1+25,bw*b2,10);
     g.strokeStyle="#f1e3b0";g.lineWidth=1;g.strokeRect(tx-0.5,y1+24.5,bw+1,11);
     g.fillStyle="#8a93a8";g.font="11px system-ui";g.fillText("mass "+(100*a2).toFixed(1)+"%  ·  energy "+(100*b2).toFixed(1)+"%",tx,y1+50);
-    g.fillText("conserved: only the split moves",tx,y1+64);
+    g.fillText("fixed by normalization",tx,y1+64);
   } else {
     // plot a(t) or x(t) over the history window
     const x0=40,x1=o.w-14,y0=o.h*0.56,A=o.h*0.30,w=S.wM;
     g.strokeStyle="rgba(160,170,200,0.3)";g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.stroke();
-    g.beginPath();for(let i=0;i<=400;i++){const t=T-W+W*i/400,v=Math.sin(w*t),X=x0+(x1-x0)*i/400,Y=y0-A*v;i?g.lineTo(X,Y):g.moveTo(X,Y);}
+    g.beginPath();for(let i=0;i<=400;i++){const t=T-W+W*i/400,v=S.src==="bounce"?Math.abs(Math.sin(w*t)):Math.sin(w*t),X=x0+(x1-x0)*i/400,Y=y0-A*v;i?g.lineTo(X,Y):g.moveTo(X,Y);}
     g.strokeStyle="#d8dcef";g.lineWidth=1.8;g.stroke();
     // zeros
     for(let k=Math.ceil(w*(T-W)/Math.PI);k*Math.PI<=w*T;k++){const t=k*Math.PI/w,X=x0+(x1-x0)*(t-T+W)/W;
       g.beginPath();g.arc(X,y0,4,0,TAU);g.fillStyle="#f1d36b";g.fill();}
-    const v=Math.sin(w*T);g.beginPath();g.arc(x1,y0-A*v,5,0,TAU);g.fillStyle=col(rate(T),1);g.fill();
+    const v=S.src==="bounce"?Math.abs(Math.sin(w*T)):Math.sin(w*T);g.beginPath();g.arc(x1,y0-A*v,5,0,TAU);g.fillStyle=col(rate(T),1);g.fill();
     g.fillStyle="#8a93a8";g.font="12px system-ui";g.textAlign="left";
-    g.fillText(S.src==="bounce"?"size  a(t) = sin(ωt)   (signed: passes through zero)":"x(t) = sin(ωt)",x0,o.h-14);
+    g.fillText(S.src==="bounce"?"modeled size a(t) = |sin(ωt)|":"x(t) = sin(ωt)",x0,o.h-14);
     g.fillStyle="#f1d36b";g.fillText("●  zero → the plotted ratio passes through ∞",x0,o.h*0.20+6);
   }
 }
@@ -304,42 +316,41 @@ function readouts(){
   rows.push(["value now",`<span class="${r>=0?"pos":"neg"}">${fmt(r)}</span>`]);
   rows.push(["angle on circle",`${th.toFixed(1)}°  (±180° = ∞)`]);
   rows.push(["circle scale s",scl().toFixed(3)]);
-  if(S.src==="pinch"){const [a,b]=amps(),[pk,tr]=peakTrough();
+  if(S.src==="pinch"){const [a,b]=amps(),pk=oppositionRate(S.beta);
     rows.push(["β",S.beta.toFixed(3)+(Math.abs(S.beta)<0.0025?"  ← balance":"")]);
     rows.push(["A_M  /  A_E",a.toFixed(4)+"  /  "+b.toFixed(4)]);
-    rows.push(["1 = something: A_M²+A_E²",`<span style="color:#f1e3b0">${(a*a+b*b).toFixed(4)}</span>`]);
+    rows.push(["Normalized total A_M²+A_E²",`<span style="color:#f1e3b0">${(a*a+b*b).toFixed(4)}</span>`]);
     rows.push(["split  mass · energy",`${(100*a*a).toFixed(1)}% · ${(100*b*b).toFixed(1)}%`]);
-    rows.push(["pinch peak (ω_M·A_M − ω_E·A_E)/(A_M − A_E)",`<span class="${pk>=0?"pos":"neg"}">${Math.abs(S.beta)<1e-6?"∞ (½-turn phase jump)":fmt(pk)}</span>`]);
-    rows.push(["trough (ω_M·A_M + ω_E·A_E)/(A_M + A_E)",fmt(tr)]);
-    rows.push(["dominant mode",S.beta>0?'<span class="pos">energy → peak on + side</span>':S.beta<0?'<span class="neg">mass → peak on − side</span>':"neither"]);
-  } else rows.push(["passes through ∞ every",(Math.PI/S.wM).toFixed(3)+" s"]);
-  if(S.src==="inv"){rows.push(["x (the flip partner, 1/value)",fmt(1/r)]);rows.push(["value × x",fmt(r*(1/r))+"  (always 1)"]);}
+    const atOpposition = S.wM===S.wE ? "no opposition at equal frequencies" : fmt(pk);
+    rows.push(["Phase rate at opposition",atOpposition]);
+    rows.push(["Phase rate at alignment",fmt(alignmentRate())]);
+    rows.push(["Stronger mode",S.beta>0?"energy":S.beta<0?"mass":"equal strengths"]);
+  } else rows.push(["Interval between poles",(Math.PI/S.wM).toFixed(3)+" model time units"]);
+  if(S.src==="inv"){rows.push(["x (the flip partner, 1/value)",fmt(1/r)]);rows.push(["value × x (where x ≠ 0)",fmt(r*(1/r))]);}
   rows.push(["steps through ∞ (total)",`${crossings}  <small style="color:#6f7890">(+→− ${crossDn}, −→+ ${crossUp})</small>`]);
   $("ro").innerHTML=rows.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join("");
 }
 const NOTES={
-pinch:`<h3>Time pinch: a 1/0 built from two modes</h3>
-<p>The clock rate is how fast the combined wave <code>A_M e^{iω_M t} + A_E e^{iω_E t}</code> turns. At a pinch the two arrows point opposite ways, and the rate simplifies <b>exactly</b> to <code>(ω_M A_M − ω_E A_E)/(A_M − A_E)</code>. The bottom is the amplitude <i>difference</i>, so it is a genuine 1/(something → 0).</p>
-<p>Drag β toward 0 and the spikes sharpen. <b>Cross 0</b> and they flip side: <span class="neg">mass slightly ahead</span> sends the peak toward −∞, <span class="pos">energy slightly ahead</span> sends it toward +∞. On the circle, the diamond doesn't jump; it walks over the gold point. Turn on auto-sweep to watch that happen.</p>
-<p class="note">Honest limit: for any β ≠ 0 the rate stays finite and comes back on the same side. Only <i>changing the balance</i> carries it through ∞. At exactly β = 0 the rate is undefined at the pinch, and the phase jumps by half a turn instead.</p>`,
-bounce:`<h3>Bounce: H = ȧ/a with the size passing through zero</h3>
-<p>With a size that reaches zero, <code>a = sin ωt</code> (or |sin ωt|, which gives the same H), <code>H = ω·cot ωt</code>. Each time a hits 0, H plunges to −∞ and comes straight back from +∞.</p>
-<p>On the ordinary line that is a tear. On the circle it is <b>steady winding</b>: the point goes round and round in one direction, crossing ∞ once per half-cycle, and the 3D history becomes a <b>spiral</b> around the cylinder. Crunch and bang are the same point on the circle.</p>
-<p class="note">Assumed, not derived: that the size actually <b>reaches zero</b>, and that +∞ and −∞ are glued. (a = |sin ωt| gives exactly the same H, so whether the size "goes negative" doesn't matter.) A bounce at a non-zero minimum size, like the tribonacci bounce, turns H around <b>through 0</b>, not through ∞: two different ways to turn around.</p>`,
-inv:`<h3>Plain 1/x: why 1/0 is undefined</h3>
-<p>As x swings through 0, 1/x leaves at +∞ and returns at −∞ (or the reverse). The two one-sided limits disagree, so the line has no single value to put at x = 0.</p>
-<p>The circle fixes that by adding <b>one</b> unsigned point, ∞. Then x → 1/x is a smooth symmetry: it swaps 0 and ∞ and keeps ±1 fixed. Here the point <b>oscillates through ∞</b>, bouncing between ±1 without ever reaching 0, which is the mirror image of x itself.</p>
-<p>Tick <b>show the flip</b>: the hollow point is x itself, the mirror image of 1/x across the line through ±1. When x passes through <b>0 = 0/1</b> at the bottom, 1/x passes through <b>∞ = 1/0</b> at the top, at the same instant. Their product is always 1.</p>
-<p class="note">Compare: 1/x² goes to +∞ from both sides (no flip), and 0/0 can come out as anything. Not every “division by zero” is the two-sided kind.</p>`};
+pinch:`<h3>Phase rate near cancellation</h3>
+<p>These two waves turn with angular frequencies ω<sub>M</sub> and ω<sub>E</sub> in the simulation. The instantaneous phase rate describes the turning of their <b>sum</b>. This is a different reading from the angle between the waves that wraps around the confluence tube.</p>
+<p>At opposition and unequal amplitudes the rate is <code>(ω_M A_M − ω_E A_E)/(A_M − A_E)</code>. With the default frequencies, a slight mass advantage gives a negative spike and a slight energy advantage gives a positive spike. Swap the frequencies and those signs reverse near balance. With equal frequencies in this example the arrows stay aligned and the sum turns steadily.</p>
+<p>At exact cancellation the sum has no defined phase. The two limits can approach the same projective infinity point while the rate at cancellation remains undefined. The auto-sweep displays the rate for each instantaneous balance as if the amplitudes were held fixed.</p>`,
+bounce:`<h3>Relative expansion in a zero-size toy model</h3>
+<p>Choose a(t) = |sin(ωt)|. Away from the zeros, its relative expansion rate H = ȧ/a is ω cot(ωt). Close to a zero, H is very negative before it and very positive after it. H is undefined at the zero.</p>
+<p>The circle puts the two limiting rates at the same projective point. That is a feature of the display. The imposed size profile supplies both sides of the zero, while a physical model would need to specify evolution through it. A smooth minimum with positive size has H = 0 instead.</p>`,
+inv:`<h3>Reciprocal on an extended number line</h3>
+<p>Positive and negative values of x approaching zero give opposite unbounded limits for 1/x. The projective circle adds a single point [1:0] for those limits and leaves ordinary division at zero undefined.</p>
+<p>Turn on <b>show the flip</b> to see x as the hollow point. Reciprocal exchange swaps zero and the added point, and fixes ±1. It is a literal horizontal mirror at circle scale 1. Other scales move the markers while preserving their numerical values. The product x·(1/x) equals one for x ≠ 0.</p>
+<p>For comparison, 1/x² approaches positive infinity from either side. The limit of a ratio whose numerator and denominator both tend to zero depends on the functions involved.</p>`};
 
-const LEGEND=`<p style="border-top:1px solid #1c2336;padding-top:7px;margin-top:4px"><b style="color:#f1e3b0">Labels.</b> <b>0 = 0/1</b>: zero <i>extent</i>, the atemporal, aspatial field. It is still something, the way a point is something with no length or duration. <b>∞ = 1/0</b>: the same relationship read the other way round. Turning the circle upside down (x → 1/x) swaps them.</p>`;
-const LEG1=`<p><b style="color:#f1e3b0">1 = something.</b> The two mode amplitudes always satisfy <code>A_M² + A_E² = 1</code>, so manifest existence is a conserved 1 and β only changes how it is split between mass and energy. This 1 is the total, not the clock-rate value 1 on the number line.</p>`;
+const LEGEND=`<p style="border-top:1px solid #1c2336;padding-top:7px;margin-top:4px"><b>Circle scale.</b> The side marks ±s stand for the values +s and −s at the current zoom. Zero is [0:1] and the added infinity point is [1:0].</p>`;
+const LEG1=`<p><b>Normalized strengths.</b> A<sub>M</sub>² + A<sub>E</sub>² = 1 by construction. The balance β changes the two shares. Interpreting normalization as a statement about physical existence is an additional hypothesis.</p>`;
 /* ---------- controls ---------- */
 const ctrls=[["beta",2,v=>v.toFixed(3)],["wM",1,v=>v.toFixed(2)],["wE",1,v=>v.toFixed(2)],["spd",1,v=>v.toFixed(2)+"×"],["sc",1,v=>v.toFixed(2)]];
 function syncUI(){for(const [k,,f] of ctrls){$(k).value=S[k];$("v"+k).textContent=f(S[k]);}
   const p=S.src==="pinch";$("rowB").style.display=$("rowE").style.display=$("lsw").style.display=p?"":"none";$("lrc").style.display=S.src==="inv"?"":"none";$("recip").checked=S.recip;
   $("lwM").innerHTML=p?"ω<sub>M</sub> (mass)":"ω";
-  $("srcTitle").textContent=p?"Phasors · mass mode + energy mode = combined wave":S.src==="bounce"?"Source · signed size a(t); H = ȧ/a":"Source · x(t) swinging through 0";
+  $("srcTitle").textContent=p?"Phasors · mass mode + energy mode = combined wave":S.src==="bounce"?"Source · toy size |sin(ωt)| and H = ȧ/a":"Source · x(t) swinging through 0";
   $("notes").innerHTML=NOTES[S.src]+LEGEND+(p?LEG1:"");}
 for(const [k] of ctrls)$(k).addEventListener("input",e=>{S[k]=+e.target.value;if(k==="beta"){S.sweep=false;$("sweep").checked=false;}syncUI();});
 $("src").addEventListener("change",e=>{S.src=e.target.value;BUF=[];crossings=crossUp=crossDn=0;syncUI();});

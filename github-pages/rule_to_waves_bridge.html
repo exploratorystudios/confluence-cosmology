@@ -54,16 +54,16 @@
     <div class="box"><h3>Controls</h3>
       <div class="row"><label>Step n</label><input id="n" type="range" min="-8" max="12" step="0.01" value="0"><span id="vn"></span></div>
       <div class="btns"><button id="prev">◀ step</button><button id="next">step ▶</button><button id="play">▶ Play</button><button id="reset">Reset</button></div>
-      <div class="row"><label>Starting mass</label><input id="m0" type="range" min="0" max="3" step="0.1" value="1"><span id="vm0"></span></div>
-      <div class="row"><label>Starting energy</label><input id="e0" type="range" min="0" max="3" step="0.1" value="1"><span id="ve0"></span></div>
-      <div class="row"><label>Starting timeless</label><input id="p0" type="range" min="0" max="3" step="0.1" value="2"><span id="vp0"></span></div>
-      <p style="color:var(--mut);font-size:12px;margin:6px 0 0">The first three numbers are (mass, energy, timeless); the rule then adds the last three. Changing them moves where the crossing happens, never the rates.</p>
+      <div class="row"><label>Starting value x₀</label><input id="m0" type="range" min="0" max="3" step="0.1" value="1"><span id="vm0"></span></div>
+      <div class="row"><label>Starting value x₁</label><input id="e0" type="range" min="0" max="3" step="0.1" value="1"><span id="ve0"></span></div>
+      <div class="row"><label>Starting value x₂</label><input id="p0" type="range" min="0" max="3" step="0.1" value="2"><span id="vp0"></span></div>
+      <p style="color:var(--mut);font-size:12px;margin:6px 0 0">Choose the first three sequence values. The rule then adds the last three. Changing them moves where the crossing happens, never the rates.</p>
     </div>
     <div class="box"><h3>Readouts</h3><div id="ro"></div></div>
     <div class="box"><h3>What is derived vs. assumed</h3><div class="dl">
       <div><span>Every number = growing part + turning part (eigen-split)</span><span class="tag der">derived</span></div>
       <div><span>Growing ×1.8393, turning 124.69° and ×0.7374 per step</span><span class="tag der">derived</span></div>
-      <div><span>Their size ratio grows ×τ<sup>1.5</sup> ≈ 2.494 per step; one crossing</span><span class="tag der">derived</span></div>
+      <div><span>Their magnitude ratio grows ×τ<sup>1.5</sup> ≈ 2.494 per step when both parts are present</span><span class="tag der">derived</span></div>
       <div><span>Treat the two patterns as wave strengths sharing a fixed total</span><span class="tag ass">assumed</span></div>
       <div><span>Use the turning part's angle as the clock (relative phase)</span><span class="tag ass">assumed</span></div>
       <div><span>Result: overlap = ½ sech(1.5 ln τ · (n − n*)), pinches every 2.887 steps</span><span class="tag der">derived from the above</span></div>
@@ -72,10 +72,10 @@
   </div>
 
   <details><summary>What this page shows, and why it matters</summary>
-    <p><b>Three inputs are not three patterns.</b> The rule starts from three numbers (mass, energy, timeless). But any rule of the form "next = sum of the last three" behaves as a sum of three fixed patterns: one that grows by τ = 1.8393 each step, and a pair that together form <b>one turning part</b>, an arrow that rotates 124.69° and shrinks to 0.7374 each step. The table shows the split is exact: every number the rule makes equals the growing part plus the turning part.</p>
-    <p><b>Two patterns become two waves.</b> The two patterns have very different sizes: the growing part rises and the turning part falls, so their ratio grows by τ × (1/0.7374) = τ<sup>1.5</sup> ≈ 2.494 per step, and they cross exactly once. If we treat their sizes as two wave strengths sharing a fixed total (A_g² + A_s² = 1, the quantum rule from chapter 2), their overlap A_g·A_s rises, peaks at the crossing and falls: <code>½ sech(1.5 ln τ · (n − n*))</code>. That's the finite window of the turnaround chapter.</p>
-    <p><b>The turning part's angle is the clock.</b> The growing part points the same way every step; the turning part's arrow turns 124.69° per step. The angle between them is the relative phase θ, so a = A_g·A_s·(1 + cos θ) has a pinch every 360° / 124.69° = 2.887 steps.</p>
-    <p><b>Bounce and turnaround meet at the crossing.</b> In raw size, the crossing is near where the total is smallest (the bounce). In the shared-total picture, the same crossing is where the overlap is largest (the turnaround). Same point, two different quantities.</p>
+    <p><b>Three inputs are not three patterns.</b> The rule starts from three sequence values. But any rule of the form "next = sum of the last three" behaves as a sum of three fixed patterns: one that grows by τ = 1.8393 each step, and a pair that together form <b>one turning part</b>, an arrow that rotates 124.69° and shrinks to 0.7374 each step. The table shows the split is exact: every number the rule makes equals the growing part plus the turning part.</p>
+    <p><b>Two patterns become two waves.</b> The two patterns have very different sizes: the growing part rises and the turning part falls, so their ratio grows by τ × (1/0.7374) = τ<sup>1.5</sup> ≈ 2.494 per step, so their magnitudes cross once in the continuous drawing when both components are present. If we treat their sizes as two wave strengths sharing a fixed total (A_g² + A_s² = 1, the quantum rule from chapter 2), their overlap A_g·A_s rises, peaks at the crossing and falls: <code>½ sech(1.5 ln τ · (n − n*))</code>. That's the finite window of the turnaround chapter.</p>
+    <p><b>The turning part's angle is the clock.</b> The growing part points the same way every step; the turning part's arrow turns 124.69° per step. The angle between them is the relative phase θ, so a = A_g·A_s·(1 + cos θ) has a pinch for each full turn in the chosen interpolation, about 2.887 steps apart.</p>
+    <p><b>Equal strengths mark an overlap peak.</b> After normalization the two magnitudes have their greatest product at the crossing. The raw state length uses a different calculation and can attain its minimum elsewhere. Even the maximum of the phase-weighted scale can shift away from the overlap peak.</p>
     <p><b>Honest boundary:</b> the split and the rates are pure mathematics. Treating the two patterns as normalized wave strengths, and their relative angle as the clock, are the model's assumptions. This page is the explicit link between the discrete rule and the continuous two-wave picture, under those assumptions.</p>
   </details>
 </div>

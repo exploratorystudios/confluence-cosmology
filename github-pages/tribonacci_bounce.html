@@ -48,7 +48,7 @@ details p{color:#c7cfe3;max-width:1100px}
 <body>
 <header>
   <h1>Tribonacci Bounce Explorer</h1>
-  <div class="sub">One tribonacci history, no switches. Going back in time it spirals and contracts. It reaches a minimum, the bounce. Going forward it expands by τ. An optional finite reach adds a turnaround, giving expansion → contraction. An exploratory model, not established physics.</div>
+  <div class="sub">The three-term rule produces a state length that grows at both ends when both components are present. Read its dips on the raw curve or the smoothed trend. The optional envelope changes the broad shape.</div>
   <button id="fs">Full screen</button>
 </header>
 
@@ -76,13 +76,13 @@ details p{color:#c7cfe3;max-width:1100px}
     <div class="btns">
       <button id="play">Pause</button>
       <button id="rev">Play backward</button>
-      <button id="env">Finite reach: off</button>
+      <button id="env">Envelope: off</button>
       <button id="rv">Reset view</button>
     </div>
     <div class="ctl">
       <label for="spd">Speed</label><input id="spd" type="range" min="0" max="3" step="0.05" value="1"><output id="spdo"></output>
-      <label for="wd">Finite reach width</label><input id="wd" type="range" min="2" max="12" step="0.1" value="5"><output id="wdo"></output>
-      <label for="nc">Finite reach centre</label><input id="nc" type="range" min="-8" max="8" step="0.1" value="-2"><output id="nco"></output>
+      <label for="wd">Envelope width</label><input id="wd" type="range" min="2" max="12" step="0.1" value="5"><output id="wdo"></output>
+      <label for="nc">Envelope centre</label><input id="nc" type="range" min="-8" max="8" step="0.1" value="-2"><output id="nco"></output>
       <div class="sep"></div>
       <label for="yaw">View: horizontal</label><input id="yaw" type="range" min="-180" max="180" step="1" value="-28"><output id="yawo"></output>
       <label for="pit">View: vertical</label><input id="pit" type="range" min="-80" max="80" step="1" value="20"><output id="pito"></output>
@@ -93,11 +93,11 @@ details p{color:#c7cfe3;max-width:1100px}
   <div class="card">
     <h2>Readouts</h2>
     <div class="ro">
-      <div>Bounce (minimum size) at iteration</div><div id="r_b"></div>
-      <div>Turnaround (maximum size) at iteration</div><div id="r_t"></div>
+      <div>Local minima of smoothed log-size</div><div id="r_b"></div>
+      <div>Local maxima of smoothed log-size</div><div id="r_t"></div>
       <div>Contraction per step, spiral era (1/√τ)</div><div id="r_c"></div>
       <div>Expansion per step, growth era (τ)</div><div id="r_e"></div>
-      <div>Growth × contraction² (volume)</div><div id="r_v"></div>
+      <div>Growth × shrink² (state-space volume factor)</div><div id="r_v"></div>
       <div>Now: iteration, size</div><div id="r_now"></div>
       <div>Now: share held by the spiral</div><div id="r_sh"></div>
     </div>
@@ -109,21 +109,21 @@ details p{color:#c7cfe3;max-width:1100px}
     <table>
       <tr><td>Rule: three components combined equally</td><td>assumed (as before)</td></tr>
       <tr><td>Contraction while spiralling (backward in time)</td><td>emerges</td></tr>
-      <tr><td>Bounce at a minimum size</td><td>emerges</td></tr>
-      <tr><td>Expansion by exactly τ = 1.839…</td><td>emerges</td></tr>
-      <tr><td>Contraction × expansion balance (volume = 1)</td><td>emerges</td></tr>
+      <tr><td>Low region in the state length with both components present</td><td>derived</td></tr>
+      <tr><td>Far-forward size approaches a multiplier of τ ≈ 1.839 per step</td><td>emerges</td></tr>
+      <tr><td>State-space volume factor τ·|μ|² = 1</td><td>emerges</td></tr>
       <tr><td>Spiral fades as expansion takes over</td><td>emerges</td></tr>
-      <tr><td>Turnaround: expansion → contraction</td><td>needs finite reach (assumed)</td></tr>
+      <tr><td>Additional broad peaks under the chosen envelope</td><td>conditional on envelope settings</td></tr>
     </table>
   </div>
 </div>
 
 <details>
   <summary>About the mathematics</summary>
-  <p><b>Same rule as the Tribonacci Emergence Explorer.</b> The state (M, E, Φ) is updated by <span class="mono">M′ = M+E+Φ, E′ = M, Φ′ = E</span>. Run backward, the rule is <span class="mono">M = E′, E = Φ′, Φ = M′ − E′ − Φ′</span>. Starting from (1, 0, 0), forward mass values are 1, 1, 2, 4, 7, 13, 24… Backward they are 0, 0, 1, −1, 0, 2, −3, 1, 4, −8, 5, 7, −20, 18, 9, −47… They grow in size while flipping sign, which is the spiral seen edge-on.</p>
-  <p><b>Why one history contains both.</b> Every state splits into two parts. The <i>growing part</i> scales by τ = 1.839 per step. The <i>spiral part</i> rotates 124.69° and scales by |μ| = 1/√τ = 0.737 per step. Going forward the growing part wins. Going backward the spiral part wins, and its size grows by √τ per step back in time, which is contraction when read forward. The total size is smallest where the two parts are comparable. That minimum is the bounce, and it is where the history changes character from spiralling to expanding. Because τ·|μ|² = 1 exactly, the spiral's area shrinks by exactly as much as the growing direction stretches.</p>
-  <p><b>Why a turnaround needs something more.</b> The raw curve uses the length of the full state. With both components present it grows in the far tails, since a different component dominates at each end. <i>Finite reach</i> multiplies the size by a bell-shaped envelope <span class="mono">e<sup>−(n−n<sub>c</sub>)²/2w²</sup></span>, the bounded overlap from the Confluence model. Expansion then slows, peaks and becomes contraction. That gives a full arc: spiral contraction → bounce → τ-expansion → turnaround → contraction. The envelope is an assumption. Its width and centre are free choices.</p>
-  <p><b>Display.</b> The tube radius is the <i>logarithm</i> of size, so constant rates show as straight, cone-like sides. Without that, sizes from 0.001 to 1000 would not fit on screen. The gold spiral sits on the tube at the angle of the spiral part. It is bright where the spiral holds a large share of the state and fades where the growing part dominates. The mass panel shows the pure rule, with finite reach off, because the envelope changes the values.</p>
+  <p><b>Same rule as the Tribonacci Emergence Explorer.</b> The state (M, E, Φ) is updated by <span class="mono">M′ = M+E+Φ, E′ = M, Φ′ = E</span>. Run backward, the rule is <span class="mono">M = E′, E = Φ′, Φ = M′ − E′ − Φ′</span>. Starting from (1, 0, 0), forward mass values are 1, 1, 2, 4, 7, 13, 24… Backward they are 0, 0, 1, −1, 0, 2, −3, 1, 4, −8, 5, 7, −20, 18, 9, −47… These are signed coordinates of the mathematical state. The rotating component can make them positive, negative or zero.</p>
+  <p><b>Why one history contains both.</b> Every state splits into two parts. The <i>growing part</i> scales by τ = 1.839 per step. The <i>spiral part</i> rotates 124.69° and scales by |μ| = 1/√τ = 0.737 per step. Going forward the growing part wins. Going backward the spiral part wins, and its size grows by √τ per step back in time, which is contraction when read forward. The raw length can ripple as the rotating component contributes in different directions. The chart marks minima and maxima of the log-size averaged across about one rotation. The default raw curve has its deepest dip around step −1.40, while the smoothed dip is near −0.50. Because τ·|μ|² = 1 exactly, the spiral's area shrinks by exactly as much as the growing direction stretches.</p>
+  <p><b>Why a turnaround needs something more.</b> The raw curve uses the length of the full state. With both components present it grows in the far tails, since a different component dominates at each end. The envelope toggle multiplies the size by a bell-shaped envelope <span class="mono">e<sup>−(n−n<sub>c</sub>)²/2w²</sup></span>, an extra weight with free width and centre. It can add broad maxima and is distinct from the normalized overlap in the Confluence Explorer.</p>
+  <p><b>Display.</b> The tube radius is the <i>logarithm</i> of size, so constant rates show as straight, cone-like sides. Without that, sizes from 0.001 to 1000 would not fit on screen. The gold spiral sits on the tube at the angle of the spiral part. It is bright where the spiral holds a large share of the state and fades where the growing part dominates. The sequence panel always shows the signed values from the recurrence. The envelope changes only the displayed state size.</p>
 </details>
 
 <script>
@@ -223,7 +223,7 @@ function draw3D() {
     for (let k = 0; k <= 48; k++) { const q = k / 48 * TP, pp = P(X(p.t), r * Math.cos(q), r * Math.sin(q)); k ? ctx.lineTo(pp[0], pp[1]) : ctx.moveTo(pp[0], pp[1]); } ctx.stroke();
     const lp = P(X(p.t), -r - 0.25, 0); ctx.fillStyle = "#fff"; ctx.font = "600 11px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText(label, lp[0], lp[1] + 12);
   };
-  H.mins.forEach(i => mark(i, "bounce")); H.maxs.forEach(i => mark(i, "turnaround"));
+  H.mins.forEach(i => mark(i, "smoothed min")); H.maxs.forEach(i => mark(i, "smoothed max"));
   // marker
   const m = at(S.t), Lm = Math.log(Math.max(m.size, 1e-300)), rm = radius(Lm) * 1.01, mp = P(X(S.t), rm * Math.cos(m.ang), rm * Math.sin(m.ang));
   ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(mp[0], mp[1], 6, 0, TP); ctx.fill();
@@ -256,8 +256,8 @@ function drawSize() {
     ref(-14, -0.5 * Math.log(TAU), CON, "× 1/√τ per step");
     ref(7, Math.log(TAU), EXP, "× τ per step");
   }
-  const dotAt = (i, lbl) => { if (i < 0) return; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(pts[i].t), Y(H.L[i]), 4, 0, TP); ctx.fill(); ctx.textAlign = "center"; ctx.fillText(lbl, X(pts[i].t), Y(H.L[i]) + (lbl === "bounce" ? 15 : -8)); };
-  ctx.font = "600 10.5px system-ui,sans-serif"; H.mins.forEach(i => dotAt(i, "bounce")); H.maxs.forEach(i => dotAt(i, "turnaround"));
+  const dotAt = (i, lbl) => { if (i < 0) return; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(pts[i].t), Y(H.L[i]), 4, 0, TP); ctx.fill(); ctx.textAlign = "center"; ctx.fillText(lbl, X(pts[i].t), Y(H.L[i]) + (lbl === "smoothed min" ? 15 : -8)); };
+  ctx.font = "600 10.5px system-ui,sans-serif"; H.mins.forEach(i => dotAt(i, "smoothed min")); H.maxs.forEach(i => dotAt(i, "smoothed max"));
   const m = at(S.t); ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(S.t), T); ctx.lineTo(X(S.t), T + ph); ctx.stroke();
   ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(X(S.t), Y(Math.log(m.size)), 4, 0, TP); ctx.fill();
 }
@@ -285,7 +285,7 @@ function drawMass() {
 function readouts() {
   const tl = a => a.map(i => H.pts[i].t.toFixed(1)).join(", ");
   $("r_b").textContent = H.mins.length ? tl(H.mins) : "none in range";
-  $("r_t").textContent = H.maxs.length ? tl(H.maxs) : (S.env ? "none in range" : "none (needs finite reach)");
+  $("r_t").textContent = H.maxs.length ? tl(H.maxs) : "none in view";
   $("r_c").textContent = "× " + (1 / Math.sqrt(TAU)).toFixed(6);
   $("r_e").textContent = "× " + TAU.toFixed(6);
   $("r_v").textContent = (TAU * (1 / Math.sqrt(TAU)) ** 2).toFixed(9);
@@ -295,8 +295,8 @@ function readouts() {
   const grow = (H.Sm[j] - H.Sm[k]) * S.dir;
   let lbl, col;
   const near = arr => arr.some(idx => Math.abs(H.pts[idx].t - S.t) < 0.5);
-  if (near(H.mins)) { lbl = "Bounce: contraction turns into expansion"; col = WHITE; }
-  else if (near(H.maxs)) { lbl = "Turnaround: expansion turns into contraction"; col = WHITE; }
+  if (near(H.mins)) { lbl = "Near a minimum of the smoothed curve"; col = WHITE; }
+  else if (near(H.maxs)) { lbl = "Near a maximum of the smoothed curve"; col = WHITE; }
   else if (grow >= 0) { lbl = m.share > 0.5 ? "Expanding (spiral-dominated)" : "Expanding (τ-growth dominated)"; col = EXP; }
   else { lbl = m.share > 0.5 ? "Contracting while spiralling" : "Contracting (growth part shrinking by 1/τ)"; col = CON; }
   $("stage").textContent = lbl + (S.dir < 0 ? "  (playing backward)" : ""); $("stage").style.color = rgba(col, 1);
@@ -313,7 +313,7 @@ bind("spd", v => S.spd = v); bind("wd", v => S.w = v, true); bind("nc", v => S.n
 bind("yaw", v => S.yaw = v * Math.PI / 180); bind("pit", v => S.pitch = v * Math.PI / 180);
 $("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
 $("rev").onclick = () => { S.dir *= -1; $("rev").classList.toggle("on", S.dir < 0); $("rev").textContent = S.dir < 0 ? "Play forward" : "Play backward"; };
-$("env").onclick = () => { S.env = !S.env; $("env").classList.toggle("on", S.env); $("env").textContent = "Finite reach: " + (S.env ? "on" : "off"); sample(); syncOut(); };
+$("env").onclick = () => { S.env = !S.env; $("env").classList.toggle("on", S.env); $("env").textContent = "Envelope: " + (S.env ? "on" : "off"); sample(); syncOut(); };
 $("rv").onclick = () => { S.yaw = -28 * Math.PI / 180; S.pitch = 20 * Math.PI / 180; $("yaw").value = -28; $("pit").value = 20; syncOut(); };
 $("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 let drag = null; const c3 = $("c3d");

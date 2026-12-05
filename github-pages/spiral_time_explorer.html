@@ -49,7 +49,7 @@ details p{color:#c7cfe3;max-width:1100px}
 <body>
 <header>
   <h1>Spiral Time Explorer</h1>
-  <div class="sub">Two primordial modes, mass and energy. Their relative phase gives <b>recurrence</b>: the angle comes back around every revolution. Their changing balance gives <b>progression</b>: it never repeats. Together they trace a spiral. Nothing extra is assumed: both come from the same two waveforms as the Confluence Explorer. An exploratory model, not established physics.</div>
+  <div class="sub">Two primordial modes, mass and energy. Their relative phase gives <b>recurrence</b>: the angle comes back around every revolution. With separated Gaussian profiles, their changing balance distinguishes one turn from the next. This example isolates the geometry of angle and progression. The confluence chapter also shows a version whose angle advances by the tribonacci rule. An exploratory model, not established physics.</div>
   <button id="fs">Full screen</button>
 </header>
 
@@ -65,7 +65,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <div class="cv"><canvas id="ctop"></canvas></div>
     </div>
     <div class="card">
-      <h2>Progression: what tells revolutions apart <span>phase repeats; balance β does not</span></h2>
+      <h2>Progression: what tells revolutions apart <span>a changing balance distinguishes turns</span></h2>
       <div class="cv"><canvas id="cpr"></canvas></div>
     </div>
   </div>
@@ -78,7 +78,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <button id="play">Pause</button>
       <button id="rv">Reset view</button>
       <select id="rmode" title="What sets the spiral's radius">
-        <option value="a">Radius = manifest scale a (cardioid turns)</option>
+        <option value="a">Radius = modeled scale a (pinched turns)</option>
         <option value="env">Radius = envelope 2A<sub>M</sub>A<sub>E</sub> (smooth helix)</option>
       </select>
       <select id="pmode" title="What sets the progression axis">
@@ -105,12 +105,12 @@ details p{color:#c7cfe3;max-width:1100px}
     <div class="ro">
       <div class="h">The spiral as a whole</div>
       <div>Pitch per revolution Δβ = 2π·d / (Δk·σ²)</div><div id="r_pitch"></div>
-      <div>Revolutions inside the manifest region</div><div id="r_rev"></div>
+      <div>Turns above cutoff in the view</div><div id="r_rev"></div>
       <div>Balance at the convergence centre</div><div id="r_b0"></div>
       <div class="h">At the moving marker</div>
       <div>Revolution number</div><div id="r_n"></div>
       <div>Phase angle θ (repeats)</div><div id="r_th"></div>
-      <div>Balance β = ln(A<sub>E</sub>/A<sub>M</sub>) (never repeats)</div><div id="r_b"></div>
+      <div>Balance β = ln(A<sub>E</sub>/A<sub>M</sub>)</div><div id="r_b"></div>
       <div>Energy share A<sub>E</sub>² / (A<sub>M</sub>² + A<sub>E</sub>²)</div><div id="r_es"></div>
       <div>Radius</div><div id="r_r"></div>
     </div>
@@ -121,10 +121,10 @@ details p{color:#c7cfe3;max-width:1100px}
     <h2>What is derived vs. assumed</h2>
     <table>
       <tr><td>Phase angle θ repeats every revolution (recurrence)</td><td>derived</td></tr>
-      <tr><td>Balance β changes steadily with s, so it never repeats (progression)</td><td>derived, if d &gt; 0</td></tr>
-      <tr><td>Modes start together or are pure frequencies → flat circle, revolutions indistinguishable</td><td>derived</td></tr>
-      <tr><td>Each turn pinches to a cusp at the convergence (cardioid)</td><td>derived</td></tr>
-      <tr><td>Spiral is finite, because each mode has a limited extent</td><td>assumed constraint</td></tr>
+      <tr><td>Balance β changes steadily with s, so it never repeats (progression)</td><td>for Gaussian profiles with d &gt; 0</td></tr>
+      <tr><td>Coincident Gaussian profiles or constant strengths give a flat curve on the balance axis</td><td>derived</td></tr>
+      <tr><td>Phase opposition pinches the scale-radius view</td><td>derived</td></tr>
+      <tr><td>Visible span uses an overlap cutoff and a plotting range</td><td>assumed constraint</td></tr>
       <tr><td>Balance as a clock coordinate and radius as spatial scale</td><td>your hypothesis</td></tr>
       <tr><td>Entropy, gravity, 3+1 dimensions</td><td>not modeled</td></tr>
     </table>
@@ -135,11 +135,11 @@ details p{color:#c7cfe3;max-width:1100px}
   <summary>About the mathematics</summary>
   <p><b>Same two modes as before.</b> <span class="mono">ψ<sub>M</sub> = A<sub>M</sub>(s)e<sup>ik<sub>M</sub>s</sup></span>, <span class="mono">ψ<sub>E</sub> = A<sub>E</sub>(s)e<sup>i(k<sub>E</sub>s+φ)</sup></span>, with <span class="mono">A<sub>M</sub> = √p<sub>M</sub>·e<sup>−(s+d/2)²/2σ²</sup></span> and <span class="mono">A<sub>E</sub> = √p<sub>E</sub>·e<sup>−(s−d/2)²/2σ²</sup></span>. The two amplitude profiles are centred d units apart on the configuration axis s.</p>
   <p><b>Recurrence (the angle).</b> The relative phase <span class="mono">θ = Δk·s + φ</span> sets the angle around the spiral. Because <span class="mono">e<sup>iθ</sup> = e<sup>i(θ+2π)</sup></span>, the phase alone cannot tell one revolution from the next. That is the known problem with periodic clocks in relational quantum time.</p>
-  <p><b>Progression (the axis).</b> The ratio of the two amplitudes does not repeat:<br>
+  <p><b>Progression (the axis).</b> For separated Gaussian profiles, the ratio changes monotonically.<br>
   <span class="mono">β(s) = ln(A<sub>E</sub>/A<sub>M</sub>) = ½ ln(p<sub>E</sub>/p<sub>M</sub>) + s·d/σ²</span>.<br>
-  The square terms cancel exactly, so β is a straight line in s. Its slope is d/σ², so it exists <i>only if the modes started separate</i>. One end of the spiral is mass-dominated and the other energy-dominated, and they balance at the confluence. With d = 0, or with unbounded modes, β is constant. The spiral then collapses into a flat stack of identical turns: pure recurrence, no arrow. This is the model's answer to "what distinguishes one revolution from the next?" The answer comes from the same two waveforms, with no extra coordinate added.</p>
+  The square terms cancel exactly, so β is a straight line in s. Its slope is d/σ², so it exists <i>only if the modes started separate</i>. One end of the spiral is mass-dominated and the other energy-dominated, and they balance where β = 0, which can shift when the weights change. With d = 0, or with unbounded modes, β is constant. On the balance axis the curve then lies in one plane. Its angle still repeats. A changing radius can distinguish points even when balance is fixed. This is the model's answer to "what distinguishes one revolution from the next?" The answer comes from the same two waveforms, with no extra coordinate added.</p>
   <p><b>Radius.</b> By default the radius is the manifest scale <span class="mono">a = A<sub>M</sub>A<sub>E</sub>(1 + cos θ)</span>. At constant overlap, the factor <span class="mono">1 + cos θ</span> draws a <i>cardioid</i>. With changing overlap, the turns vary in size and keep their cusp at phase opposition, where the scale is zero. The cusps line up along the axis. Switch to "envelope" for a smooth helix whose radius is the strength of the overlap, 2A<sub>M</sub>A<sub>E</sub>.</p>
-  <p><b>Choosing "abstract s" as the axis</b> gives the shape the spiral had in the Confluence Explorer. That version looks the same but <i>assumes</i> progression. The β version derives it, and it collapses when d = 0.</p>
+  <p><b>Choosing the axis.</b> The configuration coordinate s orders the points directly. The balance β gives another ordering for separated Gaussian profiles. At d = 0 it is constant. The Confluence Explorer uses rule steps on its axis in Tribonacci mode.</p>
   <p><b>Caveats.</b> Calling β the arrow of time is an interpretation. In real physics the arrow is usually tied to entropy, which is not modeled here. Swapping the mass and energy labels flips the arrow, so the direction is a convention. Only the existence of a non-repeating coordinate is derived. Ordinary cosmology also has a matter-dominated era followed by a dark-energy-dominated one. That resemblance is not a prediction of this model. The display clips β beyond ±1.1 so extreme settings stay on screen.</p>
 </details>
 
@@ -249,9 +249,9 @@ function draw3D(pts, mk) {
   // timeless axis at confluence centre (β = ½ln(pE/pM), i.e. s = 0)
   const c0 = at(0), cx0 = progX(c0);
   ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(200,170,255,0.4)"; line(P(cx0, -1.9, 0), P(cx0, 1.9, 0)); ctx.setLineDash([]);
-  const tl = P(cx0, 2.0, 0); ctx.fillStyle = "rgba(210,190,255,0.85)"; ctx.textAlign = "center"; ctx.fillText("confluence centre · timeless axis φ", tl[0], tl[1] - 4);
+  const tl = P(cx0, 2.0, 0); ctx.fillStyle = "rgba(210,190,255,0.85)"; ctx.textAlign = "center"; ctx.fillText("centre · phase offset φ", tl[0], tl[1] - 4);
   ctx.textAlign = "left"; ctx.fillStyle = "rgba(141,152,181,0.75)";
-  ctx.fillText("Angle = relative phase θ (repeats).  Distance along axis = balance β (never repeats).  Radius = manifest scale.", 8, h - 8);
+  ctx.fillText("Angle = relative phase θ (repeats).  Distance along the balance axis shows β.  Radius = manifest scale.", 8, h - 8);
   if (e === 0) { ctx.textAlign = "center"; ctx.fillStyle = "#c3cce3"; ctx.font = "14px system-ui,sans-serif"; ctx.fillText("The modes no longer overlap: no spiral, no time", w / 2, h / 2); }
 }
 
@@ -273,7 +273,7 @@ function drawTop(pts, mk) {
   ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, TAU); ctx.fill();
   ctx.font = "10.5px system-ui,sans-serif"; ctx.fillStyle = "#8d98b5"; ctx.textAlign = "left";
   ctx.fillText(S.rmode === "a" ? "Each turn is a cardioid; its cusp at the centre is a convergence." : "Each turn is a circle whose size is the overlap strength.", 6, 12);
-  ctx.fillText("Angle 0° = peak of an iteration, 180° = convergence", 6, h - 6);
+  ctx.fillText("0° aligns the phases. At 180° the modeled scale pinches.", 6, h - 6);
 }
 
 // ---------- progression plot ----------
@@ -304,7 +304,7 @@ function drawProg(pts, mk) {
   const xm = X(mk.th / TAU); ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xm, T); ctx.lineTo(xm, T + ph); ctx.stroke();
   ctx.fillStyle = rgba(GREEN, 1); ctx.beginPath(); ctx.arc(xm, YB(mk.beta), 4, 0, TAU); ctx.fill();
   ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(xm, YT(((mk.th % TAU) + TAU) % TAU), 3.5, 0, TAU); ctx.fill();
-  ctx.textAlign = "left"; ctx.fillStyle = rgba(GREEN, 1); ctx.fillText("β = ln(A_E/A_M), balance (never repeats)", Lm + 4, T - 4);
+  ctx.textAlign = "left"; ctx.fillStyle = rgba(GREEN, 1); ctx.fillText("β = ln(A_E/A_M), balance", Lm + 4, T - 4);
   ctx.fillStyle = rgba(GOLD, 0.9); ctx.textAlign = "right"; ctx.fillText("phase θ mod 360° (repeats)", Lm + pw, T - 4);
   ctx.fillStyle = "#8d98b5"; ctx.fillText("360°", Lm + pw + 30, T + 8); ctx.fillText("0°", Lm + pw + 30, T + ph);
   ctx.textAlign = "right"; ctx.fillStyle = rgba(GREEN, 0.8);
@@ -323,8 +323,8 @@ function readouts(e, mk) {
   $("r_es").textContent = (100 * mk.AE ** 2 / (mk.AM ** 2 + mk.AE ** 2)).toFixed(1) + "%";
   $("r_r").textContent = fmt(mk.R);
   const st = $("stage");
-  if (e === 0) { st.textContent = "No overlap: the modes exist, but no spiral and no time manifest."; st.style.color = "#c3b4ff"; }
-  else if (pitch === 0) { st.textContent = "Pure recurrence: every revolution is identical (e^{iθ} = e^{i(θ+2π)}). There is no arrow."; st.style.color = rgba(GOLD, 1); }
+  if (e === 0) { st.textContent = "Overlap stays below the display cutoff."; st.style.color = "#c3b4ff"; }
+  else if (pitch === 0) { st.textContent = "The phase repeats and the balance is constant. The chosen radius can still change."; st.style.color = rgba(GOLD, 1); }
   else { st.textContent = "Recurrence with progression: each revolution has its own balance β, so it can be told apart from the others."; st.style.color = rgba(GREEN, 1); }
 }
 

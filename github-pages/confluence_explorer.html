@@ -66,7 +66,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <div class="cv"><canvas id="cax"></canvas></div>
     </div>
     <div class="card">
-      <h2>Phasors at the probe point <span>relative phase = emergent clock</span></h2>
+      <h2>Phasors at the probe point <span>relative phase at the selected configuration</span></h2>
       <div class="cv"><canvas id="cph"></canvas></div>
     </div>
   </div>
@@ -91,7 +91,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <label for="sep">Separation of the modes</label><input id="sep" type="range" min="0" max="12" step="0.1" value="2"><output id="sepo"></output>
       <label for="wid">Mode extent σ</label><input id="wid" type="range" min="1" max="10" step="0.1" value="4"><output id="wido"></output>
       <label for="unb" style="grid-column:1/3" class="chk"><input type="checkbox" id="unb">Unbounded modes (pure frequencies → endless iterations)</label><span></span>
-      <label for="dk">Frequency difference Δk</label><input id="dk" type="range" min="0.4" max="4" step="0.05" value="1.6"><output id="dko"></output>
+      <label for="dk">Phase gradient Δk</label><input id="dk" type="range" min="0.4" max="4" step="0.05" value="1.6"><output id="dko"></output>
       <label for="bal">Mass / energy balance</label><input id="bal" type="range" min="2" max="98" step="1" value="50"><output id="balo"></output>
       <div class="sep"></div>
       <label for="phi">Relative phase offset φ</label><input id="phi" type="range" min="0" max="360" step="1" value="0"><output id="phio"></output>
@@ -110,12 +110,13 @@ details p{color:#c7cfe3;max-width:1100px}
       <div id="l_ov">Overlap strength e<sup>−d²/4σ²</sup></div><div id="r_ov"></div>
       <div>Balance visibility 2√(p<sub>M</sub>p<sub>E</sub>)</div><div id="r_vis"></div>
       <div id="l_reach">Width above cutoff (configuration units)</div><div id="r_reach"></div>
-      <div>Phase cycles and pinches above cutoff</div><div id="r_it"></div>
+      <div>Width visible in this plot</div><div id="r_view"></div>
+      <div>Pinches shown above cutoff</div><div id="r_it"></div>
       <div class="h">At the probe point</div>
       <div id="l_am">Mass amplitude A<sub>M</sub></div><div id="r_am"></div>
       <div id="l_ae">Energy amplitude A<sub>E</sub></div><div id="r_ae"></div>
       <div id="l_position">Rule step n</div><div id="r_position"></div>
-      <div>Clock phase θ = Δk·s + φ</div><div id="r_th"></div>
+      <div>Relative phase θ = Δk·s + φ</div><div id="r_th"></div>
       <div>Phase cycle number</div><div id="r_n"></div>
       <div>Manifest scale a(s)</div><div id="r_a"></div>
     </div>
@@ -129,7 +130,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <tr><td>Relative phase produces bulges and pinches in the modeled scale</td><td>derived</td></tr>
       <tr><td>Beats are strongest when mass and energy are balanced 50/50</td><td>derived</td></tr>
       <tr><td>Gaussian mode widths σ and display cutoff 0.02</td><td>assumed constraint</td></tr>
-      <tr><td>Phase of the beat serves as a clock</td><td>relational-time idea</td></tr>
+      <tr><td>Read relative phase as a physical clock</td><td>proposed interpretation</td></tr>
       <tr><td>Modes = primordial mass and energy; a(s) = spatial scale</td><td>your hypothesis</td></tr>
       <tr><td>3 space + 1 time dimensions, gravity, expansion today</td><td>not modeled</td></tr>
     </table>
@@ -141,27 +142,27 @@ details p{color:#c7cfe3;max-width:1100px}
   <p><b>The two modes.</b> Each lives on an abstract confluence axis s. This is a label for the relationship, not distance or time.<br>
   <span class="mono">ψ<sub>M</sub>(s) = A<sub>M</sub>(s)·e<sup>i k<sub>M</sub> s</sup>, &nbsp; ψ<sub>E</sub>(s) = A<sub>E</sub>(s)·e<sup>i(k<sub>E</sub> s + φ)</sup></span>, with Gaussian extents <span class="mono">A<sub>M</sub> = √p<sub>M</sub>·e<sup>−(s+d/2)²/2σ²</sup></span> and <span class="mono">A<sub>E</sub> = √p<sub>E</sub>·e<sup>−(s−d/2)²/2σ²</sup></span>. In 3D each is drawn as a helix: the complex value (real, imaginary) plotted around the s axis.</p>
   <p><b>Confluence.</b> The combined intensity is <span class="mono">|ψ<sub>M</sub>+ψ<sub>E</sub>|² = A<sub>M</sub>² + A<sub>E</sub>² + 2A<sub>M</sub>A<sub>E</sub>cos θ</span>, where <span class="mono">θ = Δk·s + φ</span>. The cross term is proportional to the product of the strengths. This motivates a separate, nonnegative quantity for the model scale.<br>
-  <span class="mono">a(s) = A<sub>M</sub>A<sub>E</sub>(1 + cos θ)</span>. With fixed amplitudes this has the same cosine form as the solution of the cyclic equation in the earlier explorer. So that cycling, which was assumed before, falls out here as the beat of two modes. Tick <i>Unbounded modes</i> and set separation to 0 to recover it exactly, with a<sub>min</sub> = 0.</p>
+  <span class="mono">a(s) = A<sub>M</sub>A<sub>E</sub>(1 + cos θ)</span>. With fixed amplitudes this has the same cosine form as the solution of the cyclic equation in the earlier explorer. This produces the same cosine shape up to an offset, scaling and phase shift. The original cyclic explorer specifies a positive minimum. Here phase opposition gives a zero. Choose <i>Unbounded modes</i> to see the constant-amplitude comparison.</p>
   <p><b>Finite reach.</b> Two modes with constant amplitudes keep alternating between alignment and opposition. In Gaussian mode the product of their strengths also fades away from the centre. The product A<sub>M</sub>A<sub>E</sub> is itself a Gaussian centred on the confluence, with peak √(p<sub>M</sub>p<sub>E</sub>)·e<sup>−d²/4σ²</sup>. The reach is the length of s where it exceeds 0.02. This bound is <i>assumed</i>, not derived. Pull the modes apart and the manifest region shrinks and then vanishes. The tails can still overlap below the cutoff.</p>
-  <p><b>The phase offset.</b> The relative phase φ is not a position or a moment. It is a property of the whole timeless configuration. Sweeping it (the "flux" animation) moves the iterations through a fixed, bounded envelope. This is the sense in which the opposing axis "keeps both in flux". Strictly, the sweep compares a family of timeless configurations. It is not evolution in an outside time.</p>
+  <p><b>The phase offset.</b> The relative phase φ is not a position or a moment. It is a property of the whole timeless configuration. Sweeping it (the "flux" animation) moves the phase pattern through the chosen envelope. This is the sense in which the opposing axis "keeps both in flux". Strictly, the sweep compares a family of timeless configurations. It is not evolution in an outside time.</p>
   <p><b>The clock.</b> The relative phase θ marks a position within a cycle. The explorer shows that reading where the amplitude product is above the display cutoff. The reading repeats every full turn, and the Time Spiral chapter shows how a changing strength ratio can distinguish those turns.</p>
   <p><b>Tribonacci mode (consolidated).</b> The rule from the Tribonacci explorers, <span class="mono">M′ = M+E+Φ, E′ = M, Φ′ = E</span>, splits every state into a <i>growing part</i> (× τ = 1.839 per iteration) and a <i>spiral part</i> (× 1/√τ, turning 124.69° per iteration). Here those two parts <i>are</i> the two modes. Treated as quantum amplitudes (normalized), their weights are <span class="mono">A<sub>g</sub> = r/√(1+r²)</span> and <span class="mono">A<sub>s</sub> = 1/√(1+r²)</span>, with <span class="mono">r = √(p<sub>M</sub>/p<sub>E</sub>)·τ<sup>1.5t</sup></span>. Their relative phase is the spiral angle, <span class="mono">θ = 124.69°·t + φ</span>. Then:<br>
-  • <b>Finite reach emerges:</b> <span class="mono">A<sub>g</sub>A<sub>s</sub> = ½·sech(1.5 ln τ · (t − t₀))</span>, where t₀ is the equal-strength point. The envelope comes from normalizing the two components. At the chosen display cutoff of 0.02, its full width is about 8.56 rule steps.<br>
-  • <b>Turnarounds and bounces emerge:</b> <span class="mono">a = A<sub>g</sub>A<sub>s</sub>(1 + cos θ)</span> pinches at phase opposition. Consecutive pinches are about 2.887 rule steps apart in the continuous drawing. Each bulge peaks somewhere between those pinches. The varying overlap can move the peak away from exact alignment.<br>
+  • <b>Overlap width at the chosen cutoff.</b> <span class="mono">A<sub>g</sub>A<sub>s</sub> = ½·sech(1.5 ln τ · (t − t₀))</span>, where t₀ is the equal-strength point. The envelope comes from normalizing the two components. At the chosen display cutoff of 0.02, its full width is about 8.56 rule steps.<br>
+  • <b>Bulges and pinches in the modeled scale.</b> <span class="mono">a = A<sub>g</sub>A<sub>s</sub>(1 + cos θ)</span> pinches at phase opposition. Consecutive pinches are about 2.887 rule steps apart in the continuous drawing. Each bulge peaks somewhere between those pinches. The varying overlap can move the peak away from exact alignment.<br>
   • <b>Progression emerges:</b> <span class="mono">ln(A<sub>g</sub>/A<sub>s</sub>)</span> rises by exactly 1.5·ln τ per iteration. That is the non-repeating coordinate from the Spiral Time explorer.<br>
   The balance slider moves the centre of the confluence, which is the starting state. Separation, extent and Δk are switched off because the rule fixes them. Assumed: the equal three-component rule, and treating its two parts as normalized, interfering quantum modes. In the 3D view, one rule step spans 2.5 units of s.</p>
-  <p><b>Time spiral (clock).</b> The gold curve on the tube's surface is drawn at angle θ, the relative phase between the two modes, and at radius a, the manifest scale. It makes one turn per 360° of phase and passes through each pinch at θ = 180°. In tribonacci mode the angle increases by 124.69° per rule step. The faint mode helices use a separate winding rate for the drawing.</p>
+  <p><b>Time spiral (clock).</b> The gold curve on the tube's surface is drawn at angle θ, the relative phase between the two modes, and at radius a, the manifest scale. It makes one turn per 360° of phase and passes through each pinch at θ = 180°. In tribonacci mode the angle increases by 124.69° per rule step. The faint mode helices use a common reference winding in the drawing. The relative phase is fixed by the difference. This angle advances steadily even at a zero of the modeled scale. The combined wave cancels there only if the amplitudes also match.</p>
   <p><b>Limits.</b> There is no gravity, no derivation of 3+1 dimensions, and no connection to the measured expansion history. "Rising" and "falling" are directions along s, and reversing s swaps them. Linking the modes to mass and energy is the hypothesis, not a result.</p>
 </details>
 
 <script>
 "use strict";
-const TAB_G = '      <tr><td>The two modes interfere, and only where both are present</td><td>standard wave math</td></tr>      <tr><td>Relative phase produces bulges and pinches in the modeled scale</td><td>derived</td></tr>      <tr><td>Beats are strongest when mass and energy are balanced 50/50</td><td>derived</td></tr>      <tr><td>Gaussian mode widths σ and display cutoff 0.02</td><td>assumed constraint</td></tr>      <tr><td>Phase of the beat serves as a clock</td><td>relational-time idea</td></tr>      <tr><td>Modes = primordial mass and energy; a(s) = spatial scale</td><td>your hypothesis</td></tr>      <tr><td>3 space + 1 time dimensions, gravity, expansion today</td><td>not modeled</td></tr>    ';
+const TAB_G = '      <tr><td>The two modes interfere, and only where both are present</td><td>standard wave math</td></tr>      <tr><td>Relative phase produces bulges and pinches in the modeled scale</td><td>derived</td></tr>      <tr><td>Beats are strongest when mass and energy are balanced 50/50</td><td>derived</td></tr>      <tr><td>Gaussian mode widths σ and display cutoff 0.02</td><td>assumed constraint</td></tr>      <tr><td>Read relative phase as a physical clock</td><td>proposed interpretation</td></tr>      <tr><td>Modes = primordial mass and energy; a(s) = spatial scale</td><td>your hypothesis</td></tr>      <tr><td>3 space + 1 time dimensions, gravity, expansion today</td><td>not modeled</td></tr>    ';
 const TAB_T = `<tr><td>Rule: three components combined equally</td><td>assumed (as before)</td></tr>
-<tr><td>The two modes = the rule's growing (×τ) and spiral (×1/√τ, 124.69°) parts</td><td>derived</td></tr>
+<tr><td>Use the growing and rotating components as the input modes</td><td>model choice</td></tr>
 <tr><td>Treat them as quantum modes: normalized, interfering</td><td>assumed</td></tr>
 <tr><td>Sech overlap envelope and finite width above a specified cutoff</td><td>emerges</td></tr>
-<tr><td>Turnarounds and bounces (peaks and pinches)</td><td>emerges</td></tr>
+<tr><td>Peaks and phase-opposition zeros of the modeled scale</td><td>derived in the model</td></tr>
 <tr><td>One phase turn per 2.887 rule steps (360°/124.69°)</td><td>emerges</td></tr>
 <tr><td>Progression: log(growing/spiral) rises 1.5·ln τ per iteration</td><td>emerges</td></tr>
 <tr><td>Which part is "mass"/"energy"; 3+1 dimensions; gravity</td><td>not established</td></tr>`;
@@ -198,16 +199,20 @@ function at(s) {
   return { s, AM, AE, prod, th, a: prod * (1 + Math.cos(th)) };
 }
 function edge() { // half-length of manifest region (Infinity if unbounded)
-  if (isT()) return Math.min(L, SPI * Math.acosh(1 / (2 * THR)) / KR); // A_g·A_s = ½·sech(1.5 lnτ·t) > THR
+  if (isT()) return SPI * Math.acosh(1 / (2 * THR)) / KR; // A_g·A_s = ½·sech(1.5 lnτ·t) > THR
   const peak = Math.sqrt(S.pM * (1 - S.pM));
   if (peak <= THR) return 0;
   if (S.unb) return Infinity;
   const v = Math.log(peak / THR) - S.d * S.d / (4 * S.sig * S.sig);
   return v > 0 ? S.sig * Math.sqrt(v) : 0;
 }
+function visibleOverlap(e) {
+  const center = ctr();
+  return [Math.max(-L, center-e), Math.min(L, center+e)];
+}
 function countPinches(e) { // pinches where θ = π + 2πm, s in (c-e, c+e)
   if (!(e > 0)) return 0;
-  const c = ctr(), k = dkEff(), a0 = Math.max(-L, c - e), a1 = Math.min(L, c + e);
+  const [a0,a1] = visibleOverlap(e), k = dkEff();
   const lo = (k * a0 + S.phi - Math.PI) / TAU, hi = (k * a1 + S.phi - Math.PI) / TAU;
   return Math.max(0, Math.floor(hi) - Math.ceil(lo) + 1);
 }
@@ -358,7 +363,7 @@ function drawAxis() {
   const Lm = 30, Rm = 10, T = 16, B = 20, pw = w - Lm - Rm, ph = h - T - B;
   const X = s => Lm + (s + L) / (2 * L) * pw, Y = v => T + ph - v / 1.08 * ph;
   const e = edge();
-  if (e > 0) { const x0 = X(Math.max(-L, ctr() - e)), x1 = X(Math.min(L, ctr() + e)); ctx.fillStyle = "rgba(255,255,255,0.045)"; ctx.fillRect(x0, T, x1 - x0, ph); }
+  if (e > 0) { const [lo,hi] = visibleOverlap(e), x0 = X(lo), x1 = X(hi); ctx.fillStyle = "rgba(255,255,255,0.045)"; ctx.fillRect(x0, T, x1 - x0, ph); }
   ctx.strokeStyle = "#232b42"; ctx.lineWidth = 1; ctx.fillStyle = "#8d98b5"; ctx.font = "10.5px system-ui,sans-serif"; ctx.textAlign = "right";
   for (const v of [0, 0.5, 1]) { const y = Y(v); ctx.beginPath(); ctx.moveTo(Lm, y); ctx.lineTo(Lm + pw, y); ctx.stroke(); ctx.fillText(v.toFixed(1), Lm - 4, y + 3); }
   ctx.textAlign = "center";
@@ -421,11 +426,12 @@ function drawPhasor() {
 
 // ---------- readouts ----------
 function readouts() {
-  const e = edge(), it = isFinite(e) ? countPinches(e) : Infinity, pr = at(S.probe);
+  const e = edge(), pr = at(S.probe), [lo,hi] = visibleOverlap(e);
   $("r_ov").textContent = isT() ? "sech, set by τ (emergent)" : S.unb ? "1 (unbounded)" : fmt(Math.exp(-S.d * S.d / (4 * S.sig * S.sig)));
   $("r_vis").textContent = fmt(2 * Math.sqrt(S.pM * (1 - S.pM)));
   $("r_reach").textContent = isT() ? fmt(2 * e / SPI) + " rule steps above cutoff" : isFinite(e) ? (e > 0 ? fmt(2 * e) : "none above cutoff") : "infinite";
-  $("r_it").textContent = isFinite(it) ? (e > 0 ? `${it + 1} bulbs, ${it} convergences` : "0") : "endless";
+  $("r_view").textContent = fmt((hi-lo)/(isT() ? SPI : 1)) + (isT() ? " rule steps" : " configuration units");
+  $("r_it").textContent = countPinches(e);
   $("r_am").textContent = fmt(pr.AM); $("r_ae").textContent = fmt(pr.AE);
   $("r_position").textContent = (isT() ? ruleStep(S.probe) : S.probe).toFixed(2);
   $("r_th").textContent = ((((pr.th % TAU) + TAU) % TAU) * 180 / Math.PI).toFixed(1) + "°";
@@ -454,7 +460,7 @@ function syncOut() {
   $("l_position").textContent = isT() ? "Rule step n" : "Configuration s";
   $("dtab").innerHTML = (isT() ? TAB_T : TAB_G);
   $("l_ov").innerHTML = isT() ? "Overlap envelope" : "Overlap strength e<sup>−d²/4σ²</sup>";
-  $("l_reach").textContent = isT() ? "Width above cutoff (rule steps)" : "Width above cutoff (configuration units)";
+  $("l_reach").textContent = isT() ? "Full width above cutoff (rule steps)" : "Full width above cutoff (configuration units)";
   $("l_am").innerHTML = isT() ? "Growing-part amplitude A<sub>g</sub>" : "Mass amplitude A<sub>M</sub>";
   $("l_ae").innerHTML = isT() ? "Spiral-part amplitude A<sub>s</sub>" : "Energy amplitude A<sub>E</sub>"; $("balo").textContent = Math.round(S.pM * 100) + "/" + Math.round((1 - S.pM) * 100);
   $("phio").textContent = Math.round(((S.phi % TAU) + TAU) % TAU * 180 / Math.PI) + "°";

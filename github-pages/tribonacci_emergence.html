@@ -49,14 +49,14 @@ details p{color:#c7cfe3;max-width:1100px}
 <body>
 <header>
   <h1>Tribonacci Emergence Explorer</h1>
-  <div class="sub">Three primordial components: mass, energy and the timeless phase. One even-handed rule: each new iteration is formed from all three, and the others carry forward. No number is put in. The tribonacci constant, the spiral and the exact reciprocal balance all come out. An exploratory model, not established physics.</div>
+  <div class="sub">Start with three stored values and update by adding them to get the next one. This chosen rule yields a growing component and a turning component. The starting values determine how much of each is present. Calling the values mass, energy and timeless phase is a proposed interpretation.</div>
   <button id="fs">Full screen</button>
 </header>
 
 <div class="grid">
   <div class="card">
     <h2>3D: the time spiral that emerges from the rule
-      <span class="legend"><span><i class="dot" style="background:#fff"></i>iterations (labelled with the mass value)</span><span><i class="dot" style="background:var(--gold)"></i>now</span><span>drag to rotate</span></span></h2>
+      <span class="legend"><span><i class="dot" style="background:#fff"></i>steps (labelled with the newest value)</span><span><i class="dot" style="background:var(--gold)"></i>now</span><span>drag to rotate</span></span></h2>
     <div class="cv"><canvas id="c3d"></canvas></div>
   </div>
   <div class="right">
@@ -65,7 +65,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <div class="cv"><canvas id="cdown"></canvas></div>
     </div>
     <div class="card">
-      <h2>Bounded tribonacci: the Rauzy fractal <span>the whole infinite sequence, projected</span></h2>
+      <h2>Projected substitution word <span>finite sample of the infinite pattern</span></h2>
       <div class="cv"><canvas id="crz"></canvas></div>
     </div>
   </div>
@@ -79,9 +79,9 @@ details p{color:#c7cfe3;max-width:1100px}
       <button id="rev">Run backward</button>
       <button id="rv">Reset view</button>
       <select id="kk" title="Number of primordial components">
-        <option value="2">2 components (mass, energy)</option>
-        <option value="3" selected>3 components (mass, energy, timeless)</option>
-        <option value="4">4 components (one extra)</option>
+        <option value="2">2 terms (Fibonacci)</option>
+        <option value="3" selected>3 terms (tribonacci)</option>
+        <option value="4">4 terms (tetranacci)</option>
       </select>
       <select id="rmode">
         <option value="norm">Radius: normalized (helix)</option>
@@ -89,15 +89,15 @@ details p{color:#c7cfe3;max-width:1100px}
       </select>
     </div>
     <div class="ctl">
-      <label for="m0">Starting mass</label><input id="m0" type="range" min="0" max="3" step="0.1" value="1"><output id="m0o"></output>
-      <label for="e0">Starting energy</label><input id="e0" type="range" min="0" max="3" step="0.1" value="0"><output id="e0o"></output>
-      <label for="p0">Starting timeless phase</label><input id="p0" type="range" min="0" max="3" step="0.1" value="0"><output id="p0o"></output>
+      <label for="m0">Newest starting value</label><input id="m0" type="range" min="0" max="3" step="0.1" value="1"><output id="m0o"></output>
+      <label for="e0">Previous starting value</label><input id="e0" type="range" min="0" max="3" step="0.1" value="0"><output id="e0o"></output>
+      <label for="p0">Oldest starting value</label><input id="p0" type="range" min="0" max="3" step="0.1" value="0"><output id="p0o"></output>
       <label for="spd">Speed</label><input id="spd" type="range" min="0" max="3" step="0.05" value="1"><output id="spdo"></output>
       <div class="sep"></div>
       <label for="yaw">View: horizontal</label><input id="yaw" type="range" min="-180" max="180" step="1" value="-30"><output id="yawo"></output>
       <label for="pit">View: vertical</label><input id="pit" type="range" min="-80" max="80" step="1" value="18"><output id="pito"></output>
     </div>
-    <div style="color:var(--muted);font-size:11.5px;margin-top:6px">Change the starting values: the spiral moves and resizes, but the growth rate, the angle and the balance stay exactly the same. Those belong to the rule, not to any setting.</div>
+    <div style="color:var(--muted);font-size:11.5px;margin-top:6px">Changing the starting values changes the sequence, mode strengths and angle offset. Each rule fixes its multipliers and angle per step.</div>
   </div>
 
   <div class="card">
@@ -107,9 +107,9 @@ details p{color:#c7cfe3;max-width:1100px}
       <div>Rotation per iteration</div><div id="r_ang"></div>
       <div>Iterations per revolution</div><div id="r_rev"></div>
       <div>Contraction of the spiral per iteration</div><div id="r_con"></div>
-      <div>Growth × contraction (all roots)</div><div id="r_det"></div>
+      <div>Absolute determinant (state-space volume factor)</div><div id="r_det"></div>
       <div>Backward: growth part shrinks by</div><div id="r_back"></div>
-      <div>Now: iteration n, mass value</div><div id="r_now"></div>
+      <div>Now: step n, newest value</div><div id="r_now"></div>
     </div>
     <div id="cr"><canvas id="crc" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
   </div>
@@ -117,31 +117,31 @@ details p{color:#c7cfe3;max-width:1100px}
   <div class="card">
     <h2>What is derived vs. assumed</h2>
     <table>
-      <tr><td>Three primordial components</td><td>your hypothesis</td></tr>
+      <tr><td>Physical meaning of the stored values</td><td>open</td></tr>
       <tr><td>Rule: new = all three combined equally; the others carry forward</td><td>assumed (simplest)</td></tr>
-      <tr><td>Growth 1.839286… (tribonacci constant)</td><td>emerges</td></tr>
-      <tr><td>Iteration counts 1, 1, 2, 4, 7, 13, 24…</td><td>emerges</td></tr>
-      <tr><td>Spiral, 124.69° per iteration</td><td>emerges (needs ≥ 3)</td></tr>
-      <tr><td>Growth × contraction = 1 exactly (reciprocal)</td><td>emerges</td></tr>
-      <tr><td>Bounded fractal shape</td><td>emerges</td></tr>
-      <tr><td>Starting values affect the result</td><td>no</td></tr>
-      <tr><td>Link to the continuous two-wave model; physics</td><td>not established</td></tr>
+      <tr><td>For three terms, growth factor 1.839286…</td><td>derived</td></tr>
+      <tr><td>For three terms and the default seed, 1, 1, 2, 4, 7, 13, 24…</td><td>derived</td></tr>
+      <tr><td>For three terms, turning component rotates by 124.69° per step</td><td>derived</td></tr>
+      <tr><td>Product of all eigenvalue magnitudes = 1</td><td>emerges</td></tr>
+      <tr><td>Bounded Rauzy pattern for the three-term substitution</td><td>illustrated with a finite sample</td></tr>
+      <tr><td>Starting values affect the sequence and the two components</td><td>yes</td></tr>
+      <tr><td>Map these components to wave amplitudes and a clock</td><td>model choice in the Confluence Explorer</td></tr>
     </table>
   </div>
 </div>
 
 <details>
   <summary>About the mathematics</summary>
-  <p><b>The rule.</b> The state of one iteration is (M, E, Φ): mass, energy, timeless phase. The next iteration is <span class="mono">M′ = M + E + Φ, &nbsp;E′ = M, &nbsp;Φ′ = E</span>. New mass is the confluence of all three. Energy inherits the previous mass, and the timeless phase inherits the previous energy. As a matrix: <span class="mono">[[1,1,1],[1,0,0],[0,1,0]]</span>. The mass values starting from (1, 0, 0) are 1, 1, 2, 4, 7, 13, 24, 44, 81…, which is the tribonacci sequence. The rule says nothing about tribonacci. It is simply what three equally combined components do.</p>
+  <p><b>The rule.</b> The state stores three consecutive values, here written (M, E, Φ). The next iteration is <span class="mono">M′ = M + E + Φ, &nbsp;E′ = M, &nbsp;Φ′ = E</span>. M holds the newest value. E and Φ carry forward the previous two. As a matrix: <span class="mono">[[1,1,1],[1,0,0],[0,1,0]]</span>. The newest values starting from (1, 0, 0) are 1, 1, 2, 4, 7, 13, 24, 44, 81…, which is the tribonacci sequence. The rule says nothing about tribonacci. It is simply what three equally combined components do.</p>
   <p><b>Why 1.839…</b> Every growth rate of the rule is a root of <span class="mono">λ³ = λ² + λ + 1</span>. That equation is the rule restated. There is one real root, τ = 1.839286755…, and a complex pair μ = −0.4196 ± 0.6063i with |μ| = 0.73735 = 1/√τ.</p>
   <ul style="color:#c7cfe3">
   <li><b>Expansion:</b> τ sets growth along one direction.</li>
-  <li><b>Spiral:</b> complex roots mean rotation. Each iteration the state turns by arg μ = 124.689° in a plane while shrinking by |μ|, so time traces a spiral. With two components the roots are real (1.618 and −0.618), and the other part just flips sign back and forth: a zigzag, never a spiral. Three is the smallest number of components that spirals.</li>
-  <li><b>Reciprocal:</b> the product of the roots is exactly 1, because the constant term of the equation is 1. Expansion τ along one direction is exactly cancelled by contraction 1/√τ in each of the other two, so total volume is conserved. Run backward, the growing part shrinks by exactly 1/τ per iteration and the spiral opens by √τ. This is the inverse, reciprocal rate you were looking for, and it is built into the rule.</li>
+  <li><b>Spiral:</b> complex roots mean rotation. The rotating component turns by arg μ = 124.689° in its plane while shrinking by |μ|. The geometric view plots this component against the step number. With two components the roots are real (1.618 and −0.618), and the other part just flips sign back and forth: a zigzag, never a spiral. In this family of equal-sum recurrences, the three-term rule is the first with a rotating component.</li>
+  <li><b>Reciprocal:</b> the product of the roots is exactly 1, because the cubic has constant term −1. Expansion τ along one direction is exactly cancelled by contraction 1/√τ in each of the other two, so the update preserves volume in the abstract state space. Run backward, the growing part shrinks by exactly 1/τ per iteration and the spiral opens by √τ. This is the inverse, reciprocal rate you were looking for, and it is built into the rule.</li>
   </ul>
   <p><b>Bounded tribonacci.</b> The substitution <span class="mono">mass → mass·energy, energy → mass·timeless, timeless → mass</span> has the same matrix. Its words have tribonacci lengths: 1, 2, 4, 7, 13, 24… Each step through the endless word adds one unit in one direction. Project those steps onto the contracting plane, so the growth is factored out, and the points never escape a bounded region: the <i>Rauzy fractal</i> (Gérard Rauzy, 1982). It has three interlocking pieces, one per component. So the sequence grows without limit along one direction and stays strictly bounded in the other two.</p>
-  <p><b>The spiral in the 3D view.</b> The axis is the iteration number n, which is the logarithm (base τ) of the growing component, so it advances steadily. The angle and radius come from the state's position in the contracting plane. Between whole iterations the curve uses the matrix raised to fractional powers. That is well defined for three components but not for two, so the 2-component view shows only the separate points. The contracting part of the state is exactly how far the mass value differs from pure τ-growth. That is why the ratios 2, 1.75, 1.857, 1.846, 1.833… overshoot and undershoot as they settle on τ. The overshooting is the spiral.</p>
-  <p><b>What is still assumed.</b> Two things are assumptions: three components, and combining them with equal weight. Unequal weights would give a different constant, so equal weighting, the same even-handed symmetry as the 50/50 balance earlier, is what picks tribonacci. Treating each step as one iteration of the universe, and which component is "mass", are interpretations (relabeling cyclically changes nothing). This is a separate, discrete layer. It is not derived from the continuous two-wave Confluence model, and nothing here involves gravity or measured cosmology.</p>
+  <p><b>The spiral in the 3D view.</b> The axis is the step number n. When the growing component is present, the base-τ logarithm of its magnitude differs from n by a constant set by the seed. The angle and radius come from the state's position in the contracting plane. Between whole steps the drawing interpolates the turning component along the chosen angle. The two-term view samples the signed component at integer steps and connects the dots. The contracting part of the state is exactly how far the mass value differs from pure τ-growth. That is why the ratios 2, 1.75, 1.857, 1.846, 1.833… overshoot and undershoot as they settle on τ. The overshooting is the spiral.</p>
+  <p><b>What is still assumed.</b> Two things are assumptions: three components, and combining them with equal weight. Unequal weights would give a different constant, so equal weighting, the same even-handed symmetry as the 50/50 balance earlier, is what picks tribonacci. Interpreting a step as cosmic progression and assigning physical meaning to the stored values require further assumptions. The bridge chapter specifies how to feed the rule’s two components into the confluence model.</p>
 </details>
 
 <script>
@@ -244,7 +244,7 @@ function draw3D() {
   const rmax = radiusScale(), line = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
   ctx.setLineDash([4, 6]); ctx.strokeStyle = rgba(GREEN, 0.5); ctx.lineWidth = 1; line(P(X(TMIN) - 0.3, 0, 0), P(X(TMAX) + 0.3, 0, 0)); ctx.setLineDash([]);
   const ae = P(X(TMAX) + 0.3, 0, 0); ctx.fillStyle = rgba(GREEN, 0.9); ctx.font = "11px system-ui,sans-serif"; ctx.textAlign = "center";
-  ctx.fillText("progression: iteration n (= log_τ of the growing part)", Math.max(170, Math.min(w - 170, (P(X(TMIN), 0, 0)[0] + ae[0]) / 2)), h - 24);
+  ctx.fillText("progression: rule step n", Math.max(170, Math.min(w - 170, (P(X(TMIN), 0, 0)[0] + ae[0]) / 2)), h - 24);
   // continuous curve
   ctx.globalCompositeOperation = "lighter";
   if (M.iPair >= 0) {
@@ -274,9 +274,12 @@ function draw3D() {
   ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(255,201,77,0.7)"; line(o, p); ctx.setLineDash([]);
   ctx.fillStyle = rgba(GOLD, 1); ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, TAU2); ctx.fill();
   ctx.textAlign = "left"; ctx.fillStyle = "rgba(141,152,181,0.8)";
-  const msg = M.iPair >= 0 ? (S.rmode === "true" ? "Vortex: the spiral tightens by 1/√τ each iteration going forward and opens by √τ going backward."
-                                                : "Normalized: pure recurrence plus progression, 124.69° per iteration.")
-                           : "Two components: no rotation is possible. The deviation only flips sign (zigzag), so there is no spiral.";
+  const pair = M.lam[M.iPair];
+  const msg = pair
+    ? S.rmode === "true"
+      ? `Radius multiplies by ${C.abs(pair).toFixed(4)} each step.`
+      : `Normalized radius. Angle advances ${(C.arg(pair) * 180 / Math.PI).toFixed(2)}° each step.`
+    : "Fibonacci: the alternating component flips sign at each whole step.";
   ctx.fillText(msg, 8, h - 8);
 }
 
@@ -343,7 +346,7 @@ function drawRatio() {
   ctx.strokeStyle = rgba(GREEN, 1); ctx.lineWidth = 1.8; ctx.beginPath(); vals.forEach(([n, v], i) => i ? ctx.lineTo(X(n), Y(v)) : ctx.moveTo(X(n), Y(v))); ctx.stroke();
   ctx.fillStyle = rgba(GREEN, 1); vals.forEach(([n, v]) => { ctx.beginPath(); ctx.arc(X(n), Y(v), 2.2, 0, TAU2); ctx.fill(); });
   ctx.font = "10px system-ui,sans-serif"; ctx.fillStyle = "#8d98b5"; ctx.textAlign = "left";
-  ctx.fillText("ratio of successive mass values: overshoots, then settles", L, 10);
+  ctx.fillText("ratio of successive newest values (clipped to the plot)", L, 10);
   ctx.textAlign = "right"; ctx.fillStyle = rgba(GOLD, 0.9); ctx.fillText(M.tau.toFixed(3), L - 3, Y(M.tau) + 3);
 }
 function readouts() {
