@@ -349,7 +349,7 @@ function readouts() {
   $("r_it").textContent = isFinite(it) ? (e > 0 ? `${it + 1} bulbs, ${it} convergences` : "0") : "endless";
   $("r_am").textContent = fmt(pr.AM); $("r_ae").textContent = fmt(pr.AE);
   $("r_th").textContent = ((((pr.th % TAU) + TAU) % TAU) * 180 / Math.PI).toFixed(1) + "°";
-  $("r_n").textContent = pr.prod < THR ? "—" : Math.round(pr.th / TAU);
+  $("r_n").textContent = pr.prod < THR ? "N/A" : Math.round(pr.th / TAU);
   $("r_a").textContent = fmt(pr.a);
   let lbl, col;
   if (pr.prod < THR) { lbl = "Timeless: no overlap, so no structure and no clock"; col = [190, 170, 255]; }

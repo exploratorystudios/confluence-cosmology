@@ -29,12 +29,12 @@ main{max-width:1800px;padding:12px 18px}header{align-items:center;margin-bottom:
 </style>
 </head>
 <body><main>
-<header><div><div class="eyebrow">Interactive quantum mechanics</div><h1>Quantum Phase Explorer</h1><p class="muted">A two-state quantum system in abstract state space — no physical distance or elapsed time on the sphere.</p></div><div class="buttons"><button id="fullscreen" type="button">⛶ Full screen</button><button id="reset" type="button">Reset controls</button></div></header>
+<header><div><div class="eyebrow">Interactive quantum mechanics</div><h1>Quantum Phase Explorer</h1><p class="muted">The sphere represents the states of a two-state quantum system. It shows neither physical distance nor elapsed time.</p></div><div class="buttons"><button id="fullscreen" type="button">⛶ Full screen</button><button id="reset" type="button">Reset controls</button></div></header>
 <div class="layout">
 <section class="panel sphere-panel"><div class="viewlabel"><h2>3D Bloch sphere</h2><span class="tag">Equal superposition</span></div>
 <canvas id="sphere" role="img" aria-label="Rotatable Bloch sphere showing a quantum state vector and measurement axis. Use the azimuth and elevation sliders or drag to rotate."></canvas>
 <div class="legend"><span><i class="dot" style="background:var(--purple)"></i>Quantum state</span><span><i class="dot" style="background:var(--amber)"></i>Measurement axis (+/−)</span><span><i class="dot" style="background:var(--blue)"></i>Phase arc</span></div><p class="hint">Click and drag to rotate in three dimensions. Rotation does not affect the measurement probabilities.</p></section>
-<section class="panel phase-panel"><div class="viewlabel"><h2>Complementary probabilities — full figure-eight view</h2><span class="tag">One complete phase cycle</span></div>
+<section class="panel phase-panel"><div class="viewlabel"><h2>Complementary probabilities (full figure-eight view)</h2><span class="tag">One complete phase cycle</span></div>
 <p class="muted" id="difference">Relative measurement angle: 90°</p>
 <canvas id="chart" role="img" aria-label="Complementary outcome probabilities over relative measurement angles minus 90 to 270 degrees, forming two complete lobes meeting at 90 degrees."></canvas>
 <div class="legend"><span><i class="trace-key plus"></i>Outcome (+)</span><span><i class="trace-key minus"></i>Outcome (−)</span><span><i class="trace-key selected"></i>Selected angle</span></div>

@@ -351,12 +351,12 @@ function readouts() {
   $("klbl").textContent = M.k === 3 ? "tribonacci" : M.k === 2 ? "Fibonacci (golden ratio)" : "tetranacci";
   $("r_tau").textContent = M.tau.toFixed(9);
   $("r_ang").textContent = pair ? (C.arg(pair) * 180 / Math.PI).toFixed(3) + "°" : "none (180° flip)";
-  $("r_rev").textContent = pair ? (360 / (C.arg(pair) * 180 / Math.PI)).toFixed(3) : "—";
+  $("r_rev").textContent = pair ? (360 / (C.arg(pair) * 180 / Math.PI)).toFixed(3) : "N/A";
   $("r_con").textContent = "× " + C.abs(pair || M.lam[M.iNeg]).toFixed(6);
   $("r_det").textContent = M.lam.reduce((p, l) => p * C.abs(l), 1).toFixed(9);
   $("r_back").textContent = "× " + (1 / M.tau).toFixed(6) + " (= 1/τ)";
   const n = Math.round(S.t), v = M.seq[n] ? M.seq[n][0] : NaN;
-  $("r_now").textContent = `n = ${n}, ${isNaN(v) ? "—" : (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v.toFixed(3))}`;
+  $("r_now").textContent = `n = ${n}, ${isNaN(v) ? "N/A" : (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v.toFixed(3))}`;
 }
 
 // ---------- UI ----------
