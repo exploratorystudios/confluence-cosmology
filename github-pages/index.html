@@ -15,12 +15,9 @@
   header h1{font-size:16px;margin:0;font-weight:600;color:var(--cream);white-space:nowrap}
   header .sub{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   header .sp{flex:1}
-  button,select{background:#121829;color:var(--tx);border:1px solid #2a3350;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+  button{background:#121829;color:var(--tx);border:1px solid #2a3350;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
   button:hover{border-color:#4a5682}
   button.on{background:#2a2410;border-color:#7a6626;color:var(--gold)}
-  .tour{display:flex;align-items:center;gap:6px}
-  .bar{width:110px;height:5px;background:#1a2033;border-radius:3px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:var(--gold)}
   nav{border-right:1px solid var(--bd);overflow-y:auto;padding:8px 0;background:#070a12}
   nav .act{color:#69728a;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px 4px}
   nav a{display:flex;gap:8px;align-items:baseline;padding:6px 14px;color:var(--tx);text-decoration:none;border-left:3px solid transparent;cursor:pointer}
@@ -156,9 +153,6 @@
     <span class="sp"></span>
     <button id="prev" title="Previous (←)">◀</button>
     <button id="next" title="Next (→)">▶</button>
-    <span class="tour"><button id="tourBtn" title="Auto-advance through the chapters">▶ Auto tour</button>
-      <select id="tourSec" title="Seconds per chapter"><option>30</option><option selected>45</option><option>60</option><option>90</option></select>
-      <span class="bar"><i id="tourBar"></i></span></span>
     <button id="fitBtn" class="on" title="Shrink the embedded page so the whole dashboard fits">Fit page</button>
     <button id="cardBtn" title="Show or hide the teaching card (C)">Card</button>
     <button id="focusBtn" title="Visualization only (F)">Focus</button>
@@ -499,10 +493,9 @@ document.addEventListener("click", event => {
   const b = event.target.closest("button,a");
   if (!b) return;
   if (b.hasAttribute("data-mode")) setMode(b.dataset.mode);
-  if (b.closest("#card,.notes") && b.hasAttribute("data-go")) {stopTour();go(+b.dataset.go);}
-  if (b.hasAttribute("data-preset")) {stopTour();applyPreset(+b.dataset.preset);}
+  if (b.closest("#card,.notes") && b.hasAttribute("data-go")) go(+b.dataset.go);
+  if (b.hasAttribute("data-preset")) applyPreset(+b.dataset.preset);
   if (b.hasAttribute("data-flip")) {
-    stopTour();
     const delta = Number(b.dataset.flip);
     flipStep = delta ? Math.max(0, Math.min(lastFlipStep, flipStep + delta)) : 0;
     $("flip-reading").innerHTML = flipReadingHTML();
@@ -510,7 +503,6 @@ document.addEventListener("click", event => {
     $("card").querySelector('[data-flip="1"]').disabled = flipStep === lastFlipStep;
   }
   if (b.hasAttribute("data-default")) {
-    stopTour();
     if (CH[cur].id === "trib") {
       flipStep = 0;
       $("card").innerHTML = readerCard(CH[cur],cur);
@@ -529,7 +521,6 @@ qphase:[
  ["Reset controls","Puts everything back to the start.","",""]],
 map:[
  ["◀ ▶ (or arrow keys)","Go to the previous or next chapter.","The chapters are in the order the ideas build on each other.",""],
- ["Auto tour","Moves to the next chapter by itself after a set number of seconds.","Handy for presenting.",""],
  ["Fit page","Shrinks the picture so it all fits on screen.","Only changes the view.","Turn it off if the text is too small."],
  ["Card / Focus","Hide this side panel, or hide everything except the picture.","Only changes the view.",""],
  ["Teaching notes","Shows every chapter's notes on one page you can print.","",""]],
@@ -715,7 +706,7 @@ function drawMap(now){
 function mapHit(e){const r=$("map").getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   for(const [bx,by,bw,bh,i] of mapBoxes)if(x>=bx&&x<=bx+bw&&y>=by&&y<=by+bh)return i;return -1;}
 $("map").addEventListener("mousemove",e=>{mapHover=mapHit(e);$("map").style.cursor=mapHover>=0?"pointer":"default";});
-$("map").addEventListener("click",e=>{const i=mapHit(e);if(i>=0){stopTour();go(CH.findIndex(c=>c.id===NODES[i].ch));}});
+$("map").addEventListener("click",e=>{const i=mapHit(e);if(i>=0)go(CH.findIndex(c=>c.id===NODES[i].ch));});
 
 /* ------------------------------------------------------------------ navigation */
 let cur=-1,loadN=0;const seen=new Set();
@@ -723,11 +714,11 @@ function buildNav(){let h="",act="";
   CH.forEach((c,i)=>{if(c.act!==act){act=c.act;h+=`<div class="act">${act}</div>`;}
     h+=`<a data-i="${i}" id="nav${i}"><span class="n">${i}</span><span>${c.title}</span></a>`;});
   $("nav").innerHTML=h;
-  $("nav").querySelectorAll("a").forEach(a=>a.onclick=()=>{stopTour();go(+a.dataset.i);});}
+  $("nav").querySelectorAll("a").forEach(a=>a.onclick=()=>go(+a.dataset.i));}
 function url(c){return c.src+"?hub="+(++loadN)+(c.hash?"#"+c.hash:"");}
-function go(i,fromTour,instant){
+function go(i){
   i=(i+CH.length)%CH.length;if(i===cur)return;
-  const c=CH[i],st=$("stage");if(cur>=0&&!instant)st.classList.add("fade");
+  const c=CH[i],st=$("stage");if(cur>=0)st.classList.add("fade");
   setTimeout(()=>{
     cur=i;seen.add(i);location.hash="ch="+c.id;
     document.querySelectorAll("nav a").forEach(a=>{const k=+a.dataset.i;a.classList.toggle("cur",k===i);a.classList.toggle("seen",seen.has(k)&&k!==i);});
@@ -738,15 +729,14 @@ function go(i,fromTour,instant){
     $("inner").style.display=c.kind==="ledger"?"block":"none";
     $("frameWrap").style.display=isFrame?"block":"none";
     if(isFrame) loadExplorer(c); else {$("frame").removeAttribute("srcdoc");$("frame").src="about:blank";$("frame").dataset.ch="";}
-    if(c.kind==="ledger"){$("inner").innerHTML=ledgerHTML();$("inner").querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>{stopTour();go(+a.dataset.go);});}
+    if(c.kind==="ledger"){$("inner").innerHTML=ledgerHTML();$("inner").querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>go(+a.dataset.go));}
     $("openBtn").disabled=!isFrame;
     $("card").innerHTML=readerCard(c,i);
     $("card").scrollTop=0;
     layout();st.classList.remove("fade");
-    if(!fromTour)resetTourClock();
-  },(cur<0||instant)?0:300);
+  },cur<0?0:300);
 }
-function showNotes(instant){stopTour();const st=$("stage");if(cur>=0&&instant!==true)st.classList.add("fade");
+function showNotes(instant){const st=$("stage");if(cur>=0&&instant!==true)st.classList.add("fade");
   setTimeout(()=>{cur=-1;location.hash="notes";
     document.querySelectorAll("nav a").forEach(a=>a.classList.remove("cur"));
     $("crumb").textContent="Teaching notes · the whole tour";
@@ -757,8 +747,8 @@ function showNotes(instant){stopTour();const st=$("stage");if(cur>=0&&instant!==
     $("card").innerHTML=`<h2>Teaching notes</h2><div class="file">&nbsp;</div><p class="lead">Every chapter's notes on one page.</p><p>Use <b>Print / save as PDF</b> for a handout: the printout contains only the notes, in black on white.</p><p class="hint">Click any chapter title, or use the list on the left, to go back to the live tour.</p>`;
     st.classList.remove("fade");},instant===true?0:300);}
 $("notesBtn").onclick=()=>showNotes();
-$("prev").onclick=()=>{stopTour();go(cur-1);};
-$("next").onclick=()=>{stopTour();go(cur+1);};
+$("prev").onclick=()=>go(cur-1);
+$("next").onclick=()=>go(cur+1);
 $("openBtn").onclick=()=>{const c=CH[cur];if(c.src)window.open(c.src+(c.hash?"?o=1#"+c.hash:""),"_blank");};
 
 /* ------------------------------------------------------------------ layout / fit */
@@ -775,24 +765,17 @@ function toggleCard(){const a=$("app");a.classList.remove("focus");a.classList.t
 function toggleFocus(){const a=$("app");a.classList.toggle("focus");$("focusBtn").classList.toggle("on",a.classList.contains("focus"));setTimeout(layout,0);}
 $("cardBtn").onclick=toggleCard;$("focusBtn").onclick=toggleFocus;$("cardBtn").classList.add("on");
 
-/* ------------------------------------------------------------------ auto tour */
-let touring=false,tourStart=0;
-function resetTourClock(){tourStart=performance.now();}
-function stopTour(){if(!touring)return;touring=false;$("tourBtn").classList.remove("on");$("tourBtn").textContent="▶ Auto tour";$("tourBar").style.width="0";}
-$("tourBtn").onclick=()=>{touring=!touring;$("tourBtn").classList.toggle("on",touring);$("tourBtn").textContent=touring?"❚❚ Touring":"▶ Auto tour";resetTourClock();};
-function tick(now){
-  if(touring){const dur=+$("tourSec").value*1000,f=(now-tourStart)/dur;$("tourBar").style.width=Math.min(100,f*100)+"%";
-    if(f>=1){resetTourClock();go(cur+1,true);}}
-  drawMap(now);requestAnimationFrame(tick);
+function animateMap(now){
+  drawMap(now);requestAnimationFrame(animateMap);
 }
 
 /* ------------------------------------------------------------------ keys + start */
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
-  if(e.key==="ArrowRight"){stopTour();go(cur+1);}else if(e.key==="ArrowLeft"){stopTour();go(cur-1);}
+  if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);
   else if(e.key==="c"||e.key==="C")toggleCard();else if(e.key==="n"||e.key==="N")showNotes(true);else if(e.key==="f"||e.key==="F")toggleFocus();});
 buildNav();
 {const m=location.hash.match(/ch=(\w+)/),i=m?CH.findIndex(c=>c.id===m[1]):0;if(location.hash.startsWith("#notes")){go(0);setTimeout(()=>showNotes(true),50);}else go(i<0?0:i);}
-requestAnimationFrame(tick);
+requestAnimationFrame(animateMap);
 </script>
 </body>
 </html>
