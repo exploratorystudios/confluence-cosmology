@@ -293,8 +293,8 @@ const CH=[
 // Each experiment operates the controls of the original explorer in the centre pane.
 const lessons = {
   map: {
-    plain: "Imagine two patterns that can line up in different ways. The project calls them precursors of mass and energy. Its central proposal is that their relationship could give us both a measure of size and a way to distinguish moments. Confluence is the name for that relationship.",
-    mid: "The map traces how the idea developed. The cyclic explorer specifies a history of expansion and contraction. The wave explorers then ask whether a relationship between two modes could supply a scale and a clock. The tribonacci explorer tests one candidate rule for generating those modes.",
+    plain: "Confluence means the two primordial patterns overlap and have an angle relative to each other. In the explorer, strong overlap and good alignment give a wide slice. Changes in angle and in which pattern is stronger give us a way to tell slices apart. The hypothesis is that relationships like these could give rise to space and measurable time.",
+    mid: "In the timeless setting, we compare possible configurations of the two modes. The drawings measure how much the phase turns from one configuration to the next. A physical frequency in cycles per second would need a physical clock. Tribonacci is one candidate rule for how the phase and strength balance change across configurations.",
     math: "The model assigns amplitudes Aₘ, Aₑ and a relative phase θ to each configuration s. Its proposed scale is a(s) = AₘAₑ(1 + cos θ). The phase labels a place in a cycle. A second coordinate, β = ln(Aₑ/Aₘ), can distinguish configurations with the same phase. Neither s nor β has a calibration in seconds.",
     look: "Follow the lines from Mass mode and Energy mode to Overlap. These are steps in an argument. A line on the map means one idea motivated the next.",
     next: "Begin with the cyclic universe. Its size graph shows the pattern of growth and contraction that the later chapters try to explain."
@@ -327,7 +327,7 @@ const lessons = {
       ["Gaussian: peaks apart",{src:"gauss",pause:"flux",unb:false,sTube:true,sClk:false,sHel:true,sSum:false,bal:50,wid:4,phi:0,prb:0,sep:8}],
       ["Gaussian: phases opposed",{src:"gauss",pause:"flux",unb:false,sTube:true,sClk:false,sHel:true,sSum:false,bal:50,wid:4,phi:180,prb:0,sep:0}]
     ],
-    next: "You’ve seen the tribonacci spiral combined with size. The next chapter uses simpler Gaussian profiles to isolate what makes a repeating angle into a spiral whose turns you can tell apart."
+    next: "The same overlap and alignment idea works with simpler wave profiles. The next chapter uses them to ask what makes a repeating angle into a spiral whose turns you can tell apart."
   },
   spiral: {
     plain: "The last chapter put the tribonacci phase on the size tube. Here we use Gaussian profiles to isolate a more basic question. If the gold marker makes a full turn and comes back to the same angle, what reading could tell those two visits apart?",
@@ -335,7 +335,7 @@ const lessons = {
     math: "Use θ(s) for angle and β(s) = ln(Aₑ/Aₘ) for progression. With the Gaussian profiles in this explorer, β = ½ ln(pₑ/pₘ) + sd/σ². Each full turn spans 2π/Δk along s, so the pitch is Δβ = 2πd/(Δkσ²). At d = 0 it vanishes. At d > 0 it distinguishes successive turns. The radius can separately encode a(s) or its envelope.",
     look: "Compare the view down the spiral with the side view. Keep the angle and radius rules the same in both examples. Look for the turns spreading along the progression axis.",
     presets: [["Hold balance fixed",{unb:false,bal:50,pmode:"beta",rmode:"env",wid:4,dk:3,sep:0}],["Let balance change",{unb:false,bal:50,pmode:"beta",rmode:"env",wid:4,dk:3,sep:4}],["Show scale pinches",{unb:false,bal:50,pmode:"beta",rmode:"a",wid:4,dk:3,sep:4}]],
-    next: "Now return to the tribonacci rule behind the gold curve in chapter 3. We’ll build the sequence by hand and find where its precise turn per step comes from."
+    next: "Here we chose how the angle and balance change. In the next chapter, Tribonacci gives us one way to calculate both from a single rule."
   },
   trib: {
     plain: "The gold curve in chapter 3 turned by about 124.69° per step. Here you can see where that angle comes from. A rule that keeps three previous values produces a growing pattern and a shrinking, turning pattern. Start with the numbers themselves, then compare what happens when the rule keeps only two terms.",
@@ -402,7 +402,7 @@ const lessons = {
     next: "The ledger collects what the project chose, what follows from those choices, and what still needs an explanation."
   },
   ledger: {
-    plain: "Start with the row about the three-part rule. Someone chose to add three previous numbers. Once that choice was made, the growth factor followed from the arithmetic. These two statements have different jobs in the argument.",
+    plain: "Start with the row about the two primordial modes. That is the physical hypothesis. The Tribonacci rows are an example of how some consequences follow once we choose a mathematical rule for the modes.",
     mid: "Read each row with its conditions. Normalizing the modes is a choice. A peak in their product at equal strengths is a consequence. Identifying that product with physical extent adds another physical hypothesis.",
     math: "For normalized real amplitudes, 2AₘAₑ ≤ Aₘ² + Aₑ² = 1, with equality at equal positive amplitudes. The bound follows from (Aₘ − Aₑ)² ≥ 0. The inequality alone supplies neither a spacetime metric nor a prediction for measured cosmic expansion.",
     look: "Select a chapter link in the table to revisit the graph behind a claim. Blue ‘tested’ entries refer to numerical checks within the model.",
@@ -555,12 +555,12 @@ const walkthroughs = {
 };
 
 const story = {
-  map: ["How does this actually work?", "Start with three numbers. Add them to get the next number, keep the latest three, and repeat. That rule gives us two patterns whose strengths and angle change from step to step. We draw a slice of the universe at each step. Our width rule makes a slice wider when the patterns are close in strength and point the same way. Connect the slices and you can see when this model universe shrinks or grows. Whether real spacetime works this way is the hypothesis."],
+  map: ["How does this actually work?", "The hypothesis begins with two primordial frequencies. Think of them as wave patterns associated with mass and energy. Their overlap in a timeless setting could give rise to space and measurable time. The model draws a wider slice where the patterns overlap strongly and line up. It uses changes in their angle and strength balance to tell stages of a history apart. Tribonacci enters later as one way to calculate those changes."],
   cyclic: ["What would a cycle look like?", "Follow the width of the tube from left to right. At the bottom of a dip, shrinking gives way to growth. That is a bounce. At the top of a bulge, growth gives way to shrinking. That is a turnaround. This first picture lets us set both by hand so we know what the later experiments are trying to explain."],
   qphase: ["What can change when two patterns turn?", "Two equally strong patterns can line up or point opposite ways. A quantum experiment can tell those situations apart even though the strengths stay the same. This chapter shows the effect on the chance of a measurement. The next chapter borrows the idea of alignment to build a rule for size."],
-  modes: ["How does a step become a slice of the universe?", "At step 0 the arrows are equally strong and line up, so the size rule draws the widest slice. Advance one step. The rule makes one arrow stronger relative to the other and turns it away. Both changes narrow the next slice. The gold curve traces the turning angle along this one possible history. The chosen width rule closes the tube at opposition, once before the widest slice and once after it in the default view."],
+  modes: ["How does overlap become size?", "The two arrows represent the primordial patterns. Their lengths tell us how much they can overlap. Their angle tells us how well they line up. The model uses both to set the width of each slice. The default Tribonacci example shows how the lengths and angle can change together. The Gaussian examples let you change one at a time."],
   spiral: ["How do we tell one turn from the next?", "On a spiral staircase you can face the same way on two turns and still be on different floors. Here the angle between the patterns can repeat while the balance of their strengths changes. That balance tells us which stage of the history we’re looking at."],
-  trib: ["Where does the turning pattern come from?", "Add the last three numbers and repeat. Hidden in that simple rule are a growing part and a turning part. The turning part gives the gold spiral its angle at each step. How wide the tube is at that step still depends on the size rule we choose."],
+  trib: ["Could one rule explain how the patterns change?", "Tribonacci is one candidate. Add the last three numbers and repeat. The result has a growing part and a turning part. Their balance shifts in a predictable way, and the turning part gives the gold spiral in this example its angle at each step. Those are mathematical readings we can use to explore the primordial-wave idea."],
   bounce: ["What if we measure the whole state instead?", "This chapter measures the combined size of all three numbers carried by the rule. The turning part is large far to the left, and the growing part is large far to the right. Between them is a broad dip where the state stays above zero. The pinches on the earlier gold tube came from a different size rule."],
   bridge: ["How do three numbers become two patterns?", "The same three-number state can be described in terms of a growing part and a turning part. Now we compare their strengths as shares of a fixed total. That gives us a way to tell which part dominates and when they are about equally strong."],
   turn: ["Why can a wide region still contain pinches?", "Near equal strength, the two patterns have plenty of overlap. The dotted line shows how wide the tube could be there. The solid line shows the width after we account for the angle. It can fall all the way to zero on either side of the widest slice. The pinch count covers the shaded overlap window."],
@@ -568,7 +568,7 @@ const story = {
   pinch: ["Why does the direction swing so fast near cancellation?", "When two nearly equal arrows oppose, their sum is a very short arrow. A small change can swing that short arrow through a big angle. The spike here describes how the sum turns. In the next experiment we look at a spike in how fast a size changes relative to itself."],
   bnc: ["What would the rate look like at a zero-size bounce?", "This experiment starts with a curve that shrinks to zero and grows again. Just before zero, the shrinking is fast relative to the tiny size. Just after zero, the growth is fast by the same comparison. The curve is chosen to explore that effect."],
   some: ["What stays whole as the balance changes?", "Imagine dividing one whole into two shares. One can get smaller while the other gets larger. Their total stays fixed because that is how we set up the comparison. The project also explores a physical meaning for zero and one."],
-  ledger: ["What did we learn about one universe?", "The Tribonacci rule gives a turning pattern and a broad dip when we measure the whole state. A separate size rule uses alignment to produce repeated pinches. A single point where all of spacetime comes together remains an open question for the physical model."]
+  ledger: ["What did we learn about the confluence?", "The central proposal links the overlap and alignment of the two primordial patterns to space and time. Tribonacci supplies one example of how those patterns could change. Whether the confluence gives a single point where all of spacetime comes together remains an open question."]
 };
 
 const modeNames = {plain:"Plain words", mid:"Explained", math:"With math"};
@@ -628,7 +628,7 @@ function confluenceExample() {
 function gaussianExercises() {
   const buttons = lessons.modes.presets.slice(2).map(([name], i) =>
     `<button data-preset="${i + 2}">${name}</button>`).join("");
-  return `<details class="onpage"><summary>Try overlap and alignment separately</summary><div class="guided">${buttons}</div></details>`;
+  return `<details class="onpage"><summary>Try overlap and alignment separately</summary><p>Start with Peaks together. Try Peaks apart to reduce the overlap, then Phases opposed to restore the overlap and change the alignment.</p><div class="guided">${buttons}</div></details>`;
 }
 const flipDescription = {
   plain: "Start with two equal parts pointing the same way. At each step, one part flips. The first bar keeps both strengths equal, just as in the quantum explorer. The second also lets one grow and the other shrink by the Fibonacci rule. Can you predict which bar will still swing all the way back to 100% on step two?",
@@ -672,7 +672,8 @@ function overviewHTML(c) {
 function lessonHTML(c, printable = false) {
   const lesson = lessons[c.id];
   const guide = walkthroughs[c.id];
-  const exercise = `<div class="lesson-section lesson-experiment"><h4>Follow the visualization</h4><p>${lesson.look}</p>${printable ? "" : experimentHTML(c)}</div>`;
+  const experiment = printable ? "" : experimentHTML(c) + (c.id === "modes" ? gaussianExercises() : "");
+  const exercise = `<div class="lesson-section lesson-experiment"><h4>Follow the visualization</h4><p>${lesson.look}</p>${experiment}</div>`;
   const comparison = c.id !== "trib" ? "" : printable
     ? walkthroughSections([["What a phase flip changes", flipDescription[MODE] +
         " At step one the two probabilities are 0% and 16.7%. At step two they are 100% and 64.3%."]])
@@ -682,8 +683,7 @@ function lessonHTML(c, printable = false) {
     ${firstReading ? `<p class="read-first">${firstReading}</p>` : ""}
     ${walkthroughSections(guide.setup)}`;
   const details = `${c.id === "modes" ? confluenceExample() : ""}
-    ${walkthroughSections(guide.read)}
-    ${c.id === "modes" && !printable ? gaussianExercises() : ""}`;
+    ${walkthroughSections(guide.read)}`;
   if (MODE === "plain" && !printable) {
     const summary = c.id === "modes" ? "What the numbers mean" : "How the visualization works";
     return `${exercise}<details class="onpage lesson-details"><summary>${summary}</summary>${intro}${details}</details>${comparison}`;
@@ -868,6 +868,7 @@ function controlsHTML(id){const c=CONTROLS[id];if(!c||!c.length)return"";
   return `<div class="ctrls"><h4>What the controls do</h4>${c.map(([n,w])=>`<div class="ctl"><div class="cn">${n}</div><div>${w}</div></div>`).join("")}</div>`;}
 /* ------------------------------------------------------------------ ledger */
 const LEDGER=[
+ ["Space and measurable time emerge from two primordial modes","ass","the central hypothesis. Their overlap and alignment supply the proposed scale, and their changing relationship could supply a clock.","map"],
  ["Interference follows 1 + cos(relative angle); chances total 100%","der","standard quantum mechanics","qphase"],
  ["Interpreting a phase-weighted overlap as spatial scale","ass","a = A_M A_E (1 + cos θ)","modes"],
  ["A monotonic balance distinguishes repeated phase readings","der","the chosen amplitude profiles give a monotonic balance when their centres differ","spiral"],
@@ -897,13 +898,13 @@ const LEDGER=[
  ["0 = the field (zero extent), 1 = existence","ass","an interpretation laid on the math","some"],
  ["Vortex view converts tribonacci to Fibonacci","ref","tested: ratios and angles stay tribonacci","trib"],
  ["One unique point of zero size for the entire universe","opn","the state length stays positive for a nonzero state. The phase-weighted overlap has repeated zeros in the continuous drawing.","bounce"],
- ["Why this reciprocal rule, and not another?","opn","physical motivation for the recurrence","trib"],
+ ["What governs the relationship between the primordial modes?","opn","Tribonacci is one candidate. The physical rule and its relation to measured time are open.","trib"],
  ["What observations could test the model?","opn","requires a link from the recurrence to measurable cosmology","ledger"]];
 const LBL={der:"derived",ass:"assumed",tst:"tested",ref:"refuted",opn:"open"};
 function ledgerHTML(){
   return `<div class="ledger"><h2>Ledger: what emerged, what was assumed</h2>
   <div class="hint">Click a chapter link to see the result live.</div>
-  <div class="chain"><span>field · 0</span><b>→</b><span>quantum phase</span><b>→</b><span>two modes</span><b>→</b><span>overlap · 1</span><b>→</b><span>spiral time</span><b>→</b><span>three parts → τ</span><b>→</b><span>det = 1</span><b>→</b><span>bounce</span><b>→</b><span>two parts → two waves</span><b>→</b><span>normalized → turnaround</span><b>→</b><span>overlap above a cutoff</span><b>→</b><span>1/0 · 0/1</span></div>
+  <div class="chain"><span>two primordial modes</span><b>→</b><span>overlap and relative phase</span><b>→</b><span>proposed space and time</span></div>
   <table><tr><th>Claim</th><th>Status</th><th>How</th><th>See</th></tr>
   ${LEDGER.map(([c,s,h,ch])=>{const i=CH.findIndex(x=>x.id===ch);return `<tr><td>${c}</td><td>${T(s,LBL[s])}</td><td class="hint">${h}</td><td><a data-go="${i}">${i}. ${CH[i].title}</a></td></tr>`}).join("")}
   </table></div>`;
@@ -927,7 +928,7 @@ const NODES=[
  {k:"pin", t:"Phase rate at a pinch", s:"near cancellation", x:.82,y:.68,c:"tst",ch:"pinch"},
  {k:"inf", t:"1/0 and 0/1", s:"∞ and 0: poles of one circle", x:.40,y:.84,c:"der",ch:"inv"},
  {k:"fin", t:"Reciprocal limit", s:"x · (1/x) tends to 1", x:.20,y:.84,c:"der",ch:"some"},
- {k:"opn", t:"Why this rule?", s:"the open question", x:.90,y:.90,c:"opn",ch:"ledger"}];
+ {k:"opn", t:"What sets the modes?", s:"the open question", x:.90,y:.90,c:"opn",ch:"ledger"}];
 const EDGES=[["cyc","qph"],["qph","mm"],["qph","em"],["qph","ovl"],["fld","mm"],["fld","em"],["mm","ovl"],["em","ovl"],["ovl","spi"],["spi","tri"],["tri","det"],["det","bnc"],
  ["ovl","trn"],["tri","brg"],["det","brg"],["brg","trn"],["trn","win"],["trn","pin"],["bnc","pin"],["pin","inf"],["inf","fin"],["fin","win"],["det","fin"],["win","opn"],["det","opn"]];
 const CC={der:"#7fd69a",ass:"#f0b35a",tst:"#7cc4ff",ref:"#ef7f7f",opn:"#c59bff"};
