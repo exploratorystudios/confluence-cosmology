@@ -45,6 +45,11 @@ summary{cursor:pointer;color:#c3cce3;font-weight:600}
 details p{color:#c7cfe3;max-width:1100px}
 .mono{font-family:ui-monospace,Consolas,monospace}
 @media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:270px 270px}.bottom{grid-template-columns:1fr}}
+.probe-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+.probe-readings div{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#0e1320;min-width:0}
+.probe-readings dt{font-size:11px;color:#aebbd7}
+.probe-readings dd{margin:0;color:#eef2ff;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.probe-readings div:nth-child(2) dd{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -58,6 +63,11 @@ details p{color:#c7cfe3;max-width:1100px}
   <div class="card">
     <h2>3D: modeled size and the time spiral
       <span class="legend"><span><i class="dot" style="background:var(--mass)"></i><span id="lgM">mass mode</span></span><span><i class="dot" style="background:var(--energy)"></i><span id="lgE">energy mode</span></span><span><i class="dot" style="background:var(--gold)"></i><span id="lgClock">tribonacci time spiral</span></span><span><i class="dot" style="background:var(--exp)"></i>rising scale</span><span><i class="dot" style="background:var(--con)"></i>falling scale</span><span>drag to rotate</span></span></h2>
+    <dl class="probe-readings" aria-label="Readings at the selected slice">
+      <div><dt id="l_position">Rule step n</dt><dd id="r_position"></dd></div>
+      <div><dt>Angle between the modes</dt><dd id="r_th"></dd></div>
+      <div><dt>Modeled size (0 to 1)</dt><dd id="r_a"></dd></div>
+    </dl>
     <div class="cv"><canvas id="c3d"></canvas></div>
   </div>
   <div class="right">
@@ -108,17 +118,17 @@ details p{color:#c7cfe3;max-width:1100px}
     <div class="ro">
       <div class="h">The confluence as a whole</div>
       <div id="l_ov">Overlap strength e<sup>−d²/4σ²</sup></div><div id="r_ov"></div>
-      <div>Balance visibility 2√(p<sub>M</sub>p<sub>E</sub>)</div><div id="r_vis"></div>
+      <div>Overlap capacity from starting split</div><div id="r_vis"></div>
       <div id="l_reach">Width above cutoff (configuration units)</div><div id="r_reach"></div>
       <div>Width visible in this plot</div><div id="r_view"></div>
       <div>Pinches shown above cutoff</div><div id="r_it"></div>
       <div class="h">At the probe point</div>
       <div id="l_am">Mass amplitude A<sub>M</sub></div><div id="r_am"></div>
       <div id="l_ae">Energy amplitude A<sub>E</sub></div><div id="r_ae"></div>
-      <div id="l_position">Rule step n</div><div id="r_position"></div>
-      <div>Relative phase θ = Δk·s + φ</div><div id="r_th"></div>
+      <div id="l_shares">Squared-strength shares (growing / turning)</div><div id="r_shares"></div>
+      <div>Overlap (product of arrow lengths)</div><div id="r_overlap"></div>
+      <div>Alignment multiplier (0 to 2)</div><div id="r_align"></div>
       <div>Phase cycle number</div><div id="r_n"></div>
-      <div>Manifest scale a(s)</div><div id="r_a"></div>
     </div>
     <div class="stage" id="stage"></div>
   </div>
@@ -433,6 +443,11 @@ function readouts() {
   $("r_view").textContent = fmt((hi-lo)/(isT() ? SPI : 1)) + (isT() ? " rule steps" : " configuration units");
   $("r_it").textContent = countPinches(e);
   $("r_am").textContent = fmt(pr.AM); $("r_ae").textContent = fmt(pr.AE);
+  const strengthTotal = pr.AM ** 2 + pr.AE ** 2;
+  const growingShare = 100 * pr.AM ** 2 / strengthTotal;
+  $("r_shares").textContent = growingShare.toFixed(1) + "% / " + (100-growingShare).toFixed(1) + "%";
+  $("r_overlap").textContent = fmt(pr.prod);
+  $("r_align").textContent = fmt(1 + Math.cos(pr.th));
   $("r_position").textContent = (isT() ? ruleStep(S.probe) : S.probe).toFixed(2);
   $("r_th").textContent = ((((pr.th % TAU) + TAU) % TAU) * 180 / Math.PI).toFixed(1) + "°";
   $("r_n").textContent = pr.prod < THR ? "N/A" : Math.round(pr.th / TAU);
@@ -463,6 +478,7 @@ function syncOut() {
   $("l_reach").textContent = isT() ? "Full width above cutoff (rule steps)" : "Full width above cutoff (configuration units)";
   $("l_am").innerHTML = isT() ? "Growing-part amplitude A<sub>g</sub>" : "Mass amplitude A<sub>M</sub>";
   $("l_ae").innerHTML = isT() ? "Spiral-part amplitude A<sub>s</sub>" : "Energy amplitude A<sub>E</sub>"; $("balo").textContent = Math.round(S.pM * 100) + "/" + Math.round((1 - S.pM) * 100);
+  $("l_shares").textContent = isT() ? "Squared-strength shares (growing / turning)" : "Squared-strength shares (mass / energy)";
   $("phio").textContent = Math.round(((S.phi % TAU) + TAU) % TAU * 180 / Math.PI) + "°";
   $("fspo").textContent = S.fsp.toFixed(2); $("prbo").textContent = S.probe.toFixed(2);
   $("yawo").textContent = Math.round(S.yaw * 180 / Math.PI) + "°"; $("pito").textContent = Math.round(S.pitch * 180 / Math.PI) + "°";
