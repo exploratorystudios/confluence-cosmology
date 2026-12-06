@@ -110,7 +110,15 @@
   .mid ol li{margin:0 0 7px}
   details.onpage{margin-top:14px;border-top:1px solid #1c2336;padding-top:10px}
   details.onpage summary{cursor:pointer;color:#9aa4bb;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  details.chapter-terms{border:1px solid #2a3854;border-radius:7px;padding:7px 10px;margin:12px 0}
+  details.chapter-terms summary{color:#e2eafa;font-size:13px;letter-spacing:0;text-transform:none}
+  .term-list{margin:10px 0 0}
+  .term-list div+div{margin-top:9px}
+  .term-list dt{color:#f1e3b0;font-weight:600}
+  .term-list dfn{font-style:normal}
+  .term-list dd{margin:2px 0 0;color:#d4dded;line-height:1.5}
   @media print{ .modes{display:none} .gloss dt{color:#000} .gloss dd,.plain .say li,.plain .need,.plain .qa b{color:#111} }
+  @media print{.term-list{columns:2;column-gap:24px}.term-list div{break-inside:avoid;page-break-inside:avoid}.term-list dt,.term-list dd{color:#111}}
   .flow{border:1px solid #23304f;border-radius:8px;margin:10px 0 4px;overflow:hidden}
   .flow div{padding:6px 10px;border-top:1px solid #182036;font-size:12.8px}
   .flow div:first-child{border-top:0}
@@ -309,7 +317,7 @@ const lessons = {
   },
   qphase: {
     plain: "Start with the two waves above the phase slider. They have the same height. Sliding one sideways changes how they add together. When their peaks match, the lower wave grows. When a peak meets a trough all the way across, the lower wave goes flat. The chance of the + outcome drops to zero.",
-    mid: "Align prepares the equal superposition with relative phase 0°. Oppose sets it to 180°. This change is the action of the quantum Z gate on that initial state. Reversing the sign of both components together would leave every outcome probability unchanged. The + measurement here can detect the sign of one component relative to the other.",
+    mid: "Align sets the relative phase to 0°. Oppose sets it to 180°. A quantum Z gate makes that change by flipping the sign of |B⟩ while leaving |A⟩ as it is. Both components keep the same strength. The + measurement here can detect their change in alignment.",
     math: "Write |ψ⟩ = (|A⟩ + exp(iθ)|B⟩)/√2 and use b for the measurement reference. The upper wave traces are cos(u)/2 and cos(u + θ − b)/2 for an abstract angle u. The teal sum has peak magnitude |cos((θ − b)/2)|. Squaring that magnitude gives P(+) = [1 + cos(θ − b)]/2. The gate Z = diag(1, −1) adds π to θ and preserves both magnitudes.",
     look: "Try Align, Quarter turn, then Oppose. Watch amber wave B slide past purple wave A. Check the teal sum directly underneath and follow the selected point on the probability graph. The chance of + goes from 100% to 50% to 0%.",
     presets: [["Align",{basis:0,phase:0}],["Quarter turn",{basis:0,phase:90}],["Oppose",{basis:0,phase:180}]],
@@ -414,7 +422,7 @@ const walkthroughs = {
   map: {
     setup: [
       ["Start with a relationship", "If the model is meant to describe where space and time come from, it needs a starting point that can be described without metres or seconds. Two arrows are enough to introduce the idea. You can compare their strengths and directions in a single still picture. The project asks whether a family of relationships like this could underlie physical space and time."],
-      ["How the tour builds the model", "First you see the kind of history the project is trying to explain, a universe that grows and shrinks. Then you learn how relative phase can change a measurable outcome, turn that idea into a rule for size, and see how a repeating angle plus a changing balance can make a spiral. Tribonacci supplies a specific rule for generating a growing and a turning part."],
+      ["How the tour builds the model", "First you see how relative phase changes a measurement. The tour borrows that idea to propose a rule for size, follows one universe through a cycle, and then shows how a repeating angle plus a changing balance can make a spiral. Tribonacci supplies one example of a rule with a growing and a turning part."],
     ],
     read: [
       ["Read the map as a sequence of questions", "The arrows show which idea led to which experiment. For example, the two mode boxes lead to Overlap as scale. That step says how the picture is constructed. The physical question is whether a scale constructed that way can describe our universe."]
@@ -572,6 +580,197 @@ const story = {
   ledger: ["What did we learn about the confluence?", "The central proposal links the overlap and alignment of the two primordial patterns to space and time. Tribonacci supplies one example of how those patterns could change. Whether the confluence gives a single point where all of spacetime comes together remains an open question."]
 };
 
+const sharedTerms = {
+  primordial: ["Primordial mass and energy", "The project’s names for two hypothetical precursors. Their relationship is the proposed origin of measurable space and time."],
+  mode: ["Mode", "One component of a pattern. Here a mode is drawn as a wave or as an arrow with a length and a direction."],
+  amp: ["Amplitude A", "The strength of a wave component at the selected position. It is the length of its arrow. Aₘ and Aₑ label the two strengths."],
+  phase: ["Relative phase θ", "The angle between two waves. At 0° their peaks match. At 180° the peaks of one match the troughs of the other. The angle repeats every 360°."],
+  config: ["Configuration s", "A label for one arrangement of the modes. Moving along the axis compares arrangements. Its units are chosen for the model."],
+  scale: ["Modeled size a", "A relative size assigned by the chosen rule. On the confluence tube it is drawn as the radius. A value of 0.5 means half the reference size."],
+  overlap: ["Overlap P = AₘAₑ", "The product of the two arrow lengths at the same configuration. It is large when both arrows are strong."],
+  align: ["Alignment multiplier 1 + cos θ", "The factor the size rule applies to the overlap. It is 2 at 0°, 1 at 90°, and 0 at 180°."],
+  gaussian: ["Gaussian profile and width σ", "A bell-shaped strength profile. Its amplitude is greatest at the center and fades on either side. A larger σ spreads the bell out."],
+  grad: ["Phase gradient Δk and offset φ", "Δk sets the change in relative phase in radians per configuration unit. φ is the starting angle at s = 0."],
+  balance: ["Balance β = ln(Aₑ/Aₘ)", "The natural logarithm of the energy-to-mass strength ratio. Zero means equal strengths. Positive favors energy, and negative favors mass."],
+  normal: ["Normalization and squared-strength shares", "Rescale both arrow lengths by the same factor so their squares add to 1. The squares can then be read as shares of a fixed total."],
+  env: ["Overlap envelope", "The smooth outline that tracks the size available at perfect alignment. In the confluence graph that is the dotted line, equal to twice the overlap."],
+  cutoff: ["Overlap cutoff (0.02)", "The display shades the interval where the overlap product exceeds 0.02. The faint tails of the overlap can extend beyond this interval."],
+  pinch: ["Pinch", "A place where the chosen size rule brings the tube’s radius to zero at phase opposition."],
+  bounce: ["Bounce", "The low point where a shrinking size starts to grow. Its minimum value depends on the size rule used in the chapter."],
+  turnaround: ["Turnaround", "The high point where a growing size starts to shrink."],
+  rate: ["Expansion rate H = ȧ/a", "The rate of change of size divided by the current size. Positive means growing, negative means shrinking. The dot over a denotes its rate of change."],
+  step: ["Step or iteration n", "One application of the number rule. Whole numbers label actual updates. Fractional steps in the spiral are points drawn between updates."],
+  rule: ["Recurrence", "A rule that uses previous values to produce the next one. Tribonacci adds the last three and Fibonacci adds the last two."],
+  tau: ["Tribonacci constant τ", "About 1.83929. The growing component is multiplied by this number on each forward step of the three-term rule."],
+  mu: ["Turning multiplier μ", "A complex number about 0.73735 long at an angle of 124.69°. Multiplying by it once shrinks the turning arrow and turns it by that angle."],
+  logs: ["Logarithm and log scale", "A logarithm answers what exponent produces a number. On a log graph, equal vertical intervals represent multiplication by equal factors."],
+  sum: ["Combined wave", "The single arrow you get by adding both arrows. At exact opposition its length is the difference between their lengths."],
+  omega: ["Angular frequency ω", "How fast an arrow turns, measured in radians per unit of the simulation clock. One full turn is 2π radians, or 360°."],
+  circle: ["Projective circle and ∞ seam", "A display of the real number line with one added point. Values growing without bound in either sign approach that same point, drawn at the top of the circle."],
+  limit: ["One-sided limit", "What a reading approaches as you move toward a point from one side. The plot can show a limiting direction even when the value at the point is undefined."]
+};
+
+const chapterTerms = {
+  map: [
+    sharedTerms.primordial,
+    ["Timeless and aspatial", "The proposed underlying setting has no clock readings, distances, or locations. ‘Timeless’ refers to the absence of duration."],
+    ["Confluence", "The proposed relationship of the two primordial modes. The project asks whether their overlap and alignment could give rise to physical space and measurable time."],
+    sharedTerms.mode, sharedTerms.amp, sharedTerms.phase, sharedTerms.config, sharedTerms.scale,
+    ["Quantum phase", "An angle describing how quantum components line up. A suitable measurement can detect their relative angle."],
+    ["Time Spiral", "A drawing that uses the repeating phase as its angle and another changing reading to distinguish one turn from the next."],
+    sharedTerms.rule, sharedTerms.bounce, sharedTerms.turnaround,
+    ["Map colors", "Amber marks a chosen assumption. Green marks something calculated from stated premises. Blue marks a check in the model. Violet marks an open question."]
+  ],
+  qphase: [
+    ["Quantum state and basis states |A⟩, |B⟩", "A quantum state gives the amplitudes used to calculate measurement chances. |A⟩ and |B⟩ label the two reference states shown at the sphere’s poles."],
+    ["Equal superposition", "A state with both components at equal strength. A measurement in the A/B basis gives A and B equal chances."],
+    ["Relative phase φ or θ", "The angle of B relative to A. Moving the slider shifts B’s wave drawing. The height of each wave stays fixed."],
+    ["Quantum Z gate", "Flips the sign of |B⟩ and leaves |A⟩ as it is. This changes their relative phase by 180°. With the reference at 0°, try Align and then Oppose to see the effect."],
+    ["Measurement reference β (b in the lesson equation)", "The direction you measure against. The amber line on the sphere shows it. The angle that controls the result is the phase minus this reference, φ − β."],
+    ["Outcomes + and −, written P(+) and P(−) for their chances", "These are the two possible answers to the measurement along that reference. P gives the chance of each answer. The two chances add to 100%."],
+    ["Interference and the teal sum", "Adding the two contributions can reinforce or cancel them. The square of the teal wave’s peak magnitude gives the probability of +."],
+    ["Bloch sphere", "A map of the states of a two-state quantum system. The purple arrow shows the selected state. The angle around the equator is its relative phase."],
+    ["Complementary probabilities and the figure eight", "As one chance rises, the other falls by the same amount. The curves cross where both chances are 50%. The horizontal axis compares angles."],
+    ["Azimuth and elevation", "The side-to-side and up-and-down angles you view the sphere from. The measurement stays the same as you rotate the view."],
+    ["|ψ⟩, exp(iθ), and diag(1, −1)", "|ψ⟩ names the whole state. Multiplying by exp(iθ) turns a complex amplitude through θ. The two entries of diag(1, −1) multiply A by +1 and B by −1."],
+    ["u, π, and cos", "u labels position along one drawn wave cycle. π radians is 180°. The cosine gives the horizontal component of an arrow of length 1 at the stated angle."]
+  ],
+  modes: [
+    sharedTerms.mode, sharedTerms.amp, sharedTerms.overlap, sharedTerms.phase, sharedTerms.align, sharedTerms.scale,
+    ["Phasor and probe", "A phasor is an arrow whose length and angle show a wave’s amplitude and phase. The probe picks the slice where those arrows and numbers are read."],
+    sharedTerms.config, sharedTerms.gaussian,
+    ["Mode separation d and extent σ", "d gives the distance between the two profile peaks in configuration units. σ controls how wide each profile is."],
+    sharedTerms.grad, sharedTerms.normal, sharedTerms.env, sharedTerms.cutoff, sharedTerms.pinch,
+    ["Local share in Gaussian mode", "The percentage is the arrow length squared divided by the sum of both squared lengths at that slice. The percentages add to 100% even where both waves are faint."],
+    ["Overlap capacity from starting split", "How much overlap the chosen starting mix allows before the profiles and angle are applied. It is highest at a 50/50 split."],
+    ["Combined wave |ψ|²", "The squared length of the arrow obtained by adding the two waves. The size tube uses overlap times alignment as a separate calculation."],
+    ["Helix and flux sweep", "A helix winds around an axis. Flux sweep is the animation that slides the phase offset and moves the bulges along the drawing."],
+    sharedTerms.step, sharedTerms.tau, sharedTerms.mu,
+    ["arg μ and τ³ᐟ²", "arg μ is the angle of the turning multiplier. τ³ᐟ² is the factor by which the growing-to-turning strength ratio increases each Tribonacci step."]
+  ],
+  cyclic: [
+    ["Cycle or iteration", "One trip through growth and contraction along the same modeled history. The angle θ locates a stage within that cycle."],
+    sharedTerms.bounce, sharedTerms.turnaround,
+    ["Scale factor a(t), aₘᵢₙ, and aₘₐₓ", "a(t) gives relative linear size at the selected moment. The minimum and maximum are settings for the narrowest and widest points of this toy cycle."],
+    ["Relative volume a³", "Volume measured relative to the reference at a = 1. Doubling all three linear dimensions gives eight times the volume."],
+    sharedTerms.rate,
+    ["ω and growth per iteration", "ω is the reference angular rate for the cycle. The growth setting changes the size from one cycle to the next. The explorer uses that setting as an illustration of cumulative change."],
+    ["Density ρₘ ∝ a⁻³ and ρᵣ ∝ a⁻⁴", "Density is amount per volume. In the chosen scaling, doubling a leaves matter at one eighth of its reference density and radiation at one sixteenth. ∝ means ‘is proportional to’."],
+    ["Phase portrait and mirror state", "The portrait plots expansion rate against size instead of against time. A mirror state has the same size on the other side of the loop, with the opposite sign of H when the cycle repeats at fixed scale."],
+    ["Quantum branch weights", "The illustrative probabilities assigned to expansion and contraction in the separate two-state panel. The size graph follows the chosen cyclic rule."]
+  ],
+  spiral: [
+    ["Revolution and recurrence", "A revolution is one complete turn. Recurrence means the angle comes back to a previous reading."],
+    ["Progression and progression axis", "The reading that locates one turn farther along than another. The menu can use the changing wave balance β or the chosen configuration label s."],
+    sharedTerms.phase, sharedTerms.balance,
+    ["Pitch per revolution Δβ", "How much the balance reading changes in one turn. At zero pitch, turns share the same place on the balance axis."],
+    ["Radius, manifest scale, and envelope", "Radius is the distance from the spiral axis. Manifest scale uses the overlap weighted by alignment. Envelope uses the maximum available at perfect alignment."],
+    sharedTerms.config, sharedTerms.gaussian, sharedTerms.grad,
+    ["Separation d and starting shares pₘ, pₑ", "d separates the two profile centers so their strength ratio changes along the axis. pₘ and pₑ set their initial weights before the profiles are applied."],
+    ["Energy share", "The energy amplitude squared divided by the sum of both squared amplitudes. Half means the strengths are equal."],
+    sharedTerms.cutoff, sharedTerms.pinch, sharedTerms.logs,
+    ["Arrow of time", "A physical distinction between past and future. The pitch distinguishes positions in the drawing. The physical source of time’s direction remains open."]
+  ],
+  trib: [
+    sharedTerms.rule, sharedTerms.step,
+    ["Starting values or seed", "The first values in the recurrence. Changing them changes the resulting sequence and its mix of patterns."],
+    ["Fibonacci and golden ratio Φ", "Fibonacci adds two previous values. Its long-run growth multiplier is the golden ratio, about 1.618. Its other component flips sign and keeps about 61.8% of its length each step."],
+    ["Tribonacci and the fourth-term option", "Tribonacci adds three values. The Components menu can also add the last four, which gives a different growth factor and turning pattern."],
+    sharedTerms.tau, sharedTerms.mu,
+    ["Root or eigenvalue λ", "A number that solves the recurrence’s polynomial. For a mode that follows the rule on its own, this is what the mode is multiplied by each step."],
+    ["Complex conjugates μ and μ̄", "Two roots with the same length and opposite angles. Together they describe the turning part of a real sequence."],
+    ["Absolute determinant |det|", "How much one update scales volume in the abstract space of stored values. A factor of 1 means that volume stays the same."],
+    ["True-scale and normalized radius", "True scale shows the turning component’s calculated shrinkage. Normalized radius makes turns easier to compare by holding their displayed radii fixed."],
+    ["Substitution word, projection, and Rauzy fractal", "A substitution makes a long string by replacing each symbol with a short string. Projecting its walk onto the plane of the turning component produces the bounded Rauzy pattern."],
+    ["Phase flip and probability", "A 180° turn changes an arrow’s sign. The comparison bars show what happens when the strengths stay fixed and when Fibonacci also changes them. The standard Z gate keeps the strengths fixed."]
+  ],
+  bounce: [
+    sharedTerms.bounce, sharedTerms.step,
+    ["State vector and length ‖·‖₂", "The rule carries three numbers at each step. Treating the numbers as coordinates, their length is the square root of the sum of their squares."],
+    ["Growing component g(t) and turning component s(t)", "Two contributions to the same state. The growing one dominates far forward. The turning one is larger when traced far backward. Here t labels a rule step."],
+    sharedTerms.tau, sharedTerms.mu,
+    ["Raw size and smoothed log-size", "Raw size means the length calculated at a single step. The smoothed reading averages the log-size over roughly one turn to show the broad trend."],
+    sharedTerms.logs,
+    ["Local minimum and local maximum", "A dip or peak compared with nearby values. The readout counts those in the smoothed plot."],
+    ["Finite-reach envelope, centre n꜀, and width w", "An optional bell-shaped weight. n꜀ places its peak and w controls how broadly it spreads. Applying it changes the measured curve."],
+    ["Spiral share and state-space volume factor", "The share compares the turning length with the two component lengths. The factor τ·|μ|² measures the change of abstract state-space volume in one step."]
+  ],
+  bridge: [
+    sharedTerms.rule, sharedTerms.step,
+    ["xₙ and starting values x₀, x₁, x₂", "xₙ is the rule’s number at step n. The first three values specify the entire forward and backward sequence."],
+    ["Decomposition and recombination", "Decomposition splits the result into a growing contribution and a turning contribution. Adding them back together recovers the rule’s number."],
+    ["Turning size, turning angle, and projection", "The size is the length of the full turning arrow. Its angle sets how much of the arrow points along the number axis. That signed part is what goes into the sum."],
+    ["C, D, and Re(Dμⁿ)", "C and D set the starting size and orientation of the two components. Re takes the real, horizontal part of the rotating term. The formula uses twice that part to include the conjugate root."],
+    sharedTerms.tau, sharedTerms.mu, sharedTerms.normal, sharedTerms.overlap,
+    ["Strength ratio r and multiplier τ³ᐟ²", "r divides the growing arrow length by the turning arrow length. It increases by a factor of about 2.49 in one forward step."],
+    ["½ sech(ln r)", "Another way to write the normalized overlap r/(1 + r²). Its peak is one half at r = 1, when the two strengths match."]
+  ],
+  turn: [
+    sharedTerms.overlap, sharedTerms.env, sharedTerms.scale, sharedTerms.phase, sharedTerms.align,
+    ["Overlap peak and scale peak", "The most overlap occurs at equal strengths. The largest size also depends on alignment, so a size peak can occur at a different position."],
+    sharedTerms.normal, sharedTerms.cutoff, sharedTerms.pinch,
+    ["Width above cutoff and width visible", "The first counts the full shaded interval in rule steps. The second counts only the part inside the plot. The two readings agree when the entire interval fits on screen."],
+    ["Sech overlap envelope", "The bell-shaped curve ½ sech(ln r), where r is the amplitude ratio. It peaks at equal strength and approaches zero on both sides."],
+    ["Starting split, offset, and phase cycle number", "The split shifts where the strengths meet. The offset rotates the starting phase. The cycle number groups relative angles into full turns."],
+    sharedTerms.step, sharedTerms.sum
+  ],
+  inv: [
+    ["Reciprocal 1/x", "One divided by x. For example, the reciprocal of 0.1 is 10. A negative input gives a negative reciprocal."],
+    sharedTerms.circle, sharedTerms.limit,
+    ["Undefined", "A reading for which ordinary arithmetic produces no value. At x = 0, real division by x is undefined."],
+    ["Circle scale s and marks ±s", "The display scale selects the numbers labeled one quarter turn from zero. At scale 2, the marks show +2 and −2."],
+    ["Hollow and solid markers", "When Show the flip is on, the hollow marker follows the input x while the solid marker follows 1/x."],
+    ["[u:v] and the affine coordinate", "[u:v] describes a ratio by a pair of numbers. When v is nonzero its ordinary number-line value is u/v. [1:0] names the added infinity point."],
+    ["Reciprocal exchange", "Swapping the entries of [u:v] swaps a number and its reciprocal on the circle. The operation swaps the points for zero and infinity."],
+    ["Fibonacci ratios", "A term divided by the previous one. The next ratio is 1 plus the reciprocal of the current ratio. Over many steps these ratios approach the golden ratio, about 1.618."],
+    sharedTerms.omega
+  ],
+  pinch: [
+    sharedTerms.amp, sharedTerms.phase, sharedTerms.sum,
+    ["Opposition and cancellation", "At opposition the arrows point 180° apart. They cancel completely when their lengths also match, leaving a sum of length zero with no direction."],
+    ["Phase rate of the combined wave", "How quickly the direction of the summed arrow turns. The relative phase between the two input arrows has its own rate."],
+    sharedTerms.balance, sharedTerms.omega,
+    ["Denominator and divergence", "The denominator is the bottom of a fraction. At opposition it contains the strength difference. As this difference approaches zero, the rate can increase without bound."],
+    ["At-opposition diamond and auto-sweep β", "The diamond shows the calculated rate at opposition for the selected balance. Auto-sweep changes the selected balance back and forth through equal strength."],
+    sharedTerms.circle, sharedTerms.limit,
+    ["Circle scale", "Changes which values sit a quarter turn from zero on the display. The original rates keep the same units."]
+  ],
+  bnc: [
+    ["Zero-size bounce", "A minimum where the toy size reaches zero, then begins growing. This explorer chooses a repeating size curve with that property. At the minimum, H is undefined because it divides by the size."],
+    sharedTerms.rate,
+    ["Absolute change and relative change", "Absolute change measures how much the size changes. Relative change compares that change with the current size. A tiny current size can make the relative rate very large."],
+    ["a(t) = |sin(ωt)|", "The chosen profile takes the nonnegative size of a sine wave. It touches zero and grows again every half-turn of the sine."],
+    ["ω, t₀, and kπ/ω", "ω sets the cycle rate, t₀ marks one zero of the size, and the integer k counts the half-turns that locate those zeros."],
+    ["Cotangent cot", "Cosine divided by sine. In the toy H formula, the sine approaching zero produces large rates on either side of the minimum."],
+    sharedTerms.limit, sharedTerms.circle,
+    ["Rate strip and angular strip", "The first plots H as a real number. The second plots the same rate as an angle on the number circle. ±180° meet at its top seam."],
+    ["Smooth positive minimum", "A low point where the size is still greater than zero and the slope passes through zero. The relative rate H is zero there."]
+  ],
+  some: [
+    sharedTerms.amp, sharedTerms.normal, sharedTerms.balance,
+    ["One whole", "A fixed total of 1 for the squared strengths. It lets the two colors be read as fractions of the same whole."],
+    ["Zero extent and timeless field", "The project’s proposed use of zero for the absence of measurable extent. It gives the symbol a physical interpretation within the hypothesis."],
+    ["Reciprocal and denominator", "The reciprocal of x is 1/x, and x is the denominator of that fraction. Ordinary division by zero has no value."],
+    ["Limit limₓ→₀", "The value a calculation approaches as x gets closer to zero. It can be determined from nearby nonzero inputs."],
+    ["Indeterminate form 0·∞", "An expression that signals one factor goes to zero and another grows without bound. The result depends on how they change together. x·(1/x) tends to 1, and x·(2/x) tends to 2."],
+    ["exp(2β)", "The exponential of twice the balance reading. It gives the ratio of the two squared strengths."],
+    sharedTerms.overlap, sharedTerms.circle
+  ],
+  ledger: [
+    ["Ledger", "The table lists the claims, what they depend on, and which chapter shows the calculation or idea."],
+    ["Assumed", "A rule, input, or interpretation chosen to build an experiment."],
+    ["Derived", "A result obtained from the stated rule or premises by calculation."],
+    ["Tested", "A result checked inside an experiment in the hub. The check tests the model’s behavior under the selected inputs."],
+    ["Refuted", "A specific suggestion that fails the stated mathematical or numerical check."],
+    ["Open", "A question requiring more evidence or a further physical or mathematical explanation."],
+    ["Physical hypothesis", "A proposed account of nature. The central hypothesis here is that two primordial modes give rise to space and measurable time."],
+    ["Spacetime metric", "A mathematical rule specifying how distances and time intervals are measured in spacetime."],
+    ["Physical prediction", "A measurable result that would follow from the physical model. Comparing it with observations is how the hypothesis could be tested."],
+    sharedTerms.normal, sharedTerms.overlap, sharedTerms.rule, sharedTerms.cutoff,
+    ["≤, ≥, and the equality case", "The symbols mean ‘less than or equal to’ and ‘greater than or equal to’. In 2AₘAₑ ≤ Aₘ² + Aₑ², equality occurs when both arrow lengths match."]
+  ]
+};
+
 const modeNames = {plain:"Plain words", mid:"Explained", math:"With math"};
 function storedMode() {
   try { return localStorage.getItem("confluenceReaderMode"); } catch { return null; }
@@ -668,6 +867,13 @@ function overviewHTML(c) {
   const [question, explanation] = story[c.id];
   return `<div class="lesson-section lesson-overview"><h4>${question}</h4><p>${explanation}</p></div>`;
 }
+function definitionsHTML(c, printable = false) {
+  const list = `<dl class="term-list">${chapterTerms[c.id].map(([term, meaning]) =>
+    `<div><dt><dfn>${term}</dfn></dt><dd>${meaning}</dd></div>`).join("")}</dl>`;
+  return printable
+    ? `<div class="lesson-section"><h4>Definitions</h4>${list}</div>`
+    : `<details class="onpage chapter-terms"><summary>Definitions for this chapter</summary>${list}</details>`;
+}
 function lessonHTML(c, printable = false) {
   const lesson = lessons[c.id];
   const guide = walkthroughs[c.id];
@@ -692,7 +898,7 @@ function lessonHTML(c, printable = false) {
 function readerCard(c, i) {
   const controls = controlsHTML(c.id);
   const next = CH[i + 1];
-  return `<h2>${i}. ${c.title}</h2>${overviewHTML(c)}${modeBar()}
+  return `<h2>${i}. ${c.title}</h2>${overviewHTML(c)}${modeBar()}${definitionsHTML(c)}
     ${lessonHTML(c)}
     ${controls ? '<details class="onpage"><summary>Control reference</summary>' + controls + '</details>' : ''}
     ${c.id === "modes" ? '<p class="hint extras"><a href="confluence_explorer_before_tribonacci.html">Earlier confluence explorer (archive)</a> · <a href="confluence_explorer_loop.gif">Animation loop</a></p>' : ''}
@@ -703,14 +909,17 @@ function readerCard(c, i) {
 function notesHTML() {
   return `<div class="notes"><div class="nhead"><h2>Teaching notes</h2><button onclick="window.print()">Print / save as PDF</button></div>
     ${modeBar()}${CH.map((c, i) => `<section><h3><a data-go="${i}">${i}. ${c.title}</a></h3>
-    ${overviewHTML(c)}${lessonHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
+    ${overviewHTML(c)}${lessonHTML(c, true)}${definitionsHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
 }
 function setMode(m) {
   MODE = m;
   try {localStorage.setItem("confluenceReaderMode",m);} catch {}
-  if (cur >= 0) $("card").innerHTML = readerCard(CH[cur], cur);
-  else $("inner").innerHTML = notesHTML();
   const container = cur >= 0 ? $("card") : $("inner");
+  if (cur >= 0) {
+    const definitionsOpen = container.querySelector(".chapter-terms").open;
+    container.innerHTML = readerCard(CH[cur], cur);
+    container.querySelector(".chapter-terms").open = definitionsOpen;
+  } else container.innerHTML = notesHTML();
   container.querySelector('[data-mode="' + m + '"]').focus({preventScroll:true});
 }
 // On a web host the iframe loads the original HTML file. For direct file opening,
