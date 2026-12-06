@@ -110,10 +110,12 @@ const walkthroughs = {
       ["Overlap and density", "The lower-left panel draws the bounce density sech² and the overlap sech. The white dots are the square of the two-mode overlap: they sit on the density curve exactly."]
     ],
     read: [
-      ["The handover", "Size per field runs at tanh β: negative before the bounce, zero at it, positive after. Field per size is coth β, which passes through 1/0. On the circle that is one point and nothing breaks. On the extended line the dot jumps from −∞ to +∞, recording that the size clock reversed."],
+      ["The handover", "Size per field runs at tanh β: negative before the bounce, zero at it, positive after. Field per size is coth β, which passes through 1/0. On the circle that is one point and nothing breaks. On the extended line the dot jumps from −∞ to +∞."],
+      ["Keep the pair, skip the division", "The middle circle never divides. It keeps the rate as two numbers [cosh β : sinh β], and the dot’s slope is their ratio. The gold dot slides straight through +1/0 at the top: both sides of the bounce pass through the same point, and the side you are on is the direction you are moving. The jump on the extended line came from dividing. The red ring at the bottom, −1/0, is a different place: reaching it would mean the field clock runs backward."],
       ["Two arrows of time", "Run the size clock forward on either side and the universe grows away from the bounce. This is the Janus picture: one confluence, two pasts meeting there, two futures leading away. Kiefer and Zeh discussed the same structure in quantum cosmology; Barbour, Koslowski and Mercati call the meeting point a Janus point."],
       ["Three clocks in one triangle", "Because tanh² + sech² = 1, the field clock, the size clock and the inner time form a right triangle. It is the same triangle special relativity draws for speed and clock rate: 1 = v² + 1/γ²."],
-      ["+1/0, 0/1 and −1/0", "Extend tribonacci backward from 0, 0, 1. The ratios of consecutive terms pass through +1/0, then 0/0, then 0/1, then −1/0 around the origin. Fibonacci reaches only +1/0 and 0/1, because its second pattern flips instead of winding. Three terms are needed to reach both infinities."]
+      ["+1/0, 0/1 and −1/0", "Extend tribonacci backward from 0, 0, 1. The ratios of consecutive terms pass through +1/0, then 0/0, then 0/1, then −1/0 around the origin. Fibonacci reaches only +1/0 and 0/1, because its second pattern flips instead of winding. Three terms are needed to reach both infinities."],
+      ["The 0/0 is only in the ratio", "The strip under the ratios shows the whole three-number state, scaled to length 1. Where the ratio says 0/0, the state is (1, 0, 0): perfectly well defined. The rule can be run backward exactly, so a state that is not zero never becomes zero. The undefined step comes from looking at two numbers out of three."]
     ]
   },
   matter: {
@@ -173,7 +175,7 @@ const walkthroughs = {
     ],
     read: [
       ["Follow a number and its reciprocal", "Choose Show both markers. When the input marker gets close to zero, its reciprocal approaches the top. At either end of the number line, the plot approaches that same point."],
-      ["One point or two?", "The circle glues +∞ and −∞ together. The extended line keeps them apart. Chapter 8 uses both: the circle shows the clock handover is smooth, and the extended line records which side you are on."]
+      ["One point or two?", "The circle glues +∞ and −∞ together. The extended line keeps them apart. Chapter 8 adds a third way: keep the numerator and denominator as a pair and never divide. Then +1/0 and −1/0 are two ordinary points, and the bounce passes smoothly through one of them."]
     ]
   },
   pinch: {
@@ -193,7 +195,7 @@ const walkthroughs = {
     ],
     read: [
       ["Find the same event in two plots", "The number-line history shows one rate running off the bottom and the next entering from the top. The angular history places those limits at the two edges of the strip."],
-      ["What the split records", "With the ends kept apart, every crossing in this toy leaves at −∞ and returns at +∞. The direction of the jump is information the circle throws away."]
+      ["What the split records", "With the ends kept apart, every crossing in this toy leaves at −∞ and returns at +∞. Here the jump survives even if you keep pairs instead of dividing, because the size has a sharp corner at zero. The smooth bounce of chapter 8 has no corner, and its pair passes through a single point."]
     ]
   },
   some: {

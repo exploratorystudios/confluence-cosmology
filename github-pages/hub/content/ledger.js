@@ -51,7 +51,10 @@ const LEDGER = [
   ["field² = size² + (sech β · field)²", "der", "tanh² + sech² = 1", "clocks", "bounce"],
   ["Both sides grow away from the bounce: two arrows of time", "ass", "the Janus reading, used by Kiefer–Zeh and Barbour et al., disputed by Zeh", "clocks", "bounce"],
   ["Tribonacci ratios pass through +1/0, 0/0, 0/1, −1/0; Fibonacci only +1/0 and 0/1", "der", "extended sequences; tribonacci zeros at n = 0, 1, −3, −16", "clocks", "bounce"],
-  ["+∞ and −∞ are each side’s limit, 0 is the hinge", "ass", "an interpretation of the affinely extended line", "clocks", "bounce"],
+  ["Kept as a pair [cosh β : sinh β], the clock rate passes smoothly through the single point +1/0; both sides of the bounce share it, and −1/0 is never reached", "der", "oriented projective line: pairs up to positive scaling; cosh β > 0", "clocks", "bounce", "Revises the earlier reading that +∞ and −∞ are the two sides’ limits. The jump between them appears only after dividing."],
+  ["The bounce is the size clock reversing while the field clock runs on; −1/0 would mean the field clock reverses", "ass", "an interpretation of the two oriented infinities", "clocks", "bounce"],
+  ["The full tribonacci state never vanishes, so its direction is defined at every step; the 0/0 at n = 0 exists only in a two-number ratio", "der", "the rule is invertible, so a nonzero state stays nonzero; integer states keep length ≥ 1", "clocks", "bounce"],
+  ["At a zero-size bounce the pair (ȧ, a) genuinely jumps from −1/0 to +1/0", "der", "|sin ωt| has a kink where a = 0, so ȧ changes sign while a = 0", "bnc", "bounce"],
   ["The cyclic law is the Simple Harmonic Universe, which is quantum unstable", "std", "arXiv 1109.0282 and 1110.4096", "cyclic", "bounce"],
   ["The phase rate near cancellation diverges with opposite signs on the two sides", "der", "(ωₘAₘ − ωₑAₑ)/(Aₘ − Aₑ) at opposition", "pinch", "bounce"],
 
@@ -89,7 +92,7 @@ const NODES = [
   { k: "ov",  t: "Overlap = 1/γ", s: "a clock rate", x: .69, y: .42, c: "ass", ch: "turn" },
   { k: "siz", t: "Overlap = size", s: "retired", x: .69, y: .68, c: "ref", ch: "turn" },
   { k: "lqc", t: "A bounce", s: "density sech²", x: .87, y: .30, c: "std", ch: "clocks" },
-  { k: "clk", t: "Clock handover", s: "+1/0, 0/1, −1/0", x: .87, y: .54, c: "der", ch: "clocks" },
+  { k: "clk", t: "Clock handover", s: "smooth through +1/0", x: .87, y: .54, c: "der", ch: "clocks" },
   { k: "mat", t: "Matter era", s: "det = 1 → t^(2/3)", x: .87, y: .76, c: "der", ch: "matter" },
   { k: "opn", t: "Why a step = e-folds?", s: "open", x: .69, y: .92, c: "opn", ch: "ledger" }
 ];

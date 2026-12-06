@@ -10,7 +10,8 @@
 .grid{grid-template-columns:1.2fr 1fr;height:min(64vh,700px)}
 .left,.right{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
 .bottom{grid-template-columns:1fr 1fr 1.3fr}
-#ratioCard .cv{min-height:190px}
+#ratioCard .cv{min-height:150px}
+.sublbl{font-size:11px;color:var(--muted);margin:6px 0 2px}
 .fr{font-variant-numeric:tabular-nums}
 </style>
 </head>
@@ -34,8 +35,8 @@
   </div>
   <div class="right">
     <div class="card">
-      <h2>The clock handover <span>circle: ±∞ glued · bar: ±∞ kept apart</span></h2>
-      <div class="cv"><canvas id="cclk" role="img" aria-label="Projective circle and extended number line showing the rates between the two clocks"></canvas></div>
+      <h2>The clock handover <span>circle: ±∞ glued · pairs: nothing divided · bar: ±∞ kept apart</span></h2>
+      <div class="cv"><canvas id="cclk" role="img" aria-label="Projective circle, oriented circle of pairs, and extended number line showing the rates between the two clocks"></canvas></div>
     </div>
     <div class="card">
       <h2>Three clocks in one triangle <span>field² = size² + inner time²</span></h2>
@@ -68,6 +69,8 @@
   <div class="card" id="ratioCard">
     <h2>+1/0, 0/1 and −1/0 in one sequence <span>ratio of consecutive terms on the extended line</span></h2>
     <div class="cv"><canvas id="crat" role="img" aria-label="Ratios of consecutive terms of the sequence around its origin"></canvas></div>
+    <div class="sublbl">The whole state, scaled to length 1: never undefined, because the rule can be run backward exactly</div>
+    <div class="cv"><canvas id="cstate" role="img" aria-label="Direction of the full state vector at each step, which is defined even where the two-number ratio is 0/0"></canvas></div>
   </div>
 </div>
 
@@ -76,8 +79,10 @@
   <p><b>Two branches.</b> For a flat universe filled with a massless scalar field, the Wheeler–DeWitt equation is a wave equation in α = ln a and φ: ∂²Ψ/∂φ² = (4πG/3)·∂²Ψ/∂α². Its solutions split into waves moving toward larger α and toward smaller α as φ increases. Each branch on its own runs into a singularity <span class="tag ref">standard result</span>.</p>
   <p><b>The bounce.</b> Loop quantum cosmology’s effective equations, H² = (8πG/3)ρ(1 − ρ/ρ꜀), have the solution v = v_B cosh(√(12πG)(φ − φ_B)) and ρ = ρ꜀ sech²(√(12πG)(φ − φ_B)). The shrinking branch turns into the growing one when the density reaches ρ꜀ <span class="tag ref">standard result</span>.</p>
   <p><b>Overlap as density.</b> For normalized modes with balance β, 1/(AₘAₑ) = 2 cosh β. So the overlap 2AₘAₑ = sech β, and its square is exactly the LQC density profile when β is the field clock in these units. The overlap peaks at the bounce, where the density peaks and the volume is smallest. That is why the project now reads overlap as density (and, in the light-cone chapter, as the clock rate 1/γ), not as size <span class="tag der">derived identity</span> <span class="tag ass">the identification</span>.</p>
-  <p><b>The handover.</b> Read the size clock as n_size = ln v and the field clock as n_field = φ. Then dn_size/dn_field = tanh β exactly, so dn_field/dn_size = coth β, which passes through 1/0 at the bounce. On the projective circle that is one point and the reading is continuous: a change of chart, not a breakdown. On the affinely extended line, +∞ and −∞ stay distinct, and the jump records which side of the bounce you are on and which way the size clock runs: the Janus picture, in which both sides grow away from the confluence in their own time. Because tanh² + sech² = 1, the three rates form a right triangle: dn_field² = dn_size² + (sech β · dn_field)². The overlap times the field clock behaves like a proper time.</p>
-  <p><b>The ratio sequence.</b> Extend tribonacci with seeds 0, 0, 1 in both directions. Its zeros sit at n = 0, 1, −3 and −16. Around the origin, consecutive ratios run x₂/x₁ = 1/0, x₁/x₀ = 0/0, x₀/x₋₁ = 0/1 and x₋₂/x₋₃ = −1/0. Fibonacci only reaches 1/0 and 0/1: its second pattern flips instead of winding, so it never comes back to zero. Reaching both infinities takes the winding that only three terms provide <span class="tag der">derived</span>. Reading +∞ and −∞ as the two sides’ limits and 0 as the hinge is the project’s interpretation <span class="tag ass">assumed</span>.</p>
+  <p><b>The handover.</b> Read the size clock as n_size = ln v and the field clock as n_field = φ. Then dn_size/dn_field = tanh β exactly, so dn_field/dn_size = coth β, which passes through 1/0 at the bounce. On the projective circle that is one point and the reading is continuous: a change of chart, not a breakdown. On the affinely extended line the one-sided limits are −∞ before the bounce and +∞ after it <span class="tag der">derived</span>. Because tanh² + sech² = 1, the three rates form a right triangle: dn_field² = dn_size² + (sech β · dn_field)². The overlap times the field clock behaves like a proper time.</p>
+  <p><b>Pairs instead of quotients.</b> Do not divide. Keep the rate as a pair [u : v] = [cosh β : sinh β] and treat two pairs as the same only if one is a <i>positive</i> multiple of the other (oriented projective geometry). Then +1/0 = [1 : 0] and −1/0 = [−1 : 0] are two distinct, ordinary points, and so are +0 and −0. On the middle circle the slope of the dot is the ratio u/v. Since cosh β is never negative, the gold pair moves smoothly through the single point +1/0 at the bounce: both sides of the bounce share it, and which side you are on is the direction of travel (the sign of sinh β), not a separate infinity. The jump from −∞ to +∞ on the extended line is produced by dividing. −1/0 is never reached here: it would need the field clock itself to run backward <span class="tag der">derived</span>. Reading the bounce as “the size clock reverses while the field clock keeps going”, and −1/0 as “the other clock reverses”, is the project’s interpretation <span class="tag ass">assumed</span>. This revises an earlier reading in which +∞ and −∞ were the two sides’ limits.</p>
+  <p><b>The ratio sequence.</b> Extend tribonacci with seeds 0, 0, 1 in both directions. Its zeros sit at n = 0, 1, −3 and −16. Around the origin, consecutive ratios run x₂/x₁ = 1/0, x₁/x₀ = 0/0, x₀/x₋₁ = 0/1 and x₋₂/x₋₃ = −1/0. Fibonacci only reaches 1/0 and 0/1: its second pattern flips instead of winding, so it never comes back to zero. Reaching both infinities takes the winding that only three terms provide <span class="tag der">derived</span>.</p>
+  <p><b>The 0/0 is only in the ratio.</b> The lower strip draws the whole state (xₙ₊₂, xₙ₊₁, xₙ), scaled to length 1. At n = 0 the ratio of two numbers is 0/0, but the state is (1, 0, 0), so its direction is perfectly defined. This holds at every step in both directions: the rule can be run backward exactly (its determinant is not zero), so a nonzero state can never become zero, and with integer seeds its length never drops below 1 <span class="tag der">derived</span>. The undefined step comes from looking at two of the three numbers, not from the rule.</p>
 </details>
 
 <script src="lib/core.js"></script>
@@ -85,7 +90,7 @@
 "use strict";
 const { $, fit, rgba, mix, COL, fmt, text, dot, line, poly, frame2D, axes, TAU } = CC;
 const S = { phi: -2, spd: 1, playing: !CC.reducedMotion(), cls: true, arr: true, rule: "trib" };
-let trailC = [], trailT = [];
+let trailC = [], trailT = [], trailP = [];
 const sech = x => 1 / Math.cosh(x);
 
 function drawVol() {
@@ -137,27 +142,44 @@ function drawDen() {
 const ext = v => v === Infinity ? 1 : v === -Infinity ? -1 : 2 / Math.PI * Math.atan(v);
 function drawClock() {
   const { ctx, w, h } = fit($("cclk"));
-  const R = Math.min(w * 0.26, h * 0.33), cx = R + 30, cy = h / 2 - 2;
-  ctx.strokeStyle = "rgba(140,155,190,0.4)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
-  // projective circle: angle 2·atan(v), 0 at the bottom, ∞ at the top
-  const onC = v => { const a = 2 * Math.atan(v); return [cx + R * Math.sin(a), cy + R * Math.cos(a)]; };
-  text(ctx, "1/0 = ±∞", cx, cy - R - 8, { align: "center", color: "#ffecaa" });
-  text(ctx, "0/1", cx, cy + R + 16, { align: "center", color: "#ffecaa" });
-  text(ctx, "+1", cx + R + 5, cy + 4, { color: "#69728a" }); text(ctx, "−1", cx - R - 5, cy + 4, { align: "right", color: "#69728a" });
+  const col = w / 3, R = Math.max(30, Math.min(col * 0.34, h * 0.3)), cy = h / 2 - 10;
+  const ring = (cx) => { ctx.strokeStyle = "rgba(140,155,190,0.4)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke(); };
+  const t = Math.tanh(S.phi), c = Math.abs(S.phi) < 1e-9 ? Infinity : 1 / t;
+  // 1. projective circle: angle 2·atan(v), 0 at the bottom, ∞ at the top (both infinities glued)
+  const cx1 = col * 0.5; ring(cx1);
+  const onC = v => { const a = 2 * Math.atan(v); return [cx1 + R * Math.sin(a), cy + R * Math.cos(a)]; };
+  text(ctx, "1/0 = ±∞", cx1, cy - R - 7, { align: "center", color: "#ffecaa" });
+  text(ctx, "0", cx1, cy + R + 14, { align: "center", color: "#ffecaa" });
   trailC.forEach((p, i) => dot(ctx, onC(p), 1.6, rgba(COL.GOLD, 0.15 + 0.6 * i / trailC.length)));
   trailT.forEach((p, i) => dot(ctx, onC(p), 1.6, rgba(COL.GREEN, 0.15 + 0.6 * i / trailT.length)));
-  const t = Math.tanh(S.phi), c = Math.abs(S.phi) < 1e-9 ? Infinity : 1 / t;
   dot(ctx, onC(t), 6, rgba(COL.GREEN, 1)); dot(ctx, onC(c === Infinity ? 1e12 : c), 6, rgba(COL.GOLD, 1));
-  text(ctx, "projective circle", cx, 14, { align: "center", color: "#c3cce3" });
-  // affinely extended bar
-  const bx = cx + R + 70, y0 = 22, y1 = h - 26, Y = u => y0 + (1 - (u + 1) / 2) * (y1 - y0);
+  text(ctx, "projective circle", cx1, 14, { align: "center", color: "#c3cce3" });
+  // 2. oriented circle: keep the pair (numerator u, denominator v) up to positive scaling.
+  //    across = v, up = u, so the ratio u/v is the slope; +1/0 top, −1/0 bottom, +0 right, −0 left.
+  const cx2 = col * 1.5; ring(cx2);
+  const onP = (u, v) => { const n = Math.hypot(u, v); return [cx2 + R * v / n, cy - R * u / n]; };
+  ctx.strokeStyle = "rgba(140,155,190,0.18)"; ctx.lineWidth = 1; line(ctx, [cx2 - R, cy], [cx2 + R, cy]); line(ctx, [cx2, cy - R], [cx2, cy + R]);
+  ctx.lineWidth = 4; ctx.strokeStyle = rgba(COL.GOLD, 0.22); ctx.beginPath(); ctx.arc(cx2, cy, R, -3 * Math.PI / 4, -Math.PI / 4); ctx.stroke();
+  ctx.strokeStyle = rgba(COL.GREEN, 0.22); ctx.beginPath(); ctx.arc(cx2, cy, R, -Math.PI / 4, Math.PI / 4); ctx.stroke();
+  text(ctx, "+1/0", cx2, cy - R - 7, { align: "center", color: "#ffecaa" });
+  text(ctx, "−1/0", cx2, cy + R + 14, { align: "center", color: "#ff9f9f" });
+  text(ctx, "+0", cx2 + R + 4, cy + 4, { color: "#ffecaa" }); text(ctx, "−0", cx2 - R - 4, cy + 4, { align: "right", color: "#ffecaa" });
+  dot(ctx, [cx2, cy + R], 4, "rgba(0,0,0,0)"); ctx.strokeStyle = "#ff9f9f"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx2, cy + R, 4, 0, TAU); ctx.stroke();
+  trailP.forEach((f, i) => { const a = 0.15 + 0.6 * i / trailP.length;
+    dot(ctx, onP(Math.cosh(f), Math.sinh(f)), 1.6, rgba(COL.GOLD, a)); dot(ctx, onP(Math.sinh(f), Math.cosh(f)), 1.6, rgba(COL.GREEN, a)); });
+  dot(ctx, onP(Math.sinh(S.phi), Math.cosh(S.phi)), 6, rgba(COL.GREEN, 1));
+  dot(ctx, onP(Math.cosh(S.phi), Math.sinh(S.phi)), 6, rgba(COL.GOLD, 1));
+  text(ctx, "pairs [u : v], nothing divided", cx2, 14, { align: "center", color: "#c3cce3" });
+  // 3. affinely extended bar
+  const bx = col * 2 + 34, y0 = 30, y1 = h - 40, Y = u => y0 + (1 - (u + 1) / 2) * (y1 - y0);
   ctx.strokeStyle = "rgba(140,155,190,0.5)"; ctx.lineWidth = 2; line(ctx, [bx, Y(-1)], [bx, Y(1)]);
   [[1, "+∞ = +1/0"], [0, "0"], [-1, "−∞ = −1/0"]].forEach(([u, s]) => { line(ctx, [bx - 5, Y(u)], [bx + 5, Y(u)]); text(ctx, s, bx + 9, Y(u) + 4, { color: "#ffecaa" }); });
   [-3, -1, 1, 3].forEach(v => text(ctx, String(v).replace("-", "−"), bx - 8, Y(ext(v)) + 4, { align: "right", color: "#69728a", font: "10px system-ui" }));
   trailC.forEach((p, i) => dot(ctx, [bx + 22 + (i / trailC.length) * 40, Y(ext(p))], 1.6, rgba(COL.GOLD, 0.2 + 0.6 * i / trailC.length)));
   dot(ctx, [bx, Y(ext(t))], 6, rgba(COL.GREEN, 1)); dot(ctx, [bx, Y(ext(c))], 6, rgba(COL.GOLD, 1));
-  text(ctx, "extended line", bx, 14, { align: "center", color: "#c3cce3" });
-  text(ctx, "green: size per field = tanh β · gold: field per size = coth β", 10, h - 8, { font: "10.5px system-ui", color: "#c3cce3" });
+  text(ctx, "extended line", bx + 20, 14, { align: "center", color: "#c3cce3" });
+  text(ctx, "green: size per field = tanh β · gold: field per size = coth β", 10, h - 20, { font: "10.5px system-ui", color: "#c3cce3" });
+  text(ctx, "pairs: gold passes straight through +1/0 · red ring −1/0 needs the field clock to run backward", 10, h - 6, { font: "10.5px system-ui", color: "#8d98b5" });
 }
 
 function drawTri() {
@@ -203,8 +225,31 @@ function drawRatios() {
     const col = special ? COL.LIGHT : (a === 0 ? COL.LIGHT : COL.VIOLET);
     dot(ctx, [F.X(n), F.Y(u)], special || a === 0 ? 5.5 : 3, rgba(col, 1));
     if (special) text(ctx, special, F.X(n) + 7, F.Y(u) + (u > 0 ? 12 : -4), { color: "#ffecaa", font: "10.5px system-ui" });
-    else if (a === 0) text(ctx, "0/" + b, F.X(n) + 7, F.Y(0) + 12, { color: "#ffecaa", font: "10.5px system-ui" });
+    else if (a === 0) text(ctx, ("0/" + b).replace("-", "−"), F.X(n) + 7, F.Y(0) + 12, { color: "#ffecaa", font: "10.5px system-ui" });
   }
+}
+
+function drawState() {
+  const { ctx, w, h } = fit($("cstate"));
+  const x = sequence(S.rule), N0 = -18, N1 = 7, k = S.rule === "trib" ? 3 : 2;
+  const F = frame2D(w, h, N0 - 0.5, N1 + 0.5, -1.15, 1.15, { l: 64, r: 10, t: 8, b: 30 });
+  ctx.strokeStyle = "rgba(140,155,190,0.25)"; ctx.lineWidth = 1; ctx.strokeRect(F.m.l, F.m.t, F.W, F.H);
+  [[1, "+1"], [0, "0"], [-1, "−1"]].forEach(([u, s]) => { ctx.setLineDash(u ? [2, 4] : []); line(ctx, [F.m.l, F.Y(u)], [F.m.l + F.W, F.Y(u)]); ctx.setLineDash([]); text(ctx, s, F.m.l - 6, F.Y(u) + 4, { align: "right", color: "#69728a" }); });
+  for (let n = N0; n <= N1; n += 3) text(ctx, String(n).replace("-", "−"), F.X(n), F.m.t + F.H + 13, { align: "center", font: "10px system-ui" });
+  const cols = [COL.GOLD, COL.GREEN, COL.VIOLET], off = k === 3 ? [-0.24, 0, 0.24] : [-0.15, 0.15];
+  let minNorm = Infinity, label = null;
+  for (let n = N0; n <= N1; n++) {
+    const v = k === 3 ? [x[n + 2], x[n + 1], x[n]] : [x[n + 1], x[n]], nrm = Math.hypot(...v);
+    minNorm = Math.min(minNorm, nrm);
+    v.forEach((c, j) => dot(ctx, [F.X(n + off[j]), F.Y(c / nrm)], 2.6, rgba(cols[j], 0.95)));
+    if (x[n + 1] === 0 && x[n] === 0) {
+      ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 1.2; ctx.strokeRect(F.X(n) - 9, F.m.t + 2, 18, F.H - 4);
+      label = [F.X(n), "state (" + v.join(", ") + ") where the ratio says 0/0"];
+    }
+  }
+  if (label) { ctx.font = "10.5px system-ui"; const tw = ctx.measureText(label[1]).width, lx = Math.min(label[0] - tw / 2, F.m.l + F.W - tw - 4);
+    ctx.fillStyle = "rgba(14,18,30,0.92)"; ctx.fillRect(lx - 4, F.m.t + 3, tw + 8, 15); text(ctx, label[1], lx, F.m.t + 14, { color: "#fff", font: "10.5px system-ui" }); }
+  text(ctx, (k === 3 ? "gold xₙ₊₂ · green xₙ₊₁ · violet xₙ" : "gold xₙ₊₁ · violet xₙ") + " · smallest length before scaling: " + minNorm.toFixed(0) + " (never 0)", F.m.l + F.W / 2, F.m.t + F.H + 26, { align: "center", font: "10px system-ui", color: "#8d98b5" });
 }
 
 function readouts() {
@@ -213,17 +258,18 @@ function readouts() {
     ["Density ρ/ρ꜀ = sech² φ", (sech(b) ** 2).toFixed(4)], ["Overlap 2AₘAₑ = sech β", sech(b).toFixed(4)],
     ["Hubble rate H (∝ sech β · tanh β)", (sech(b) * t).toFixed(4) + (Math.abs(t) < 1e-3 ? "  at the bounce" : t > 0 ? "  expanding" : "  contracting")],
     ["Size per field  dn_size/dn_field = tanh β", t.toFixed(4)], ["Field per size  dn_field/dn_size = coth β", fmt(c, { p: 4 })],
+    ["… kept as a pair [cosh β : sinh β]", "[" + (Math.cosh(b) / Math.hypot(Math.cosh(b), Math.sinh(b))).toFixed(3) + " : " + (Math.sinh(b) / Math.hypot(Math.cosh(b), Math.sinh(b))).toFixed(3).replace("-", "−") + "]" + (Math.abs(b) < 0.02 ? "  = +1/0" : "")],
     ["Check: tanh² + sech²", (t * t + sech(b) ** 2).toFixed(6)]]);
 }
 function syncOut() { $("phio").textContent = S.phi.toFixed(2); $("spdo").textContent = S.spd.toFixed(1) + "×"; }
-function redraw() { drawVol(); drawDen(); drawClock(); drawTri(); drawRatios(); readouts(); }
-function pushTrail() { const t = Math.tanh(S.phi); trailT.push(t); trailC.push(Math.abs(t) < 1e-12 ? 1e12 : 1 / t); if (trailC.length > 160) { trailC.shift(); trailT.shift(); } }
+function redraw() { drawVol(); drawDen(); drawClock(); drawTri(); drawRatios(); drawState(); readouts(); }
+function pushTrail() { const t = Math.tanh(S.phi); trailT.push(t); trailP.push(S.phi); trailC.push(Math.abs(t) < 1e-12 ? 1e12 : 1 / t); if (trailC.length > 160) { trailC.shift(); trailT.shift(); trailP.shift(); } }
 CC.bindRange("phi", v => { S.phi = v; pushTrail(); }, () => { syncOut(); redraw(); });
 CC.bindRange("spd", v => S.spd = v, syncOut);
 $("cls").onchange = e => { S.cls = e.target.checked; redraw(); };
 $("arr").onchange = e => { S.arr = e.target.checked; redraw(); };
 $("rule").onchange = e => { S.rule = e.target.value; redraw(); };
-$("clr").onclick = () => { trailC = []; trailT = []; redraw(); };
+$("clr").onclick = () => { trailC = []; trailT = []; trailP = []; redraw(); };
 $("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
 $("play").textContent = S.playing ? "Pause" : "Play";
 $("fs").onclick = CC.toggleFullscreen;
@@ -231,7 +277,7 @@ window.addEventListener("resize", redraw);
 let last = performance.now();
 function frame(ts) {
   const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
-  if (S.playing) { S.phi += dt * S.spd * 0.5; if (S.phi > 3) { S.phi = -3; trailC = []; trailT = []; } pushTrail(); if (document.activeElement !== $("phi")) $("phi").value = S.phi; syncOut(); redraw(); }
+  if (S.playing) { S.phi += dt * S.spd * 0.5; if (S.phi > 3) { S.phi = -3; trailC = []; trailT = []; trailP = []; } pushTrail(); if (document.activeElement !== $("phi")) $("phi").value = S.phi; syncOut(); redraw(); }
   requestAnimationFrame(frame);
 }
 { const h = new URLSearchParams(location.hash.slice(1));
