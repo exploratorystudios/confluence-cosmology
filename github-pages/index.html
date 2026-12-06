@@ -137,6 +137,10 @@
 .lesson-section{margin:15px 0}
 .lesson-section h4{margin-top:0;color:#e3e9f6;font-size:13.5px;letter-spacing:0;text-transform:none}
 .lesson-section p{line-height:1.62}
+.lesson-overview{margin:12px 0 15px}
+.lesson-overview h4{font-size:15px}
+.lesson-overview p{margin:0}
+.lesson-details{margin-block:12px}
 .lesson-experiment{border-block:1px solid #293552;padding:12px 0 4px}
 .read-first{border-left:2px solid #caa85e;background:#101826;padding:8px 10px;margin:12px 0;color:#e3e9f6}
 .lesson-numbers{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:8px 0 10px}
@@ -315,7 +319,7 @@ const lessons = {
     plain: "Imagine two arrows at the slice marked by the probe. Their lengths tell you how strong the two modes are. The angle between them tells you how they line up. The explorer uses both readings to calculate how wide to draw that slice.",
     mid: "In Tribonacci mode the rule supplies a growing part and a turning part. We rescale their amplitudes so their squares add to 1. The product of the amplitudes measures how much they can overlap. The relative phase controls how much of that overlap contributes to the modeled size.",
     math: "Write n = s / 2.5 for the rule-step coordinate. The curve has angle θ = n arg(μ) + φ, with arg(μ) ≈ 124.69°. Its radius encodes a = AₘAₑ(1 + cos θ). Here the normalized amplitudes are built from the recurrence’s growing and rotating parts. The recurrence also fixes their magnitude ratio’s multiplier, τ³ᐟ² per step.",
-    look: "Press Tribonacci step 0, then Tribonacci step 1. Watch the three numbers just above the tube. The gold dot and the white line in the graph both move to the slice you selected. Use the example below to see where its smaller size comes from.",
+    look: "Press Tribonacci step 0 to find the widest slice. Then press Tribonacci step 1 to move right and see it narrow. On the graph, find the nearest place on each side of the peak where the solid gold line reaches zero. Those are the two pinches counted in the default view.",
     presets: [
       ["Tribonacci step 0",{src:"trib",pause:"flux",sTube:true,sClk:true,sHel:false,sSum:false,bal:50,phi:0,prb:0}],
       ["Tribonacci step 1",{src:"trib",pause:"flux",sTube:true,sClk:true,sHel:false,sSum:false,bal:50,phi:0,prb:2.5}],
@@ -550,6 +554,23 @@ const walkthroughs = {
   }
 };
 
+const story = {
+  map: ["How does this actually work?", "Start with three numbers. Add them to get the next number, keep the latest three, and repeat. That rule gives us two patterns whose strengths and angle change from step to step. We draw a slice of the universe at each step. Our width rule makes a slice wider when the patterns are close in strength and point the same way. Connect the slices and you can see when this model universe shrinks or grows. Whether real spacetime works this way is the hypothesis."],
+  cyclic: ["What would a cycle look like?", "Follow the width of the tube from left to right. At the bottom of a dip, shrinking gives way to growth. That is a bounce. At the top of a bulge, growth gives way to shrinking. That is a turnaround. This first picture lets us set both by hand so we know what the later experiments are trying to explain."],
+  qphase: ["What can change when two patterns turn?", "Two equally strong patterns can line up or point opposite ways. A quantum experiment can tell those situations apart even though the strengths stay the same. This chapter shows the effect on the chance of a measurement. The next chapter borrows the idea of alignment to build a rule for size."],
+  modes: ["How does a step become a slice of the universe?", "At step 0 the arrows are equally strong and line up, so the size rule draws the widest slice. Advance one step. The rule makes one arrow stronger relative to the other and turns it away. Both changes narrow the next slice. The gold curve traces the turning angle along this one possible history. The chosen width rule closes the tube at opposition, once before the widest slice and once after it in the default view."],
+  spiral: ["How do we tell one turn from the next?", "On a spiral staircase you can face the same way on two turns and still be on different floors. Here the angle between the patterns can repeat while the balance of their strengths changes. That balance tells us which stage of the history we’re looking at."],
+  trib: ["Where does the turning pattern come from?", "Add the last three numbers and repeat. Hidden in that simple rule are a growing part and a turning part. The turning part gives the gold spiral its angle at each step. How wide the tube is at that step still depends on the size rule we choose."],
+  bounce: ["What if we measure the whole state instead?", "This chapter measures the combined size of all three numbers carried by the rule. The turning part is large far to the left, and the growing part is large far to the right. Between them is a broad dip where the state stays above zero. The pinches on the earlier gold tube came from a different size rule."],
+  bridge: ["How do three numbers become two patterns?", "The same three-number state can be described in terms of a growing part and a turning part. Now we compare their strengths as shares of a fixed total. That gives us a way to tell which part dominates and when they are about equally strong."],
+  turn: ["Why can a wide region still contain pinches?", "Near equal strength, the two patterns have plenty of overlap. The dotted line shows how wide the tube could be there. The solid line shows the width after we account for the angle. It can fall all the way to zero on either side of the widest slice. The pinch count covers the shaded overlap window."],
+  inv: ["How can a circle show values that run off the page?", "Dividing one by a number near zero sends the result far to the left or right on the number line. The circle gives both routes a common endpoint so we can draw the approach. Later we use the same picture for a rate that grows very large near a minimum."],
+  pinch: ["Why does the direction swing so fast near cancellation?", "When two nearly equal arrows oppose, their sum is a very short arrow. A small change can swing that short arrow through a big angle. The spike here describes how the sum turns. In the next experiment we look at a spike in how fast a size changes relative to itself."],
+  bnc: ["What would the rate look like at a zero-size bounce?", "This experiment starts with a curve that shrinks to zero and grows again. Just before zero, the shrinking is fast relative to the tiny size. Just after zero, the growth is fast by the same comparison. The curve is chosen to explore that effect."],
+  some: ["What stays whole as the balance changes?", "Imagine dividing one whole into two shares. One can get smaller while the other gets larger. Their total stays fixed because that is how we set up the comparison. The project also explores a physical meaning for zero and one."],
+  ledger: ["What did we learn about one universe?", "The Tribonacci rule gives a turning pattern and a broad dip when we measure the whole state. A separate size rule uses alignment to produce repeated pinches. A single point where all of spacetime comes together remains an open question for the physical model."]
+};
+
 const modeNames = {plain:"Plain words", mid:"Explained", math:"With math"};
 function storedMode() {
   try { return localStorage.getItem("confluenceReaderMode"); } catch { return null; }
@@ -644,28 +665,35 @@ function walkthroughSections(sections) {
   return sections.map(([title, paragraph]) =>
     `<div class="lesson-section"><h4>${title}</h4><p>${paragraph}</p></div>`).join("");
 }
+function overviewHTML(c) {
+  const [question, explanation] = story[c.id];
+  return `<div class="lesson-section lesson-overview"><h4>${question}</h4><p>${explanation}</p></div>`;
+}
 function lessonHTML(c, printable = false) {
   const lesson = lessons[c.id];
   const guide = walkthroughs[c.id];
-  const experiment = printable ? "" : experimentHTML(c);
+  const exercise = `<div class="lesson-section lesson-experiment"><h4>Follow the visualization</h4><p>${lesson.look}</p>${printable ? "" : experimentHTML(c)}</div>`;
   const comparison = c.id !== "trib" ? "" : printable
     ? walkthroughSections([["What a phase flip changes", flipDescription[MODE] +
         " At step one the two probabilities are 0% and 16.7%. At step two they are 100% and 64.3%."]])
     : flipExperiment();
   const firstReading = firstReadings[c.id];
-  return `<p class="reader-text">${lesson[MODE]}</p>
+  const intro = `<p class="reader-text">${lesson[MODE]}</p>
     ${firstReading ? `<p class="read-first">${firstReading}</p>` : ""}
-    ${walkthroughSections(guide.setup)}
-    <div class="lesson-section lesson-experiment"><h4>Follow the visualization</h4><p>${lesson.look}</p>${experiment}</div>
-    ${c.id === "modes" ? confluenceExample() : ""}
+    ${walkthroughSections(guide.setup)}`;
+  const details = `${c.id === "modes" ? confluenceExample() : ""}
     ${walkthroughSections(guide.read)}
-    ${c.id === "modes" && !printable ? gaussianExercises() : ""}
-    ${comparison}`;
+    ${c.id === "modes" && !printable ? gaussianExercises() : ""}`;
+  if (MODE === "plain" && !printable) {
+    const summary = c.id === "modes" ? "What the numbers mean" : "How the visualization works";
+    return `${exercise}<details class="onpage lesson-details"><summary>${summary}</summary>${intro}${details}</details>${comparison}`;
+  }
+  return `${intro}${exercise}${details}${comparison}`;
 }
 function readerCard(c, i) {
   const controls = controlsHTML(c.id);
   const next = CH[i + 1];
-  return `<h2>${i}. ${c.title}</h2>${modeBar()}
+  return `<h2>${i}. ${c.title}</h2>${overviewHTML(c)}${modeBar()}
     ${lessonHTML(c)}
     ${controls ? '<details class="onpage"><summary>Control reference</summary>' + controls + '</details>' : ''}
     ${c.id === "modes" ? '<p class="hint extras"><a href="confluence_explorer_before_tribonacci.html">Earlier confluence explorer (archive)</a> · <a href="confluence_explorer_loop.gif">Animation loop</a></p>' : ''}
@@ -676,7 +704,7 @@ function readerCard(c, i) {
 function notesHTML() {
   return `<div class="notes"><div class="nhead"><h2>Teaching notes</h2><button onclick="window.print()">Print / save as PDF</button></div>
     ${modeBar()}${CH.map((c, i) => `<section><h3><a data-go="${i}">${i}. ${c.title}</a></h3>
-    ${lessonHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
+    ${overviewHTML(c)}${lessonHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
 }
 function setMode(m) {
   MODE = m;
@@ -868,6 +896,7 @@ const LEDGER=[
  ["Zero-size profile in the expansion-rate demo","ass","the chosen profile has a zero. The projective circle displays both limiting rates at one point.","bnc"],
  ["0 = the field (zero extent), 1 = existence","ass","an interpretation laid on the math","some"],
  ["Vortex view converts tribonacci to Fibonacci","ref","tested: ratios and angles stay tribonacci","trib"],
+ ["One unique point of zero size for the entire universe","opn","the state length stays positive for a nonzero state. The phase-weighted overlap has repeated zeros in the continuous drawing.","bounce"],
  ["Why this reciprocal rule, and not another?","opn","physical motivation for the recurrence","trib"],
  ["What observations could test the model?","opn","requires a link from the recurrence to measurable cosmology","ledger"]];
 const LBL={der:"derived",ass:"assumed",tst:"tested",ref:"refuted",opn:"open"};
@@ -891,7 +920,7 @@ const NODES=[
  {k:"spi", t:"Time Spiral", s:"phase + balance β", x:.45,y:.20,c:"der",ch:"spiral"},
  {k:"tri", t:"Tribonacci", s:"growth and rotation", x:.64,y:.20,c:"der",ch:"trib"},
  {k:"det", t:"Reciprocal pair", s:"τ · |μ|² = 1", x:.82,y:.20,c:"der",ch:"trib"},
- {k:"bnc", t:"Bounce", s:"minimum size", x:.82,y:.44,c:"der",ch:"bounce"},
+ {k:"bnc", t:"Bounce", s:"dip in state length", x:.82,y:.44,c:"der",ch:"bounce"},
  {k:"brg", t:"Rule → two waves", s:"growing + turning part", x:.64,y:.36,c:"der",ch:"bridge"},
  {k:"trn", t:"Normalized modes", s:"→ turnaround", x:.64,y:.56,c:"der",ch:"turn"},
  {k:"win", t:"Overlap window", s:"above a threshold", x:.64,y:.80,c:"der",ch:"turn"},
