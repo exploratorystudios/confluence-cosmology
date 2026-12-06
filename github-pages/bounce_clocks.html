@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Branches, Two Clocks | Bounce Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>
+.grid{grid-template-columns:1.2fr 1fr;height:min(64vh,700px)}
+.left,.right{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.bottom{grid-template-columns:1fr 1fr 1.3fr}
+#ratioCard .cv{min-height:190px}
+.fr{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <h1>Two Branches, Two Clocks</h1>
+  <div class="sub">In a timeless quantum universe there is no outside clock: one quantity is read against another. Here the clock is a massless field φ and the other reading is the volume v. The plain Wheeler–DeWitt equation gives two separate branches (one shrinking, one growing). Loop quantum cosmology joins them in a bounce, and at that bounce the two clocks hand over through 1/0.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="left">
+    <div class="card">
+      <h2>Volume read against the field clock <span class="legend"><span><i class="dot" style="background:var(--green)"></i>bounce (LQC)</span><span><i class="dot" style="background:var(--con)"></i>shrinking branch</span><span><i class="dot" style="background:var(--exp)"></i>growing branch</span></span></h2>
+      <div class="cv"><canvas id="cvol" role="img" aria-label="Log volume against the field clock with two classical branches and the bounce curve joining them"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Density at the bounce and the overlap of two modes <span>ρ/ρ꜀ = sech² · overlap 2AₘAₑ = sech</span></h2>
+      <div class="cv"><canvas id="cden" role="img" aria-label="Density and overlap curves against the field clock"></canvas></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>The clock handover <span>circle: ±∞ glued · bar: ±∞ kept apart</span></h2>
+      <div class="cv"><canvas id="cclk" role="img" aria-label="Projective circle and extended number line showing the rates between the two clocks"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Three clocks in one triangle <span>field² = size² + inner time²</span></h2>
+      <div class="cv"><canvas id="ctri" role="img" aria-label="Right triangle relating the field clock, the size clock and the proper time"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <button id="play">Pause</button>
+      <label class="chk"><input id="cls" type="checkbox" checked>classical branches</label>
+      <label class="chk"><input id="arr" type="checkbox" checked>time arrows</label>
+      <button id="clr">Clear trails</button>
+    </div>
+    <div class="ctl">
+      <label for="phi">Field clock φ</label><input id="phi" type="range" min="-3" max="3" step="0.01" value="-2"><output id="phio"></output>
+      <label for="spd">Speed</label><input id="spd" type="range" min="0.2" max="3" step="0.1" value="1"><output id="spdo"></output>
+      <label for="rule">Ratio sequence</label>
+      <select id="rule"><option value="trib" selected>tribonacci (seeds 0, 0, 1)</option><option value="fib">Fibonacci (seeds 0, 1)</option></select><span></span>
+    </div>
+    <p class="note">Units: √(12πG) = 1, so the field clock and the balance β share a scale and the bounce sits at φ = 0.</p>
+  </div>
+  <div class="card">
+    <h2>Readouts</h2>
+    <div class="ro" id="ro"></div>
+  </div>
+  <div class="card" id="ratioCard">
+    <h2>+1/0, 0/1 and −1/0 in one sequence <span>ratio of consecutive terms on the extended line</span></h2>
+    <div class="cv"><canvas id="crat" role="img" aria-label="Ratios of consecutive terms of the sequence around its origin"></canvas></div>
+  </div>
+</div>
+
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>Two branches.</b> For a flat universe filled with a massless scalar field, the Wheeler–DeWitt equation is a wave equation in α = ln a and φ: ∂²Ψ/∂φ² = (4πG/3)·∂²Ψ/∂α². Its solutions split into waves moving toward larger α and toward smaller α as φ increases. Each branch on its own runs into a singularity <span class="tag ref">standard result</span>.</p>
+  <p><b>The bounce.</b> Loop quantum cosmology’s effective equations, H² = (8πG/3)ρ(1 − ρ/ρ꜀), have the solution v = v_B cosh(√(12πG)(φ − φ_B)) and ρ = ρ꜀ sech²(√(12πG)(φ − φ_B)). The shrinking branch turns into the growing one when the density reaches ρ꜀ <span class="tag ref">standard result</span>.</p>
+  <p><b>Overlap as density.</b> For normalized modes with balance β, 1/(AₘAₑ) = 2 cosh β. So the overlap 2AₘAₑ = sech β, and its square is exactly the LQC density profile when β is the field clock in these units. The overlap peaks at the bounce, where the density peaks and the volume is smallest. That is why the project now reads overlap as density (and, in the light-cone chapter, as the clock rate 1/γ), not as size <span class="tag der">derived identity</span> <span class="tag ass">the identification</span>.</p>
+  <p><b>The handover.</b> Read the size clock as n_size = ln v and the field clock as n_field = φ. Then dn_size/dn_field = tanh β exactly, so dn_field/dn_size = coth β, which passes through 1/0 at the bounce. On the projective circle that is one point and the reading is continuous: a change of chart, not a breakdown. On the affinely extended line, +∞ and −∞ stay distinct, and the jump records which side of the bounce you are on and which way the size clock runs: the Janus picture, in which both sides grow away from the confluence in their own time. Because tanh² + sech² = 1, the three rates form a right triangle: dn_field² = dn_size² + (sech β · dn_field)². The overlap times the field clock behaves like a proper time.</p>
+  <p><b>The ratio sequence.</b> Extend tribonacci with seeds 0, 0, 1 in both directions. Its zeros sit at n = 0, 1, −3 and −16. Around the origin, consecutive ratios run x₂/x₁ = 1/0, x₁/x₀ = 0/0, x₀/x₋₁ = 0/1 and x₋₂/x₋₃ = −1/0. Fibonacci only reaches 1/0 and 0/1: its second pattern flips instead of winding, so it never comes back to zero. Reaching both infinities takes the winding that only three terms provide <span class="tag der">derived</span>. Reading +∞ and −∞ as the two sides’ limits and 0 as the hinge is the project’s interpretation <span class="tag ass">assumed</span>.</p>
+</details>
+
+<script src="lib/core.js"></script>
+<script>
+"use strict";
+const { $, fit, rgba, mix, COL, fmt, text, dot, line, poly, frame2D, axes, TAU } = CC;
+const S = { phi: -2, spd: 1, playing: !CC.reducedMotion(), cls: true, arr: true, rule: "trib" };
+let trailC = [], trailT = [];
+const sech = x => 1 / Math.cosh(x);
+
+function drawVol() {
+  const { ctx, w, h } = fit($("cvol"));
+  const F = frame2D(w, h, -3.2, 3.2, -0.6, 3.4, { l: 38, r: 10, t: 10, b: 30 });
+  axes(ctx, F, { xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [0, 1, 2, 3], xlabel: "field clock φ", ylabel: "ln v" });
+  if (S.cls) {
+    ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = rgba(COL.CON, 0.85); line(ctx, [F.X(-3.2), F.Y(3.2 - Math.LN2)], [F.X(0.6 - Math.LN2), F.Y(-0.6)]);
+    ctx.strokeStyle = rgba(COL.EXP, 0.85); line(ctx, [F.X(Math.LN2 - 0.6), F.Y(-0.6)], [F.X(3.2), F.Y(3.2 - Math.LN2)]);
+    ctx.setLineDash([]);
+    text(ctx, "shrinking branch", F.X(-2.9), F.Y(2.75), { color: "#82a3ff" });
+    text(ctx, "growing branch", F.X(2.9), F.Y(2.75), { color: "#f58c79", align: "right" });
+    text(ctx, "both reach v = 0 (singular)", F.X(0), F.Y(-0.45), { align: "center", color: "#8d98b5", font: "10.5px system-ui" });
+  }
+  const pts = []; for (let x = -3.2; x <= 3.2001; x += 0.02) pts.push([F.X(x), F.Y(Math.log(Math.cosh(x)))]);
+  ctx.strokeStyle = rgba(COL.GREEN, 1); ctx.lineWidth = 2.4; poly(ctx, pts);
+  text(ctx, "bounce: v = v_B cosh φ", F.X(0) + 6, F.Y(0) - 8, { color: "#7be0b0" });
+  if (S.arr) {
+    // Janus arrows: each side points away from the bounce, in its own time
+    const arrow = (x0, x1, col) => {
+      const a = [F.X(x0), F.Y(Math.log(Math.cosh(x0)) + 0.45)], b = [F.X(x1), F.Y(Math.log(Math.cosh(x1)) + 0.45)];
+      ctx.strokeStyle = col; ctx.lineWidth = 2; line(ctx, a, b);
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]); ctx.beginPath(); ctx.moveTo(b[0], b[1]);
+      ctx.lineTo(b[0] - 9 * Math.cos(ang - 0.4), b[1] - 9 * Math.sin(ang - 0.4)); ctx.lineTo(b[0] - 9 * Math.cos(ang + 0.4), b[1] - 9 * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    };
+    arrow(-0.9, -2.0, rgba(COL.GOLD, 0.9)); arrow(0.9, 2.0, rgba(COL.GOLD, 0.9));
+    text(ctx, "Janus: each side’s arrow of time points away from the confluence", F.m.l + 6, F.m.t + 12, { color: "#ffc94d", font: "10.5px system-ui" });
+  }
+  const p = [F.X(S.phi), F.Y(Math.log(Math.cosh(S.phi)))]; dot(ctx, p, 6, "#fff");
+}
+
+function drawDen() {
+  const { ctx, w, h } = fit($("cden"));
+  const F = frame2D(w, h, -3.2, 3.2, 0, 1.12, { l: 38, r: 10, t: 10, b: 30 });
+  axes(ctx, F, { xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [0, 0.5, 1], xlabel: "field clock φ = balance β" });
+  const curve = (f, col, wdt, dash) => { const pts = []; for (let x = -3.2; x <= 3.2001; x += 0.02) pts.push([F.X(x), F.Y(f(x))]); ctx.strokeStyle = col; ctx.lineWidth = wdt; ctx.setLineDash(dash || []); poly(ctx, pts); ctx.setLineDash([]); };
+  curve(x => sech(x), rgba(COL.GOLD, 0.95), 2);
+  curve(x => sech(x) ** 2, rgba(COL.MATTER, 1), 2.4);
+  // the project's overlap, squared, dotted on top: identical
+  for (let x = -3; x <= 3.001; x += 0.25) dot(ctx, [F.X(x), F.Y((2 * 0.5 * sech(x)) ** 2)], 2.2, "#fff");
+  text(ctx, "overlap 2AₘAₑ = sech β  (= clock rate 1/γ)", F.X(1.05), F.Y(0.62), { color: "#ffc94d" });
+  text(ctx, "density ρ/ρ꜀ = sech² φ", F.X(-3.0), F.Y(0.95), { color: "#f0b35a" });
+  text(ctx, "white dots: (overlap)² from the two-mode model", F.X(-3.0), F.Y(0.82), { color: "#dfe6f5", font: "10.5px system-ui" });
+  ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 1; line(ctx, [F.X(S.phi), F.m.t], [F.X(S.phi), F.m.t + F.H]);
+}
+
+// affinely extended coordinate: v -> (2/π) atan v in [−1, 1], with ±∞ at the ends
+const ext = v => v === Infinity ? 1 : v === -Infinity ? -1 : 2 / Math.PI * Math.atan(v);
+function drawClock() {
+  const { ctx, w, h } = fit($("cclk"));
+  const R = Math.min(w * 0.26, h * 0.33), cx = R + 30, cy = h / 2 - 2;
+  ctx.strokeStyle = "rgba(140,155,190,0.4)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+  // projective circle: angle 2·atan(v), 0 at the bottom, ∞ at the top
+  const onC = v => { const a = 2 * Math.atan(v); return [cx + R * Math.sin(a), cy + R * Math.cos(a)]; };
+  text(ctx, "1/0 = ±∞", cx, cy - R - 8, { align: "center", color: "#ffecaa" });
+  text(ctx, "0/1", cx, cy + R + 16, { align: "center", color: "#ffecaa" });
+  text(ctx, "+1", cx + R + 5, cy + 4, { color: "#69728a" }); text(ctx, "−1", cx - R - 5, cy + 4, { align: "right", color: "#69728a" });
+  trailC.forEach((p, i) => dot(ctx, onC(p), 1.6, rgba(COL.GOLD, 0.15 + 0.6 * i / trailC.length)));
+  trailT.forEach((p, i) => dot(ctx, onC(p), 1.6, rgba(COL.GREEN, 0.15 + 0.6 * i / trailT.length)));
+  const t = Math.tanh(S.phi), c = Math.abs(S.phi) < 1e-9 ? Infinity : 1 / t;
+  dot(ctx, onC(t), 6, rgba(COL.GREEN, 1)); dot(ctx, onC(c === Infinity ? 1e12 : c), 6, rgba(COL.GOLD, 1));
+  text(ctx, "projective circle", cx, 14, { align: "center", color: "#c3cce3" });
+  // affinely extended bar
+  const bx = cx + R + 70, y0 = 22, y1 = h - 26, Y = u => y0 + (1 - (u + 1) / 2) * (y1 - y0);
+  ctx.strokeStyle = "rgba(140,155,190,0.5)"; ctx.lineWidth = 2; line(ctx, [bx, Y(-1)], [bx, Y(1)]);
+  [[1, "+∞ = +1/0"], [0, "0"], [-1, "−∞ = −1/0"]].forEach(([u, s]) => { line(ctx, [bx - 5, Y(u)], [bx + 5, Y(u)]); text(ctx, s, bx + 9, Y(u) + 4, { color: "#ffecaa" }); });
+  [-3, -1, 1, 3].forEach(v => text(ctx, String(v).replace("-", "−"), bx - 8, Y(ext(v)) + 4, { align: "right", color: "#69728a", font: "10px system-ui" }));
+  trailC.forEach((p, i) => dot(ctx, [bx + 22 + (i / trailC.length) * 40, Y(ext(p))], 1.6, rgba(COL.GOLD, 0.2 + 0.6 * i / trailC.length)));
+  dot(ctx, [bx, Y(ext(t))], 6, rgba(COL.GREEN, 1)); dot(ctx, [bx, Y(ext(c))], 6, rgba(COL.GOLD, 1));
+  text(ctx, "extended line", bx, 14, { align: "center", color: "#c3cce3" });
+  text(ctx, "green: size per field = tanh β · gold: field per size = coth β", 10, h - 8, { font: "10.5px system-ui", color: "#c3cce3" });
+}
+
+function drawTri() {
+  const { ctx, w, h } = fit($("ctri"));
+  const L = Math.min(w * 0.5, h * 0.78), ox = 120, oy = h - 30;
+  const t = Math.tanh(S.phi), s = sech(S.phi);
+  const A = [ox, oy], B = [ox + L * Math.abs(t), oy], Cc = [ox + L * Math.abs(t), oy - L * s];
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = rgba(t >= 0 ? COL.EXP : COL.CON, 1); line(ctx, A, B);
+  ctx.strokeStyle = rgba(COL.GOLD, 1); line(ctx, B, Cc);
+  ctx.strokeStyle = rgba(COL.GREEN, 1); line(ctx, A, Cc);
+  ctx.strokeStyle = "rgba(255,255,255,0.3)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ox, oy, L, -Math.PI / 2, 0); ctx.stroke();
+  text(ctx, "size clock |tanh β| = " + Math.abs(t).toFixed(3) + (t >= 0 ? "  (growing)" : "  (shrinking)"), ox, oy + 18, { color: t >= 0 ? "#f58c79" : "#82a3ff" });
+  text(ctx, "inner time sech β = " + s.toFixed(3), Cc[0] + 8, (B[1] + Cc[1]) / 2, { color: "#ffc94d" });
+  text(ctx, "field clock = 1", (A[0] + Cc[0]) / 2 - 10, (A[1] + Cc[1]) / 2 - 8, { align: "right", color: "#7be0b0" });
+  const wx = Math.max(Cc[0] + 150, w * 0.62);
+  text(ctx, "dn_field² = dn_size² + (sech β · dn_field)²", Math.min(wx, w - 250), 24, { color: "#dfe6f5" });
+  text(ctx, "the same triangle as 1 = v² + 1/γ²", Math.min(wx, w - 250), 42, { color: "#8d98b5" });
+}
+
+// ---------- the extended ratio sequence ----------
+function sequence(rule) {
+  const x = {};
+  if (rule === "trib") { x[0] = 0; x[1] = 0; x[2] = 1; for (let n = 3; n <= 10; n++) x[n] = x[n - 1] + x[n - 2] + x[n - 3]; for (let n = -1; n >= -20; n--) x[n] = x[n + 3] - x[n + 2] - x[n + 1]; }
+  else { x[0] = 0; x[1] = 1; for (let n = 2; n <= 10; n++) x[n] = x[n - 1] + x[n - 2]; for (let n = -1; n >= -20; n--) x[n] = x[n + 2] - x[n + 1]; }
+  return x;
+}
+function drawRatios() {
+  const { ctx, w, h } = fit($("crat"));
+  const x = sequence(S.rule), N0 = -18, N1 = 7;
+  const F = frame2D(w, h, N0 - 0.5, N1 + 0.5, -1.1, 1.1, { l: 64, r: 10, t: 10, b: 30 });
+  ctx.strokeStyle = "rgba(140,155,190,0.25)"; ctx.lineWidth = 1; ctx.strokeRect(F.m.l, F.m.t, F.W, F.H);
+  [[1, "+1/0"], [0.5, "1"], [0, "0/1"], [-0.5, "−1"], [-1, "−1/0"]].forEach(([u, s]) => { ctx.setLineDash(u % 1 ? [2, 4] : []); line(ctx, [F.m.l, F.Y(u)], [F.m.l + F.W, F.Y(u)]); ctx.setLineDash([]); text(ctx, s, F.m.l - 6, F.Y(u) + 4, { align: "right", color: u % 1 ? "#69728a" : "#ffecaa" }); });
+  for (let n = N0; n <= N1; n += 3) text(ctx, String(n).replace("-", "−"), F.X(n), F.m.t + F.H + 13, { align: "center", font: "10px system-ui" });
+  text(ctx, "n  (ratio xₙ₊₁ / xₙ)", F.m.l + F.W / 2, F.m.t + F.H + 25, { align: "center" });
+  for (let n = N0; n <= N1; n++) {
+    const a = x[n + 1], b = x[n];
+    let u, special = null;
+    if (b === 0 && a === 0) special = "0/0";
+    else if (b === 0) { u = a > 0 ? 1 : -1; special = a > 0 ? "+1/0" : "−1/0"; }
+    else u = ext(a / b);
+    if (special === "0/0") { ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.beginPath(); ctx.arc(F.X(n), F.Y(0), 5, 0, TAU); ctx.stroke(); text(ctx, "0/0", F.X(n), F.Y(0) - 9, { align: "center", color: "#fff", font: "10px system-ui" }); continue; }
+    const col = special ? COL.LIGHT : (a === 0 ? COL.LIGHT : COL.VIOLET);
+    dot(ctx, [F.X(n), F.Y(u)], special || a === 0 ? 5.5 : 3, rgba(col, 1));
+    if (special) text(ctx, special, F.X(n) + 7, F.Y(u) + (u > 0 ? 12 : -4), { color: "#ffecaa", font: "10.5px system-ui" });
+    else if (a === 0) text(ctx, "0/" + b, F.X(n) + 7, F.Y(0) + 12, { color: "#ffecaa", font: "10.5px system-ui" });
+  }
+}
+
+function readouts() {
+  const b = S.phi, t = Math.tanh(b), c = Math.abs(b) < 1e-9 ? Infinity : 1 / t;
+  CC.readouts($("ro"), [["Field clock φ (= balance β)", b.toFixed(3)], ["Volume v / v_B = cosh φ", fmt(Math.cosh(b), { p: 4 })],
+    ["Density ρ/ρ꜀ = sech² φ", (sech(b) ** 2).toFixed(4)], ["Overlap 2AₘAₑ = sech β", sech(b).toFixed(4)],
+    ["Hubble rate H (∝ sech β · tanh β)", (sech(b) * t).toFixed(4) + (Math.abs(t) < 1e-3 ? "  at the bounce" : t > 0 ? "  expanding" : "  contracting")],
+    ["Size per field  dn_size/dn_field = tanh β", t.toFixed(4)], ["Field per size  dn_field/dn_size = coth β", fmt(c, { p: 4 })],
+    ["Check: tanh² + sech²", (t * t + sech(b) ** 2).toFixed(6)]]);
+}
+function syncOut() { $("phio").textContent = S.phi.toFixed(2); $("spdo").textContent = S.spd.toFixed(1) + "×"; }
+function redraw() { drawVol(); drawDen(); drawClock(); drawTri(); drawRatios(); readouts(); }
+function pushTrail() { const t = Math.tanh(S.phi); trailT.push(t); trailC.push(Math.abs(t) < 1e-12 ? 1e12 : 1 / t); if (trailC.length > 160) { trailC.shift(); trailT.shift(); } }
+CC.bindRange("phi", v => { S.phi = v; pushTrail(); }, () => { syncOut(); redraw(); });
+CC.bindRange("spd", v => S.spd = v, syncOut);
+$("cls").onchange = e => { S.cls = e.target.checked; redraw(); };
+$("arr").onchange = e => { S.arr = e.target.checked; redraw(); };
+$("rule").onchange = e => { S.rule = e.target.value; redraw(); };
+$("clr").onclick = () => { trailC = []; trailT = []; redraw(); };
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("play").textContent = S.playing ? "Pause" : "Play";
+$("fs").onclick = CC.toggleFullscreen;
+window.addEventListener("resize", redraw);
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (S.playing) { S.phi += dt * S.spd * 0.5; if (S.phi > 3) { S.phi = -3; trailC = []; trailT = []; } pushTrail(); if (document.activeElement !== $("phi")) $("phi").value = S.phi; syncOut(); redraw(); }
+  requestAnimationFrame(frame);
+}
+{ const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("play") === "0") { S.playing = false; $("play").textContent = "Play"; }
+  if (h.has("phi")) { S.phi = +h.get("phi"); $("phi").value = S.phi; }
+  if (h.get("rule") === "fib") { S.rule = "fib"; $("rule").value = "fib"; } }
+syncOut(); redraw(); requestAnimationFrame(frame);
+</script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

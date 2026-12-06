@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does Matter Come Out? | Friedmann Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>.grid{grid-template-columns:1.3fr 1fr}</style>
+</head>
+<body>
+<header>
+  <h1>Does Matter Come Out?</h1>
+  <div class="sub">Put the rule’s invariant mass into an expanding universe and solve the bounce equations. The result depends on what one rule step means. If a step is a fixed tick of the field clock, the mass fades and the universe never gets a matter era. If a step is a fixed number of e-folds of size, the physical mass stays exactly constant and the expansion settles to a ∝ t^(2/3), the law of a matter-dominated universe. Only a rule with determinant 1 keeps the mass constant.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>How fast the universe grows <span class="legend"><span><i class="dot" style="background:var(--gold)"></i>clock B: step = e-folds of size</span><span><i class="dot" style="background:var(--con)"></i>clock A: step = field tick</span></span></h2>
+    <div class="cv"><canvas id="cexp" role="img" aria-label="Local expansion exponent against log time for the two clock choices"></canvas></div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>Physical mass of the rule’s matter <span>constant only if det = 1 and clock B</span></h2>
+      <div class="cv"><canvas id="cmass" role="img" aria-label="Physical mass against log time"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Matter’s share of the density <span>field energy vs the rule’s matter</span></h2>
+      <div class="cv"><canvas id="cshare" role="img" aria-label="Matter share of the total density against log time"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="ctl">
+      <label for="det">Rule determinant</label><input id="det" type="range" min="0.8" max="1.25" step="0.01" value="1"><output id="deto"></output>
+      <label for="lk">Matter’s starting share (log₁₀)</label><input id="lk" type="range" min="-5" max="-1" step="0.1" value="-3"><output id="lko"></output>
+      <label for="cur">Read at log₁₀ t</label><input id="cur" type="range" min="-5" max="9" step="0.1" value="8"><output id="curo"></output>
+    </div>
+    <div class="btns" style="margin-top:6px">
+      <label class="chk"><input id="sa" type="checkbox" checked>clock A</label>
+      <label class="chk"><input id="sb" type="checkbox" checked>clock B</label>
+      <button id="trib">Tribonacci (det 1)</button>
+    </div>
+    <p class="note">Units: 8πG/3 = 1 and ρ꜀ = 1. The universe starts at its bounce. The growing root is held at τ and the pair’s size is set by the determinant, so det = 1 is tribonacci.</p>
+  </div>
+  <div class="card">
+    <h2>Readouts</h2>
+    <div class="ro" id="ro"></div>
+  </div>
+  <div class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>Clock B with det = 1 gives constant mass and a ∝ t^0.667</td><td><span class="tag der">derived (numerical)</span></td></tr>
+      <tr><td>Clock A gives fading mass and a ∝ t^0.50, no matter era</td><td><span class="tag der">derived (numerical)</span></td></tr>
+      <tr><td>Physical mass changes by det^(2/3) per step</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>One rule step = Δ ln a = ½ ln τ (clock B)</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>Tetranacci supplies the mass or the GR piece</td><td><span class="tag ref">not supported</span></td></tr>
+      <tr><td>Radiation era, Λ, and matter’s starting share</td><td><span class="tag opn">open</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>The setup.</b> Effective loop quantum cosmology: H² = ρ(1 − ρ) in units where 8πG/3 = 1 and ρ꜀ = 1. The density has a massless field part p²/(2a⁶) and a matter part K·M(n)/a⁴, where M(n) is the rule’s invariant pair mass in comoving units. For tribonacci it grows as M ∝ τ^(n/2) (m² grows by τ per step, see the light-cone chapter). The physical mass per particle is M(n)/a.</p>
+  <p><b>Two clocks.</b> Clock A: one step is a fixed increment of the field, Δφ = 1.5 ln τ / √(12πG). The field freezes once matter takes over, so the steps stop, M stops growing, the physical mass falls as 1/a and the matter behaves like radiation: a ∝ t^(1/2). Clock B: one step is a fixed number of e-folds of size, Δ ln a = ½ ln τ (one third of the boost rapidity, because volume goes as a³). Then M ∝ a exactly, the physical mass is constant, and the late universe follows the matter law a ∝ t^(2/3) <span class="tag der">derived</span>.</p>
+  <p><b>Why det = 1.</b> For a rule with growing root λ and pair size ρ, M grows as (λρ)ⁿ while a grows as (λ/ρ)^(n/3). Their ratio, the physical mass, changes by (λρ²)^(2/3) = det^(2/3) per step. Constant mass needs det = 1, tribonacci’s reversible endpoint. Move the slider off 1 and the mass drifts and the exponent leaves 2/3.</p>
+  <p><b>What this does not show.</b> There is no radiation era here, no dark energy, and the matter’s starting share is a free input. Why a step should count e-folds of size is the main assumption <span class="tag ass">assumed</span>. Tetranacci was tested in the same way: its flip pattern shrinks by about 0.40 per step relative to growth and its invariant mass jumps around, so it does not supply a stable mass <span class="tag ref">not supported</span>.</p>
+</details>
+
+<script src="lib/core.js"></script>
+<script>
+"use strict";
+const { $, fit, rgba, COL, fmt, text, dot, line, poly, frame2D, axes, TRIB } = CC;
+const S = { det: 1, lk: -3, cur: 8, sa: true, sb: true };
+const K12 = Math.sqrt(4.5);              // √(12πG) when 8πG/3 = 1
+const T0 = 1e-6, T1 = 1e9, DS = 2.5e-3;
+let RUN = {};
+
+function simulate(clock) {
+  const tau = TRIB.tau, rho = Math.sqrt(S.det / tau);
+  const r = Math.log(tau / rho);         // boost rapidity per step
+  const lnMstep = Math.log(tau * rho);   // ln of comoving mass growth per step
+  const K = Math.pow(10, S.lk), p = Math.sqrt(2 * (1 - K));
+  const dphi = r / K12, dla = r / 3;
+  const steps = (la, phi) => clock === "A" ? phi / dphi : la / dla;
+  const parts = (la, phi) => { const a = Math.exp(la), n = steps(la, phi), M = Math.exp(lnMstep * n); return [p * p / (2 * Math.pow(a, 6)), K * M / Math.pow(a, 4), M / a, n]; };
+  const f = (s, y) => { const t = Math.exp(s), [rs, rm] = parts(y[0], y[1]), rhoT = rs + rm; return [t * Math.sqrt(Math.max(rhoT * (1 - rhoT), 0)), t * p / Math.exp(3 * y[0])]; };
+  let s = Math.log(T0), y = [1e-7, 0]; const out = [];
+  while (s < Math.log(T1)) {
+    const k1 = f(s, y), k2 = f(s + DS / 2, [y[0] + DS / 2 * k1[0], y[1] + DS / 2 * k1[1]]),
+          k3 = f(s + DS / 2, [y[0] + DS / 2 * k2[0], y[1] + DS / 2 * k2[1]]), k4 = f(s + DS, [y[0] + DS * k3[0], y[1] + DS * k3[1]]);
+    y = [y[0] + DS / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), y[1] + DS / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])]; s += DS;
+    const [rs, rm, mp, n] = parts(y[0], y[1]);
+    out.push({ lt: s / Math.LN10, la: y[0], share: rm / (rs + rm), m: mp, n });
+  }
+  for (let i = 0; i < out.length; i++) { const j = Math.min(out.length - 1, i + 4), k = Math.max(0, i - 4); out[i].p = (out[j].la - out[k].la) / ((out[j].lt - out[k].lt) * Math.LN10); }
+  return out;
+}
+function rebuild() { RUN = { A: simulate("A"), B: simulate("B") }; }
+const at = (run, lt) => { let lo = 0, hi = run.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; run[m].lt < lt ? lo = m : hi = m; } return run[lo]; };
+
+function plot(id, key, y0, y1, yt, refs, ylabel) {
+  const { ctx, w, h } = fit($(id));
+  const F = frame2D(w, h, -5, 9, y0, y1, { l: 42, r: 10, t: 10, b: 30 });
+  axes(ctx, F, { xticks: [-4, -2, 0, 2, 4, 6, 8], yticks: yt, xlabel: "log₁₀ t (bounce at the left)", ylabel });
+  (refs || []).forEach(([v, s, col]) => { ctx.strokeStyle = col; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; line(ctx, [F.m.l, F.Y(v)], [F.m.l + F.W, F.Y(v)]); ctx.setLineDash([]); text(ctx, s, F.m.l + F.W - 4, F.Y(v) - 4, { align: "right", color: col, font: "10.5px system-ui" }); });
+  [["A", COL.CON, S.sa], ["B", COL.GOLD, S.sb]].forEach(([c, col, on]) => {
+    if (!on) return;
+    ctx.strokeStyle = rgba(col, 1); ctx.lineWidth = 2.2;
+    poly(ctx, RUN[c].filter((_, i) => i % 3 === 0 && RUN[c][i].lt >= -5).map(o => [F.X(o.lt), F.Y(Math.max(y0, Math.min(y1, o[key])))]));
+    const o = at(RUN[c], S.cur); dot(ctx, [F.X(o.lt), F.Y(Math.max(y0, Math.min(y1, o[key])))], 4.5, "#fff");
+  });
+  ctx.strokeStyle = "rgba(255,255,255,0.35)"; line(ctx, [F.X(S.cur), F.m.t], [F.X(S.cur), F.m.t + F.H]);
+}
+function redraw() {
+  plot("cexp", "p", 0, 0.8, [0, 0.2, 0.4, 0.6, 0.8], [[2 / 3, "matter 2/3", "rgba(240,179,90,0.9)"], [0.5, "radiation 1/2", "rgba(130,163,255,0.9)"], [1 / 3, "stiff field 1/3", "rgba(123,224,176,0.9)"]], "exponent d ln a / d ln t");
+  const mx = Math.max(1.6, ...["A", "B"].map(c => Math.min(4, Math.max(...RUN[c].map(o => o.m)))));
+  plot("cmass", "m", 0, mx, [0, 0.5, 1, 1.5].filter(v => v <= mx), [[1, "constant mass", "rgba(255,255,255,0.5)"]], "physical mass");
+  plot("cshare", "share", 0, 1.05, [0, 0.5, 1], [], "matter share");
+  const A = at(RUN.A, S.cur), B = at(RUN.B, S.cur);
+  CC.readouts($("ro"), [["h", "At log₁₀ t = " + S.cur.toFixed(1)], ["Exponent: clock B · clock A", B.p.toFixed(3) + " · " + A.p.toFixed(3)],
+    ["Physical mass: B · A", fmt(B.m, { p: 4 }) + " · " + fmt(A.m, { p: 4 })], ["Matter share: B · A", B.share.toFixed(4) + " · " + A.share.toFixed(4)],
+    ["Rule steps taken: B · A", B.n.toFixed(2) + " · " + A.n.toFixed(2)],
+    ["h", "The rule"], ["Determinant", S.det.toFixed(2)], ["Mass change per step det^(2/3)", Math.pow(S.det, 2 / 3).toFixed(4)],
+    ["Size e-folds per step (clock B)", (Math.log(TRIB.tau / Math.sqrt(S.det / TRIB.tau)) / 3).toFixed(4)]]);
+}
+function syncOut() { $("deto").textContent = S.det.toFixed(2); $("lko").textContent = S.lk.toFixed(1); $("curo").textContent = S.cur.toFixed(1); }
+let pending = 0;
+const later = () => { clearTimeout(pending); pending = setTimeout(() => { rebuild(); redraw(); }, 60); };
+CC.bindRange("det", v => S.det = v, () => { syncOut(); later(); });
+CC.bindRange("lk", v => S.lk = v, () => { syncOut(); later(); });
+CC.bindRange("cur", v => S.cur = v, () => { syncOut(); redraw(); });
+$("sa").onchange = e => { S.sa = e.target.checked; redraw(); };
+$("sb").onchange = e => { S.sb = e.target.checked; redraw(); };
+$("trib").onclick = () => { S.det = 1; $("det").value = 1; syncOut(); rebuild(); redraw(); };
+$("fs").onclick = CC.toggleFullscreen;
+window.addEventListener("resize", redraw);
+{ const h = new URLSearchParams(location.hash.slice(1)); if (h.has("det")) { S.det = +h.get("det"); $("det").value = S.det; } }
+syncOut(); rebuild(); redraw();
+window.CCFriedmann = { simulate, S };   // exposed for the verification script
+</script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

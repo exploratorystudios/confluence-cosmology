@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two to Flip, Three to Flow | Ladder Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>
+.grid{grid-template-columns:1.1fr 1fr 1fr}
+#ktab td,#ktab th{padding:3px 6px}
+#ktab tr.hit td{color:var(--gold)}
+.verdict{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.verdict span{border:1px solid var(--line);border-radius:12px;padding:1px 9px;font-size:12px}
+.verdict .yes{border-color:#2f5a3d;color:var(--der)}.verdict .no{border-color:#6a2f2f;color:var(--ref)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Two to Flip, Three to Flow</h1>
+  <div class="sub">A rule that remembers two values can only flip its second pattern. A rule that remembers three can turn it. Pick a rule and compare the sequence, its roots, and the second pattern seen from the first. The <b>merge</b> rule slides from Fibonacci to tribonacci and shows the moment a turning pair is born.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>The sequence, forward and backward <span>symmetric log scale · equal weight in every pattern</span></h2>
+    <div class="cv"><canvas id="cseq" role="img" aria-label="Bar chart of the sequence values from step minus ten to step ten"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Roots of the rule <span>each root is one pattern: size = growth, angle = turn per step</span></h2>
+    <div class="cv"><canvas id="croot" role="img" aria-label="Complex plane with the unit circle and the roots of the rule"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>The second pattern, seen from the first <span>angle = relative phase · radius = balance</span></h2>
+    <div class="cv"><canvas id="crel" role="img" aria-label="Polar plot of the relative phase and balance of the second pattern at each step"></canvas></div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <label class="chk" for="rule">Rule</label>
+      <select id="rule">
+        <option value="flip">Pure flip: next = the one before last</option>
+        <option value="fib">Fibonacci: add the last two</option>
+        <option value="merge">Merge: add two, plus ε × the third</option>
+        <option value="trib" selected>Tribonacci: add the last three</option>
+        <option value="tetra">Tetranacci: add the last four</option>
+      </select>
+      <button id="play">Pause</button>
+    </div>
+    <div class="ctl">
+      <label for="eps">Weight of the third value ε</label><input id="eps" type="range" min="0" max="1" step="0.005" value="1"><output id="epso"></output>
+      <label for="n">Step n</label><input id="n" type="range" min="-10" max="10" step="0.05" value="0"><output id="no"></output>
+      <label for="spd">Speed</label><input id="spd" type="range" min="0.2" max="3" step="0.1" value="1"><output id="spdo"></output>
+    </div>
+    <p class="note">The sequence starts with every pattern at equal weight, so the values are the sums of the roots’ powers (the trace of the rule’s matrix). For tribonacci that gives 3, 1, 3, 7, 11, 21, 39 forward and 3, −1, −1, 5 backward.</p>
+  </div>
+  <div class="card">
+    <h2>Readouts</h2>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <div class="ro" id="ro"></div>
+  </div>
+  <div class="card">
+    <h2>Every “add the last k” rule <span>only k = 3 has one growth pattern and one turning pair, nothing else</span></h2>
+    <table id="ktab"><thead><tr><th>k</th><th class="num">growth</th><th>other patterns (size ∠ turn)</th><th class="num">det</th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>Patterns are roots.</b> Trying xₙ = λⁿ in a linear rule gives a polynomial whose roots λ are the rule’s patterns. A root’s size says how much that pattern grows or shrinks per step; its angle says how far it turns. Real negative roots can only flip (turn by 180°). A turn by any other angle needs a complex pair of equal size, and a pair alone has no growth relative to its partner. So a rule that both <i>turns</i> and <i>changes balance</i> needs at least three roots: a growing one and a turning pair. That is the sense in which tribonacci is the smallest rule that flows <span class="tag der">derived</span>.</p>
+  <p><b>The merge.</b> xₙ₊₁ = xₙ + xₙ₋₁ + ε xₙ₋₂ has the polynomial λ³ − λ² − λ − ε. At ε = 0 it is Fibonacci (Φ and −1/Φ) plus a dormant root at 0. As ε grows, the dormant root and the flipping root slide toward each other along the negative axis. They collide at λ = −1/3 when ε = 5/27 (the discriminant 5 − 22ε − 27ε² vanishes), then leave the axis as a complex pair. The turn is born at 180° and opens to 124.69° at ε = 1. A collision of two roots like this is called an exceptional point. It cannot be avoided: two real roots on one axis must meet before they can become a pair <span class="tag der">derived</span>.</p>
+  <p><b>Reversibility.</b> The product of the roots is the determinant of the rule’s matrix: ε for the merge. At ε = 0 the rule forgets the third value and cannot be run backward. At ε = 1 the determinant is +1: the rule can be undone exactly and it preserves orientation. Tetranacci has determinant −1, an orientation flip, and it adds a flipping pattern on top of tribonacci’s pair. Whether that extra flip means anything physical was tested in the Friedmann chapter and is not supported <span class="tag ref">refuted as the GR piece</span>.</p>
+  <p><b>What is assumed.</b> Reading the root patterns as “time without space” (pure flip), “progress with flipping” (Fibonacci) and “turning progress” (tribonacci) is the project’s interpretation <span class="tag ass">assumed</span>.</p>
+</details>
+
+<script src="lib/core.js"></script>
+<script>
+"use strict";
+const { $, C, fit, rgba, mix, COL, fmt, frame2D, axes, text, dot, line, polyRoots, TAU } = CC;
+const RULES = {
+  flip:  { name: "Pure flip",  coef: () => [0, 1] },
+  fib:   { name: "Fibonacci",  coef: () => [1, 1] },
+  merge: { name: "Merge",      coef: () => [1, 1, S.eps] },
+  trib:  { name: "Tribonacci", coef: () => [1, 1, 1] },
+  tetra: { name: "Tetranacci", coef: () => [1, 1, 1, 1] }
+};
+const S = { rule: "trib", eps: 1, n: 0, playing: !CC.reducedMotion(), spd: 1 };
+const NMAX = 10;
+let M = null;
+
+function build() {
+  const c = RULES[S.rule].coef(), k = c.length;
+  const roots = polyRoots([1, ...c.map(v => -v)]);
+  // power sums p_n = sum λ^n (equal weight in every pattern); forward by the rule, backward by inverting it
+  const seq = {};
+  for (let n = 0; n < k; n++) { let s = 0; roots.forEach(l => { s += (n === 0 ? 1 : C.pow(l, n)[0]); }); seq[n] = Math.round(s * 1e9) / 1e9; }
+  for (let n = k; n <= NMAX + 1; n++) seq[n] = c.reduce((s, ci, i) => s + ci * seq[n - 1 - i], 0);
+  const last = c[k - 1];
+  const reversible = Math.abs(last) > 1e-12;
+  if (reversible) for (let n = -1; n >= -NMAX; n--) seq[n] = (seq[n + k] - c.slice(0, k - 1).reduce((s, ci, i) => s + ci * seq[n + k - 1 - i], 0)) / last;
+  const det = roots.reduce((p, l) => C.mul(p, l), [1, 0])[0];
+  const dom = roots[0];
+  const rest = roots.slice(1);
+  const pair = rest.find(l => l[1] > 1e-9);
+  const flips = rest.filter(l => l[1] === 0 && l[0] < -1e-12);
+  const zeros = rest.filter(l => C.abs(l) < 1e-9);
+  M = { c, k, roots, seq, det, dom, rest, pair, flips, zeros, reversible };
+}
+
+// symmetric log for bar heights
+const slog = v => Math.sign(v) * Math.log10(1 + Math.abs(v));
+
+function drawSeq() {
+  const { ctx, w, h } = fit($("cseq"));
+  let mx = 1; for (let n = -NMAX; n <= NMAX; n++) if (M.seq[n] != null) mx = Math.max(mx, Math.abs(slog(M.seq[n])));
+  const F = frame2D(w, h, -NMAX - 0.6, NMAX + 0.6, -mx * 1.1, mx * 1.1, { l: 34, r: 8, t: 10, b: 32 });
+  axes(ctx, F, { xlabel: "step n (negative = run the rule backward)", xticks: [-10, -5, 0, 5, 10] });
+  const bw = F.W / (2 * NMAX + 2) * 0.7;
+  for (let n = -NMAX; n <= NMAX; n++) {
+    const v = M.seq[n];
+    if (v == null) { text(ctx, "·", F.X(n), F.Y(0) + 4, { align: "center", color: "#69728a" }); continue; }
+    const y0 = F.Y(0), y1 = F.Y(slog(v)), cur = Math.round(S.n) === n;
+    ctx.fillStyle = rgba(v >= 0 ? COL.GOLD : COL.CON, cur ? 1 : 0.55);
+    ctx.fillRect(F.X(n) - bw / 2, Math.min(y0, y1), bw, Math.abs(y1 - y0) || 1);
+    if (Math.abs(n) <= 6 || cur) text(ctx, Math.abs(v) < 1e5 ? String(+v.toPrecision(5)).replace("-", "−") : fmt(v), F.X(n), (v >= 0 ? y1 - 4 : y1 + 11), { align: "center", font: "9.5px system-ui", color: cur ? "#fff" : "#aab4cc" });
+  }
+  if (!M.reversible) text(ctx, "ε = 0: the rule forgets its third value and cannot be run backward", F.X(-NMAX / 2), F.m.t + 14, { align: "center", color: "#ef7f7f" });
+  text(ctx, "gold = positive · blue = negative", F.m.l + 6, F.m.t + F.H - 6, { font: "10px system-ui", color: "#8d98b5" });
+}
+
+let locus = null;
+function buildLocus() {
+  locus = [];
+  for (let e = 0; e <= 1.0001; e += 0.0025) locus.push(polyRoots([1, -1, -1, -e]));
+}
+function drawRoots() {
+  const { ctx, w, h } = fit($("croot"));
+  const R = 2.05, s = Math.min(w, h - 20) / (2 * R) * 0.95, cx = w / 2, cy = (h - 20) / 2 + 4;
+  const P = z => [cx + z[0] * s, cy - z[1] * s];
+  ctx.strokeStyle = "rgba(140,155,190,0.25)"; ctx.lineWidth = 1;
+  line(ctx, [cx - R * s, cy], [cx + R * s, cy]); line(ctx, [cx, cy - R * s], [cx, cy + R * s]);
+  ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.arc(cx, cy, s, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  text(ctx, "size 1", cx + s * 0.72, cy - s * 0.72, { font: "10px system-ui", color: "#69728a" });
+  [-1, 1, 2].forEach(v => text(ctx, String(v), P([v, 0])[0], cy + 12, { align: "center", font: "10px system-ui", color: "#69728a" }));
+  if (S.rule === "merge" || S.rule === "trib" || S.rule === "fib") {
+    ctx.fillStyle = "rgba(197,155,255,0.35)";
+    for (const rs of locus) for (const z of rs) { const p = P(z); ctx.fillRect(p[0] - 0.8, p[1] - 0.8, 1.6, 1.6); }
+    const ep = P([-1 / 3, 0]);
+    ctx.strokeStyle = rgba(COL.VIOLET, 0.9); ctx.beginPath(); ctx.arc(ep[0], ep[1], 6, 0, TAU); ctx.stroke();
+    text(ctx, "collision at −1/3 (ε = 5/27)", ep[0] - 8, ep[1] + 20, { align: "center", font: "10px system-ui", color: "#c59bff" });
+  }
+  M.roots.forEach((z, i) => {
+    const p = P(z), col = i === 0 ? COL.GOLD : (z[1] !== 0 ? COL.ENERGY : (C.abs(z) < 1e-9 ? COL.GREY : COL.CON));
+    ctx.strokeStyle = rgba(col, 0.5); line(ctx, [cx, cy], p);
+    dot(ctx, p, 5.5, rgba(col, 1));
+  });
+  if (M.pair) {
+    const a = C.arg(M.pair);
+    ctx.strokeStyle = rgba(COL.ENERGY, 0.8); ctx.beginPath(); ctx.arc(cx, cy, 22, -a, 0); ctx.stroke();
+    text(ctx, CC.deg(a, 2), cx + 26, cy - 14, { color: "#5bd2ef" });
+  }
+  text(ctx, "gold growth · blue-green turning pair · blue flip · grey dormant", 8, h - 6, { font: "10px system-ui", color: "#8d98b5" });
+}
+
+function drawRel() {
+  const { ctx, w, h } = fit($("crel"));
+  const cx = w / 2, cy = h / 2, Rm = Math.min(w, h) / 2 - 18;
+  // radius from balance: β_n = n ln(|λ2|/|λ1|); map β ∈ [−βmax, 0..] linearly so the starting balance sits on the outer ring
+  const others = M.rest.filter(l => C.abs(l) > 1e-9 && !(l[1] < -1e-9));
+  ctx.strokeStyle = "rgba(140,155,190,0.25)"; ctx.lineWidth = 1;
+  for (const f of [1, 0.66, 0.33]) { ctx.beginPath(); ctx.arc(cx, cy, Rm * f, 0, TAU); ctx.stroke(); }
+  line(ctx, [cx - Rm, cy], [cx + Rm, cy]); line(ctx, [cx, cy - Rm], [cx, cy + Rm]);
+  text(ctx, "in phase", cx + Rm - 2, cy - 4, { align: "right", font: "10px system-ui", color: "#69728a" });
+  text(ctx, "opposed", cx - Rm + 2, cy - 4, { font: "10px system-ui", color: "#69728a" });
+  // radius = the second pattern's share of the squared total, 1/(1 + e^(−2β)): ½ at equal strength
+  const rad = b => Rm * Math.max(0.02, 1 / (1 + Math.exp(-2 * b)));
+  others.forEach((l, j) => {
+    const g = Math.log(C.abs(l) / C.abs(M.dom)), th = C.arg(l) - C.arg(M.dom), col = l[1] > 0 ? COL.ENERGY : COL.CON;
+    const pts = [];
+    for (let n = -NMAX; n <= NMAX; n++) { const b = g * n, a = th * n; pts.push([cx + rad(b) * Math.cos(a), cy - rad(b) * Math.sin(a), n]); }
+    ctx.strokeStyle = rgba(col, 0.35); ctx.lineWidth = 1;
+    if (l[1] > 0) { // continuous interpolation for a turning pair
+      ctx.beginPath();
+      for (let t = -NMAX; t <= NMAX + 1e-9; t += 0.05) { const b = g * t, a = th * t, p = [cx + rad(b) * Math.cos(a), cy - rad(b) * Math.sin(a)]; t === -NMAX ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); }
+      ctx.stroke();
+    } else { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
+    pts.forEach(p => dot(ctx, p, Math.round(S.n) === p[2] ? 5 : 2.5, rgba(mix(COL.MASS, col, (p[2] + NMAX) / (2 * NMAX)), Math.round(S.n) === p[2] ? 1 : 0.8)));
+    // continuous marker
+    const b = g * S.n, a = th * (l[1] > 0 ? S.n : Math.round(S.n));
+    dot(ctx, [cx + rad(b) * Math.cos(a), cy - rad(b) * Math.sin(a)], 4, "#fff");
+  });
+  text(ctx, "radius = second pattern’s share: outer ring 100%, middle ring ≈ 66%, centre 0%", 8, h - 6, { font: "10px system-ui", color: "#8d98b5" });
+}
+
+function readouts() {
+  const r = M.roots, dom = M.dom;
+  const rows = [["Rule", RULES[S.rule].name + (S.rule === "merge" ? " (ε = " + S.eps.toFixed(3) + ")" : "")],
+    ["Growth per step (largest root)", fmt(dom[0], { p: 5 })]];
+  r.slice(1).forEach(l => { if (l[1] < -1e-9) return; rows.push([l[1] > 0 ? "Turning pair: size ∠ turn" : (C.abs(l) < 1e-9 ? "Dormant root" : "Flip root"), fmt(C.abs(l), { p: 4 }) + " ∠ " + CC.deg(Math.abs(C.arg(l)), 2)]); });
+  rows.push(["Determinant (product of roots)", fmt(M.det, { p: 4 })]);
+  if (M.pair) rows.push(["Steps per full turn", fmt(TAU / C.arg(M.pair), { p: 4 })]);
+  if (S.rule === "merge") rows.push(["Discriminant 5 − 22ε − 27ε²", fmt(5 - 22 * S.eps - 27 * S.eps * S.eps, { p: 3 })]);
+  const v = Math.round(S.n);
+  rows.push(["Value at step " + v, M.seq[v] == null ? "undefined (rule not reversible)" : String(+M.seq[v].toPrecision(6)).replace("-", "−")]);
+  CC.readouts($("ro"), rows);
+  const progresses = M.rest.some(l => C.abs(l) > 1e-9 && Math.abs(C.abs(l) - C.abs(dom)) > 1e-6);
+  const turns = !!M.pair, rev = M.reversible, extra = M.flips.length > 0 && turns;
+  const badge = (ok, s) => `<span class="${ok ? "yes" : "no"}">${ok ? "✓" : "✗"} ${s}</span>`;
+  $("verdict").innerHTML = badge(progresses, "balance changes") + badge(turns, "phase turns") + badge(rev, "reversible") + (extra ? `<span class="no">+ an extra flip</span>` : "");
+}
+
+function buildTable() {
+  const rows = [];
+  for (let k = 2; k <= 7; k++) {
+    const r = CC.kRoots(k), det = r.reduce((p, l) => C.mul(p, l), [1, 0])[0];
+    const rest = r.slice(1).filter(l => l[1] >= 0).map(l => fmt(C.abs(l), { p: 3 }) + "∠" + Math.abs(C.arg(l) * 180 / Math.PI).toFixed(1) + "°");
+    rows.push(`<tr class="${k === 3 ? "hit" : ""}"><td>${k}</td><td class="num">${r[0][0].toFixed(4)}</td><td>${rest.join(", ")}</td><td class="num">${Math.round(det) > 0 ? "+1" : "−1"}</td></tr>`);
+  }
+  $("ktab").querySelector("tbody").innerHTML = rows.join("");
+}
+
+function syncOut() {
+  $("epso").textContent = S.eps.toFixed(3); $("no").textContent = S.n.toFixed(2); $("spdo").textContent = S.spd.toFixed(1) + "×";
+  $("eps").disabled = S.rule !== "merge";
+}
+function redraw() { drawSeq(); drawRoots(); drawRel(); readouts(); }
+
+$("rule").addEventListener("change", e => { S.rule = e.target.value; if (S.rule === "trib") { S.eps = 1; $("eps").value = 1; } build(); syncOut(); redraw(); });
+CC.bindRange("eps", v => { S.eps = v; build(); }, () => { syncOut(); redraw(); });
+CC.bindRange("n", v => { S.n = v; }, () => { syncOut(); redraw(); });
+CC.bindRange("spd", v => { S.spd = v; }, syncOut);
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("play").textContent = S.playing ? "Pause" : "Play";
+$("fs").onclick = CC.toggleFullscreen;
+window.addEventListener("resize", redraw);
+
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (S.playing) {
+    S.n += dt * S.spd * 1.2; if (S.n > NMAX) S.n = -NMAX;
+    if (document.activeElement !== $("n")) $("n").value = S.n;
+    syncOut(); redraw();
+  }
+  requestAnimationFrame(frame);
+}
+{ const h = new URLSearchParams(location.hash.slice(1));
+  if (RULES[h.get("rule")]) { S.rule = h.get("rule"); $("rule").value = S.rule; }
+  if (h.has("eps")) { S.eps = +h.get("eps"); $("eps").value = S.eps; }
+  if (h.get("play") === "0") { S.playing = false; $("play").textContent = "Play"; } }
+buildLocus(); buildTable(); build(); syncOut(); redraw(); requestAnimationFrame(frame);
+</script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

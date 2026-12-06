@@ -1,0 +1,57 @@
+/* Confluence Cosmology: shared explorer theme (the "card dashboard" layout). */
+:root{
+  --bg:#0b0e17;--panel:#121726;--line:#232b42;--text:#dfe6f5;--muted:#8d98b5;--head:#c3cce3;
+  --mass:#dfa5ff;--energy:#5bd2ef;--gold:#ffc94d;--green:#7be0b0;--exp:#f58c79;--con:#82a3ff;
+  --cream:#f1e3b0;--light:#ffecaa;--matter:#f0b35a;--violet:#c59bff;
+  --der:#7fd69a;--ass:#f0b35a;--tst:#7cc4ff;--ref:#ef7f7f;--opn:#c59bff
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;padding:10px 14px;gap:10px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:12px;flex:1;min-width:260px}
+button,select{background:#1b2236;color:var(--text);border:1px solid #2f3a58;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+button:hover,select:hover{background:#242d47}
+button.on{border-color:var(--gold);color:var(--gold)}
+button:disabled,input:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;height:min(57vh,640px);min-height:340px}
+.grid.even{grid-template-columns:1fr 1fr}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.card h2{font-size:12px;font-weight:600;margin:0 0 4px;color:var(--head);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 span{font-weight:400;color:var(--muted)}
+.cv{flex:1;min-height:0;position:relative}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas.drag{cursor:grab}canvas.drag:active{cursor:grabbing}
+.right{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.bottom{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px}
+.ctl{display:grid;grid-template-columns:auto 1fr 64px;gap:3px 8px;align-items:center}
+.ctl label{color:var(--muted);white-space:nowrap}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+.ctl .sep{grid-column:1/-1;border-top:1px solid var(--line);margin:3px 0}
+input[type=range]{width:100%;accent-color:#9fb4ff;margin:2px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;align-items:center}
+.chk{color:var(--muted);display:flex;gap:4px;align-items:center;white-space:nowrap}
+.ro{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-variant-numeric:tabular-nums}
+.ro .k{color:var(--muted)}
+.ro .h{grid-column:1/-1;color:var(--head)!important;font-weight:600;margin-top:5px}
+.stage{font-size:14px;font-weight:600;margin:2px 0}
+.note{color:var(--muted);font-size:11.5px;margin-top:5px}
+.legend{display:flex;gap:10px;font-size:11px;color:var(--muted);font-weight:400;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+td,th{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{color:var(--head);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.about{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+details.about summary{cursor:pointer;color:var(--head);font-weight:600}
+details.about p{color:#c7cfe3;max-width:1100px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:9px;border:1px solid;margin-left:4px;font-weight:400;vertical-align:1px}
+.der{color:var(--der);border-color:#2f5a3d}.ass{color:var(--ass);border-color:#6a4d22}.tst{color:var(--tst);border-color:#2a4a66}
+.ref{color:var(--ref);border-color:#6a2f2f}.opn{color:var(--opn);border-color:#4f3a70}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1100px){.grid,.grid.even,.grid.three{grid-template-columns:1fr;height:auto}.grid>.card{height:380px}.right{grid-template-rows:300px 300px}.bottom{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

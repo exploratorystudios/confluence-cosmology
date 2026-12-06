@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Directions From a Relationship | Orbital Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>.grid{grid-template-columns:1fr 1.15fr 0.9fr}</style>
+</head>
+<body>
+<header>
+  <h1>Directions From a Relationship</h1>
+  <div class="sub">A single angular-momentum mode is perfectly round: it picks out no direction. Two modes turning opposite ways interfere, and lobes appear (the shape of a p or d orbital). Lay the same two modes out in <b>time</b> instead of space and you get quantum beats. In both, the balance between the modes sets the contrast and their relative phase sets where the bright parts sit.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>In space: lobes from two counter-rotating modes <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>m = +ℓ alone</span><span><i class="dot" style="background:var(--energy)"></i>m = −ℓ alone</span><span><i class="dot" style="background:var(--gold)"></i>together</span></span></h2>
+    <div class="cv"><canvas id="cspace" role="img" aria-label="Polar plot of the density of two counter-rotating angular modes"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>In time: a decaying beat <span>ln of the measured intensity</span></h2>
+    <div class="cv"><canvas id="ctime" role="img" aria-label="Log intensity against time for a two-mode beat"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>The beat as a spiral <span>angle = relative phase · radius = short mode’s share</span></h2>
+    <div class="cv"><canvas id="cspi" role="img" aria-label="Spiral of relative phase against balance for the chosen beat"></canvas></div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <button id="play">Pause</button>
+      <label class="chk" for="m">Angular number ℓ</label>
+      <select id="m"><option value="1">1 (p-like)</option><option value="2" selected>2 (d-like)</option><option value="3">3 (f-like)</option></select>
+      <label class="chk" for="tm">Time model</label>
+      <select id="tm"><option value="trib" selected>tribonacci step</option><option value="kaon">neutral kaons</option><option value="equal">equal lifetimes</option><option value="custom">custom</option></select>
+    </div>
+    <div class="ctl">
+      <label for="beta">Balance β (space)</label><input id="beta" type="range" min="-3" max="3" step="0.01" value="0"><output id="betao"></output>
+      <label for="alpha">Relative phase α</label><input id="alpha" type="range" min="0" max="360" step="1" value="0"><output id="alphao"></output>
+      <div class="sep"></div>
+      <label for="dw">Frequency gap Δω</label><input id="dw" type="range" min="0" max="4" step="0.01" value="2.18"><output id="dwo"></output>
+      <label for="dg">Decay gap ΔΓ/2</label><input id="dg" type="range" min="0" max="2" step="0.01" value="0.91"><output id="dgo"></output>
+    </div>
+    <p class="note">The gap sliders only act in the custom model. The others use fixed values: tribonacci Δω = arg μ = 2.176 rad and ΔΓ/2 = 1.5 ln τ = 0.914 per step; kaons Δm = 0.474 and ΔΓ/2 = 0.499 per K<sub>S</sub> lifetime.</p>
+  </div>
+  <div class="card">
+    <h2>Readouts</h2>
+    <div class="ro" id="ro"></div>
+  </div>
+  <div class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>One mode alone has a round density; two make 2ℓ lobes</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Contrast of the lobes = sech β; ⟨L<sub>z</sub>⟩ = −ℓħ tanh β</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Tribonacci has the structure of a decaying two-level beat, pitch 2.381</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Neutral kaons show the same structure, pitch 0.950</td><td><span class="tag ref">measured</span></td></tr>
+      <tr><td>Space and time come from the primordial modes this way</td><td><span class="tag ass">assumed</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>Space.</b> Take ψ(φ) = A₊ e^{iℓφ} + A₋ e^{−iℓφ + iα}. Each term alone has |ψ|² constant in φ: no preferred direction. Together, |ψ|² = A₊² + A₋² + 2A₊A₋ cos(2ℓφ − α): 2ℓ lobes. With β = ln(A₋/A₊), the lobe contrast is 2A₊A₋/(A₊² + A₋²) = sech β and the average angular momentum is ⟨L<sub>z</sub>⟩ = −ℓħ tanh β. The real orbitals of chemistry (p<sub>x</sub>, d<sub>xy</sub>, …) are the equal-weight case β = 0. Changing α rotates the lobes by α/2ℓ: in a magnetic field this happens steadily (Larmor precession) <span class="tag der">standard quantum mechanics</span>.</p>
+  <p><b>Time.</b> Two energy levels with lifetimes give I(t) = A<sub>L</sub>² e^{−Γ<sub>L</sub>t} + A<sub>S</sub>² e^{−Γ<sub>S</sub>t} + 2A<sub>L</sub>A<sub>S</sub> e^{−Γ̄t} cos(Δω t − α). The balance ln(A<sub>S</sub>/A<sub>L</sub>) changes at rate ΔΓ/2 while the relative phase advances at Δω. Their ratio, the <b>pitch</b> Δω/(ΔΓ/2), is the turn per unit of balance change. Unlike space, time needs no closure: the phase can turn by any angle per unit, which is why a 124.69° turn per step is natural here.</p>
+  <p><b>Tribonacci as a beat.</b> Relative to its growing part, the turning part of tribonacci shrinks by τ^(−3/2) and turns by 124.69° each step: a decaying beat with ΔΓ/2 = 1.5 ln τ = 0.914 and Δω = arg μ = 2.176 per step, pitch 2.381. Neutral kaons (K<sub>S</sub> and K<sub>L</sub>, which decay to two pions) have pitch Δm/(ΔΓ/2) = 0.950, with the interference hump near 12 K<sub>S</sub> lifetimes. The comparison shows the tribonacci clock has the structure of a real physical process; it does not say kaons are tribonacci <span class="tag der">structural match</span> <span class="tag opn">physical link open</span>.</p>
+</details>
+
+<script src="lib/core.js"></script>
+<script>
+"use strict";
+const { $, fit, rgba, mix, COL, fmt, text, dot, line, poly, frame2D, axes, TAU, TRIB } = CC;
+const MODELS = {
+  trib:  { name: "tribonacci step", unit: "rule steps", T: 9, gL: 0, gS: 2 * TRIB.rapidity, dw: TRIB.argMu, ratio: 18, alpha: 0 },
+  kaon:  { name: "neutral kaons", unit: "K_S lifetimes", T: 22, gL: 1 / 571.4, gS: 1, dw: 0.474, ratio: 2.232e-3, alpha: 43.5 * Math.PI / 180 },
+  equal: { name: "equal lifetimes", unit: "time units", T: 12, gL: 0.15, gS: 0.15, dw: 2.0, ratio: 1, alpha: 0 },
+  custom:{ name: "custom", unit: "time units", T: 10, gL: 0, gS: 1.82, dw: 2.18, ratio: 6, alpha: 0 }
+};
+const S = { m: 2, beta: 0, alpha: 0, tm: "trib", playing: !CC.reducedMotion(), t: 0, dw: 2.18, dg: 0.91 };
+const model = () => { const M = MODELS[S.tm]; if (S.tm === "custom") { M.dw = S.dw; M.gS = 2 * S.dg; } return M; };
+// amplitudes: long-lived A_L = ratio, short-lived A_S = 1 at t = 0
+const comps = (M, t) => { const aL = M.ratio * Math.exp(-M.gL * t / 2), aS = Math.exp(-M.gS * t / 2); return { aL, aS, th: M.dw * t - M.alpha }; };
+const inten = (M, t) => { const { aL, aS, th } = comps(M, t); return aL * aL + aS * aS + 2 * aL * aS * Math.cos(th); };
+
+function drawSpace() {
+  const { ctx, w, h } = fit($("cspace"));
+  const cx = w / 2, cy = h / 2 + 4, R = Math.min(w, h) / 2 - 22;
+  const Ap = 1 / Math.sqrt(1 + Math.exp(2 * S.beta)), Am = Math.exp(S.beta) * Ap, a = S.alpha * Math.PI / 180, m = S.m;
+  const dens = f => Ap * Ap + Am * Am + 2 * Ap * Am * Math.cos(2 * m * f - a); // max 2 at β = 0
+  // filled glow
+  const N = 360;
+  for (let i = 0; i < N; i++) {
+    const f0 = i / N * TAU, f1 = (i + 1) / N * TAU, d = dens(f0) / 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, -f1, -f0); ctx.closePath();
+    ctx.fillStyle = rgba(COL.GOLD, 0.05 + 0.45 * d * d); ctx.fill();
+  }
+  ctx.strokeStyle = "rgba(140,155,190,0.25)"; ctx.lineWidth = 1; [0.5, 1].forEach(f => { ctx.beginPath(); ctx.arc(cx, cy, R * f, 0, TAU); ctx.stroke(); });
+  // single modes: round
+  ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
+  ctx.strokeStyle = rgba(COL.MASS, 0.9); ctx.beginPath(); ctx.arc(cx, cy, R * Ap * Ap / 2 * 2, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = rgba(COL.ENERGY, 0.9); ctx.beginPath(); ctx.arc(cx, cy, R * Am * Am / 2 * 2, 0, TAU); ctx.stroke();
+  ctx.setLineDash([]);
+  const pts = []; for (let i = 0; i <= N; i++) { const f = i / N * TAU, r = R * dens(f) / 2; pts.push([cx + r * Math.cos(f), cy - r * Math.sin(f)]); }
+  ctx.strokeStyle = rgba(COL.GOLD, 1); ctx.lineWidth = 2.2; poly(ctx, pts);
+  text(ctx, "dashed rings: each mode alone (no direction)", 8, h - 8, { font: "10.5px system-ui", color: "#8d98b5" });
+  text(ctx, "outer ring = density 2 (equal strengths, in phase)", 8, 14, { font: "10.5px system-ui", color: "#8d98b5" });
+}
+
+function drawTime() {
+  const { ctx, w, h } = fit($("ctime"));
+  const M = model(), T = M.T;
+  let lo = Infinity, hi = -Infinity; const vals = [];
+  for (let t = 0; t <= T + 1e-9; t += T / 600) { const I = inten(M, t), { aL, aS } = comps(M, t); const v = [t, Math.log(Math.max(I, 1e-30)), Math.log(aL * aL + 1e-300), Math.log(aS * aS)]; vals.push(v); lo = Math.min(lo, v[1], v[2] < -1e2 ? Infinity : v[2], v[3]); hi = Math.max(hi, v[1]); }
+  lo = Math.max(lo, hi - 30);
+  const F = frame2D(w, h, 0, T, lo - 0.5, hi + 0.8, { l: 40, r: 10, t: 10, b: 30 });
+  const xt = []; for (let k = 0; k <= T; k += T > 15 ? 5 : T > 8 ? 2 : 1) xt.push(k);
+  axes(ctx, F, { xticks: xt, xlabel: "time (" + M.unit + ")", ylabel: "ln I", zeroY: false });
+  const curve = (j, col, wdt, dash) => { ctx.strokeStyle = col; ctx.lineWidth = wdt; ctx.setLineDash(dash || []); poly(ctx, vals.filter(v => v[j] > F.y0 - 2).map(v => [F.X(v[0]), F.Y(Math.max(F.y0, v[j]))])); ctx.setLineDash([]); };
+  if (M.ratio > 0 && M.gL < 50) curve(2, rgba(COL.MASS, 0.8), 1.3, [5, 4]);
+  curve(3, rgba(COL.ENERGY, 0.8), 1.3, [5, 4]);
+  curve(1, rgba(COL.GOLD, 1), 2.2);
+  const x = F.X(S.t % T); ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.lineWidth = 1; line(ctx, [x, F.m.t], [x, F.m.t + F.H]);
+  text(ctx, "dashed: each mode alone · gold: both together", F.m.l + 6, F.m.t + 12, { font: "10.5px system-ui", color: "#c3cce3" });
+  if (S.tm === "kaon") text(ctx, "interference hump near 12 lifetimes, where the two terms are equal", F.m.l + 6, F.m.t + 26, { font: "10.5px system-ui", color: "#ffc94d" });
+}
+
+function drawSpiral() {
+  const { ctx, w, h } = fit($("cspi"));
+  const M = model(), cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 16;
+  ctx.strokeStyle = "rgba(140,155,190,0.25)"; ctx.lineWidth = 1; [0.5, 1].forEach(f => { ctx.beginPath(); ctx.arc(cx, cy, R * f, 0, TAU); ctx.stroke(); });
+  const share = t => { const { aL, aS } = comps(M, t); return aS * aS / (aL * aL + aS * aS); };
+  const pts = []; for (let t = 0; t <= M.T + 1e-9; t += M.T / 800) { const { th } = comps(M, t), r = R * share(t); pts.push([cx + r * Math.cos(th), cy - r * Math.sin(th)]); }
+  ctx.strokeStyle = rgba(COL.GOLD, 0.9); ctx.lineWidth = 1.6; poly(ctx, pts);
+  const t = S.t % M.T, { th } = comps(M, t), r = R * share(t); dot(ctx, [cx + r * Math.cos(th), cy - r * Math.sin(th)], 5, "#fff");
+  text(ctx, "outer ring: all short-lived · middle ring: equal", 6, h - 8, { font: "10.5px system-ui", color: "#8d98b5" });
+}
+
+function readouts() {
+  const M = model(), dG = (M.gS - M.gL) / 2, pitch = dG > 1e-9 ? M.dw / dG : Infinity;
+  const Ap = 1 / Math.sqrt(1 + Math.exp(2 * S.beta)), Am = Math.exp(S.beta) * Ap;
+  CC.readouts($("ro"), [["h", "Space"], ["Lobes", String(2 * S.m)], ["Contrast sech β", (1 / Math.cosh(S.beta)).toFixed(4)], ["Check 2A₊A₋/(A₊²+A₋²)", (2 * Ap * Am).toFixed(4)],
+    ["⟨L_z⟩ / ħ = −ℓ tanh β", (-S.m * Math.tanh(S.beta)).toFixed(3)], ["Lobe rotation α / 2ℓ", (S.alpha / (2 * S.m)).toFixed(1) + "°"],
+    ["h", "Time: " + M.name], ["Phase per unit Δω", M.dw.toFixed(4) + " rad"], ["Balance change per unit ΔΓ/2", dG.toFixed(4)],
+    ["Pitch Δω/(ΔΓ/2)", pitch === Infinity ? "∞ (phase turns, balance never changes)" : pitch.toFixed(3)],
+    ["Tribonacci · kaons", TRIB.pitch.toFixed(3) + " · " + (0.474 / ((1 - 1 / 571.4) / 2)).toFixed(3)]]);
+}
+function syncOut() {
+  $("betao").textContent = S.beta.toFixed(2); $("alphao").textContent = Math.round(S.alpha) + "°";
+  $("dwo").textContent = S.dw.toFixed(2); $("dgo").textContent = S.dg.toFixed(2);
+  $("dw").disabled = $("dg").disabled = S.tm !== "custom";
+}
+function redraw() { drawSpace(); drawTime(); drawSpiral(); readouts(); }
+CC.bindRange("beta", v => S.beta = v, () => { syncOut(); redraw(); });
+CC.bindRange("alpha", v => S.alpha = v, () => { syncOut(); redraw(); });
+CC.bindRange("dw", v => S.dw = v, () => { syncOut(); redraw(); });
+CC.bindRange("dg", v => S.dg = v, () => { syncOut(); redraw(); });
+$("m").onchange = e => { S.m = +e.target.value; redraw(); };
+$("tm").onchange = e => { S.tm = e.target.value; S.t = 0; syncOut(); redraw(); };
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("play").textContent = S.playing ? "Pause" : "Play";
+$("fs").onclick = CC.toggleFullscreen;
+window.addEventListener("resize", redraw);
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (S.playing) {
+    S.alpha = (S.alpha + dt * 30) % 360; if (document.activeElement !== $("alpha")) $("alpha").value = S.alpha;
+    S.t += dt * model().T / 10; syncOut(); redraw();
+  }
+  requestAnimationFrame(frame);
+}
+{ const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("play") === "0") { S.playing = false; $("play").textContent = "Play"; }
+  if (MODELS[h.get("tm")]) { S.tm = h.get("tm"); $("tm").value = S.tm; } }
+syncOut(); redraw(); requestAnimationFrame(frame);
+</script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

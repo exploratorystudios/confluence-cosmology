@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Light-Cone Reading | Spinor Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>.grid{grid-template-columns:1.25fr 1fr}</style>
+</head>
+<body>
+<header>
+  <h1>The Light-Cone Reading</h1>
+  <div class="sub">Two complex amplitudes make a <b>spinor</b>, and every spinor names a light ray: a direction on the sky (the same sphere as the qubit’s Bloch sphere) plus a brightness. One tribonacci step turns that sky by 124.69° and boosts it with rapidity 0.914. The balance between the modes is the rapidity, and their overlap is 1/γ.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>The sky of directions <span class="legend"><span><i class="dot" style="background:var(--gold)"></i>light-ray direction</span><span><i class="dot" style="background:var(--mass)"></i>growing pole</span><span><i class="dot" style="background:var(--energy)"></i>turning pole</span><span>drag to rotate</span></span></h2>
+    <div class="cv"><canvas id="csky" class="drag" role="img" aria-label="Sphere of light-ray directions with the path traced by tribonacci steps"></canvas></div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>The boost on its own <span>time t up, the pole direction z across</span></h2>
+      <div class="cv"><canvas id="cboost" role="img" aria-label="Spacetime diagram with light cone, unit hyperbola and the current rapidity"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Two light rays make a mass <span>log₁₀ m² for consecutive steps</span></h2>
+      <div class="cv"><canvas id="cmass" role="img" aria-label="Bar chart of the invariant mass squared of consecutive pairs of light rays"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <button id="play">Pause</button>
+      <button id="stepb">◀ one step</button><button id="stepf">one step ▶</button>
+      <label class="chk" for="part">Show the step as</label>
+      <select id="part"><option value="both" selected>boost + rotation</option><option value="boost">boost only</option><option value="rot">rotation only</option></select>
+      <button id="rv">Reset view</button>
+    </div>
+    <div class="ctl">
+      <label for="n">Step n</label><input id="n" type="range" min="-6" max="6" step="0.01" value="-3"><output id="no"></output>
+      <label for="b0">Balance at step 0</label><input id="b0" type="range" min="-2" max="2" step="0.01" value="0"><output id="b0o"></output>
+      <label for="p0">Phase at step 0</label><input id="p0" type="range" min="0" max="360" step="1" value="0"><output id="p0o"></output>
+      <label for="spd">Speed</label><input id="spd" type="range" min="0.2" max="3" step="0.1" value="1"><output id="spdo"></output>
+      <div class="sep"></div>
+      <label for="yaw">View yaw</label><input id="yaw" type="range" min="-180" max="180" step="1" value="-30"><output id="yawo"></output>
+      <label for="pit">View pitch</label><input id="pit" type="range" min="-80" max="80" step="1" value="18"><output id="pito"></output>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Readouts</h2>
+    <div class="ro" id="ro" aria-live="off"></div>
+  </div>
+  <div class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>Each normalized pair of amplitudes is a null direction: t = 1, z = tanh β, sideways = sech β</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>The step ζ → (μ/τ)ζ is a Lorentz transformation: boost 0.914 (0.723c) + turn 124.69°</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Balance β = rapidity, overlap 2AₘAₑ = sech β = 1/γ</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Consecutive rays give m² growing by exactly τ per step</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>The primordial modes <i>are</i> a spinor of our spacetime</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>The rule’s 3×3 matrix itself preserves a spacetime metric</td><td><span class="tag ref">refuted</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>Spinor to light ray.</b> Write the two amplitudes as a column ψ = (a, b). The four numbers t = |a|² + |b|², z = |a|² − |b|², x + iy = 2 a̅ b form a vector with t² − x² − y² − z² = 0: it lies on the light cone. Normalizing so that t = 1 and writing β = ln(|a|/|b|) gives z = tanh β and a sideways part of length 2|a||b| = sech β pointing at the relative phase angle. Ratio ζ = b/a is the point on the sky (stereographic coordinate).</p>
+  <p><b>The step is a Lorentz transformation.</b> Tribonacci multiplies the growing part by τ and the turning part by μ, so ζ → (μ/τ)ζ. The matrix diag((τ/μ)^½, (μ/τ)^½) has determinant 1, so it is in SL(2,C), which is the double cover of the Lorentz group. Its eigenvalue ratio τ/μ has size τ^(3/2) and angle −124.69°, so it is a boost along z with rapidity ln τ^(3/2) = 0.914 (speed tanh 0.914 = 0.723c) combined with a rotation by 124.69° about the same axis. Repeated, it traces a loxodrome on the sky <span class="tag der">derived</span>.</p>
+  <p><b>Overlap is 1/γ.</b> A boost of rapidity β has γ = cosh β. The overlap of the normalized modes 2AₘAₑ = sech β = 1/γ. Read that way, the overlap is the rate at which a moving clock ticks compared with the frame’s own time. This replaces the project’s older reading of overlap as size.</p>
+  <p><b>Mass from two light rays.</b> Two null vectors k₁, k₂ add to a timelike vector with m² = 2 k₁·k₂ = 4|a₁b₂ − a₂b₁|². For consecutive tribonacci steps |a₁b₂ − a₂b₁|² ∝ |τμ|²ⁿ = τⁿ, so m² grows by exactly τ per step. In a frame where lengths also grow, that is how a constant physical mass looks in comoving units (see the Friedmann chapter). In the light-cone reading, light rays have t = |x| (three numbers fix the fourth), while a mass carries an extra, internal time m² = t² − |x|² <span class="tag ass">interpretation</span>.</p>
+</details>
+
+<script src="lib/core.js"></script>
+<script>
+"use strict";
+const { $, C, fit, rgba, mix, COL, fmt, text, dot, line, TAU, TRIB } = CC;
+const K = TRIB.rapidity, ARG = TRIB.argMu;
+const S = { n: -3, b0: 0, p0: 0, part: "both", playing: !CC.reducedMotion(), spd: 1, yaw: -30 * Math.PI / 180, pitch: 18 * Math.PI / 180 };
+const NMIN = -6, NMAX = 6;
+
+// balance (rapidity) and relative phase at step t, optionally keeping only one part of the step
+const beta = t => S.b0 + (S.part === "rot" ? 0 : K * t);
+const phase = t => S.p0 * Math.PI / 180 + (S.part === "boost" ? 0 : ARG * t);
+// normalized null direction on the unit sphere: z = tanh β toward the growing pole
+const dir = t => { const b = beta(t), th = phase(t), s = 1 / Math.cosh(b); return [s * Math.cos(th), Math.tanh(b), s * Math.sin(th)]; };
+// unnormalized spinor for the mass panel: a = τ^t e^{β0/2}, b = μ^t e^{−β0/2} (complex)
+const spinor = t => [C.scale([Math.pow(TRIB.tau, t), 0], Math.exp(S.b0 / 2)), C.scale(C.mul(C.polar(Math.pow(TRIB.absMu, t), ARG * t), C.polar(1, S.p0 * Math.PI / 180)), Math.exp(-S.b0 / 2))];
+const pairMass2 = n => { const [a1, b1] = spinor(n), [a2, b2] = spinor(n + 1); return 4 * Math.pow(C.abs(C.sub(C.mul(a1, b2), C.mul(a2, b1))), 2); };
+
+function drawSky() {
+  const cv = $("csky"), { ctx, w, h } = fit(cv);
+  const P = CC.projector(w, h, S.yaw, S.pitch, { dist: 7, f: Math.min(w, h) * 2.6 });
+  const R = 1.25, Q = v => P(v[0] * R, v[1] * R, v[2] * R);
+  // sphere grid, dimmed at the back
+  const seg = (a, b) => { const pa = Q(a), pb = Q(b), back = (pa[2] + pb[2]) / 2 > 0; ctx.strokeStyle = back ? "rgba(140,155,190,0.10)" : "rgba(140,155,190,0.28)"; line(ctx, pa, pb); };
+  ctx.lineWidth = 1;
+  for (let lat = -60; lat <= 60; lat += 30) { const y = Math.sin(lat * Math.PI / 180), r = Math.cos(lat * Math.PI / 180); for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, b = (i + 1) / 48 * TAU; seg([r * Math.cos(a), y, r * Math.sin(a)], [r * Math.cos(b), y, r * Math.sin(b)]); } }
+  for (let lon = 0; lon < 180; lon += 30) { const c = Math.cos(lon * Math.PI / 180), s = Math.sin(lon * Math.PI / 180); for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, b = (i + 1) / 48 * TAU; seg([Math.cos(a) * c, Math.sin(a), Math.cos(a) * s], [Math.cos(b) * c, Math.sin(b), Math.cos(b) * s]); } }
+  const N = Q([0, 1, 0]), Sth = Q([0, -1, 0]);
+  dot(ctx, N, 5, rgba(COL.MASS, 1)); dot(ctx, Sth, 5, rgba(COL.ENERGY, 1));
+  text(ctx, "growing part dominates (β → +∞)", N[0] + 8, N[1] - 6, { color: "#dfa5ff" });
+  text(ctx, "turning part dominates (β → −∞)", Sth[0] + 8, Sth[1] + 14, { color: "#5bd2ef" });
+  dot(ctx, Q([1, 0, 0]), 2, "rgba(255,255,255,0.4)");
+  // equator label: equal strengths
+  const eq = Q([0, 0, -1]); text(ctx, "equator: equal strengths, overlap largest", eq[0] + 6, eq[1] - 6, { font: "10.5px system-ui", color: "#8d98b5" });
+  // continuous path
+  ctx.lineWidth = 2;
+  let prev = null;
+  for (let t = NMIN; t <= NMAX + 1e-9; t += 0.02) {
+    const p = Q(dir(t));
+    if (prev) { ctx.strokeStyle = rgba(mix(COL.ENERGY, COL.MASS, (t - NMIN) / (NMAX - NMIN)), p[2] > 0 ? 0.3 : 0.95); line(ctx, prev, p); }
+    prev = p;
+  }
+  for (let n = NMIN; n <= NMAX; n++) { const p = Q(dir(n)); dot(ctx, p, 3.2, p[2] > 0 ? "rgba(255,255,255,0.35)" : "#fff"); if (Math.abs(n) <= 3) text(ctx, String(n).replace("-", "−"), p[0] + 6, p[1] + 3, { font: "10px system-ui", color: "#c3cce3" }); }
+  // current ray from the centre
+  const O = P(0, 0, 0), d = dir(S.n), p = Q(d);
+  ctx.strokeStyle = rgba(COL.GOLD, 0.95); ctx.lineWidth = 2.4; line(ctx, O, p); dot(ctx, p, 6, rgba(COL.GOLD, 1));
+  // its sideways part (length sech β) projected on the equatorial plane
+  const foot = Q([d[0], 0, d[2]]); ctx.setLineDash([3, 4]); ctx.strokeStyle = rgba(COL.GOLD, 0.6); ctx.lineWidth = 1; line(ctx, O, foot); line(ctx, foot, p); ctx.setLineDash([]);
+  text(ctx, S.part === "both" ? "a loxodrome: each step turns 124.69° and slides toward the growing pole" : S.part === "boost" ? "boost only: the ray slides along one meridian" : "rotation only: the ray circles one latitude", 10, h - 8, { font: "11px system-ui", color: "#c3cce3" });
+}
+
+function drawBoost() {
+  const { ctx, w, h } = fit($("cboost"));
+  const F = CC.frame2D(w, h, -3.2, 3.2, 0, 4.4, { l: 30, r: 10, t: 8, b: 26 });
+  CC.axes(ctx, F, { xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [1, 2, 3], xlabel: "z (along the pole)" });
+  ctx.strokeStyle = rgba(COL.LIGHT, 0.6); ctx.setLineDash([5, 4]); line(ctx, [F.X(0), F.Y(0)], [F.X(3.2), F.Y(3.2)]); line(ctx, [F.X(0), F.Y(0)], [F.X(-3.2), F.Y(3.2)]); ctx.setLineDash([]);
+  text(ctx, "light cone", F.X(2.25), F.Y(2.6), { color: "#ffecaa", font: "10.5px system-ui" });
+  ctx.strokeStyle = rgba(COL.GREEN, 0.75); ctx.lineWidth = 1.6; ctx.beginPath();
+  for (let r = -1.95; r <= 1.9501; r += 0.02) { const p = [F.X(Math.sinh(r)), F.Y(Math.cosh(r))]; r === -1.95 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); }
+  ctx.stroke(); text(ctx, "t² − z² = 1", F.X(-2.9), F.Y(3.0), { color: "#7be0b0", font: "10.5px system-ui" });
+  for (let n = NMIN; n <= NMAX; n++) { const b = beta(n); if (Math.abs(b) < 2) dot(ctx, [F.X(Math.sinh(b)), F.Y(Math.cosh(b))], 2.5, "rgba(255,255,255,0.6)"); }
+  const b = beta(S.n), x = Math.sinh(b), t = Math.cosh(b);
+  if (Math.abs(b) < 2.05) {
+    ctx.strokeStyle = rgba(COL.GOLD, 1); ctx.lineWidth = 2.2; line(ctx, [F.X(0), F.Y(0)], [F.X(x), F.Y(t)]); dot(ctx, [F.X(x), F.Y(t)], 5, rgba(COL.GOLD, 1));
+    ctx.setLineDash([2, 3]); ctx.strokeStyle = "rgba(255,201,77,0.5)"; ctx.lineWidth = 1; line(ctx, [F.X(x), F.Y(t)], [F.X(x), F.Y(0)]); line(ctx, [F.X(x), F.Y(t)], [F.X(0), F.Y(t)]); ctx.setLineDash([]);
+    text(ctx, "γ = " + t.toFixed(3), F.X(0) + 4, F.Y(t) - 4, { color: "#ffc94d" });
+  } else text(ctx, "rapidity " + b.toFixed(2) + " is off this chart", F.X(0), F.Y(1.8), { align: "center", color: "#ffc94d" });
+  text(ctx, "rapidity β = balance · speed tanh β · clock rate 1/γ = overlap", F.m.l + 4, F.m.t + 12, { font: "10.5px system-ui", color: "#c3cce3" });
+}
+
+function drawMass() {
+  const { ctx, w, h } = fit($("cmass"));
+  const vals = []; for (let n = NMIN; n < NMAX; n++) vals.push([n, Math.log10(pairMass2(n))]);
+  const lo = Math.min(...vals.map(v => v[1])) - 0.3, hi = Math.max(...vals.map(v => v[1])) + 0.3;
+  const F = CC.frame2D(w, h, NMIN - 0.6, NMAX - 0.4, lo, hi, { l: 34, r: 10, t: 8, b: 26 });
+  const yt = []; for (let k = Math.ceil(lo); k <= hi; k++) yt.push(k);
+  CC.axes(ctx, F, { xticks: [-6, -3, 0, 3], yticks: yt, xlabel: "pair (n, n+1)" });
+  const bw = F.W / 14 * 0.7;
+  vals.forEach(([n, v]) => { const cur = Math.floor(S.n) === n; ctx.fillStyle = rgba(COL.MATTER, cur ? 1 : 0.5); ctx.fillRect(F.X(n) - bw / 2, F.Y(v), bw, F.Y(lo) - F.Y(v)); });
+  text(ctx, "each bar is log₁₀ τ = 0.265 taller than the last", F.m.l + 4, F.m.t + 12, { font: "10.5px system-ui", color: "#c3cce3" });
+}
+
+function readouts() {
+  const b = beta(S.n), g = Math.cosh(b), m0 = pairMass2(Math.floor(S.n)), m1 = pairMass2(Math.floor(S.n) + 1);
+  const th = ((phase(S.n) % TAU) + TAU) % TAU;
+  const rows = [["h", "At the current step"], ["Step n", S.n.toFixed(2)], ["Balance β = rapidity", b.toFixed(3)], ["Speed tanh β (units of c)", Math.tanh(b).toFixed(3)],
+    ["γ = cosh β", fmt(g, { p: 4 })], ["Clock rate 1/γ = sech β", (1 / g).toFixed(4)], ["Overlap AₘAₑ = ½ sech β", (0.5 / g).toFixed(4)], ["Relative phase", CC.deg(th, 1)],
+    ["h", "One tribonacci step"], ["Boost rapidity 1.5 ln τ", K.toFixed(4)], ["Boost speed", TRIB.speed.toFixed(4) + " c"], ["Rotation arg μ", CC.deg(ARG, 2)],
+    ["Pair m² ratio (next / this)", (m1 / m0).toFixed(5)], ["τ for comparison", TRIB.tau.toFixed(5)]];
+  CC.readouts($("ro"), rows);
+}
+
+function syncOut() {
+  $("no").textContent = S.n.toFixed(2); $("b0o").textContent = S.b0.toFixed(2); $("p0o").textContent = S.p0 + "°";
+  $("spdo").textContent = S.spd.toFixed(1) + "×"; $("yawo").textContent = Math.round(S.yaw * 180 / Math.PI) + "°"; $("pito").textContent = Math.round(S.pitch * 180 / Math.PI) + "°";
+}
+function redraw() { drawSky(); drawBoost(); drawMass(); readouts(); }
+const setN = v => { S.n = Math.max(NMIN, Math.min(NMAX, v)); $("n").value = S.n; syncOut(); redraw(); };
+CC.bindRange("n", v => S.n = v, () => { syncOut(); redraw(); });
+CC.bindRange("b0", v => S.b0 = v, () => { syncOut(); redraw(); });
+CC.bindRange("p0", v => S.p0 = v, () => { syncOut(); redraw(); });
+CC.bindRange("spd", v => S.spd = v, syncOut);
+CC.bindRange("yaw", v => S.yaw = v * Math.PI / 180, () => { syncOut(); redraw(); });
+CC.bindRange("pit", v => S.pitch = v * Math.PI / 180, () => { syncOut(); redraw(); });
+$("part").addEventListener("change", e => { S.part = e.target.value; redraw(); });
+$("stepf").onclick = () => setN(Math.floor(S.n + 1e-6) + 1);
+$("stepb").onclick = () => setN(Math.ceil(S.n - 1e-6) - 1);
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("play").textContent = S.playing ? "Pause" : "Play";
+$("rv").onclick = () => { S.yaw = -30 * Math.PI / 180; S.pitch = 18 * Math.PI / 180; $("yaw").value = -30; $("pit").value = 18; syncOut(); redraw(); };
+$("fs").onclick = CC.toggleFullscreen;
+CC.attachRotate($("csky"), S, { yawId: "yaw", pitId: "pit", onChange: () => { syncOut(); redraw(); } });
+window.addEventListener("resize", redraw);
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (S.playing) { S.n += dt * S.spd * 0.6; if (S.n > NMAX) S.n = NMIN; if (document.activeElement !== $("n")) $("n").value = S.n; syncOut(); redraw(); }
+  requestAnimationFrame(frame);
+}
+{ const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("play") === "0") { S.playing = false; $("play").textContent = "Play"; }
+  if (h.has("n")) { S.n = +h.get("n"); $("n").value = S.n; }
+  if (["both", "boost", "rot"].includes(h.get("part"))) { S.part = h.get("part"); $("part").value = S.part; } }
+syncOut(); redraw(); requestAnimationFrame(frame);
+</script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>
