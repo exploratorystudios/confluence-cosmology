@@ -37,17 +37,18 @@
   .pos{color:var(--pos)} .neg{color:var(--neg)} .inf{color:var(--inf)}
   code{color:#e8d9a8;font-size:12px}
 </style>
+<style>.cap{display:block;margin:2px 0 0;max-width:none;font-size:11.5px;line-height:1.35;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <div class="wrap">
   <h1>1/0 (two infinities, one point) <small>the number line bent into a circle, where +∞ and −∞ are the same place</small></h1>
 
-  <div class="panel" id="p3d"><div class="t">3D · history wrapped on the circle, time running along the cylinder (drag to rotate). The top seam marks ∞.</div><canvas id="c3d"></canvas></div>
+  <div class="panel" id="p3d"><div class="t">3D · history wrapped on the circle, time running along the cylinder (drag to rotate). The top seam marks ∞.<span class="cap">Running off to infinity on the line is just passing the top seam here.</span></div><canvas id="c3d"></canvas></div>
   <div class="rc">
-    <div class="panel"><div class="t">Projective circle · ray from ∞ through the point lands on the ordinary number line</div><canvas id="ccir"></canvas></div>
-    <div class="panel"><div class="t" id="srcTitle">Source</div><canvas id="csrc"></canvas></div>
+    <div class="panel"><div class="t">Projective circle · ray from ∞ through the point lands on the ordinary number line<span class="cap">One added point turns the line into a circle: 1/0 becomes a place you pass through, not a breakdown.</span></div><canvas id="ccir"></canvas></div>
+    <div class="panel"><div class="t"><span id="srcTitle">Source</span><span class="cap">The quantity being tracked. Watch where it runs off to infinity, and how the circle handles it.</span></div><canvas id="csrc"></canvas></div>
   </div>
-  <div class="panel" id="pt"><div class="t">Same history two ways · top: ordinary number line (spikes fly off-scale) · bottom: angle on the circle (±180° are the same point, ∞)</div><canvas id="ctime"></canvas></div>
+  <div class="panel" id="pt"><div class="t">Same history two ways · top: ordinary number line (spikes fly off-scale) · bottom: angle on the circle (±180° are the same point, ∞)<span class="cap">On the line the history spikes off-scale; on the circle it moves smoothly. The breakdown belongs to the picture, not the quantity.</span></div><canvas id="ctime"></canvas></div>
 
   <div class="bottom">
     <div class="box">

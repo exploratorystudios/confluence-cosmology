@@ -41,15 +41,16 @@
   details p{margin:8px 0}
   code{color:#e8d9a8}
 </style>
+<style>.cap{display:block;margin:2px 0 0;max-width:640px;font-size:11.5px;line-height:1.35;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <div class="wrap">
   <h1>From the rule to the two waves <small>how the tribonacci rule's numbers become two wave strengths and a clock</small></h1>
 
-  <div class="panel" id="pPlot"><div class="t">Top: size of each pattern (log scale), crossing once · Bottom: the same two sharing a fixed total, and their overlap</div><canvas id="cPlot"></canvas></div>
-  <div class="panel" id="pTurn"><div class="t">The turning part as an arrow: each step turns it 124.69° and shrinks it to 0.7374</div><canvas id="cTurn"></canvas></div>
+  <div class="panel" id="pPlot"><div class="t">Top: size of each pattern (log scale), crossing once · Bottom: the same two sharing a fixed total, and their overlap<span class="cap">Every number the rule makes is two waves added. Sharing a fixed total, one rises as the other falls, and they overlap most where they are equal.</span></div><canvas id="cPlot"></canvas></div>
+  <div class="panel" id="pTurn"><div class="t">The turning part as an arrow: each step turns it 124.69° and shrinks it to 0.7374<span class="cap">The turning wave is the clock hand: the same turn each step, a little shorter each time.</span></div><canvas id="cTurn"></canvas></div>
   <div class="panel" id="pTab"><div class="t">Every number the rule makes = growing part + turning part (exactly)</div><table id="tab"></table></div>
-  <div class="panel" id="pNorm"><div class="t">Left: a fixed total, A_g² + A_s² = 1 · Right: the clock (turning angle, last 3 steps)</div><canvas id="cNorm"></canvas></div>
+  <div class="panel" id="pNorm"><div class="t">Left: a fixed total, A_g² + A_s² = 1 · Right: the clock (turning angle, last 3 steps)<span class="cap">The two readings every later chapter uses: the shares of one whole, and the angle between them.</span></div><canvas id="cNorm"></canvas></div>
 
   <div class="bottom">
     <div class="box"><h3>Controls</h3>

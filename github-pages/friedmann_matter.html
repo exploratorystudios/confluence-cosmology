@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="lib/theme.css">
 <style>.grid{grid-template-columns:1.3fr 1fr}</style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -17,16 +18,16 @@
 
 <div class="grid">
   <div class="card">
-    <h2>How fast the universe grows <span class="legend"><span><i class="dot" style="background:var(--gold)"></i>clock B: step = e-folds of size</span><span><i class="dot" style="background:var(--con)"></i>clock A: step = field tick</span></span></h2>
+    <h2>How fast the universe grows <span class="legend"><span><i class="dot" style="background:var(--gold)"></i>clock B: step = e-folds of size</span><span><i class="dot" style="background:var(--con)"></i>clock A: step = field tick</span></span></h2><p class="cap">The test: does the rule’s mass make the universe grow like one full of matter? Gold settles on the matter line, blue only on radiation.</p>
     <div class="cv"><canvas id="cexp" role="img" aria-label="Local expansion exponent against log time for the two clock choices"></canvas></div>
   </div>
   <div class="right">
     <div class="card">
-      <h2>Physical mass of the rule’s matter <span>constant only if det = 1 and clock B</span></h2>
+      <h2>Physical mass of the rule’s matter <span>constant only if det = 1 and clock B</span></h2><p class="cap">Real matter keeps its mass. The rule’s does only if its steps can be undone exactly (det = 1) and a step means a fixed growth in size.</p>
       <div class="cv"><canvas id="cmass" role="img" aria-label="Physical mass against log time"></canvas></div>
     </div>
     <div class="card">
-      <h2>Matter’s share of the density <span>field energy vs the rule’s matter</span></h2>
+      <h2>Matter’s share of the density <span>field energy vs the rule’s matter</span></h2><p class="cap">Who drives the expansion: the bounce’s field early, the rule’s matter later. That handover is what makes a matter era.</p>
       <div class="cv"><canvas id="cshare" role="img" aria-label="Matter share of the total density against log time"></canvas></div>
     </div>
   </div>

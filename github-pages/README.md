@@ -10,7 +10,7 @@ Open `index.html` to preview the site. It works from a local folder (file://) an
 |---|---|
 | `index.html` | The hub shell: chapter list, stage, teaching card. |
 | `hub/hub.js`, `hub/hub.css` | Hub logic and styles. Content-free. |
-| `hub/content/*.js` | All teaching text and data, one file per kind: `chapters`, `lessons` (three reading levels, exercises, presets), `walkthroughs` (closer look and chapter questions), `terms`, `controls`, `ledger` (ledger rows and concept map), `references`, `experiments` (widgets in the card). |
+| `hub/content/*.js` | All teaching text and data, one file per kind: `chapters`, `lessons` (three reading levels, exercises, presets), `walkthroughs` (closer look and chapter questions), `terms`, `controls`, `ledger` (ledger rows and concept map), `references`, `experiments` (widgets in the card), `meaning` (the story so far, what each chapter means and does not mean, the whole argument, the ledger summary). |
 | `lib/core.js`, `lib/theme.css` | Shared drawing, formatting, complex-number and tribonacci helpers (global `CC`) and the dashboard theme used by the new explorers. |
 | `lib/bridge.js` | Lets the hub set an explorer's controls by `postMessage`. Every explorer includes it. |
 | `*.html` | The explorers. Each also runs on its own; most accept settings in the URL hash, e.g. `flip_ladder.html#rule=merge&eps=0.185`. |
@@ -26,7 +26,7 @@ Text lives only in `hub/content/`. A preset is `["Button label", { elementId: va
 
 A missing id is skipped with a console warning.
 
-House style: short plain sentences, no em dashes, and every physical claim gets a ledger row.
+House style: short plain sentences, no em dashes, and every physical claim gets a ledger row. Every chapter says what it means, not only what is on screen; every explorer panel has a one-line caption (`class="cap"`) saying what it shows.
 
 ## Checks
 

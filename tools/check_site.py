@@ -11,9 +11,9 @@ import json, re, subprocess, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "github-pages"
 JS = """
 const fs=require('fs'), vm=require('vm'); const ctx={console}; vm.createContext(ctx);
-for (const f of ['chapters','lessons','walkthroughs','terms','controls','ledger','references','experiments'])
+for (const f of ['chapters','lessons','walkthroughs','terms','controls','ledger','references','experiments','meaning'])
   vm.runInContext(fs.readFileSync(process.argv[1]+'/hub/content/'+f+'.js','utf8').replace(/^"use strict";/m,'').replace(/\\bconst (\\w+) =/g,'var $1 ='),ctx);
-vm.runInContext('out=JSON.stringify({CH,lessons,walkthroughs,story,chapterTerms,CONTROLS,LEDGER,NODES,EDGES,REFERENCES,widgets:Object.keys(WIDGETS)})',ctx);
+vm.runInContext('out=JSON.stringify({CH,lessons,walkthroughs,story,chapterTerms,CONTROLS,LEDGER,NODES,EDGES,REFERENCES,meaning,ARGUMENT,LEDGER_SUMMARY,widgets:Object.keys(WIDGETS)})',ctx);
 process.stdout.write(ctx.out);
 """
 d = json.loads(subprocess.run(["node", "-e", JS, str(ROOT)], capture_output=True, text=True, check=True).stdout)
@@ -23,6 +23,12 @@ for c in d["CH"]:
     i = c["id"]
     for name in ("lessons", "walkthroughs", "story", "chapterTerms", "CONTROLS"):
         if i not in d[name]: errs.append(f"{i}: missing {name}")
+    M = d["meaning"].get(i)
+    if not M: errs.append(f"{i}: missing meaning")
+    else:
+        for k in ("plain", "mid", "math"):
+            if not M["means"].get(k): errs.append(f"{i}: meaning.means.{k} empty")
+        if not M.get("not") or not M.get("sofar"): errs.append(f"{i}: meaning.not/sofar empty")
     L = d["lessons"].get(i, {})
     for k in ("plain", "mid", "math", "look", "next"):
         if not L.get(k): errs.append(f"{i}: lesson.{k} empty")
@@ -56,6 +62,10 @@ for f in [ROOT / "index.html", *ROOT.glob("*.html")]:
 for f in (ROOT / "hub" / "content").glob("*.js"):
     for n, line in enumerate(f.read_text().splitlines(), 1):
         if "—" in line: errs.append(f"{f.name}:{n}: em dash")
+for f in ROOT.glob("*.html"):
+    t = f.read_text()
+    if "<canvas" in t and 'class="cap"' not in t and f.name not in ("index.html", "universe_model_hub.html", "confluence_explorer_before_tribonacci.html"):
+        errs.append(f"{f.name}: no panel captions")
 for e in errs: print("ERROR", e)
 print(f"{len(ids)} chapters checked, {len(errs)} problems")
 sys.exit(1 if errs else 0)

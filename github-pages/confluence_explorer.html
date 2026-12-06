@@ -52,6 +52,7 @@ details p{color:#c7cfe3;max-width:1100px}
 .probe-readings dd{margin:0;color:#eef2ff;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .probe-readings div:nth-child(2) dd{color:var(--gold)}
 </style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -63,7 +64,7 @@ details p{color:#c7cfe3;max-width:1100px}
 <div class="grid">
   <div class="card">
     <h2>3D: the overlap tube and the time spiral
-      <span class="legend"><span><i class="dot" style="background:var(--mass)"></i><span id="lgM">mass mode</span></span><span><i class="dot" style="background:var(--energy)"></i><span id="lgE">energy mode</span></span><span><i class="dot" style="background:var(--gold)"></i><span id="lgClock">tribonacci time spiral</span></span><span><i class="dot" style="background:var(--exp)"></i>overlap rising along s</span><span><i class="dot" style="background:var(--con)"></i>overlap falling along s</span><span>drag to rotate</span></span></h2>
+      <span class="legend"><span><i class="dot" style="background:var(--mass)"></i><span id="lgM">mass mode</span></span><span><i class="dot" style="background:var(--energy)"></i><span id="lgE">energy mode</span></span><span><i class="dot" style="background:var(--gold)"></i><span id="lgClock">tribonacci time spiral</span></span><span><i class="dot" style="background:var(--exp)"></i>overlap rising along s</span><span><i class="dot" style="background:var(--con)"></i>overlap falling along s</span><span>drag to rotate</span></span></h2><p class="cap">The tube is how much the two waves share, weighted by alignment: thick where they meet as equals, pinched where they cancel.</p>
     <dl class="probe-readings" aria-label="Readings at the selected slice">
       <div><dt id="l_position">Rule step n</dt><dd id="r_position"></dd></div>
       <div><dt>Angle between the modes</dt><dd id="r_th"></dd></div>
@@ -73,11 +74,11 @@ details p{color:#c7cfe3;max-width:1100px}
   </div>
   <div class="right">
     <div class="card">
-      <h2>Along the confluence axis <span id="axisUnits">rule steps n = s / 2.5</span></h2>
+      <h2>Along the confluence axis <span id="axisUnits">rule steps n = s / 2.5</span></h2><p class="cap">The dotted hill is the overlap envelope, read later as a clock rate and a density. The pinches inside it are the phase turning.</p>
       <div class="cv"><canvas id="cax"></canvas></div>
     </div>
     <div class="card">
-      <h2>Phasors at the probe point <span>relative phase at the selected configuration</span></h2>
+      <h2>Phasors at the probe point <span>relative phase at the selected configuration</span></h2><p class="cap">The two arrows and their sum at the probe: overlap is the product of their lengths; a pinch is when they point opposite ways.</p>
       <div class="cv"><canvas id="cph"></canvas></div>
     </div>
   </div>

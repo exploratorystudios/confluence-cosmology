@@ -14,6 +14,7 @@
 .sublbl{font-size:11px;color:var(--muted);margin:6px 0 2px}
 .fr{font-variant-numeric:tabular-nums}
 </style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -25,21 +26,21 @@
 <div class="grid">
   <div class="left">
     <div class="card">
-      <h2>Volume read against the field clock <span class="legend"><span><i class="dot" style="background:var(--green)"></i>bounce (LQC)</span><span><i class="dot" style="background:var(--con)"></i>shrinking branch</span><span><i class="dot" style="background:var(--exp)"></i>growing branch</span></span></h2>
+      <h2>Volume read against the field clock <span class="legend"><span><i class="dot" style="background:var(--green)"></i>bounce (LQC)</span><span><i class="dot" style="background:var(--con)"></i>shrinking branch</span><span><i class="dot" style="background:var(--exp)"></i>growing branch</span></span></h2><p class="cap">No outside time: the volume read against a field. Classically there are two separate stories that hit zero; the bounce joins them into one.</p>
       <div class="cv"><canvas id="cvol" role="img" aria-label="Log volume against the field clock with two classical branches and the bounce curve joining them"></canvas></div>
     </div>
     <div class="card">
-      <h2>Density at the bounce and the overlap of two modes <span>ρ/ρ꜀ = sech² · overlap 2AₘAₑ = sech</span></h2>
+      <h2>Density at the bounce and the overlap of two modes <span>ρ/ρ꜀ = sech² · overlap 2AₘAₑ = sech</span></h2><p class="cap">The white dots, the two modes’ overlap squared, sit exactly on the bounce density: the confluence is where the universe is densest.</p>
       <div class="cv"><canvas id="cden" role="img" aria-label="Density and overlap curves against the field clock"></canvas></div>
     </div>
   </div>
   <div class="right">
     <div class="card">
-      <h2>The clock handover <span>circle: ±∞ glued · pairs: nothing divided · bar: ±∞ kept apart</span></h2>
+      <h2>The clock handover <span>circle: ±∞ glued · pairs: nothing divided · bar: ±∞ kept apart</span></h2><p class="cap">At the bounce the size clock stops and the other takes over. Divided, the rate jumps from −∞ to +∞; kept as a pair, it passes smoothly through +1/0.</p>
       <div class="cv"><canvas id="cclk" role="img" aria-label="Projective circle, oriented circle of pairs, and extended number line showing the rates between the two clocks"></canvas></div>
     </div>
     <div class="card">
-      <h2>Three clocks in one triangle <span>field² = size² + inner time²</span></h2>
+      <h2>Three clocks in one triangle <span>field² = size² + inner time²</span></h2><p class="cap">Field clock, size clock and inner time always form a right triangle: the same triangle relativity draws for speed and clock rate.</p>
       <div class="cv"><canvas id="ctri" role="img" aria-label="Right triangle relating the field clock, the size clock and the proper time"></canvas></div>
     </div>
   </div>
@@ -67,7 +68,7 @@
     <div class="ro" id="ro"></div>
   </div>
   <div class="card" id="ratioCard">
-    <h2>+1/0, 0/1 and −1/0 in one sequence <span>ratio of consecutive terms on the extended line</span></h2>
+    <h2>+1/0, 0/1 and −1/0 in one sequence <span>ratio of consecutive terms on the extended line</span></h2><p class="cap">A three-term rule reaches +1/0, 0/1 and −1/0. Its one 0/0 is only in the ratio: the whole state below is always defined.</p>
     <div class="cv"><canvas id="crat" role="img" aria-label="Ratios of consecutive terms of the sequence around its origin"></canvas></div>
     <div class="sublbl">The whole state, scaled to length 1: never undefined, because the rule can be run backward exactly</div>
     <div class="cv"><canvas id="cstate" role="img" aria-label="Direction of the full state vector at each step, which is defined even where the two-number ratio is 0/0"></canvas></div>

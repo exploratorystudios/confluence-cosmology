@@ -51,6 +51,17 @@ function overviewHTML(c) {
   const [question, explanation] = story[c.id];
   return `<div class="lesson-section lesson-overview"><h4>${question}</h4><p>${explanation}</p></div>`;
 }
+function sofarHTML(c) {
+  const m = meaning[c.id]; if (!m || !m.sofar || c.kind === "map") return "";
+  return `<p class="sofar"><b>The story so far.</b> ${m.sofar}</p>`;
+}
+function meaningHTML(c) {
+  const m = meaning[c.id]; if (!m) return "";
+  const arg = c.kind === "map" ? `<div class="lesson-section argument"><h4>The whole argument in eight steps</h4><ol>${ARGUMENT.map(([t, ...st]) =>
+    `<li><span>${t}</span> ${st.map(k => T(k, LBL[k])).join(" ")}</li>`).join("")}</ol></div>` : "";
+  return `<div class="lesson-section meaning"><h4>${m.title || "What this means, if the model is right"}${m.title ? "" : " " + T("ass", "interpretation")}</h4><p>${m.means[MODE]}</p></div>
+    <div class="lesson-section notmean"><h4>What it doesn’t mean</h4><p>${m.not}</p></div>${arg}`;
+}
 function definitionsHTML(c, printable = false) {
   const terms = chapterTerms[c.id] || [];
   if (!terms.length) return "";
@@ -81,11 +92,11 @@ function lessonHTML(c, printable = false) {
   const details = `${widget(c, "details")}${walkthroughSections(guide.read)}`;
   if (MODE === "plain") {
     const heading = c.kind === "map" ? "The idea in a minute" : "What you’re seeing";
-    const main = `${exercise}<div class="lesson-section"><h4>${heading}</h4>${explanation}</div>`;
+    const main = `${exercise}<div class="lesson-section"><h4>${heading}</h4>${explanation}</div>${meaningHTML(c)}`;
     const more = printable ? setup + details : `<details class="onpage lesson-details"><summary>A closer look</summary>${setup}${details}</details>`;
     return `${main}${connection}${more}${comparison}`;
   }
-  return `${explanation}${setup}${exercise}${connection}${details}${comparison}`;
+  return `${explanation}${meaningHTML(c)}${setup}${exercise}${connection}${details}${comparison}`;
 }
 function readerCard(c, i) {
   const controls = controlsHTML(c.id);
@@ -99,7 +110,7 @@ function readerCard(c, i) {
   const returnIndex = c.side ? chapterIndex(c.side) : -1;
   const nextHeading = next ? (next.parent ? "How the next view builds on this" : next.side ? "Next side experiment" : "How the next chapter builds on this") : c.side ? "Back to the tour" : "Open questions";
   const nextLabel = next ? (next.parent ? next.part : chapterLabel(next)) : "";
-  return `<h2>${chapterLabel(c)}</h2>${parts}${overviewHTML(c)}${modeBar()}${definitionsHTML(c)}
+  return `<h2>${chapterLabel(c)}</h2>${parts}${sofarHTML(c)}${overviewHTML(c)}${modeBar()}${definitionsHTML(c)}
     ${lessonHTML(c)}
     ${controls ? `<details class="onpage"><summary>Control reference</summary>${controls}</details>` : ""}
     ${c.extras ? `<p class="hint extras">${c.extras}</p>` : ""}
@@ -110,7 +121,7 @@ function readerCard(c, i) {
 function notesHTML() {
   return `<div class="notes"><div class="nhead"><h2>Teaching notes</h2><button type="button" onclick="window.print()">Print / save as PDF</button></div>
     ${modeBar()}${CH.map((c, i) => `<section><h3><a data-go="${i}">${chapterLabel(c)}${c.part ? ` · ${c.part}` : ""}</a></h3>
-    ${overviewHTML(c)}${lessonHTML(c, true)}${definitionsHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
+    ${sofarHTML(c)}${overviewHTML(c)}${lessonHTML(c, true)}${definitionsHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
 }
 function setMode(m) {
   MODE = m;
@@ -174,7 +185,8 @@ function ledgerHTML() {
   return `<div class="ledger"><h2>Ledger: what is derived, what is assumed</h2>
   <div class="hint">Every claim on the site, with its status. Click a chapter link to see it live.</div>
   <div class="legend-row">${Object.entries(LBL).map(([k, v]) => T(k, v)).join("")}</div>
-  <div class="chain"><span>two timeless modes</span><b>→</b><span>three-term rule: turn + progress</span><b>→</b><span>a Lorentz step: boost + rotation</span><b>→</b><span>overlap = density = clock rate</span><b>→</b><span>a bounce with two clocks</span><b>→</b><span>constant mass if det = 1</span></div>
+  <div class="summary">${[["solid", "Solid", "follows from the mathematics, or is standard physics"], ["bets", "Bets", "assumptions that turn the mathematics into physics"], ["missing", "Missing", "needed before the model can be tested"], ["retired", "Retired", "tested and dropped"]].map(([k, t, sub]) =>
+    `<div class="sum-${k}"><h3>${t}</h3><p class="hint">${sub}</p><ul>${LEDGER_SUMMARY[k].map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
   <div class="callout"><b>Revised claim.</b> The project began by reading the phase-weighted overlap as the size of space. The overlap peaks where the two modes are balanced, which in loop quantum cosmology is where the density peaks and the volume is smallest. The size reading has been retired; the overlap is now read as density and as the clock rate 1/γ.</div>
   <table><thead><tr><th>Claim</th><th>Status</th><th>How</th><th>See</th></tr></thead><tbody>${groups}</tbody></table></div>`;
 }

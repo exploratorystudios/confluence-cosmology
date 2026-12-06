@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="lib/theme.css">
 <style>.grid{grid-template-columns:1.25fr 1fr}</style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -17,16 +18,16 @@
 
 <div class="grid">
   <div class="card">
-    <h2>The sky of directions <span class="legend"><span><i class="dot" style="background:var(--gold)"></i>light-ray direction</span><span><i class="dot" style="background:var(--mass)"></i>growing pole</span><span><i class="dot" style="background:var(--energy)"></i>turning pole</span><span>drag to rotate</span></span></h2>
+    <h2>The sky of directions <span class="legend"><span><i class="dot" style="background:var(--gold)"></i>light-ray direction</span><span><i class="dot" style="background:var(--mass)"></i>growing pole</span><span><i class="dot" style="background:var(--energy)"></i>turning pole</span><span>drag to rotate</span></span></h2><p class="cap">The two modes as a direction of light. Each step turns the sky and boosts it: the rule’s step is a transformation of relativity.</p>
     <div class="cv"><canvas id="csky" class="drag" role="img" aria-label="Sphere of light-ray directions with the path traced by tribonacci steps"></canvas></div>
   </div>
   <div class="right">
     <div class="card">
-      <h2>The boost on its own <span>time t up, the pole direction z across</span></h2>
+      <h2>The boost on its own <span>time t up, the pole direction z across</span></h2><p class="cap">Just the boost: the balance between the modes is a rapidity, and their overlap is how slowly a clock at that speed ticks.</p>
       <div class="cv"><canvas id="cboost" role="img" aria-label="Spacetime diagram with light cone, unit hyperbola and the current rapidity"></canvas></div>
     </div>
     <div class="card">
-      <h2>Two light rays make a mass <span>log₁₀ m² for consecutive steps</span></h2>
+      <h2>Two light rays make a mass <span>log₁₀ m² for consecutive steps</span></h2><p class="cap">Two light rays in different directions add up to mass. Each pair is τ times heavier here, which is what constant mass looks like as the universe grows.</p>
       <div class="cv"><canvas id="cmass" role="img" aria-label="Bar chart of the invariant mass squared of consecutive pairs of light rays"></canvas></div>
     </div>
   </div>

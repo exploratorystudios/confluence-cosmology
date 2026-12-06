@@ -68,6 +68,7 @@ main{max-width:1800px;padding:12px 18px}header{align-items:center;margin-bottom:
   .footer{margin-top:3px}
 }
 </style>
+<style>.cap{color:#e8d9a8;font-style:italic}</style>
 </head>
 <body><main>
 <div class="explorer-dashboard">
@@ -78,7 +79,7 @@ main{max-width:1800px;padding:12px 18px}header{align-items:center;margin-bottom:
 <div class="viewlabel"><h2>How the two waves line up</h2><output class="tag" id="waveOffset" for="phase basis">90° apart</output></div>
 <div class="plot-frame wave-view"><canvas id="waves" role="img" aria-describedby="waveHint" aria-label="Two equal-strength phase waves and their sum"></canvas></div>
 <div class="legend"><span><i class="trace-key wave-a"></i>Wave A</span><span><i class="trace-key wave-b"></i>Wave B</span><span><i class="trace-key plus"></i>Sum (+)</span></div>
-<p class="hint" id="waveHint">Slide the phase to move wave B through one cycle. The teal sum shows how the waves reinforce each other for outcome (+).</p>
+<p class="hint" id="waveHint"><span class="cap">Same two strengths, different alignment: the teal sum shows that the angle alone decides what a measurement finds.</span> Slide the phase to move wave B through one cycle. The teal sum shows how the waves reinforce each other for outcome (+).</p>
 <div class="control"><label for="phase">Relative phase φ <output id="phaseOut">90°</output></label><input type="range" min="0" max="360" step="1" value="90" id="phase"><div class="ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div><div class="buttons" id="presets"><button data-phase="0">0°</button><button data-phase="90">90°</button><button data-phase="180">180°</button><button data-phase="270">270°</button></div></div>
 </div>
 <div class="probability-demo">
@@ -86,10 +87,10 @@ main{max-width:1800px;padding:12px 18px}header{align-items:center;margin-bottom:
 <p class="muted" id="difference">Relative measurement angle: 90°</p>
 <div class="plot-frame probability-view"><canvas id="chart" role="img" aria-label="Complementary outcome probabilities over relative measurement angles minus 90 to 270 degrees, forming two complete lobes meeting at 90 degrees."></canvas></div>
 <div class="legend"><span><i class="trace-key plus"></i>Outcome (+)</span><span><i class="trace-key minus"></i>Outcome (−)</span><span><i class="trace-key selected"></i>Selected angle</span></div>
-<p class="hint">Horizontal axis: relative measurement angle φ − β, not elapsed time. −90° and 270° represent the same phase.</p></div></section>
+<p class="hint"><span class="cap">The two outcomes always share 100%. Turning the angle moves certainty from one to the other without changing either wave.</span> Horizontal axis: relative measurement angle φ − β, not elapsed time. −90° and 270° represent the same phase.</p></div></section>
 <section class="panel sphere-panel"><div class="viewlabel"><h2>3D Bloch sphere</h2><span class="tag">Equal superposition</span></div>
 <div class="plot-frame sphere-view"><canvas id="sphere" role="img" aria-label="Rotatable Bloch sphere showing a quantum state vector and measurement axis. Use the azimuth and elevation sliders or drag to rotate."></canvas></div>
-<div class="legend"><span><i class="dot" style="background:var(--purple)"></i>Quantum state</span><span><i class="dot" style="background:var(--amber)"></i>Measurement axis (+/−)</span><span><i class="dot" style="background:var(--blue)"></i>Phase arc</span></div><p class="hint">Click and drag to rotate in three dimensions. Rotation does not affect the measurement probabilities.</p></section>
+<div class="legend"><span><i class="dot" style="background:var(--purple)"></i>Quantum state</span><span><i class="dot" style="background:var(--amber)"></i>Measurement axis (+/−)</span><span><i class="dot" style="background:var(--blue)"></i>Phase arc</span></div><p class="hint"><span class="cap">Every two-mode state is a point on this sphere. Later in the tour the same sphere becomes the sky of light-ray directions.</span> Click and drag to rotate in three dimensions. Rotation does not affect the measurement probabilities.</p></section>
 <section class="panel control-panel"><h2>Quantum controls</h2><div class="controls">
 <div class="control measure"><label for="basis">Measurement reference β <output id="basisOut">0°</output></label><input type="range" min="0" max="360" step="1" value="0" id="basis"><div class="ticks"><span>0°</span><span>180°</span><span>360°</span></div></div>
 <div class="control view"><label for="azimuth">View azimuth <output id="azimuthOut">35°</output></label><input type="range" min="0" max="360" step="1" value="35" id="azimuth"></div>

@@ -46,6 +46,7 @@ details p{color:#c7cfe3;max-width:1100px}
 .mono{font-family:ui-monospace,Consolas,monospace}
 @media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:270px 270px}.bottom{grid-template-columns:1fr}}
 </style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -57,16 +58,16 @@ details p{color:#c7cfe3;max-width:1100px}
 <div class="grid">
   <div class="card">
     <h2>3D: emergent time as a spiral
-      <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>mass-dominated</span><span><i class="dot" style="background:var(--energy)"></i>energy-dominated</span><span><i class="dot" style="background:#fff"></i>convergences</span><span>drag to rotate</span></span></h2>
+      <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>mass-dominated</span><span><i class="dot" style="background:var(--energy)"></i>energy-dominated</span><span><i class="dot" style="background:#fff"></i>convergences</span><span>drag to rotate</span></span></h2><p class="cap">A clock made of two readings: the angle repeats, the balance never does. Together they label every moment uniquely.</p>
     <div class="cv"><canvas id="c3d"></canvas></div>
   </div>
   <div class="right">
     <div class="card">
-      <h2>Recurrence: looking down the spiral <span>every revolution overlaid</span></h2>
+      <h2>Recurrence: looking down the spiral <span>every revolution overlaid</span></h2><p class="cap">With only the angle, every turn lands on the last one: a repeating phase alone cannot count time.</p>
       <div class="cv"><canvas id="ctop"></canvas></div>
     </div>
     <div class="card">
-      <h2>Progression: what tells revolutions apart <span>a changing balance distinguishes turns</span></h2>
+      <h2>Progression: what tells revolutions apart <span>a changing balance distinguishes turns</span></h2><p class="cap">The balance is what tells one lap from the next. This second reading turns a repeating phase into a clock.</p>
       <div class="cv"><canvas id="cpr"></canvas></div>
     </div>
   </div>

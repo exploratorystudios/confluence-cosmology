@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="lib/theme.css">
 <style>.grid{grid-template-columns:1fr 1.15fr 0.9fr}</style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -17,15 +18,15 @@
 
 <div class="grid">
   <div class="card">
-    <h2>In space: lobes from two counter-rotating modes <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>m = +ℓ alone</span><span><i class="dot" style="background:var(--energy)"></i>m = −ℓ alone</span><span><i class="dot" style="background:var(--gold)"></i>together</span></span></h2>
+    <h2>In space: lobes from two counter-rotating modes <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>m = +ℓ alone</span><span><i class="dot" style="background:var(--energy)"></i>m = −ℓ alone</span><span><i class="dot" style="background:var(--gold)"></i>together</span></span></h2><p class="cap">Neither mode alone points anywhere. Together they make petals: a direction that exists only as a relationship.</p>
     <div class="cv"><canvas id="cspace" role="img" aria-label="Polar plot of the density of two counter-rotating angular modes"></canvas></div>
   </div>
   <div class="card">
-    <h2>In time: a decaying beat <span>ln of the measured intensity</span></h2>
+    <h2>In time: a decaying beat <span>ln of the measured intensity</span></h2><p class="cap">The same two modes laid out in time make beats. The fading shows the balance changing: a time that goes one way.</p>
     <div class="cv"><canvas id="ctime" role="img" aria-label="Log intensity against time for a two-mode beat"></canvas></div>
   </div>
   <div class="card">
-    <h2>The beat as a spiral <span>angle = relative phase · radius = short mode’s share</span></h2>
+    <h2>The beat as a spiral <span>angle = relative phase · radius = short mode’s share</span></h2><p class="cap">Each turn of the phase lands at a different share, so no two turns look alike: the shape of a clock that can count its laps.</p>
     <div class="cv"><canvas id="cspi" role="img" aria-label="Spiral of relative phase against balance for the chosen beat"></canvas></div>
   </div>
 </div>

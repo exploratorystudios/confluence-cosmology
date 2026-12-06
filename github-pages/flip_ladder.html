@@ -14,6 +14,7 @@
 .verdict span{border:1px solid var(--line);border-radius:12px;padding:1px 9px;font-size:12px}
 .verdict .yes{border-color:#2f5a3d;color:var(--der)}.verdict .no{border-color:#6a2f2f;color:var(--ref)}
 </style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -24,15 +25,15 @@
 
 <div class="grid">
   <div class="card">
-    <h2>The sequence, forward and backward <span>symmetric log scale · equal weight in every pattern</span></h2>
+    <h2>The sequence, forward and backward <span>symmetric log scale · equal weight in every pattern</span></h2><p class="cap">What the rule actually produces. Alternating gold and blue means the second pattern is pulling against the first.</p>
     <div class="cv"><canvas id="cseq" role="img" aria-label="Bar chart of the sequence values from step minus ten to step ten"></canvas></div>
   </div>
   <div class="card">
-    <h2>Roots of the rule <span>each root is one pattern: size = growth, angle = turn per step</span></h2>
+    <h2>Roots of the rule <span>each root is one pattern: size = growth, angle = turn per step</span></h2><p class="cap">The rule’s whole character in a few dots: distance is growth, angle is turning. A dot off the line can turn by an in-between angle.</p>
     <div class="cv"><canvas id="croot" role="img" aria-label="Complex plane with the unit circle and the roots of the rule"></canvas></div>
   </div>
   <div class="card">
-    <h2>The second pattern, seen from the first <span>angle = relative phase · radius = balance</span></h2>
+    <h2>The second pattern, seen from the first <span>angle = relative phase · radius = balance</span></h2><p class="cap">The chapter’s question: does the second pattern only flip (a line through the centre) or does it turn and move (a spiral)?</p>
     <div class="cv"><canvas id="crel" role="img" aria-label="Polar plot of the relative phase and balance of the second pattern at each step"></canvas></div>
   </div>
 </div>
@@ -64,7 +65,7 @@
     <div class="ro" id="ro"></div>
   </div>
   <div class="card">
-    <h2>Every “add the last k” rule <span>only k = 3 has one growth pattern and one turning pair, nothing else</span></h2>
+    <h2>Every “add the last k” rule <span>only k = 3 has one growth pattern and one turning pair, nothing else</span></h2><p class="cap">More terms always add more patterns. Only three give exactly one grower and one turning pair, with nothing left over.</p>
     <table id="ktab"><thead><tr><th>k</th><th class="num">growth</th><th>other patterns (size ∠ turn)</th><th class="num">det</th></tr></thead><tbody></tbody></table>
   </div>
 </div>

@@ -45,6 +45,7 @@ details p{color:#c7cfe3;max-width:1100px}
 .mono{font-family:ui-monospace,Consolas,monospace}
 @media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:270px 270px}.bottom{grid-template-columns:1fr}}
 </style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -56,16 +57,16 @@ details p{color:#c7cfe3;max-width:1100px}
 <div class="grid">
   <div class="card">
     <h2>3D: size of the universe-state along time, with the phase spiral on its surface
-      <span class="legend"><span><i class="dot" style="background:var(--con)"></i>contracting</span><span><i class="dot" style="background:var(--exp)"></i>expanding</span><span><i class="dot" style="background:#fff"></i>bounce / turnaround</span><span><i class="dot" style="background:var(--gold)"></i>phase spiral</span><span>drag to rotate</span></span></h2>
+      <span class="legend"><span><i class="dot" style="background:var(--con)"></i>contracting</span><span><i class="dot" style="background:var(--exp)"></i>expanding</span><span><i class="dot" style="background:#fff"></i>bounce / turnaround</span><span><i class="dot" style="background:var(--gold)"></i>phase spiral</span><span>drag to rotate</span></span></h2><p class="cap">A different measure from the main tour: the length of the full three-number state, smallest between the two regimes.</p>
     <div class="cv"><canvas id="c3d"></canvas></div>
   </div>
   <div class="right">
     <div class="card">
-      <h2>Size over time (log scale) <span>straight lines = constant rates</span></h2>
+      <h2>Size over time (log scale) <span>straight lines = constant rates</span></h2><p class="cap">Far back the turning part dominates, far forward the growing part, so the state is smallest in between. A dip, not the main tour’s bounce.</p>
       <div class="cv"><canvas id="csz"></canvas></div>
     </div>
     <div class="card">
-      <h2>Mass value each iteration <span>pure rule; sign = which side of the spiral</span></h2>
+      <h2>Mass value each iteration <span>pure rule; sign = which side of the spiral</span></h2><p class="cap">The rule’s first number each step, signed: positive and negative show which side of the spiral the state is on.</p>
       <div class="cv"><canvas id="cms"></canvas></div>
     </div>
   </div>

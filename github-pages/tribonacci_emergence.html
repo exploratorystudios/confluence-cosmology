@@ -46,6 +46,7 @@ details p{color:#c7cfe3;max-width:1100px}
 .big{font-size:15px;font-weight:600;color:var(--gold)}
 @media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:280px 280px}.bottom{grid-template-columns:1fr}}
 </style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -57,16 +58,16 @@ details p{color:#c7cfe3;max-width:1100px}
 <div class="grid">
   <div class="card">
     <h2>3D: the time spiral that emerges from the rule
-      <span class="legend"><span><i class="dot" style="background:#fff"></i>steps (labelled with the newest value)</span><span><i class="dot" style="background:var(--gold)"></i>now</span><span>drag to rotate</span></span></h2>
+      <span class="legend"><span><i class="dot" style="background:#fff"></i>steps (labelled with the newest value)</span><span><i class="dot" style="background:var(--gold)"></i>now</span><span>drag to rotate</span></span></h2><p class="cap">One rule, no time put in: the growing part makes the axis, the turning part winds around it. This is what the rule looks like as time.</p>
     <div class="cv"><canvas id="c3d"></canvas></div>
   </div>
   <div class="right">
     <div class="card">
-      <h2>Looking straight down the spiral <span>true orthographic view, no perspective</span></h2>
+      <h2>Looking straight down the spiral <span>true orthographic view, no perspective</span></h2><p class="cap">From above, each step turns 124.69° and never repeats, so every step has its own angle and size.</p>
       <div class="cv"><canvas id="cdown"></canvas></div>
     </div>
     <div class="card">
-      <h2>Projected substitution word <span>finite sample of the infinite pattern</span></h2>
+      <h2>Projected substitution word <span>finite sample of the infinite pattern</span></h2><p class="cap">The turning part stays bounded forever while the growth runs off: a finite phase living inside unbounded growth.</p>
       <div class="cv"><canvas id="crz"></canvas></div>
     </div>
   </div>

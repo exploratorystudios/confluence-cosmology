@@ -49,6 +49,7 @@ details p,details li{color:#c7cfe3;max-width:1100px}
 .mono{font-family:ui-monospace,Consolas,monospace}
 @media (max-width:1100px){.grid{grid-template-columns:1fr;height:auto}.grid>.card:first-child{height:440px}.right{grid-template-rows:270px 270px}.bottom{grid-template-columns:1fr}}
 </style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
 </head>
 <body>
 <header>
@@ -59,16 +60,16 @@ details p,details li{color:#c7cfe3;max-width:1100px}
 
 <div class="grid">
   <div class="card">
-    <h2>3D: scale of the universe along cosmic time <span class="legend"><span><i class="dot" style="background:var(--exp)"></i>expanding</span><span><i class="dot" style="background:var(--con)"></i>contracting</span><span><i class="dot" style="background:#fff"></i>turning points</span><span>drag to rotate</span></span></h2>
+    <h2>3D: scale of the universe along cosmic time <span class="legend"><span><i class="dot" style="background:var(--exp)"></i>expanding</span><span><i class="dot" style="background:var(--con)"></i>contracting</span><span><i class="dot" style="background:#fff"></i>turning points</span><span>drag to rotate</span></span></h2><p class="cap">A universe that grows and shrinks forever, with limits chosen by hand. It is a known solution, the Simple Harmonic Universe, and it is unstable.</p>
     <div class="cv"><canvas id="c3d"></canvas></div>
   </div>
   <div class="right">
     <div class="card">
-      <h2>Scale factor a(t) <span>window scrolls with time; continues forever both ways</span></h2>
+      <h2>Scale factor a(t) <span>window scrolls with time; continues forever both ways</span></h2><p class="cap">Bounce at the bottom, turnaround at the top. The main tour’s bounce needs no chosen limits.</p>
       <div class="cv"><canvas id="cat"></canvas></div>
     </div>
     <div class="card">
-      <h2>Phase portrait: expansion rate H vs scale a <span>same volume ↔ equal &amp; opposite rates</span></h2>
+      <h2>Phase portrait: expansion rate H vs scale a <span>same volume ↔ equal &amp; opposite rates</span></h2><p class="cap">Every size is visited once growing and once shrinking. The loop closes only because the limits were set by hand.</p>
       <div class="cv"><canvas id="cph"></canvas></div>
     </div>
   </div>
@@ -115,7 +116,7 @@ details p,details li{color:#c7cfe3;max-width:1100px}
   </div>
 
   <div class="card">
-    <h2>Quantum branch weights <span>separate, illustrative</span></h2>
+    <h2>Quantum branch weights <span>separate, illustrative</span></h2><p class="cap">An illustration only: the growing and shrinking branches as two weights.</p>
     <div class="ctl">
       <label for="pe">Expansion weight</label><input id="pe" type="range" min="0" max="100" step="1" value="50"><output id="peo"></output>
       <label for="phi">Relative phase φ</label><input id="phi" type="range" min="0" max="360" step="1" value="90"><output id="phio"></output>
