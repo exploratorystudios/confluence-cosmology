@@ -26,21 +26,44 @@ main{max-width:1800px;padding:12px 18px}header{align-items:center;margin-bottom:
 #minus {color:var(--minus)}
 #plusBar {background:var(--plus)}
 #minusBar {background:repeating-linear-gradient(105deg,var(--minus) 0 5px,#a34f47 5px 7px)}
+.wave-demo{margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.wave-demo .viewlabel h2{font-size:15px}
+.wave-demo .tag{color:var(--text);font-variant-numeric:tabular-nums}
+#waves{height:clamp(108px,15vh,145px);margin-top:3px}
+.trace-key.wave-a{color:var(--purple)}
+.trace-key.wave-b{color:var(--amber);border-top-style:dashed}
+.wave-demo .control{margin-top:8px}
+.wave-demo .control .buttons{margin-top:5px}
+.wave-demo .control input{margin-top:4px}
+@media(min-width:1050px){.controls{grid-template-columns:1fr .85fr .85fr 1.6fr}}
+@media(min-width:681px){
+  .sphere-panel{grid-area:1/1}
+  .phase-panel{grid-column:2;grid-row:1}
+  #sphere{flex:1}
+  .phase-panel #chart{height:clamp(140px,calc(100vh - 520px),270px)}
+}
 </style>
 </head>
 <body><main>
 <header><div><div class="eyebrow">Interactive quantum mechanics</div><h1>Quantum Phase Explorer</h1><p class="muted">The sphere represents the states of a two-state quantum system. It shows neither physical distance nor elapsed time.</p></div><div class="buttons"><button id="fullscreen" type="button">⛶ Full screen</button><button id="reset" type="button">Reset controls</button></div></header>
 <div class="layout">
-<section class="panel sphere-panel"><div class="viewlabel"><h2>3D Bloch sphere</h2><span class="tag">Equal superposition</span></div>
-<canvas id="sphere" role="img" aria-label="Rotatable Bloch sphere showing a quantum state vector and measurement axis. Use the azimuth and elevation sliders or drag to rotate."></canvas>
-<div class="legend"><span><i class="dot" style="background:var(--purple)"></i>Quantum state</span><span><i class="dot" style="background:var(--amber)"></i>Measurement axis (+/−)</span><span><i class="dot" style="background:var(--blue)"></i>Phase arc</span></div><p class="hint">Click and drag to rotate in three dimensions. Rotation does not affect the measurement probabilities.</p></section>
-<section class="panel phase-panel"><div class="viewlabel"><h2>Complementary probabilities (full figure-eight view)</h2><span class="tag">One complete phase cycle</span></div>
+<section class="panel phase-panel" aria-label="Wave alignment and probabilities">
+<div class="wave-demo">
+<div class="viewlabel"><h2>How the two waves line up</h2><output class="tag" id="waveOffset" for="phase basis">90° apart</output></div>
+<canvas id="waves" role="img" aria-describedby="waveHint" aria-label="Two equal-strength phase waves and their sum"></canvas>
+<div class="legend"><span><i class="trace-key wave-a"></i>Wave A</span><span><i class="trace-key wave-b"></i>Wave B</span><span><i class="trace-key plus"></i>Sum for outcome (+)</span></div>
+<p class="hint" id="waveHint">Slide the phase to move wave B past wave A. The teal sum shows how strongly the waves reinforce each other for outcome (+). The curves span one abstract cycle.</p>
+<div class="control"><label for="phase">Relative phase φ <output id="phaseOut">90°</output></label><input type="range" min="0" max="360" step="1" value="90" id="phase"><div class="ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div><div class="buttons" id="presets"><button data-phase="0">0°</button><button data-phase="90">90°</button><button data-phase="180">180°</button><button data-phase="270">270°</button></div></div>
+</div>
+<div class="viewlabel"><h2>Complementary probabilities (full figure-eight view)</h2><span class="tag">One complete phase cycle</span></div>
 <p class="muted" id="difference">Relative measurement angle: 90°</p>
 <canvas id="chart" role="img" aria-label="Complementary outcome probabilities over relative measurement angles minus 90 to 270 degrees, forming two complete lobes meeting at 90 degrees."></canvas>
 <div class="legend"><span><i class="trace-key plus"></i>Outcome (+)</span><span><i class="trace-key minus"></i>Outcome (−)</span><span><i class="trace-key selected"></i>Selected angle</span></div>
 <p class="hint">Horizontal axis: relative measurement angle φ − β, not elapsed time. −90° and 270° represent the same phase.</p></section>
+<section class="panel sphere-panel"><div class="viewlabel"><h2>3D Bloch sphere</h2><span class="tag">Equal superposition</span></div>
+<canvas id="sphere" role="img" aria-label="Rotatable Bloch sphere showing a quantum state vector and measurement axis. Use the azimuth and elevation sliders or drag to rotate."></canvas>
+<div class="legend"><span><i class="dot" style="background:var(--purple)"></i>Quantum state</span><span><i class="dot" style="background:var(--amber)"></i>Measurement axis (+/−)</span><span><i class="dot" style="background:var(--blue)"></i>Phase arc</span></div><p class="hint">Click and drag to rotate in three dimensions. Rotation does not affect the measurement probabilities.</p></section>
 <section class="panel control-panel"><h2>Quantum controls</h2><div class="controls">
-<div class="control"><label for="phase">Relative phase φ <output id="phaseOut">90°</output></label><input type="range" min="0" max="360" step="1" value="90" id="phase"><div class="ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div><div class="buttons" style="margin-top:8px" id="presets"><button data-phase="0">0°</button><button data-phase="90">90°</button><button data-phase="180">180°</button><button data-phase="270">270°</button></div></div>
 <div class="control measure"><label for="basis">Measurement reference β <output id="basisOut">0°</output></label><input type="range" min="0" max="360" step="1" value="0" id="basis"><div class="ticks"><span>0°</span><span>180°</span><span>360°</span></div></div>
 <div class="control view"><label for="azimuth">View azimuth <output id="azimuthOut">35°</output></label><input type="range" min="0" max="360" step="1" value="35" id="azimuth"></div>
 <div class="control view"><label for="elevation">View elevation <output id="elevationOut">23°</output></label><input type="range" min="-85" max="85" step="1" value="23" id="elevation"></div>
@@ -82,7 +105,41 @@ diamond(c,n,5,colors.amber);
 let delta=((s.phase-s.basis+540)%360)-180;c.beginPath();for(let i=0;i<=100;i++){const angle=(s.basis+delta*i/100)*D,p=proj(.76*Math.cos(angle),.76*Math.sin(angle),0);if(i===0)c.moveTo(p[0],p[1]);else c.lineTo(p[0],p[1]);}c.strokeStyle=colors.blue;c.lineWidth=2.8;c.stroke();
 line(c,[cx,cy],state,colors.purple,4,state[2]<0?[7,4]:[]);const glow=c.createRadialGradient(state[0],state[1],1,state[0],state[1],22);glow.addColorStop(0,'#c4a0ff88');glow.addColorStop(1,'#c4a0ff00');dot(c,state,22,glow);dot(c,state,7,colors.purple);dot(c,[cx,cy],3,colors.text);text(c,'ψ',state[0]+(state[0]>=cx?13:-13),state[1]-13,colors.purple,19,'center',700);
 }
-function drawChart(s,p){
+function drawWaves(angle){
+ const canvas=$('waves');
+ const {c,w,h}=geometry(canvas), l=9,r=w-9;
+ const inputCenter=h*.28,sumCenter=h*.76,scale=h*.22;
+ const waveA=u=>Math.cos(u)/2;
+ const waveB=u=>Math.cos(u+angle*D)/2;
+ const sum=u=>waveA(u)+waveB(u);
+ for(let i=0;i<=4;i++){
+   const x=l+(r-l)*i/4;
+   line(c,[x,7],[x,h-7],'#8190ac26');
+ }
+ for(const y of [inputCenter,sumCenter]) line(c,[l,y],[r,y],'#8190ac68',1,[3,4]);
+ line(c,[l,h*.49],[r,h*.49],'#8190ac40');
+ for(const [value,center,color,width,dash] of [
+   [waveA,inputCenter,colors.purple,3.3,[]],
+   [waveB,inputCenter,colors.amber,2.4,[7,4]],
+   [sum,sumCenter,colors.plus,2.8,[]]
+ ]){
+   c.beginPath();
+   for(let i=0;i<=240;i++){
+     const x=l+(r-l)*i/240,y=center-scale*value(2*Math.PI*i/240);
+     if(i===0) c.moveTo(x,y);
+     else c.lineTo(x,y);
+   }
+   c.strokeStyle=color;
+   c.lineWidth=width;
+   c.setLineDash(dash);
+   c.stroke();
+ }
+ c.setLineDash([]);
+ const apart=Math.min(angle,360-angle);
+ $('waveOffset').textContent=apart+'° apart';
+ canvas.setAttribute('aria-label',`Two equal-strength waves ${apart} degrees apart. Their sum peaks at ${Math.abs(Math.cos(angle*D/2)).toFixed(2)} on a scale from zero to one.`);
+}
+function drawChart(angle,p){
  const {c,w,h}=geometry($('chart')), l=w<500?49:67,r=w-(w<500?27:45),t=15,b=h-28,lo=-90,hi=270;
  const x=a=>l+(r-l)*(a-lo)/(hi-lo),y=v=>b-(b-t)*v;
  const fs=w<500?10:12;
@@ -106,15 +163,27 @@ function drawChart(s,p){
  }
  c.setLineDash([]);
  for(const a of [lo,90,hi]){c.beginPath();c.arc(x(a),y(.5),3.5,0,2*Math.PI);c.fillStyle=colors.text;c.fill();}
- const angle=(((s.phase-s.basis-lo)%360+360)%360)+lo;
+ angle=angle>=hi?angle-360:angle;
  line(c,[x(angle),t],[x(angle),b],'#eef2ff88',1.3,[5,5]);
  diamond(c,[x(angle),y(1-p)],8,colors.minus);
  dot(c,[x(angle),y(p)],4.5,colors.plus);
 }
 let pending=false;function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;render();});}}
-function render(){const s=read(),p=Math.max(0,Math.min(1,(1+Math.cos((s.phase-s.basis)*D))/2));for(const id of ids)$(id+'Out').textContent=s[id]+'°';$('plus').textContent=(100*p).toFixed(1)+'%';$('minus').textContent=(100*(1-p)).toFixed(1)+'%';$('plusBar').style.width=(100*p)+'%';$('minusBar').style.width=(100*(1-p))+'%';$('difference').textContent='Relative measurement angle: '+(((s.phase-s.basis)%360+360)%360)+'°';drawSphere(s);drawChart(s,p);}
+function render(){
+ const s=read(),angle=((s.phase-s.basis)%360+360)%360;
+ const p=Math.max(0,Math.min(1,(1+Math.cos(angle*D))/2));
+ for(const id of ids) $(id+'Out').textContent=s[id]+'°';
+ $('plus').textContent=(100*p).toFixed(1)+'%';
+ $('minus').textContent=(100*(1-p)).toFixed(1)+'%';
+ $('plusBar').style.width=(100*p)+'%';
+ $('minusBar').style.width=(100*(1-p))+'%';
+ $('difference').textContent='Relative measurement angle: '+angle+'°';
+ drawSphere(s);
+ drawWaves(angle);
+ drawChart(angle,p);
+}
 for(const id of ids)$(id).addEventListener('input',schedule);$('presets').addEventListener('click',e=>{if(e.target.dataset.phase!==undefined){$('phase').value=e.target.dataset.phase;schedule();}});$('reset').addEventListener('click',()=>{for(const [id,v] of Object.entries({phase:90,basis:0,azimuth:35,elevation:23}))$(id).value=v;schedule();});
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Use your browser’s full-screen command (usually F11).');}catch(e){alert('Full screen is unavailable. Try F11 in your browser.');}});document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen';schedule();});
 const sphere=$('sphere');let drag=null;sphere.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,az:Number($('azimuth').value),el:Number($('elevation').value)};sphere.setPointerCapture(e.pointerId);});sphere.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;$('azimuth').value=((Math.round(drag.az+(e.clientX-drag.x)*.45)%360)+360)%360;$('elevation').value=Math.max(-85,Math.min(85,Math.round(drag.el-(e.clientY-drag.y)*.45)));schedule();});for(const evt of ['pointerup','pointercancel','lostpointercapture'])sphere.addEventListener(evt,()=>{drag=null;});
-window.addEventListener('resize',schedule);if(window.ResizeObserver){const observer=new ResizeObserver(schedule);observer.observe(sphere);observer.observe($('chart'));}render();
+window.addEventListener('resize',schedule);if(window.ResizeObserver){const observer=new ResizeObserver(schedule);observer.observe(sphere);observer.observe($('chart'));observer.observe($('waves'));}render();
 </script></body></html>
