@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <title>1/0 | Two Infinities, One Point</title>
 <style>
   :root{--bg:#05070d;--pan:#0b0f1a;--bd:#1c2336;--tx:#cfd6e6;--mut:#8a93a8;--pos:#ffae42;--neg:#4fc3ff;--inf:#f1d36b}
@@ -65,6 +66,7 @@
       <div class="chk">
         <label id="lsw"><input type="checkbox" id="sweep"> auto-sweep β through 0</label>
         <label id="lrc"><input type="checkbox" id="recip"> show the flip: x ↔ 1/x</label>
+        <label><input type="checkbox" id="affine"> keep +∞ and −∞ apart</label>
         <button id="play">Pause</button><button id="clr">Clear trail</button>
       </div>
     </div>
@@ -77,7 +79,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2;
-const S={src:"pinch",beta:0.12,sweep:false,recip:false,wM:1,wE:2,spd:1,sc:1,play:true,yaw:-0.62,pitch:0.30};
+const S={src:"pinch",beta:0.12,sweep:false,recip:false,affine:false,wM:1,wE:2,spd:1,sc:1,play:true,yaw:-0.62,pitch:0.30};
 const W=14;          // seconds of history kept
 const H=1/400;       // simulation substep
 let T=0, BUF=[], crossings=0, crossUp=0, crossDn=0, sw0=0;
@@ -296,7 +298,8 @@ function drawTime(){
   g.font="10.5px system-ui";g.textAlign="right";g.fillStyle="#8a93a8";
   g.strokeStyle="rgba(140,150,180,0.25)";g.lineWidth=1;
   for(const [r,l] of [[CL,"+"+(+CL.toFixed(2))],[0,"0"],[-CL,"−"+(+CL.toFixed(2))]]){g.beginPath();g.moveTo(x0,Y1(r));g.lineTo(x1,Y1(r));g.stroke();g.fillText(l,x0-6,Y1(r)+4);}
-  for(const [th,l,c] of [[Math.PI,"∞ (180°)","#f1d36b"],[Math.PI/2,"+s","#8a93a8"],[0,"0","#8a93a8"],[-Math.PI/2,"−s","#8a93a8"],[-Math.PI,"∞ (−180°)","#f1d36b"]]){
+  const topL=S.affine?"+∞ = +1/0":"∞ (180°)", botL=S.affine?"−∞ = −1/0":"∞ (−180°)";
+  for(const [th,l,c] of [[Math.PI,topL,"#f1d36b"],[Math.PI/2,"+s","#8a93a8"],[0,"0","#8a93a8"],[-Math.PI/2,"−s","#8a93a8"],[-Math.PI,botL,"#f1d36b"]]){
     g.beginPath();g.moveTo(x0,Y2(th));g.lineTo(x1,Y2(th));g.strokeStyle=Math.abs(th)===Math.PI?"rgba(241,211,107,0.45)":"rgba(140,150,180,0.2)";
     g.setLineDash(Math.abs(th)===Math.PI?[5,4]:[]);g.stroke();g.setLineDash([]);g.fillStyle=c;g.fillText(l,x0-6,Y2(th)+4);}
   const n=BUF.length;if(n<2)return;
@@ -304,7 +307,11 @@ function drawTime(){
   g.lineWidth=1.6;
   for(let i=stride;i<n;i+=stride){const a=BUF[i-stride],b=BUF[i];const t1=ang(a.r),t2=ang(b.r);
     if(Math.abs(t2-t1)>Math.PI){ // went through ∞: mark it on both strips
-      const xx=X(b.t);g.fillStyle="#f1d36b";g.beginPath();g.arc(xx,Y2(Math.PI),3,0,TAU);g.arc(xx,Y2(-Math.PI),3,0,TAU);g.fill();continue;}
+      const xx=X(b.t);
+      if(S.affine){ // exit edge filled, entry edge hollow: the side is part of the record
+        const up=t1>0; g.fillStyle="#f1d36b";g.beginPath();g.arc(xx,Y2(up?Math.PI:-Math.PI),3.5,0,TAU);g.fill();
+        g.strokeStyle="#f1d36b";g.lineWidth=1.2;g.beginPath();g.arc(xx,Y2(up?-Math.PI:Math.PI),3.5,0,TAU);g.stroke();g.lineWidth=1.6;continue;}
+      g.fillStyle="#f1d36b";g.beginPath();g.arc(xx,Y2(Math.PI),3,0,TAU);g.arc(xx,Y2(-Math.PI),3,0,TAU);g.fill();continue;}
     g.strokeStyle=col(b.r,0.9);
     g.beginPath();g.moveTo(X(a.t),Y1(a.r));g.lineTo(X(b.t),Y1(b.r));g.stroke();
     g.beginPath();g.moveTo(X(a.t),Y2(t1));g.lineTo(X(b.t),Y2(t2));g.stroke();}
@@ -316,6 +323,8 @@ function readouts(){
   rows.push(["value now",`<span class="${r>=0?"pos":"neg"}">${fmt(r)}</span>`]);
   rows.push(["angle on circle",`${th.toFixed(1)}°  (±180° = ∞)`]);
   rows.push(["circle scale s",scl().toFixed(3)]);
+  {let up=0,dn=0;for(let i=1;i<BUF.length;i++){const t1=ang(BUF[i-1].r),t2=ang(BUF[i].r);if(Math.abs(t2-t1)>Math.PI){t1>0?up++:dn++;}}
+   rows.push(["crossings in view: out at +∞ · out at −∞",up+" · "+dn+(S.affine?"":"  (tick ‘keep +∞ and −∞ apart’)")]);}
   if(S.src==="pinch"){const [a,b]=amps(),pk=oppositionRate(S.beta);
     rows.push(["β",S.beta.toFixed(3)+(Math.abs(S.beta)<0.0025?"  ← balance":"")]);
     rows.push(["A_M  /  A_E",a.toFixed(4)+"  /  "+b.toFixed(4)]);
@@ -337,7 +346,8 @@ pinch:`<h3>Phase rate near cancellation</h3>
 <p>At exact cancellation the sum has no defined phase. The two limits can approach the same projective infinity point while the rate at cancellation remains undefined. The auto-sweep displays the rate for each instantaneous balance as if the amplitudes were held fixed.</p>`,
 bounce:`<h3>Relative expansion in a zero-size toy model</h3>
 <p>Choose a(t) = |sin(ωt)|. Away from the zeros, its relative expansion rate H = ȧ/a is ω cot(ωt). Close to a zero, H is very negative before it and very positive after it. H is undefined at the zero.</p>
-<p>The circle puts the two limiting rates at the same projective point. That is a feature of the display. The imposed size profile supplies both sides of the zero, while a physical model would need to specify evolution through it. A smooth minimum with positive size has H = 0 instead.</p>`,
+<p>The circle puts the two limiting rates at the same projective point. That is a feature of the display. The imposed size profile supplies both sides of the zero, while a physical model would need to specify evolution through it. A smooth minimum with positive size has H = 0 instead.</p>
+<p><b>Two ways to join the ends.</b> The circle glues +∞ and −∞ into one point, so the reading continues smoothly. Tick <i>keep +∞ and −∞ apart</i> to use the affinely extended line instead: the jump is still there, but it now records which end the value left from. In the bounce chapter that side information is the arrow of time on each side of the confluence.</p>`,
 inv:`<h3>Reciprocal on an extended number line</h3>
 <p>Positive and negative values of x approaching zero give opposite unbounded limits for 1/x. The projective circle adds a single point [1:0] for those limits and leaves ordinary division at zero undefined.</p>
 <p>Turn on <b>show the flip</b> to see x as the hollow point. Reciprocal exchange swaps zero and the added point, and fixes ±1. It is a literal horizontal mirror at circle scale 1. Other scales move the markers while preserving their numerical values. The product x·(1/x) equals one for x ≠ 0.</p>
@@ -355,6 +365,7 @@ function syncUI(){for(const [k,,f] of ctrls){$(k).value=S[k];$("v"+k).textConten
 for(const [k] of ctrls)$(k).addEventListener("input",e=>{S[k]=+e.target.value;if(k==="beta"){S.sweep=false;$("sweep").checked=false;}syncUI();});
 $("src").addEventListener("change",e=>{S.src=e.target.value;BUF=[];crossings=crossUp=crossDn=0;syncUI();});
 $("recip").addEventListener("change",e=>{S.recip=e.target.checked;});
+$("affine").addEventListener("change",e=>{S.affine=e.target.checked;});
 $("sweep").addEventListener("change",e=>{S.sweep=e.target.checked;
   if(S.sweep){const q=Math.max(-1,Math.min(1,S.beta/0.6));sw0=T-Math.asin(q)*50/TAU;}});
 $("play").onclick=()=>{S.play=!S.play;$("play").textContent=S.play?"Pause":"Play";};
@@ -388,7 +399,8 @@ function frame(now){
 }
 {const m=location.hash.match(/src=(\w+)/);if(m&&NOTES[m[1]]){S.src=m[1];$("src").value=m[1];}
  const b=location.hash.match(/beta=(-?[\d.]+)/);if(b)S.beta=+b[1];
- if(/recip=1/.test(location.hash))S.recip=true;}
+ if(/recip=1/.test(location.hash))S.recip=true;
+if(/affine=1/.test(location.hash)){S.affine=true;$("affine").checked=true;}}
 syncUI();fit();
 step(W*0.999);  // prefill history so the page opens with a full trail
 requestAnimationFrame(frame);

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spiral Time Explorer</title>
 <style>
@@ -78,7 +79,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <button id="play">Pause</button>
       <button id="rv">Reset view</button>
       <select id="rmode" title="What sets the spiral's radius">
-        <option value="a">Radius = modeled scale a (pinched turns)</option>
+        <option value="a">Radius = phase-weighted overlap w (pinched turns)</option>
         <option value="env">Radius = envelope 2A<sub>M</sub>A<sub>E</sub> (smooth helix)</option>
       </select>
       <select id="pmode" title="What sets the progression axis">
@@ -123,9 +124,9 @@ details p{color:#c7cfe3;max-width:1100px}
       <tr><td>Phase angle θ repeats every revolution (recurrence)</td><td>derived</td></tr>
       <tr><td>Balance β changes steadily with s, so it never repeats (progression)</td><td>for Gaussian profiles with d &gt; 0</td></tr>
       <tr><td>Coincident Gaussian profiles or constant strengths give a flat curve on the balance axis</td><td>derived</td></tr>
-      <tr><td>Phase opposition pinches the scale-radius view</td><td>derived</td></tr>
+      <tr><td>Phase opposition pinches the overlap-radius view</td><td>derived</td></tr>
       <tr><td>Visible span uses an overlap cutoff and a plotting range</td><td>assumed constraint</td></tr>
-      <tr><td>Balance as a clock coordinate and radius as spatial scale</td><td>your hypothesis</td></tr>
+      <tr><td>Balance as a clock coordinate (the older radius-as-size reading is retired)</td><td>hypothesis</td></tr>
       <tr><td>Entropy, gravity, 3+1 dimensions</td><td>not modeled</td></tr>
     </table>
   </div>
@@ -138,7 +139,8 @@ details p{color:#c7cfe3;max-width:1100px}
   <p><b>Progression (the axis).</b> For separated Gaussian profiles, the ratio changes monotonically.<br>
   <span class="mono">β(s) = ln(A<sub>E</sub>/A<sub>M</sub>) = ½ ln(p<sub>E</sub>/p<sub>M</sub>) + s·d/σ²</span>.<br>
   The square terms cancel exactly, so β is a straight line in s. Its slope is d/σ², so it exists <i>only if the modes started separate</i>. One end of the spiral is mass-dominated and the other energy-dominated, and they balance where β = 0, which can shift when the weights change. With d = 0, or with unbounded modes, β is constant. On the balance axis the curve then lies in one plane. Its angle still repeats. A changing radius can distinguish points even when balance is fixed. This is the model's answer to "what distinguishes one revolution from the next?" The answer comes from the same two waveforms, with no extra coordinate added.</p>
-  <p><b>Radius.</b> By default the radius is the manifest scale <span class="mono">a = A<sub>M</sub>A<sub>E</sub>(1 + cos θ)</span>. At constant overlap, the factor <span class="mono">1 + cos θ</span> draws a <i>cardioid</i>. With changing overlap, the turns vary in size and keep their cusp at phase opposition, where the scale is zero. The cusps line up along the axis. Switch to "envelope" for a smooth helix whose radius is the strength of the overlap, 2A<sub>M</sub>A<sub>E</sub>.</p>
+  <p><b>Pitch and the second reading.</b> A periodic clock alone cannot tell its turns apart: counting windings of a single periodic clock gives no invariant observables in a timeless theory (Chataignier, Höhn and colleagues, arXiv 2409.06479). The balance β supplies the needed second, non-periodic reading. The pitch is the change in β per turn. In tribonacci terms the turn per unit of balance is arg μ / (1.5 ln τ) = 2.381 radians, the same quantity that neutral kaons show as 0.950 (see the orbital chapter).</p>
+  <p><b>Radius.</b> By default the radius is the phase-weighted overlap <span class="mono">w = A<sub>M</sub>A<sub>E</sub>(1 + cos θ)</span>. At constant overlap, the factor <span class="mono">1 + cos θ</span> draws a <i>cardioid</i>. With changing overlap, the turns vary in size and keep their cusp at phase opposition, where the scale is zero. The cusps line up along the axis. Switch to "envelope" for a smooth helix whose radius is the strength of the overlap, 2A<sub>M</sub>A<sub>E</sub>.</p>
   <p><b>Choosing the axis.</b> The configuration coordinate s orders the points directly. The balance β gives another ordering for separated Gaussian profiles. At d = 0 it is constant. The Confluence Explorer uses rule steps on its axis in Tribonacci mode.</p>
   <p><b>Caveats.</b> Calling β the arrow of time is an interpretation. In real physics the arrow is usually tied to entropy, which is not modeled here. Swapping the mass and energy labels flips the arrow, so the direction is a convention. Only the existence of a non-repeating coordinate is derived. Ordinary cosmology also has a matter-dominated era followed by a dark-energy-dominated one. That resemblance is not a prediction of this model. The display clips β beyond ±1.1 so extreme settings stay on screen.</p>
 </details>
@@ -251,7 +253,7 @@ function draw3D(pts, mk) {
   ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(200,170,255,0.4)"; line(P(cx0, -1.9, 0), P(cx0, 1.9, 0)); ctx.setLineDash([]);
   const tl = P(cx0, 2.0, 0); ctx.fillStyle = "rgba(210,190,255,0.85)"; ctx.textAlign = "center"; ctx.fillText("centre · phase offset φ", tl[0], tl[1] - 4);
   ctx.textAlign = "left"; ctx.fillStyle = "rgba(141,152,181,0.75)";
-  ctx.fillText("Angle = relative phase θ (repeats).  Distance along the balance axis shows β.  Radius = manifest scale.", 8, h - 8);
+  ctx.fillText("Angle = relative phase θ (repeats).  Distance along the balance axis shows β.  Radius = phase-weighted overlap.", 8, h - 8);
   if (e === 0) { ctx.textAlign = "center"; ctx.fillStyle = "#c3cce3"; ctx.font = "14px system-ui,sans-serif"; ctx.fillText("The modes no longer overlap: no spiral, no time", w / 2, h / 2); }
 }
 
@@ -273,7 +275,7 @@ function drawTop(pts, mk) {
   ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, TAU); ctx.fill();
   ctx.font = "10.5px system-ui,sans-serif"; ctx.fillStyle = "#8d98b5"; ctx.textAlign = "left";
   ctx.fillText(S.rmode === "a" ? "Each turn is a cardioid; its cusp at the centre is a convergence." : "Each turn is a circle whose size is the overlap strength.", 6, 12);
-  ctx.fillText("0° aligns the phases. At 180° the modeled scale pinches.", 6, h - 6);
+  ctx.fillText("0° aligns the phases. At 180° the phase-weighted overlap pinches.", 6, h - 6);
 }
 
 // ---------- progression plot ----------
@@ -359,7 +361,7 @@ let last = performance.now();
 function frame(ts) {
   const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
   const e = edge();
-  // marker travels across the manifest region (u in [0,1)), then replays
+  // marker travels across the region above the cutoff (u in [0,1)), then replays
   if (S.playing) S.u = (S.u + S.spd * dt * 0.045) % 1;
   const pts = e > 0 ? samples(e, 2400) : [];
   const mk = at(e > 0 ? -e + 2 * e * S.u : 0);

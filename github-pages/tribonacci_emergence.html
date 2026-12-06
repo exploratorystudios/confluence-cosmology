@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tribonacci Emergence Explorer</title>
 <style>
@@ -49,7 +50,7 @@ details p{color:#c7cfe3;max-width:1100px}
 <body>
 <header>
   <h1>Tribonacci Emergence Explorer</h1>
-  <div class="sub">Start with three stored values and update by adding them to get the next one. This chosen rule yields a growing component and a turning component. The starting values determine how much of each is present. Calling the values mass, energy and timeless phase is a proposed interpretation.</div>
+  <div class="sub">Start with three stored values and update by adding them to get the next one. This chosen rule yields a growing component and a turning component. The starting values determine how much of each is present. Calling the values mass, energy and timeless phase is a proposed interpretation. The <a href="flip_ladder.html" style="color:#9fb4ff">ladder explorer</a> shows why three is the smallest rule that both turns and progresses.</div>
   <button id="fs">Full screen</button>
 </header>
 
@@ -107,7 +108,7 @@ details p{color:#c7cfe3;max-width:1100px}
       <div>Rotation per iteration</div><div id="r_ang"></div>
       <div>Iterations per revolution</div><div id="r_rev"></div>
       <div>Contraction of the spiral per iteration</div><div id="r_con"></div>
-      <div>Absolute determinant (state-space volume factor)</div><div id="r_det"></div>
+      <div>Determinant (sign = orientation, size = volume factor)</div><div id="r_det"></div>
       <div>Backward: growth part shrinks by</div><div id="r_back"></div>
       <div>Now: step n, newest value</div><div id="r_now"></div>
     </div>
@@ -356,7 +357,7 @@ function readouts() {
   $("r_ang").textContent = pair ? (C.arg(pair) * 180 / Math.PI).toFixed(3) + "°" : "none (180° flip)";
   $("r_rev").textContent = pair ? (360 / (C.arg(pair) * 180 / Math.PI)).toFixed(3) : "N/A";
   $("r_con").textContent = "× " + C.abs(pair || M.lam[M.iNeg]).toFixed(6);
-  $("r_det").textContent = M.lam.reduce((p, l) => p * C.abs(l), 1).toFixed(9);
+  { const d = M.lam.reduce((p, l) => C.mul(p, l), [1, 0])[0]; $("r_det").textContent = (d > 0 ? "+" : "−") + Math.abs(d).toFixed(6) + (d > 0 ? " (keeps orientation)" : " (flips orientation)"); }
   $("r_back").textContent = "× " + (1 / M.tau).toFixed(6) + " (= 1/τ)";
   const n = Math.round(S.t), v = M.seq[n] ? M.seq[n][0] : NaN;
   $("r_now").textContent = `n = ${n}, ${isNaN(v) ? "N/A" : (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v.toFixed(3))}`;

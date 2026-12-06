@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <title>From the Rule to the Two Waves</title>
 <style>
   :root{--bg:#05070d;--pan:#0b0f1a;--bd:#1c2336;--tx:#cfd6e6;--mut:#8a93a8;--g:#dfa5ff;--s:#5bd2ef;--gold:#ffc94d;--cream:#f1e3b0}
@@ -45,7 +46,7 @@
 <div class="wrap">
   <h1>From the rule to the two waves <small>how the tribonacci rule's numbers become two wave strengths and a clock</small></h1>
 
-  <div class="panel" id="pPlot"><div class="t">Top: size of each pattern (log scale), crossing once · Bottom: the same two sharing a fixed total, and the space they make</div><canvas id="cPlot"></canvas></div>
+  <div class="panel" id="pPlot"><div class="t">Top: size of each pattern (log scale), crossing once · Bottom: the same two sharing a fixed total, and their overlap</div><canvas id="cPlot"></canvas></div>
   <div class="panel" id="pTurn"><div class="t">The turning part as an arrow: each step turns it 124.69° and shrinks it to 0.7374</div><canvas id="cTurn"></canvas></div>
   <div class="panel" id="pTab"><div class="t">Every number the rule makes = growing part + turning part (exactly)</div><table id="tab"></table></div>
   <div class="panel" id="pNorm"><div class="t">Left: a fixed total, A_g² + A_s² = 1 · Right: the clock (turning angle, last 3 steps)</div><canvas id="cNorm"></canvas></div>
@@ -74,8 +75,9 @@
   <details><summary>What this page shows, and why it matters</summary>
     <p><b>Three inputs are not three patterns.</b> The rule starts from three sequence values. But any rule of the form "next = sum of the last three" behaves as a sum of three fixed patterns: one that grows by τ = 1.8393 each step, and a pair that together form <b>one turning part</b>, an arrow that rotates 124.69° and shrinks to 0.7374 each step. The table shows the split is exact: every number the rule makes equals the growing part plus the turning part.</p>
     <p><b>Two patterns become two waves.</b> The two patterns have very different sizes: the growing part rises and the turning part falls, so their ratio grows by τ × (1/0.7374) = τ<sup>1.5</sup> ≈ 2.494 per step, so their magnitudes cross once in the continuous drawing when both components are present. If we treat their sizes as two wave strengths sharing a fixed total (A_g² + A_s² = 1, the quantum rule from chapter 2), their overlap A_g·A_s rises, peaks at the crossing and falls: <code>½ sech(1.5 ln τ · (n − n*))</code>. That's the finite window of the turnaround chapter.</p>
-    <p><b>The turning part's angle is the clock.</b> The growing part points the same way every step; the turning part's arrow turns 124.69° per step. The angle between them is the relative phase θ, so a = A_g·A_s·(1 + cos θ) has a pinch for each full turn in the chosen interpolation, about 2.887 steps apart.</p>
-    <p><b>Equal strengths mark an overlap peak.</b> After normalization the two magnitudes have their greatest product at the crossing. The raw state length uses a different calculation and can attain its minimum elsewhere. Even the maximum of the phase-weighted scale can shift away from the overlap peak.</p>
+    <p><b>The turning part's angle is the clock.</b> The growing part points the same way every step; the turning part's arrow turns 124.69° per step. The angle between them is the relative phase θ, so w = A_g·A_s·(1 + cos θ) has a pinch for each full turn in the chosen interpolation, about 2.887 steps apart.</p>
+    <p><b>Equal strengths mark an overlap peak.</b> After normalization the two magnitudes have their greatest product at the crossing. The raw state length uses a different calculation and can attain its minimum elsewhere. Even the maximum of the phase-weighted overlap can shift away from the overlap peak.</p>
+    <p><b>One step is a Lorentz transformation.</b> Multiplying the growing part by τ and the turning part by μ changes their ratio by μ/τ: a size factor τ<sup>−1.5</sup> and a turn of 124.69°. On a two-component spinor that is a boost of rapidity 1.5 ln τ = 0.914 (0.723c) together with a rotation by 124.69°. The balance β = ln(A_g/A_s) is the rapidity, and the overlap 2A_gA_s = sech β is 1/γ, the rate of a moving clock. The light-cone chapter shows this in full.</p>
     <p><b>Honest boundary:</b> the split and the rates are pure mathematics. Treating the two patterns as normalized wave strengths, and their relative angle as the clock, are the model's assumptions. This page is the explicit link between the discrete rule and the continuous two-wave picture, under those assumptions.</p>
   </details>
 </div>
@@ -145,7 +147,7 @@ function drawPlot(){
   g.fillStyle=rgba(G,1);g.fillText("growing part ×1.84 per step",X(NMAX-6.5),Y1(Math.abs(parts(NMAX-6.5).g))-8);
   g.fillStyle=rgba(SC,1);g.fillText("– – turning part ×0.737 per step",X(NMIN+0.3),Y1(parts(NMIN+0.3).wm)-8);
   g.fillStyle="#d8dcef";g.fillText("● the rule's numbers (size)",L+6,B1-6);
-  // bottom: normalized strengths, envelope and manifest size
+  // bottom: normalized strengths, envelope and phase-weighted overlap
   const Y2=v=>B2-(B2-T2)*v;
   g.strokeStyle="rgba(140,150,180,0.15)";g.fillStyle="#7a849c";g.textAlign="right";
   for(const v of [0,0.5,1]){g.beginPath();g.moveTo(L,Y2(v));g.lineTo(R,Y2(v));g.stroke();g.fillText(v.toFixed(1),L-5,Y2(v)+3);}
@@ -159,7 +161,7 @@ function drawPlot(){
   g.textAlign="left";g.font="11px system-ui";
   g.fillStyle=rgba(G,1);g.fillText("A_g² (growing share)",R-150,Y2(0.97));
   g.fillStyle=rgba(SC,1);g.fillText("– – A_s² (turning share)",L+6,Y2(0.97));
-  g.fillStyle=rgba(GOLD,1);g.fillText("space a = A_g·A_s·(1+cos θ), dotted = 2·A_g·A_s",X(ns)+6,T2+8);
+  g.fillStyle=rgba(GOLD,1);g.fillText("w = A_g·A_s·(1+cos θ), dotted = 2·A_g·A_s = sech β = 1/γ",X(ns)+6,T2+8);
   g.fillStyle="#7a849c";g.textAlign="center";g.fillText("step n",(L+R)/2,o.h-4);
   // current step
   g.strokeStyle="rgba(255,255,255,0.75)";g.beginPath();g.moveTo(X(S.n),T1);g.lineTo(X(S.n),B2);g.stroke();
@@ -229,7 +231,8 @@ function readouts(){
   ["steps per full turn",(360/(ARG*D)).toFixed(3)],["size ratio per step τ^1.5",Math.pow(TRIB,1.5).toFixed(3)],["check: τ × |μ|²",(TRIB*MOD*MOD).toFixed(6)],
   ["crossing n* (|g| = |w|)",nStar().toFixed(3)],
   ["at step n: A_g / A_s",p.Ag.toFixed(3)+" / "+p.As.toFixed(3)],["overlap A_g·A_s",p.env.toFixed(4)],
-  ["½·sech(1.5 ln τ · (n − n*))",(0.5/Math.cosh(KR*(S.n-nStar()))).toFixed(4)],["clock angle θ",(((p.th*D)%360+360)%360).toFixed(1)+"°"],["space a(n)",p.a.toFixed(4)]];
+  ["½·sech(1.5 ln τ · (n − n*))",(0.5/Math.cosh(KR*(S.n-nStar()))).toFixed(4)],["clock angle θ",(((p.th*D)%360+360)%360).toFixed(1)+"°"],["phase-weighted overlap w(n)",p.a.toFixed(4)],
+  ["clock rate 1/γ = 2·A_g·A_s",(2*p.env).toFixed(4)],["one step as a Lorentz map","boost "+KR.toFixed(3)+" ("+Math.tanh(KR).toFixed(3)+"c) + turn "+(ARG*D).toFixed(2)+"°"]];
   $("ro").innerHTML=rows.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join("");
 }
 function draw(){drawPlot();drawTurn();drawNorm();readouts();}
