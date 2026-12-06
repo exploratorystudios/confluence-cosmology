@@ -29,7 +29,7 @@ main{max-width:1800px;padding:12px 18px}header{align-items:center;margin-bottom:
 .wave-demo{margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
 .wave-demo .viewlabel h2{font-size:15px}
 .wave-demo .tag{color:var(--text);font-variant-numeric:tabular-nums}
-#waves{height:clamp(150px,19vh,190px);margin-top:3px}
+#waves{height:clamp(220px,29vh,300px);margin-top:3px}
 .trace-key.wave-a{color:var(--purple)}
 .trace-key.wave-b{color:var(--amber);border-top-style:dashed}
 .wave-demo .control{margin-top:8px}
@@ -108,7 +108,7 @@ line(c,[cx,cy],state,colors.purple,4,state[2]<0?[7,4]:[]);const glow=c.createRad
 function drawWaves(angle){
  const canvas=$('waves');
  const {c,w,h}=geometry(canvas), l=9,r=w-9;
- const inputCenter=h*.19,sumCenter=h*.68,scale=h*.28;
+ const inputCenter=h*.19,sumCenter=h*.68,scale=h*.30;
  const waveA=u=>Math.cos(u)/2;
  const waveB=u=>Math.cos(u+angle*D)/2;
  const sum=u=>waveA(u)+waveB(u);
