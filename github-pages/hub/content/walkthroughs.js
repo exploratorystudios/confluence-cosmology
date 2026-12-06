@@ -1,0 +1,232 @@
+/* "A closer look": setup sections (how to read the picture) and read sections (what to notice).
+   story: the question each chapter answers, shown at the top of the card. */
+"use strict";
+const walkthroughs = {
+  map: {
+    setup: [
+      ["Start with a relationship", "If the model is meant to describe where space and time come from, it needs a starting point that can be described without metres or seconds. Two modes are enough. You can compare their strengths and the angle between their rhythms in a single still picture."],
+      ["How the tour builds the model", "First you see how relative phase changes a measurement, and how two directionless modes make directions. Then you find the smallest rule that can turn the phase and change the balance at once. That rule’s step turns out to be a Lorentz transformation. Read against a field clock it gives a bounce, and with one more assumption it gives matter that keeps its mass."]
+    ],
+    read: [
+      ["Read the map as a sequence of questions", "The arrows show which idea led to which experiment. For example, Two primordial modes leads to Directions from a relationship. That step says how the picture is constructed. The physical question is whether constructions like these describe our universe."],
+      ["What changed in this version", "Earlier versions read the overlap of the modes as the size of space. The tests in chapters 7 and 8 showed the overlap behaves like a density and a clock rate instead, so the size reading was retired. The ledger keeps a record of it."]
+    ]
+  },
+  qphase: {
+    setup: [
+      ["What is moving in the picture?", "The purple and amber waves show the two contributions to a single measurement outcome. The slider changes their alignment while keeping their heights equal. The upper traces show the inputs and the teal trace shows their sum."],
+      ["What the sphere represents", "The two basis states are the poles. The purple arrow stays on the equator, where the weights of those two states are equal. Moving it around the equator changes their relative phase. In chapter 7 the same sphere becomes the sky of light-ray directions."],
+      ["What the measurement asks", "The amber axis sets the measurement reference. When the purple arrow agrees with it, + is certain. At a quarter turn the outcomes are equally likely. At a half turn the opposite outcome is certain."]
+    ],
+    read: [
+      ["Compare the preset outcomes", "Try Align, Quarter turn, and Oppose. The + probability goes from 100% to 50% to 0%. The measurement probabilities change while the weights of the two basis states stay equal. That is what makes relative phase observable."],
+      ["Carry the useful part forward", "A half-turn reverses the sign of one component relative to the other. Later the Fibonacci rule will supply exactly that sign pattern, and the ladder chapter shows why a rule needs three terms to turn by anything other than a half-turn."]
+    ]
+  },
+  orbit: {
+    setup: [
+      ["Two rotations, opposite ways", "Each dashed ring is one mode with angular number ℓ, rotating one way or the other. On its own, its brightness is the same in every direction. The gold curve is the brightness when both are present."],
+      ["Balance and phase", "The balance slider makes one mode stronger. The petals fade toward a round shape, and the contrast readout falls as sech β. The phase slider rotates the petals by α/2ℓ without changing their shape."],
+      ["The same two modes in time", "The middle panel uses two lifetimes instead of two directions. The dashed lines are each mode alone, fading at its own rate. The gold line is both together: a fading beat. The right panel draws the same beat as a spiral: the angle is the relative phase and the radius is the short-lived mode’s share."]
+    ],
+    read: [
+      ["Compare the pitches", "The pitch is how much phase turns per unit of balance change. Tribonacci turns 2.381 radians per unit; neutral kaons, which decay into two pions, turn 0.950. Equal lifetimes give an infinite pitch: the phase turns but the balance never changes, the ladder chapter’s pure flip in continuous form."],
+      ["Why time is easier than space", "Lobes in space need a whole number of petals to close up around the circle. Beats in time have no such requirement, so a turn of 124.69° per step is natural. This is one reason the model reads the tribonacci phase as a clock."]
+    ]
+  },
+  ladder: {
+    setup: [
+      ["Equal weight in every pattern", "Each rule starts with every root pattern at the same strength, so the sequence values are sums of powers of the roots. For tribonacci that gives 3, 1, 3, 7, 11, 21, 39 forward and 3, −1, −1, 5 backward. Negative values show the second pattern pulling against the first."],
+      ["Reading the root plot", "Each dot is a root. Its distance from the centre is how much its pattern grows per step; the dashed circle marks size 1. Its angle is how far it turns per step. The violet trail is where the merge rule’s roots travel as ε goes from 0 to 1."],
+      ["Reading the right panel", "This panel looks at the second pattern from the first one’s point of view. The angle is the relative phase and the radius is the second pattern’s share of the total. A line through the centre means flipping. A spiral means turning."]
+    ],
+    read: [
+      ["Watch a pair being born", "Step the merge from ε = 0.1 toward 0.185. Two blue dots on the negative axis move toward each other and meet at −1/3. Past that point they leave the axis together as a turning pair. Right after the collision the pair turns by almost 180°, a flip that has just learned to bend. By ε = 1 it turns by 124.69°."],
+      ["Why the collision is unavoidable", "Two real roots on one line can only become a complex pair by first meeting. That meeting is an exceptional point, the same kind of transition that turns an overdamped spring into a ringing one. It does not depend on details of the rule, only on there being a dormant third value to merge with."],
+      ["What tetranacci adds", "Four terms give a growing root, a turning pair at 95.36°, and an extra flip at −0.7748, with determinant −1. The extra flip was tested as the source of mass or of the fourth dimension and did not hold up. The table on the right shows that every larger k adds more patterns."]
+    ]
+  },
+  trib: {
+    setup: [
+      ["Make the first few terms by hand", "The explorer starts from the state (1, 0, 0). Add the three entries to get the next first entry, then keep the two most recent entries beside it. The first entries are 1, 1, 2, 4, 7, 13, 24."],
+      ["What the ratio chart is measuring", "Divide each term by the one just before it. From 2 to 4 the multiplier is 2. From 4 to 7 it is 1.75. From 7 to 13 it is about 1.857. These ratios settle near 1.83929, the tribonacci constant."],
+      ["Why the same rule makes a spiral", "The rule has another pattern with two coordinates, which you can draw as a turning arrow. After each step the arrow keeps about 73.7% of its length and turns about 124.69°. The growth factor, shrink factor, and turning angle are linked by the same cubic equation."]
+    ],
+    read: [
+      ["Compare the two rules from above", "Use Two terms to see Fibonacci. The remaining part flips left, right, left along a line. Use Three terms and the points wrap around the centre."],
+      ["Look at true scale", "Choose True-scale spiral to see the shrinking lengths. Running backward reverses the turn and makes the shrinking component grow. The determinant readout shows +1: the rule can be undone exactly."],
+      ["What the fractal shows", "The fractal panel projects steps from a related substitution onto the shrinking plane. The points stay in a bounded pattern called the Rauzy fractal while the main sequence grows without bound."],
+      ["Why this rule is a candidate", "Three means three values carried between steps. Identifying their growing and turning parts with physical precursors, or explaining what would keep that much memory, is a separate step."]
+    ]
+  },
+  spiral: {
+    setup: [
+      ["A clock hand and a turn counter", "Suppose the hand points right, makes one complete turn, and points right again. The two pictures of the hand agree. If the strength balance changed during the turn, the balance tells us we are looking at a different arrangement."],
+      ["Read the three dimensions of the picture", "The angle around the curve is the phase. The position along its axis is the balance. The radius is a separate choice: the smooth overlap envelope, or the phase-weighted overlap that pinches at opposition."]
+    ],
+    read: [
+      ["Make the spiral flatten and stretch", "Start with Hold balance fixed. The turns pile up in one plane. Choose Let balance change. One profile now peaks earlier and the other later, the ratio changes as you move along, and the turns spread out."],
+      ["Bring the pinches back in", "Choose Show phase pinches. The axis still tracks the changing balance, but the radius now shrinks to zero when the phases oppose."],
+      ["Where the clock analogy ends", "The balance supplies a coordinate that can distinguish repeats. A calibration in seconds would require further physics. Chapter 8 gives one candidate: a field clock in quantum cosmology."]
+    ]
+  },
+  bridge: {
+    setup: [
+      ["Find both contributions to one number", "On the top plot, one component becomes larger as you move right and the other gets smaller. The turning part’s contribution to the actual sequence is its projection along one axis, so it can add at one step and subtract at the next."],
+      ["Give the components a common budget", "The lower plot uses their magnitudes as two wave strengths after dividing both by the same factor. Their squared strengths now sum to one. Equal strengths give a product of one-half."]
+    ],
+    read: [
+      ["Trace one step through the panels", "Pick Inspect step 0 or Inspect step 3. Check the table first, where the two signed contributions sum to the recurrence value. Then use the arrow to see the turning part and look at the normalized strengths below."],
+      ["Connect the balance to the phase", "The ratio of the growing strength to the turning strength is multiplied by about 2.49 each step. The turning arrow advances by 124.69° each step. The readouts name that pair: a boost of rapidity 0.914 and a rotation."]
+    ]
+  },
+  turn: {
+    setup: [
+      ["Read two shapes in one picture", "The dotted gold line is the overlap envelope 2AₘAₑ. The solid gold line also includes the alignment factor (1 + cos θ). At opposition the solid line reaches zero while the envelope remains high."],
+      ["Find the wide part of the envelope", "Start near equal strengths and move away in either direction. One mode takes over and the product fades. The shaded interval counts where the product is greater than 0.02."]
+    ],
+    read: [
+      ["Slide the envelope and watch the pinches", "Compare Equal starting weights and Shift the balance. The centre moves because the equal-strength point moved. The phase still advances 124.69° per step."],
+      ["What the envelope is", "For normalized modes the envelope is sech β. In chapter 7 that is the clock rate 1/γ of a boost with rapidity β. In chapter 8, its square is the density of a bouncing universe. Neither is a size, which is why the size reading was retired."]
+    ]
+  },
+  spinor: {
+    setup: [
+      ["From two amplitudes to a light ray", "Write the two modes as a column of two complex numbers. Four combinations of them, t, x, y and z, always satisfy t² = x² + y² + z²: a vector on the light cone. Its direction is a point on the sphere, the same sphere as the qubit’s Bloch sphere in chapter 1."],
+      ["Where the balance and phase go", "The balance sets the latitude: equal strengths sit on the equator, and a dominant growing part sits near the top pole. The relative phase sets the longitude."],
+      ["The boost on its own", "The upper-right panel strips away the rotation. The gold point sits on the hyperbola t² − z² = 1 at rapidity β. Its height is γ. The light cone is the dashed pair of lines."]
+    ],
+    read: [
+      ["One step, two motions", "Each step turns the sky by 124.69° and boosts it with rapidity 0.914, which is 72.3% of light speed. Together they trace a loxodrome, the spiral a ship makes when it keeps a constant compass heading."],
+      ["A clock rate from the overlap", "The readout clock rate 1/γ equals twice the overlap at every step. A moving clock ticks slower by 1/γ, so the overlap is the rate of the modes’ own time compared with the frame’s."],
+      ["Mass from two light rays", "Two light rays heading in different directions add up to something with mass, m² = t² − |x|². For consecutive tribonacci steps m² grows by exactly τ = 1.839 per step. In chapter 9 that growth is what a constant mass looks like when lengths also grow."],
+      ["What this does not show", "The three-by-three rule matrix itself preserves no spacetime metric; the Lorentz structure lives in the ratio of the two modes. Whether the primordial modes really are a spinor of our spacetime is an assumption."]
+    ]
+  },
+  clocks: {
+    setup: [
+      ["Time without an outside clock", "In quantum cosmology the wavefunction of the universe has no time variable. One part of the universe serves as the clock for the rest. Here the clock is a massless field φ and the thing it measures is the volume."],
+      ["Two branches", "The dashed lines are the plain Wheeler–DeWitt picture: a shrinking branch and a growing branch, each hitting zero volume. The green curve is loop quantum cosmology’s bounce, which joins them smoothly."],
+      ["Overlap and density", "The lower-left panel draws the bounce density sech² and the overlap sech. The white dots are the square of the two-mode overlap: they sit on the density curve exactly."]
+    ],
+    read: [
+      ["The handover", "Size per field runs at tanh β: negative before the bounce, zero at it, positive after. Field per size is coth β, which passes through 1/0. On the circle that is one point and nothing breaks. On the extended line the dot jumps from −∞ to +∞, recording that the size clock reversed."],
+      ["Two arrows of time", "Run the size clock forward on either side and the universe grows away from the bounce. This is the Janus picture: one confluence, two pasts meeting there, two futures leading away. Kiefer and Zeh discussed the same structure in quantum cosmology; Barbour, Koslowski and Mercati call the meeting point a Janus point."],
+      ["Three clocks in one triangle", "Because tanh² + sech² = 1, the field clock, the size clock and the inner time form a right triangle. It is the same triangle special relativity draws for speed and clock rate: 1 = v² + 1/γ²."],
+      ["+1/0, 0/1 and −1/0", "Extend tribonacci backward from 0, 0, 1. The ratios of consecutive terms pass through +1/0, then 0/0, then 0/1, then −1/0 around the origin. Fibonacci reaches only +1/0 and 0/1, because its second pattern flips instead of winding. Three terms are needed to reach both infinities."]
+    ]
+  },
+  matter: {
+    setup: [
+      ["What is being solved", "The universe starts at its bounce, filled mostly with the clock field and a small amount of the rule’s matter. The equations of loop quantum cosmology then decide how it grows."],
+      ["Two meanings of a step", "Clock A ties one rule step to a fixed change of the field. Clock B ties one step to a fixed growth of size: a factor e^{½ ln τ} = 1.36 per step in length. The rule is the same; only the calibration differs."],
+      ["How to read the exponent", "If a grows like tⁿ, the left panel shows n. A field-dominated universe has n = 1/3, radiation 1/2, and matter 2/3."]
+    ],
+    read: [
+      ["Clock A: no matter era", "Once matter dominates, the field stops changing much, so the clock stops ticking. The rule stops stepping, its comoving mass stops growing, and the physical mass decays like 1/a. Matter that loses mass that way behaves like radiation."],
+      ["Clock B: a matter era", "Each step grows the comoving mass by √τ and the length by the same factor, so the physical mass stays at exactly 1. The universe settles to a ∝ t^(2/3)."],
+      ["Why only det = 1", "Move the determinant slider and the physical mass drifts by det^(2/3) per step. Only a reversible, orientation-keeping rule gives stable matter. That is a second, independent reason to prefer tribonacci."],
+      ["What is still missing", "There is no radiation era, no dark energy, and no reason yet why a step should count e-folds of size. The matter’s starting share is a free input."]
+    ]
+  },
+  ledger: {
+    setup: [
+      ["Read a claim with its premise", "Compare the choice to add three terms with the growth factor that follows. You can test that calculation within the recurrence. Then compare the choice to treat the modes as a spinor of spacetime. That claim would need a connection to physical measurements."],
+      ["Refuted is useful", "The refuted rows record readings that were tested and failed: overlap as size, tetranacci as the fourth dimension or the mass, and the vortex view turning tribonacci into Fibonacci. They show where the model was corrected."]
+    ],
+    read: [
+      ["What would make the model testable?", "A physical version would need to predict a measurable distance, duration, or expansion history, and say which observation would count against it. The open rows list what is missing."]
+    ]
+  },
+  refs: {
+    setup: [["How the sources are used", "Each source supports a standard result used in a chapter. The project’s identifications, such as reading the primordial modes as a spinor, are its own and are marked as assumptions in the ledger."]],
+    read: [["Critiques are included", "The time-symmetric Janus picture is debated. Zeh’s critique and the authors’ reply are listed so you can read both sides."]]
+  },
+  modes: {
+    setup: [["How to read the slice", "Start with the three readouts above the tube. Configuration tells you which slice you’re looking at. Angle tells you how the arrows line up. Phase-weighted overlap is the height of the solid gold line at the white probe."]],
+    read: [["Two ways to get a narrow tube", "Small overlap means little is shared even when the arrows line up. Poor alignment can make a thin slice even when both modes are strong. Peaks apart weakens the overlap; Phases opposed keeps the strengths and changes the alignment to 180°."]]
+  },
+  bounce: {
+    setup: [
+      ["Turn the rule around", "The three-number update can be undone. If you see (24, 13, 7), the previous state must be (13, 7, 4), because 13 + 7 + 4 = 24."],
+      ["Why the graph has a dip", "The tube uses the length of the full three-number state. The growing part dominates far forward and the turning part far backward, so the length has a low region in between."]
+    ],
+    read: [
+      ["Raw and smoothed", "In Raw size the white minimum marker is near step −0.50. The raw trace has several dips, the deepest near step −1.39. The marker averages the log-size over about one turn."],
+      ["A different measure", "This dip is a minimum of the state length. The main tour uses the normalized overlap instead, which peaks rather than dips at equal strengths."]
+    ]
+  },
+  cyclic: {
+    setup: [
+      ["Separate size from change", "The size plot answers how big the modeled universe is. The expansion-rate plot answers how quickly its size is changing relative to how big it already is."],
+      ["What makes the cycle", "The curve rises from a chosen minimum to a chosen maximum, then falls again. At the minimum it switches from shrinking to growing. At the maximum it switches back."]
+    ],
+    read: [
+      ["Find the two crossings", "Try both presets. The growth rate is zero at both turning points, and its sign changes in opposite directions at the two crossings."],
+      ["A known solution", "This law is the Simple Harmonic Universe. It needs a negative cosmological constant and an unusual fluid, and quantum tunnelling can end it. The main tour’s bounce needs neither chosen limits nor exotic fluids."]
+    ]
+  },
+  inv: {
+    setup: [
+      ["Try a few reciprocals", "The reciprocals of 1, 0.1, and 0.01 are 1, 10, and 100. Close to zero the result becomes huge and its sign depends on which side you are on."],
+      ["What ±s labels on the circle", "The circle has zero at the bottom and an added infinity point at the top. The side marks +s and −s show the values that land a quarter turn from zero."]
+    ],
+    read: [
+      ["Follow a number and its reciprocal", "Choose Show both markers. When the input marker gets close to zero, its reciprocal approaches the top. At either end of the number line, the plot approaches that same point."],
+      ["One point or two?", "The circle glues +∞ and −∞ together. The extended line keeps them apart. Chapter 8 uses both: the circle shows the clock handover is smooth, and the extended line records which side you are on."]
+    ]
+  },
+  pinch: {
+    setup: [
+      ["Watch the sum of two arrows", "Start with two almost equal arrows pointing opposite ways. Their sum is so short that a small change in either long arrow can give it a large change of direction."],
+      ["What goes to zero", "At opposition, the length left over depends on the difference between the amplitudes. With different turning rates, this yields a large phase-rate spike."]
+    ],
+    read: [
+      ["Compare the two sides of balance", "Use both presets. The peak is negative with mass slightly stronger and positive with energy slightly stronger for these frequency settings."],
+      ["Read the infinity point correctly", "At fixed unequal balance the rate is finite. Approaching balance from the two sides takes the rate to opposite unbounded limits. At cancellation the summed wave has no defined phase."]
+    ]
+  },
+  bnc: {
+    setup: [
+      ["Divide the growth by the current size", "The expansion rate compares how much the size changes with how small it already is. A modest change can be huge relative to a size close to zero."],
+      ["Compare the two kinds of minimum", "In the LQC bounce the size stays positive and its rate passes smoothly through zero. Here the chosen size falls all the way to zero, so the rate runs off to −∞ and returns from +∞."]
+    ],
+    read: [
+      ["Find the same event in two plots", "The number-line history shows one rate running off the bottom and the next entering from the top. The angular history places those limits at the two edges of the strip."],
+      ["What the split records", "With the ends kept apart, every crossing in this toy leaves at −∞ and returns at +∞. The direction of the jump is information the circle throws away."]
+    ]
+  },
+  some: {
+    setup: [
+      ["What the number one measures", "The colored shares are the squared strengths. Favor one mode and its share grows by the amount the other loses. The total is one because of how we scale the two strengths."],
+      ["What the number zero can mean", "It can refer to a zero reading in the plot, zero extent in the starting picture, or a zero in the bottom of a fraction. Those meanings do different jobs."]
+    ],
+    read: [
+      ["Keep track of the pair when taking limits", "For every nonzero x, the product x times 1/x equals one. Multiplying x by 2/x gives two instead. That is why the limit depends on how the factors change together."],
+      ["Check the normalized shares", "Try Split evenly and Favor energy. The sum of the two shares stays one while the overlap changes. That is the same budget behind the overlap envelope in chapter 6."]
+    ]
+  }
+};
+
+const story = {
+  map: ["Could space and time come from a relationship?", "Two timeless modes, a rule that turns their phase, and the physics that rule turns out to contain."],
+  qphase: ["Can an angle between two possibilities be real?", "Relative phase changes a measurement even when both strengths stay equal."],
+  orbit: ["How can two directionless modes make a direction?", "Two counter-rotating modes interfere into lobes in space and beats in time."],
+  ladder: ["Why can two terms only flip?", "A turn by any in-between angle needs a pair of roots, and progress needs one more."],
+  trib: ["Where does a three-term rule come from?", "Counting measurement histories with a three-result cutoff gives tribonacci."],
+  spiral: ["How can a clock tell one turn from the next?", "A repeating phase plus a changing balance gives a non-repeating reading."],
+  bridge: ["What are the rule’s two waves?", "Every tribonacci number splits exactly into a growing part and a turning part."],
+  turn: ["What does their overlap look like?", "A sech envelope with pinches inside it, now read as density and clock rate."],
+  spinor: ["What kind of transformation is one step?", "A Lorentz boost of rapidity 0.914 combined with a rotation of 124.69°."],
+  clocks: ["What happens at the confluence?", "Two branches meet in a bounce, the overlap peaks, and the clocks hand over through 1/0."],
+  matter: ["Does the rule’s mass behave like real matter?", "Yes, if a step counts growth in size and the determinant is 1."],
+  ledger: ["What is derived, what is assumed, what failed?", "Every claim with its status, including the readings that were retired."],
+  refs: ["Where do the standard results come from?", "Published work on quantum cosmology, bounces, clocks and beats."],
+  modes: ["What makes the overlap small?", "Either weak overlap or poor alignment, shown separately with Gaussian modes."],
+  bounce: ["Does the rule’s full state have a dip?", "Its length is smallest between the two regimes, a different measure from the overlap."],
+  cyclic: ["What if the limits are chosen by hand?", "A cyclic law that turns out to be the Simple Harmonic Universe."],
+  inv: ["How can infinity be a place on a drawing?", "Bending the number line into a circle adds one point for both ends."],
+  pinch: ["Why does the phase rate spike near cancellation?", "A tiny sum of two large arrows can swing direction quickly."],
+  bnc: ["What do the two infinities record?", "At a zero-size bounce the rate leaves at one end and returns at the other."],
+  some: ["What do zero and one stand for?", "One is a fixed budget; zero has different meanings that need to be kept apart."]
+};

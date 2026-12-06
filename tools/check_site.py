@@ -1,0 +1,61 @@
+"""Static consistency checks for the hub (no browser needed).
+
+- every chapter has lessons / walkthroughs / story / terms / controls entries
+- every preset key is an element id in the target explorer
+- ledger rows and map nodes point at real chapters
+- local src/href targets exist
+- no em dashes in hub content (house style)
+usage: .venv/bin/python tools/check_site.py
+"""
+import json, re, subprocess, sys, pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "github-pages"
+JS = """
+const fs=require('fs'), vm=require('vm'); const ctx={console}; vm.createContext(ctx);
+for (const f of ['chapters','lessons','walkthroughs','terms','controls','ledger','references','experiments'])
+  vm.runInContext(fs.readFileSync(process.argv[1]+'/hub/content/'+f+'.js','utf8').replace(/^"use strict";/m,'').replace(/\\bconst (\\w+) =/g,'var $1 ='),ctx);
+vm.runInContext('out=JSON.stringify({CH,lessons,walkthroughs,story,chapterTerms,CONTROLS,LEDGER,NODES,EDGES,REFERENCES,widgets:Object.keys(WIDGETS)})',ctx);
+process.stdout.write(ctx.out);
+"""
+d = json.loads(subprocess.run(["node", "-e", JS, str(ROOT)], capture_output=True, text=True, check=True).stdout)
+errs = []
+ids = [c["id"] for c in d["CH"]]
+for c in d["CH"]:
+    i = c["id"]
+    for name in ("lessons", "walkthroughs", "story", "chapterTerms", "CONTROLS"):
+        if i not in d[name]: errs.append(f"{i}: missing {name}")
+    L = d["lessons"].get(i, {})
+    for k in ("plain", "mid", "math", "look", "next"):
+        if not L.get(k): errs.append(f"{i}: lesson.{k} empty")
+    src = c.get("src")
+    if src:
+        f = ROOT / src
+        if not f.exists(): errs.append(f"{i}: src {src} missing"); continue
+        html = f.read_text()
+        have = set(re.findall(r'\bid="([^"]+)"', html))
+        for label, settings in L.get("presets", []):
+            for k, v in settings.items():
+                tgt = v if k == "pause" else k
+                if tgt not in have: errs.append(f"{i}: preset '{label}' key {k} -> no #{tgt} in {src}")
+    for k in ("parent",):
+        if c.get(k) and c[k] not in ids: errs.append(f"{i}: {k} {c[k]} unknown")
+for row in d["LEDGER"]:
+    if row[3] not in ids: errs.append(f"ledger row '{row[0][:40]}' -> unknown chapter {row[3]}")
+keys = {n["k"] for n in d["NODES"]}
+for n in d["NODES"]:
+    if n["ch"] not in ids: errs.append(f"node {n['k']} -> unknown chapter {n['ch']}")
+for a, b in d["EDGES"]:
+    if a not in keys or b not in keys: errs.append(f"edge {a}-{b} unknown node")
+for w in d["widgets"]:
+    if w not in ids: errs.append(f"widget {w} has no chapter")
+for _, refs in d["REFERENCES"]:
+    for cite, url, _w in refs:
+        if url and not url.startswith("http") and not (ROOT / url).exists(): errs.append(f"reference link {url} missing")
+for f in [ROOT / "index.html", *ROOT.glob("*.html")]:
+    for m in re.findall(r'(?:src|href)="([^"#:?]+\.(?:js|css|html|gif|png))"', f.read_text()):
+        if not (f.parent / m).exists(): errs.append(f"{f.name}: link {m} missing")
+for f in (ROOT / "hub" / "content").glob("*.js"):
+    for n, line in enumerate(f.read_text().splitlines(), 1):
+        if "—" in line: errs.append(f"{f.name}:{n}: em dash")
+for e in errs: print("ERROR", e)
+print(f"{len(ids)} chapters checked, {len(errs)} problems")
+sys.exit(1 if errs else 0)
