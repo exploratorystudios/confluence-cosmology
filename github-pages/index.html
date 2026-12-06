@@ -301,33 +301,33 @@ const CH=[
 // Each experiment operates the controls of the original explorer in the centre pane.
 const lessons = {
   map: {
-    plain: "Confluence means the two primordial patterns overlap and have an angle relative to each other. In the explorer, strong overlap and good alignment give a wide slice. Changes in angle and in which pattern is stronger give us a way to tell slices apart. The hypothesis is that relationships like these could give rise to space and measurable time.",
+    plain: "Here’s how I’d explain the idea to a friend. Imagine two wave patterns underlying the universe. The proposal is that space comes from where the two patterns overlap, and that the way their relationship changes lets us tell one stage of the universe from another. That’s the idea behind confluence, which means coming together. The tour uses drawings and simple rules to explore whether that could work.",
     mid: "In the timeless setting, we compare possible configurations of the two modes. The drawings measure how much the phase turns from one configuration to the next. A physical frequency in cycles per second would need a physical clock. Tribonacci is one candidate rule for how the phase and strength balance change across configurations.",
     math: "The model assigns amplitudes Aₘ, Aₑ and a relative phase θ to each configuration s. Its proposed scale is a(s) = AₘAₑ(1 + cos θ). The phase labels a place in a cycle. A second coordinate, β = ln(Aₑ/Aₘ), can distinguish configurations with the same phase. Neither s nor β has a calibration in seconds.",
-    look: "Follow the lines from Mass mode and Energy mode to Overlap. These are steps in an argument. A line on the map means one idea motivated the next.",
-    next: "Start with the simplest relationship we can show. Watch two equal waves slide out of step and see what the change does to a quantum measurement."
+    look: "Find <b>Mass mode</b> and <b>Energy mode</b> on the map. Both lead to the idea that their overlap might set size. Start with the next chapter to see what two waves can do together.",
+    next: "Start by lining up two waves and watching what happens when one slides past the other."
   },
   cyclic: {
-    plain: "Read along the tube from left to right. A wide section means the model universe is large. A narrow section means it is small. The graph beside it tells the same story with a line. At the bottom of a dip the universe finishes shrinking and begins growing again. That turn is called a bounce.",
+    plain: "At the bottom of the dip, the same universe stops shrinking and starts growing. That’s the bounce. At the top of the hump, it stops growing and starts shrinking. That’s the turnaround. Both are turning points on one line, and the line stops rising or falling briefly at each point. In this example we choose the smallest and largest sizes before drawing the cycle.",
     mid: "Follow one cycle on the size graph. Growth slows as the curve climbs to a peak, stops there, then changes into contraction. Here the minimum and maximum are settings you choose. It supplies a target shape for the later experiments.",
     math: "At zero growth per iteration, a(θ) = aₘᵢₙ + (aₘₐₓ − aₘᵢₙ)(1 − cos θ)/2. The slope vanishes at θ = 0 and π. Since a stays positive, H = ȧ/a also vanishes at both extrema. The two branches at the same a have opposite signs of H.",
-    look: "Freeze the marker at the narrowest and widest points. Trace the same marker on the size graph and on the loop of expansion rate against size.",
+    look: "Find the line under <b>Scale factor</b>. Press <b>At the bounce</b> to move the marker to the bottom of a dip. Then press <b>At the turnaround</b> to move it to the top.",
     presets: [["At the bounce",{pause:"play",gr:0,ph:0}],["At the turnaround",{pause:"play",gr:0,ph:180}]],
-    next: "A universe can reach the same size while growing and while shrinking. The next chapter asks what could tell two stages apart even when a reading repeats."
+    next: "The same size can occur once while growing and once while shrinking. What else could you check to tell those stages apart?"
   },
   qphase: {
-    plain: "Start with the two waves above the phase slider. They have the same height. Sliding one sideways changes how they add together. When their peaks match, the lower wave grows. When a peak meets a trough all the way across, the lower wave goes flat. The chance of the + outcome drops to zero.",
+    plain: "At Align, a high point on one wave meets a high point on the other. Their heights add, so the teal wave gets taller and + is certain. At Oppose, a high point meets an equally low point. They add to zero all along the line, so the teal wave goes flat and + is impossible. Sliding one wave by half a turn without changing its height is the effect the lesson calls a quantum Z gate.",
     mid: "Align sets the relative phase to 0°. Oppose sets it to 180°. A quantum Z gate makes that change by flipping the sign of |B⟩ while leaving |A⟩ as it is. Both components keep the same strength. The + measurement here can detect their change in alignment.",
     math: "Write |ψ⟩ = (|A⟩ + exp(iθ)|B⟩)/√2 and use b for the measurement reference. The upper wave traces are cos(u)/2 and cos(u + θ − b)/2 for an abstract angle u. The teal sum has peak magnitude |cos((θ − b)/2)|. Squaring that magnitude gives P(+) = [1 + cos(θ − b)]/2. The gate Z = diag(1, −1) adds π to θ and preserves both magnitudes.",
-    look: "Try Align, Quarter turn, then Oppose. Watch amber wave B slide past purple wave A. Check the teal sum directly underneath and follow the selected point on the probability graph. The chance of + goes from 100% to 50% to 0%.",
+    look: "Look at the purple and amber waves at the top. Press <b>Align</b>, then <b>Oppose</b>. Watch the teal line underneath. Finish with <b>Quarter turn</b> to see the result halfway between the two settings.",
     presets: [["Align",{basis:0,phase:0}],["Quarter turn",{basis:0,phase:90}],["Oppose",{basis:0,phase:180}]],
-    next: "What if that same alignment helped determine the size assigned to a configuration?"
+    next: "The next chapter borrows the idea of lining up and asks whether it could affect the size of the universe."
   },
   modes: {
-    plain: "Imagine two arrows at the slice marked by the probe. Their lengths tell you how strong the two modes are. The angle between them tells you how they line up. The explorer uses both readings to calculate how wide to draw that slice.",
+    plain: "With the peaks together, both waves are strong at the marked slice and point the same way. The tube is widest there. Moving the peaks apart makes both waves weaker at that slice, so it narrows. At Phases opposed, the waves are strong there again, but they point in opposite directions. The model’s chosen size rule makes the width zero at that angle. The proposal is that a rule like this could describe how much space there is.",
     mid: "In Tribonacci mode the rule supplies a growing part and a turning part. We rescale their amplitudes so their squares add to 1. The product of the amplitudes measures how much they can overlap. The relative phase controls how much of that overlap contributes to the modeled size.",
     math: "Write n = s / 2.5 for the rule-step coordinate. The curve has angle θ = n arg(μ) + φ, with arg(μ) ≈ 124.69°. Its radius encodes a = AₘAₑ(1 + cos θ). Here the normalized amplitudes are built from the recurrence’s growing and rotating parts. The recurrence also fixes their magnitude ratio’s multiplier, τ³ᐟ² per step.",
-    look: "Start with Peaks together. Press Peaks apart to weaken the overlap. Then press Phases opposed to bring the peaks back together and turn the arrows opposite ways. Watch what happens to the width at the marked slice each time.",
+    look: "Use the box above the tube labeled <b>Modeled size</b>. Press <b>Peaks together</b>, then <b>Peaks apart</b>, then <b>Phases opposed</b>. Compare how wide the tube is at the marked slice.",
     presets: [
       ["Tribonacci step 0",{src:"trib",pause:"flux",sTube:true,sClk:true,sHel:false,sSum:false,bal:50,phi:0,prb:0}],
       ["Tribonacci step 1",{src:"trib",pause:"flux",sTube:true,sClk:true,sHel:false,sSum:false,bal:50,phi:0,prb:2.5}],
@@ -335,86 +335,86 @@ const lessons = {
       ["Gaussian: peaks apart",{src:"gauss",pause:"flux",unb:false,sTube:true,sClk:false,sHel:true,sSum:false,bal:50,wid:4,phi:0,prb:0,sep:8}],
       ["Gaussian: phases opposed",{src:"gauss",pause:"flux",unb:false,sTube:true,sClk:false,sHel:true,sSum:false,bal:50,wid:4,phi:180,prb:0,sep:0}]
     ],
-    next: "The tube assigns a size to each slice. The next chapter follows the size of one universe through contraction, a bounce, and expansion, so you can see what those stages mean on a curve."
+    next: "Now follow the size of one universe from growing to shrinking and back again."
   },
   spiral: {
-    plain: "The same size can occur at two stages of one universe. The same goes for the angle between the waves. If the gold marker makes a full turn and comes back to the same angle, what reading could tell those two visits apart?",
+    plain: "When the two waves stay in the same strength balance, each turn lies on top of the last. When that balance changes, each turn sits farther along the drawing. The gold angle can be the same on two turns, but the two waves will have different strengths relative to each other. The spiral lets us show both facts on one picture.",
     mid: "The pitch is how much the green balance reading changes over one full turn. In Hold balance fixed it is zero. In Let balance change it is about 0.524 on the logarithmic scale. That means the ratio of the two arrow lengths is about 1.69 times as large each time the gold marker comes back to the same angle.",
     math: "Use θ(s) for angle and β(s) = ln(Aₑ/Aₘ) for progression. With the Gaussian profiles in this explorer, β = ½ ln(pₑ/pₘ) + sd/σ². Each full turn spans 2π/Δk along s, so the pitch is Δβ = 2πd/(Δkσ²). At d = 0 it vanishes. At d > 0 it distinguishes successive turns. The radius can separately encode a(s) or its envelope.",
-    look: "Compare the view down the spiral with the side view. Keep the angle and radius rules the same in both examples. Look for the turns spreading along the progression axis.",
+    look: "Look at the large 3D drawing. Press <b>Hold balance fixed</b>, then <b>Let balance change</b>. Look for turns that were on top of each other and now sit side by side.",
     presets: [["Hold balance fixed",{unb:false,bal:50,pmode:"beta",rmode:"env",wid:4,dk:3,sep:0}],["Let balance change",{unb:false,bal:50,pmode:"beta",rmode:"env",wid:4,dk:3,sep:4}],["Show scale pinches",{unb:false,bal:50,pmode:"beta",rmode:"a",wid:4,dk:3,sep:4}]],
-    next: "Here we chose how the angle and balance change. In the next chapter, Tribonacci gives us one way to calculate both from a single rule."
+    next: "Here we chose how the angle and balance change. Next, see one rule that supplies both."
   },
   trib: {
-    plain: "The optional Tribonacci example in Two modes and a measure of size uses a gold curve that turns by about 124.69° per step. Here you can see where that angle comes from. A rule that keeps three previous values produces a growing pattern and a shrinking, turning pattern. Start with the numbers themselves, then compare what happens when the rule keeps only two terms.",
+    plain: "Add 1 + 1 + 2 to get 4. Then add 1 + 2 + 4 to get 7. That’s how Tribonacci makes a list of numbers. We can split the list into a steadily growing part and a part that adds to or subtracts from that growth. The second part can be drawn as a turning arrow. In the two-number Fibonacci rule, that arrow just flips back and forth. Tribonacci gives the model one way to make the turns advance.",
     mid: "In the Fibonacci rule the growing part gains a factor of 1.618, the golden ratio, while the other part multiplies by −0.618. Its minus sign gives a half-turn relative to the growing part. In tribonacci the growth factor is 1.839 and the turn is 124.69° per step. Both follow from the same recurrence. A physical duration for a step remains an open question.",
     math: "Fibonacci has roots Φ = (1 + √5)/2 and −1/Φ. Their relative phase advances by π each step. Tribonacci has roots τ, μ and μ̄ of λ³ − λ² − λ − 1 = 0. Their product gives |μ| = 1/√τ. Their sum gives cos(arg μ) = (1 − τ)√τ/2. Thus τ ≈ 1.83929 and |arg μ| ≈ 124.69°. Φ denotes a growth factor here. The phase offset in the wave explorer is an independent angle.",
-    look: "Compare the shrinking component in the two views. In Fibonacci it can mark odd and even steps. In tribonacci successive positions trace a rotation. Both rules can be run backward.",
+    look: "Find <b>Looking straight down the spiral</b>. Press <b>Two terms</b> and look for points along a line. Press <b>Three terms</b> and watch how the points go around the center.",
     presets: [["Two terms",{kk:"2",rmode:"norm"}],["Three terms",{kk:"3",rmode:"norm"}],["True-scale spiral",{kk:"3",rmode:"true"}]],
     next: "One contribution grows forward and the other grows backward. What happens to their combined size in between?"
   },
   bounce: {
-    plain: "Follow the size graph through its low point. Far to one side, the growing part is large. Far to the other, the turning part is large when traced backward. Between them the combined state can be smaller than it is on either side. That dip is the bounce in this experiment.",
+    plain: "The turning part gets smaller as you move right from the left edge. Farther right, the growing part takes over. Measuring all three numbers together makes a broad valley between those two ends. With these starting values, the three numbers never all vanish, so the valley stays above zero. The earlier tube got its pinches from a rule that measures how two waves line up.",
     mid: "Here the displayed size is the length of the rule’s full three-component state. Switching on finite reach multiplies that size by a bell-shaped envelope. A peak introduced by that switch depends on the extra envelope you supplied.",
     math: "The raw display uses a(t) = ‖g(t) + s(t)‖₂, where the growing component scales as τᵗ and the rotating component has factor |μ|ᵗ. With finite reach enabled, the displayed value is a(t) exp(−(t − n꜀)²/(2w²)). These are two distinct definitions of the plotted size.",
-    look: "The solid trace shows the raw size on a log scale. The white markers use the smoothed log-size. Compare the two with and without the chosen envelope.",
+    look: "Press <b>Raw size</b> and look at the line under <b>Size over time</b>. Follow it from the tall left end, through the dip, to the tall right end.",
     presets: [["Raw size",{env:false}],["Apply the envelope",{wd:5,nc:-2,env:true}]],
-    next: "Instead of multiplying by a chosen envelope, can the two components themselves determine where their overlap is strong?"
+    next: "Next, use those same two parts as the strengths of two waves."
   },
   bridge: {
-    plain: "The white dots are numbers produced by the rule. Each number can be rebuilt by adding a growing contribution and a turning contribution. Step along the table and compare its sum with the rule’s answer. The lower graph asks what happens if those same two parts share a fixed total.",
+    plain: "At step 0 the two contributions add up to 1. At step 3 they add up to 4, just as the add-three rule gives. The turning arrow can point partly against the growing part, so the table sometimes subtracts its contribution. For the wave picture below, we use the lengths of both arrows as strengths. That is how the same number rule supplies the two waves for the next experiment.",
     mid: "The decomposition is exact at integer steps. The growing component has one real coefficient. The rotating component needs a size and an angle. Together these account for the three starting values. Normalizing their strengths then gives a new measure of overlap.",
     math: "Write xₙ = Cτⁿ + 2 Re(Dμⁿ). For nonzero components their magnitude ratio r changes by τ³ᐟ² per step. Choosing normalized amplitudes r/√(1+r²) and 1/√(1+r²) gives product r/(1+r²), maximal at r = 1. This choice connects the recurrence to the wave model.",
-    look: "Sample the rule at two steps. Watch the arrow rotate, and use the table to see how the two contributions reconstruct each selected number.",
+    look: "Press <b>Inspect step 0</b> and look at the highlighted table row. Compare Growing part plus Turning part with Rule’s number. Repeat with <b>Inspect step 3</b>.",
     presets: [["Inspect step 0",{pause:"play",n:0}],["Inspect step 3",{pause:"play",n:3}]],
-    next: "Use those normalized strengths in the confluence explorer and inspect the resulting tube."
+    next: "Put those strengths and their angle back into the size rule to see what the tube does."
   },
   turn: {
-    plain: "The tube is brightest and widest where the modes can contribute strongly together. Far to either side one mode dominates and little overlap remains. Along that broad outline, the two arrows also turn relative to each other. Where they oppose, the tube pinches.",
+    plain: "The dotted line says how wide the tube could be if the two waves lined up. It is highest where their strengths are equal. The solid line shows the width at their actual angle, so it can touch zero even under the high part of the dotted line. Those zeros are pinches on this particular curve. The shaded area just marks where the wave overlap passes the chosen cutoff.",
     mid: "Two structures share this picture. The smooth envelope tracks how much overlap is available. The narrower bulges and pinches depend on relative phase. Move the balance and the centre of the overlap shifts. The shaded reach counts where the overlap clears the display threshold.",
     math: "For amplitude ratio r, normalization gives P = AₘAₑ = 1/(r + 1/r). In tribonacci mode ln r grows linearly in rule steps. Hence P = ½ sech(ln r), and a = P(1 + cos θ). P approaches zero in its tails. The finite interval reported by the explorer uses P > 0.02.",
-    look: "Use the graph beside the tube to track the dotted envelope and the solid scale as you change the balance.",
-    presets: [["Equal starting weights",{src:"trib",sTube:true,sClk:true,bal:50}],["Shift the balance",{src:"trib",sTube:true,sClk:true,bal:85}]],
-    next: "A zero of the modeled scale and a cancellation of the summed wave are different. The next two chapters show how a number circle represents the large phase rates that can occur near cancellation."
+    look: "Look at the dotted and solid gold lines in the graph beside the tube. Press <b>Equal starting weights</b>, then <b>Shift the balance</b>. Notice which part of the graph the dotted hill moves toward.",
+    presets: [["Equal starting weights",{src:"trib",pause:"flux",sTube:true,sClk:true,bal:50,phi:0}],["Shift the balance",{src:"trib",pause:"flux",sTube:true,sClk:true,bal:85,phi:0}]],
+    next: "Later we’ll see how a reading can shoot off the graph near zero. To learn how to read that, start with a simpler case of dividing one by a tiny number."
   },
   inv: {
-    plain: "Pick a small positive number and divide one by it. Halving that number doubles the answer. Coming toward zero from the negative side produces large negative answers instead. The circle lets us follow both directions on one drawing.",
+    plain: "As 0.1 gets ten times smaller, its reciprocal gets ten times larger. The same calculation with negative numbers sends the result far off the other end of the number line. Bending the line into a circle brings both far ends to the same point at the top. That point lets us keep following the drawing. At exactly zero, ordinary division still has no answer.",
     mid: "Watch the point on the number line and its partner on the circle. On the line the reciprocal leaves the visible range near zero. The circle represents the two ends of the line with one added point. The hollow marker lets you compare the input with its reciprocal.",
     math: "On the real projective line a point [u:v] has affine coordinate u/v when v ≠ 0. Reciprocal exchange sends [u:v] to [v:u], interchanging [0:1] and [1:0]. The added point has a projective meaning. Ordinary real division still requires a nonzero denominator.",
-    look: "Watch just the reciprocal, then show its partner. When one marker is near zero, find the other near the top of the circle.",
+    look: "Press <b>Show both markers</b>. On the circle, watch the hollow dot move toward the bottom, where zero is. See where the filled dot goes at the same moment.",
     presets: [["Follow the reciprocal",{src:"inv",recip:false}],["Show both markers",{src:"inv",recip:true}]],
-    next: "The reciprocal gives a simple example of opposite limits meeting on the number circle. Next, use the same display to read a spike in the wave model."
+    next: "Now use the same circle to read what happens when two waves almost cancel."
   },
   pinch: {
-    plain: "Two nearly equal arrows pointing opposite ways almost cancel. Their tiny sum can change direction sharply even while the two long arrows turn smoothly. The sharp peak here measures how fast the direction of that sum changes.",
+    plain: "Imagine adding one arrow six units to the right and another nearly six units to the left. What’s left is a tiny arrow. If the left arrow gets slightly longer than the right, the tiny arrow points the other way. In the explorer, the two big arrows turn smoothly and their tiny sum swings sharply when they nearly cancel. The spike is the turning speed of that sum.",
     mid: "The graph follows the phase rate of the combined wave. At opposition the amplitude difference appears in the denominator. Compare a slight advantage for either mode. The narrow spike changes sign, while each off-balance example still has a finite peak.",
     math: "For two waves at opposition with fixed and unequal amplitudes, the rate of the sum’s phase is (ωₘAₘ − ωₑAₑ)/(Aₘ − Aₑ). This can diverge as β = ln(Aₑ/Aₘ) approaches zero if the frequencies differ. At exact cancellation the phase is undefined. The relative angle between the waves follows a separate equation.",
-    look: "Find the marker labeled at opposition on the circle. With the same two frequencies, change only which mode has the slight advantage. Compare the signs of the phase-rate readout.",
+    look: "Press <b>Mass slightly stronger</b> and look for the spike in the rate graph. Press <b>Energy slightly stronger</b> and see what happens to the direction of that spike.",
     presets: [["Mass slightly stronger",{src:"pinch",wM:1,wE:2,beta:-0.08}],["Energy slightly stronger",{src:"pinch",wM:1,wE:2,beta:0.08}]],
-    next: "A similar denominator appears in an expansion rate if the chosen size reaches zero."
+    next: "A rate can also become huge when the size of a universe gets close to zero. Next, see how that works."
   },
   bnc: {
-    plain: "This experiment lets the size shrink all the way to zero. Just before the minimum the universe is shrinking relative to an increasingly tiny size. Just after, it grows from a tiny size. The graph of that relative rate swings from large negative to large positive values.",
+    plain: "Changing by one unit is a much bigger deal when your starting size is two units than when it’s a hundred. The expansion rate makes that comparison by dividing the change per unit of time by the current size. Near zero the rate becomes very negative while shrinking and very positive while growing. The circle puts those two ends of the rate plot at one seam. What a real universe would do at zero is open.",
     mid: "Compare the two history strips. The number-line plot has spikes. On the circle, both extremes approach the same added point. This example assumes a zero-size bounce. At any smooth minimum of a positive size, the relative growth rate is zero.",
     math: "For a(t) = |sin(ωt)|, H = ȧ/a = ω cot(ωt) away from the zeros of a. At t₀ = kπ/ω the one-sided rates diverge with opposite signs. The projective plot joins their limits. Whether a physical universe passes through such a state is a separate question.",
-    look: "Increase the frequency and watch the spacing of the zero crossings in the history. Each crossing gives the same pair of opposite one-sided limits.",
+    look: "Press <b>Slower cycles</b>. In the upper history strip, look for the downward and upward spikes on either side of a zero-size bounce. Press <b>Faster cycles</b> to see those events come closer together.",
     presets: [["Slower cycles",{src:"bounce",wM:1}],["Faster cycles",{src:"bounce",wM:2}]],
-    next: "The next chapter returns to the normalization behind the overlap, then uses the number circle to explain a reciprocal limit."
+    next: "Next, look at what the numbers zero and one mean in the two-wave example."
   },
   some: {
-    plain: "Read the two colored shares in the wave panel. One can grow while the other shrinks, but together they still make a whole. That is the literal meaning of the 1 in this picture. The project also uses ‘zero extent’ as an image for a timeless field. That is a proposed meaning for the symbol.",
+    plain: "The colored bar is one whole split into two shares. Giving energy more of that whole gives mass less. The total remains one because that’s how the shares are set up. The number zero plays a different role in the proposal. It stands for a setting with no measurable size. That’s an interpretation of the starting idea.",
     mid: "The fixed total comes from how the amplitudes are normalized. Reciprocal limits supply another example of a fixed value. For any nonzero x, multiplying x by 1/x gives one, even when x is very small. The answer depends on the precise relation between the two factors.",
     math: "With β = ln(Aₑ/Aₘ), Aₘ² = 1/(1+exp(2β)) and Aₑ² = exp(2β)/(1+exp(2β)). Their sum is identically 1. Separately, limₓ→₀ x·(k/x) = k. An expression of the form 0·∞ requires a specified limit before it has a value.",
-    look: "Compare an even split with an uneven split. Watch the colors change and read the total in both cases.",
+    look: "Find the two-colored share bar. Press <b>Split evenly</b>, then <b>Favor energy</b>. Watch where the two colors meet and check the total.",
     presets: [["Split evenly",{src:"pinch",beta:0}],["Favor energy",{src:"pinch",beta:1}]],
     next: "The ledger collects what the project chose, what follows from those choices, and what still needs an explanation."
   },
   ledger: {
-    plain: "Start with the row about the two primordial modes. That is the physical hypothesis. The Tribonacci rows are an example of how some consequences follow once we choose a mathematical rule for the modes.",
+    plain: "Here are three ways to read the table. We <b>chose</b> to use wave overlap in the size rule. We can <b>calculate</b> what that rule does when the waves point in opposite directions. It is still <b>open</b> whether real space works that way. The table helps you tell which kind of statement you’re reading.",
     mid: "Read each row with its conditions. Normalizing the modes is a choice. A peak in their product at equal strengths is a consequence. Identifying that product with physical extent adds another physical hypothesis.",
     math: "For normalized real amplitudes, 2AₘAₑ ≤ Aₘ² + Aₑ² = 1, with equality at equal positive amplitudes. The bound follows from (Aₘ − Aₑ)² ≥ 0. The inequality alone supplies neither a spacetime metric nor a prediction for measured cosmic expansion.",
-    look: "Select a chapter link in the table to revisit the graph behind a claim. Blue ‘tested’ entries refer to numerical checks within the model.",
-    next: "Two questions remain open throughout the tour. Why would nature select these modes and this rule? Which measurable result would distinguish the proposal?"
+    look: "Find the row about the two primordial modes and the row about the Tribonacci constant. Read their status labels and ask what each one depends on.",
+    next: "What makes the two patterns change? What could we measure to check whether the idea describes our universe?"
   }
 };
 // Each walkthrough connects the chapter's question, experiment, and conclusion.
@@ -564,20 +564,20 @@ const walkthroughs = {
 };
 
 const story = {
-  map: ["How does this actually work?", "Imagine two primordial patterns associated with mass and energy in a setting with no ‘here’ or ‘there’, and no ‘now’ or ‘then’. They can still have a relationship. Could their overlap give rise to space? Could the way they line up help us tell one stage of a universe from another? That’s the idea behind confluence. Start with two waves and watch what changes when one slides past the other."],
-  cyclic: ["What would a cycle look like?", "Follow the width of the tube from left to right. At the bottom of a dip, shrinking gives way to growth. That is a bounce. At the top of a bulge, growth gives way to shrinking. That is a turnaround. This picture lets us set both by hand so we know what the later experiments are trying to explain."],
-  qphase: ["What can change when two patterns turn?", "Two equally strong patterns can line up or point opposite ways. A quantum experiment can tell those situations apart even though the strengths stay the same. This chapter shows the effect on the chance of a measurement. The next chapter borrows the idea of alignment to build a rule for size."],
-  modes: ["How does overlap become size?", "The two arrows represent the primordial patterns. Their lengths tell us how much they can overlap. Their angle tells us how well they line up. The model uses both to set the width of each slice. Start by changing one at a time with the buttons below. Then you can try the Tribonacci example, where the lengths and angle change together."],
-  spiral: ["How do we tell one turn from the next?", "On a spiral staircase you can face the same way on two turns and still be on different floors. Here the angle between the patterns can repeat while the balance of their strengths changes. That balance tells us which stage of the history we’re looking at."],
-  trib: ["Could one rule explain how the patterns change?", "Tribonacci is one candidate. Add the last three numbers and repeat. The result has a growing part and a turning part. Their balance shifts in a predictable way, and the turning part gives the gold spiral in this example its angle at each step. Those are mathematical readings we can use to explore the primordial-wave idea."],
-  bounce: ["What if we measure the whole state instead?", "This chapter measures the combined size of all three numbers carried by the rule. The turning part is large far to the left, and the growing part is large far to the right. Between them is a broad dip where the state stays above zero. The pinches on the earlier gold tube came from a different size rule."],
-  bridge: ["How do three numbers become two patterns?", "The same three-number state can be described in terms of a growing part and a turning part. Now we compare their strengths as shares of a fixed total. That gives us a way to tell which part dominates and when they are about equally strong."],
-  turn: ["Why can a wide region still contain pinches?", "Near equal strength, the two patterns have plenty of overlap. The dotted line shows how wide the tube could be there. The solid line shows the width after we account for the angle. It can fall all the way to zero on either side of the widest slice. The pinch count covers the shaded overlap window."],
-  inv: ["How can a circle show values that run off the page?", "Dividing one by a number near zero sends the result far to the left or right on the number line. The circle gives both routes a common endpoint so we can draw the approach. Later we use the same picture for a rate that grows very large near a minimum."],
-  pinch: ["Why does the direction swing so fast near cancellation?", "When two nearly equal arrows oppose, their sum is a very short arrow. A small change can swing that short arrow through a big angle. The spike here describes how the sum turns. In the next experiment we look at a spike in how fast a size changes relative to itself."],
-  bnc: ["What would the rate look like at a zero-size bounce?", "This experiment starts with a curve that shrinks to zero and grows again. Just before zero, the shrinking is fast relative to the tiny size. Just after zero, the growth is fast by the same comparison. The curve is chosen to explore that effect."],
-  some: ["What stays whole as the balance changes?", "Imagine dividing one whole into two shares. One can get smaller while the other gets larger. Their total stays fixed because that is how we set up the comparison. The project also explores a physical meaning for zero and one."],
-  ledger: ["What did we learn about the confluence?", "The central proposal links the overlap and alignment of the two primordial patterns to space and time. Tribonacci supplies one example of how those patterns could change. Whether the confluence gives a single point where all of spacetime comes together remains an open question."]
+  map: ["Could space and time come from two patterns?", "Imagine two waves associated with mass and energy. The idea is that their relationship comes first. Space and time would be things that arise from it. We’ll start with a picture where you can see why lining up matters."],
+  cyclic: ["What does one universe do through a cycle?", "Read left to right along the size graph as the history of one universe. A rising line means it is getting bigger. A falling line means it is getting smaller."],
+  qphase: ["What happens when two waves slide past each other?", "Look at the two waves drawn on top of each other. The teal line underneath shows what you get by adding them. The + box gives the chance of one of two measurement results."],
+  modes: ["How do the waves set the width of the tube?", "This drawing gives the imagined universe a size at each slice. Start with just the marked slice. Its width depends on how strong the waves are there and how well they line up."],
+  spiral: ["What can repeat while the universe keeps changing?", "On a spiral staircase you can face the same way on two turns and still be on different floors. Here the gold angle can repeat while the balance between the two waves changes."],
+  trib: ["How can a list of numbers give us a turn?", "Try making a list where each new number is the sum of the last three. This chapter shows a pattern inside that list that you can draw as a turning arrow."],
+  bounce: ["Why is there a valley in the size graph?", "This graph measures the three numbers from the last chapter together. Think of them as three coordinates, like the three distances needed to locate a point in a room. The graph follows how far that point is from zero."],
+  bridge: ["Where do the two waves come from in this example?", "Look for two pieces in each result of the three-number rule. One piece steadily grows. The other turns. This chapter shows how to build each number from the two pieces."],
+  turn: ["Why can the tube pinch inside the widest region?", "The graph has two gold lines. One shows the most width the two waves could make at each slice. The other shows how much width the model actually draws there."],
+  inv: ["Where does 1 divided by a tiny number go?", "One divided by 0.1 gives 10. One divided by 0.01 gives 100. Those answers get big quickly. This picture uses a circle to keep them in view."],
+  pinch: ["Why can two smooth turns make one sharp swing?", "When two arrows nearly cancel, they leave a tiny arrow. The graph tracks how fast that leftover arrow turns."],
+  bnc: ["What happens to the rate when the size gets close to zero?", "Imagine a universe that shrinks all the way to zero and then grows again. This example chooses a size curve that does exactly that, so we can see what happens to the rate just before and after."],
+  some: ["How can the two waves change and still add up to one whole?", "The bar shows two shares of a fixed total. Think of it like cutting one pie into two pieces. The dividing line can move while the whole pie stays the same size."],
+  ledger: ["Which parts are choices and which follow from the math?", "The model asks whether two wave patterns can give rise to space and time. The table puts that proposal next to the things we can calculate in the drawings."]
 };
 
 const sharedTerms = {
@@ -878,22 +878,26 @@ function lessonHTML(c, printable = false) {
   const lesson = lessons[c.id];
   const guide = walkthroughs[c.id];
   const experiment = printable ? "" : experimentHTML(c);
-  const exercise = `<div class="lesson-section lesson-experiment"><h4>Follow the visualization</h4><p>${lesson.look}</p>${experiment}</div>`;
+  const exerciseHeading = MODE === "plain" ? "Try it" : "Follow the visualization";
+  const exercise = `<div class="lesson-section lesson-experiment"><h4>${exerciseHeading}</h4><p>${lesson.look}</p>${experiment}</div>`;
   const comparison = c.id !== "trib" ? "" : printable
     ? walkthroughSections([["What a phase flip changes", flipDescription[MODE] +
         " At step one the two probabilities are 0% and 16.7%. At step two they are 100% and 64.3%."]])
     : flipExperiment();
   const firstReading = firstReadings[c.id];
-  const intro = `<p class="reader-text">${lesson[MODE]}</p>
-    ${firstReading ? `<p class="read-first">${firstReading}</p>` : ""}
+  const explanation = `<p class="reader-text">${lesson[MODE]}</p>`;
+  const setup = `${firstReading ? `<p class="read-first">${firstReading}</p>` : ""}
     ${walkthroughSections(guide.setup)}`;
   const details = `${c.id === "modes" ? confluenceExample() : ""}
     ${walkthroughSections(guide.read)}`;
-  if (MODE === "plain" && !printable) {
-    const summary = c.id === "modes" ? "What the numbers mean" : "How the visualization works";
-    return `${exercise}<details class="onpage lesson-details"><summary>${summary}</summary>${intro}${details}</details>${comparison}`;
+  if (MODE === "plain") {
+    const heading = c.id === "map" ? "The idea in a minute" : "What you’re seeing";
+    const main = `${exercise}<div class="lesson-section"><h4>${heading}</h4>${explanation}</div>`;
+    const summary = c.id === "modes" ? "What the numbers mean" : "A closer look";
+    const more = printable ? setup + details : `<details class="onpage lesson-details"><summary>${summary}</summary>${setup}${details}</details>`;
+    return `${main}${more}${comparison}`;
   }
-  return `${intro}${exercise}${details}${comparison}`;
+  return `${explanation}${setup}${exercise}${details}${comparison}`;
 }
 function readerCard(c, i) {
   const controls = controlsHTML(c.id);
