@@ -8,7 +8,7 @@ const meaning = {
   map: {
     sofar: "Nothing yet. The tour starts from as little as possible: two patterns and the relationship between them.",
     means: {
-      plain: "If this works, space and time are not the stage the universe plays on. They are what a relationship between two things looks like from the inside. The tour checks how far that idea gets before it needs help.",
+      plain: "If this works, space and time are not the stage the universe plays on. They are what a relationship between two things looks like from the inside. The two things live on a loop with two dimensions, one of time and one of space, where time goes around without going anywhere. Our time is that loop plus a record of how far it has gone. The tour checks how far that idea gets before it needs help.",
       mid: "The claim is that the familiar structure of physics (directions, a flowing time, relativity’s clocks, a bounce instead of a big bang, matter that keeps its mass) can be read off a two-mode relationship plus one simple rule. Each chapter adds one piece and says what it costs.",
       math: "Concretely: a balance β and a phase θ, evolved by the minimal recurrence that both rotates θ and shifts β, turn out to carry an SL(2,C) action, the sech profile of the LQC bounce, and (with one calibration) a dust-like equation of state. The open question is whether those identities are physics or coincidence."
     },
@@ -18,7 +18,7 @@ const meaning = {
     sofar: "We start with the smallest possible relationship: two possibilities and the angle between them.",
     means: {
       plain: "A relationship can be real all by itself. Nothing about either wave changed, yet the result flipped from certain to impossible. So a universe that starts as ‘just a relationship’ is not starting from nothing: the relationship already decides outcomes.",
-      mid: "Relative phase is physical even though no single component has it. That is the license for the whole project: two primordial modes with no position and no time can still carry a definite, measurable relationship.",
+      mid: "Relative phase is physical even though no single component has it. That is the license for the whole project: two primordial modes outside our space and time can still carry a definite, measurable relationship. In chapter 8 their shared loop of phase is what lets them interact at all.",
       math: "Only θ − b enters P(+). Global phase is unobservable, relative phase is not. The state space of the relationship is the Bloch sphere, which reappears in chapter 7 as the celestial sphere of null directions."
     },
     not: "It does not show that primordial modes exist, or that a qubit is a universe. It shows that ‘a relationship with no place’ is a coherent starting point."
@@ -45,7 +45,7 @@ const meaning = {
     sofar: "Three terms is the smallest rule that turns and progresses. Here is a second, independent way to arrive at the same rule.",
     means: {
       plain: "The same rule appears when you count histories that are allowed to remember a little. If the early universe kept a short record (‘how long since something happened’), the three-term rule is what you would expect to find. Two routes reaching the same rule makes it less arbitrary.",
-      mid: "A cutoff of three quiet results gives tribonacci counts exactly, and the update can be realized as a real quantum measurement process. So the rule is not just numerology: it is what a simple kind of memory produces.",
+      mid: "A cutoff of three quiet results gives tribonacci counts exactly, and the update can be realized as a real quantum measurement process. So the rule is not just numerology: it is what a simple kind of memory produces. Its three roots also split into two directions that only loop and one that only grows: the loop and the record of chapter 8.",
       math: "The count vector evolves by the tribonacci companion matrix, implementable as the K branch of a valid two-outcome instrument (K†K + L†L = I). τ, |μ| = 1/√τ and 124.69° follow from one cubic, and det = 1 makes the history exactly reversible."
     },
     not: "It does not say what physical system kept that record, or why the cutoff would be three. Those are open."
@@ -89,11 +89,11 @@ const meaning = {
   loop: {
     sofar: "One step is a boost plus a rotation. Those are two very different kinds of motion. What does each one do?",
     means: {
-      plain: "If the model is right, the two modes meet on a loop: their relative phase goes around and around, and that shared loop is what lets them interact at all. But a loop alone keeps no record, so it cannot be time. Time is the loop plus a counter. The universe then repeats the same pattern at every scale without ever repeating a moment. There is no first step, because the rule runs backward too, and no exact cycle, because the counter never comes back.",
-      mid: "The step’s rotation half is elliptic: it loops, and it supplies the shared phase that interference needs. The boost half is the record: it never repeats, and it grows at exactly 1.5 times the rate at which the chapter 4 history count grows. Their product is a self-similar spiral. That gives ‘eternal’ without ‘cyclical’: the pattern recurs, the state does not. It also gives the model its first estimate of something observable, a log-spaced ripple with frequency/damping 2.381.",
+      plain: "If the model is right, the two modes meet on a loop with two dimensions, one of time and one of space. Time there goes around and around, and that shared loop is what lets the modes interact at all. But a loop alone keeps no record, so it cannot be time. Time is the loop plus a counter. The universe then repeats the same pattern at every scale without ever repeating a moment. There is no first step, because the rule runs backward too, and no exact cycle, because the counter never comes back. And the count works out: two phases from the loop plus two strengths from the record are the four numbers that make one point of our spacetime.",
+      mid: "The step’s rotation half is elliptic: it loops, and it supplies the shared phase that interference needs. The boost half is the record: it never repeats, and it grows at exactly 1.5 times the rate at which the chapter 4 history count grows. Their product is a self-similar spiral. That gives ‘eternal’ without ‘cyclical’: the pattern recurs, the state does not. Outside, read as a 1+1 torus, there is no gravity and no rotation, so both must appear with the record. The spinor map then turns two phases and two strengths into a 3+1 vector. It also gives the model its first estimate of something observable, a log-spaced ripple with frequency/damping 2.381.",
       math: "Loxodromic = elliptic × hyperbolic about one axis. The elliptic part alone is the period-free winding of Rauzy’s T² translation; the hyperbolic part adds the expanding direction with entropy ln τ, and rapidity = 1.5 h_top because det = 1. The resulting discrete scale invariance predicts, under Δ ln a = ½ ln τ, a damped log-periodic feature with ω = 7.14 per e-fold of a and envelope (a_B/a)³."
     },
-    not: "It does not show a realm outside the universe; the sphere and torus are state spaces. It does not make the size of the universe cycle; that version is the unstable Simple Harmonic Universe. And the ripple is an estimate with no amplitude yet, so it is not a test until the model fixes one."
+    not: "It does not prove a realm outside the universe; reading the torus as a 1+1 spacetime is the bet, and what switches on the record is open. It does not make the size of the universe cycle; that version is the unstable Simple Harmonic Universe. And the ripple is an estimate with no amplitude yet, so it is not a test until the model fixes one."
   },
   clocks: {
     sofar: "The overlap is a clock rate, and its square has the shape of a bounce density. Here we read it against a real cosmological clock.",
@@ -200,12 +200,13 @@ const meaning = {
 
 /* The whole argument, in order. Each step: [text, statuses...]. */
 const ARGUMENT = [
-  ["Start with two modes that have no place and no time, only a relationship: how strong each is compared with the other (the balance) and how their rhythms line up (the phase).", "ass"],
+  ["Start with two modes outside our space and time, on a two-dimensional loop where time circles without progressing. All they have is a relationship: how strong each is compared with the other (the balance) and how their rhythms line up (the phase).", "ass"],
   ["A relationship like that is already real and can make directions, the way two counter-rotating waves make the petals of an orbital.", "std"],
   ["To change on their own, balance and phase need a rule. Two terms can only flip the phase. Three is the smallest rule that turns it and shifts the balance together: tribonacci.", "der"],
   ["The phase repeats and the balance never does, so together they label every step uniquely. That is what a clock needs when there is no outside time.", "der"],
   ["Each tribonacci step is exactly a Lorentz transformation, a boost plus a rotation. So the balance behaves like speed, and the overlap like the tick rate of a moving clock.", "der", "ass"],
   ["Each step is a rotation that loops plus a boost that keeps the record. Together they repeat the same pattern at every scale and never the same moment: no first step, and no exact cycle.", "der", "ass"],
+  ["Two complex modes are four real numbers. The loop supplies two (the phases) and the record two (the strengths), and the spinor map turns the four into a vector of 3+1 spacetime.", "der", "ass"],
   ["Read against a field clock, the overlap squared is the density of loop quantum cosmology’s bounce. The confluence is the bounce: the densest moment, with an arrow of time pointing away from it on each side.", "der", "ass"],
   ["If one step counts a fixed growth in size, the rule’s mass stays constant and the universe grows like one filled with matter. That works only because the rule can be undone exactly.", "der", "ass"],
   ["Still missing: why a step should count growth in size, what drives the change from two terms to three, and a prediction that could be checked.", "opn"]
@@ -216,17 +217,20 @@ const LEDGER_SUMMARY = {
     "Three terms is the smallest rule that turns and progresses; tribonacci is the only clean case.",
     "One tribonacci step is a boost of rapidity 0.914 plus a 124.69° rotation.",
     "The normalized overlap is sech of the balance, which is 1/γ; its square is the bounce density of loop quantum cosmology.",
+    "Two complex modes are four numbers, and the spinor map makes them a 3+1 vector: two phases from the loop, two strengths from the record.",
     "Each step is a loop (the rotation) plus a record (the boost); the boost is exactly 1.5 times the growth rate of the history count.",
     "Kept as a pair, the clock rate passes smoothly through +1/0 at the bounce.",
     "With det = 1 and steps counted in size, the mass is constant and the universe grows as t^(2/3)."
   ],
   bets: [
     "Space and time come from the relationship of two primordial modes.",
+    "Outside our universe the modes sit on a 2D torus of one time and one space direction.",
     "Those modes are a spinor of our spacetime.",
     "The rule’s balance is the bounce’s field clock.",
     "One step is a fixed growth in size, ½ ln τ e-folds."
   ],
   missing: [
+    "What switches on the record: the two strengths that turn the loop into our time.",
     "A mechanism for that calibration, and for the merge from two terms to three.",
     "A radiation era, dark energy, and the matter’s starting share.",
     "A prediction that observation could test. The ripple estimate has a frequency but no amplitude yet."
@@ -234,6 +238,7 @@ const LEDGER_SUMMARY = {
   retired: [
     "The overlap as the size of space.",
     "A universe whose size cycles forever.",
+    "Gabriel’s horn as a literal part of the model.",
     "Tetranacci as the fourth dimension or as the source of mass.",
     "The rule’s 3×3 matrix as a spacetime metric."
   ]

@@ -12,6 +12,7 @@ const LEDGER_GROUPS = [
 ];
 const LEDGER = [
   ["Space and time come from the relationship between two primordial modes", "ass", "the central hypothesis", "map", "core"],
+  ["Outside our universe the two modes sit on a 2D torus with one time and one space direction, where time loops without repeating", "ass", "a 1+1 Lorentzian torus; the reading of the outside from chapter 8 on", "loop", "core"],
   ["Interference follows 1 + cos θ and probabilities total 100%", "std", "standard quantum mechanics", "qphase", "core"],
   ["The two modes are precursors of matter and energy", "ass", "a label: nothing in the mathematics picks which mode is which", "qphase", "core"],
   ["Two counter-rotating modes make 2ℓ lobes with contrast sech β", "std", "superposition of ±ℓ angular modes; ⟨L_z⟩ = −ℓħ tanh β", "orbit", "core"],
@@ -25,6 +26,7 @@ const LEDGER = [
   ["A two-term rule can only flip its second pattern", "der", "a real negative root turns by exactly 180°", "ladder", "rule"],
   ["Three terms is the minimum to turn and progress at once", "der", "a turn needs a conjugate pair, which has equal sizes; a change of balance needs a third root", "ladder", "rule"],
   ["Only k = 3 has one growing root and one turning pair with nothing extra", "der", "roots of xᵏ − xᵏ⁻¹ − … − 1 for k = 2 to 7", "ladder", "rule"],
+  ["Tribonacci’s roots split into two directions that loop (the turning plane) and one that records (τ); Fibonacci has one flip and a record, the pure flip neither", "der", "sizes of the shrinking and growing directions of each rule", "trib", "rule"],
   ["The merge: roots collide at −1/3 when ε = 5/27, the turn is born at 180° and opens to 124.69°", "der", "discriminant 5 − 22ε − 27ε² vanishes; a forced exceptional point", "ladder", "rule"],
   ["det = ε: irreversible at ε = 0, reversible and orientation-keeping at ε = 1", "der", "product of the roots", "ladder", "rule"],
   ["A three-result cutoff gives tribonacci counts", "der", "surviving records end in C, CQ or CQQ", "trib", "rule"],
@@ -49,7 +51,11 @@ const LEDGER = [
   ["The history count grows by ln τ per step and the boost is exactly 1.5 times that", "der", "det = 1 gives |μ|² = 1/τ, so ln τ − ln|μ| = 1.5 ln τ", "loop", "lorentz"],
   ["Each phase turn is a scaled copy of the last: overlap × 0.0714 per turn away from the bounce", "der", "e^(−2π × 0.914/2.176)", "loop", "lorentz"],
   ["The boost is the production of history", "ass", "an interpretation of the 1.5 identity", "loop", "lorentz"],
-  ["The realm outside the universe is the 2D loop of relative phase", "ass", "a reading; the sphere and torus are state spaces, not places", "loop", "lorentz"],
+  ["In 1+1 dimensions Einstein’s equations are empty and the only Lorentz motion is a boost, so the 124.69° turn must appear inside", "std", "the Einstein tensor vanishes identically in two dimensions; SO(1,1) has no rotations", "loop", "lorentz"],
+  ["Two complex modes are four real numbers, two phases (the loop) and two strengths (the record); the spinor map turns them into a 3+1 vector", "der", "t, x, y, z from (a, b); the shared phase drops out", "loop", "lorentz"],
+  ["One light ray uses three of the four numbers; mass supplies the fourth", "ass", "light has t = |x|; two rays give m² > 0 (chapter 7)", "loop", "lorentz"],
+  ["The Rauzy fractal has finite area and an infinitely long fractal edge, of dimension about 1.09", "der", "Ito and Kimura (1991)", "loop", "lorentz"],
+  ["The spiral makes infinitely many turns in a finite length: 3.90 times the widest ring’s radius on each side", "der", "length of r = sech β, θ = 2.381 β", "loop", "lorentz"],
 
   ["A massless-field universe has expanding and contracting Wheeler–DeWitt branches", "std", "a wave equation in ln a and φ", "clocks", "bounce"],
   ["Loop quantum cosmology joins them: v = v_B cosh φ, ρ = ρ꜀ sech² φ", "std", "effective LQC equations", "clocks", "bounce"],
@@ -74,6 +80,7 @@ const LEDGER = [
   ["Tetranacci supplies the fourth dimension of general relativity", "ref", "its 4×4 rule preserves no metric, even up to scale", "ladder", "retired"],
   ["Tetranacci’s extra flip supplies mass", "ref", "the flip pattern fades by 0.402 per step relative to growth and its pair invariant is erratic", "matter", "retired"],
   ["The rule’s 3×3 matrix preserves a spacetime metric", "ref", "it preserves no quadratic form; the Lorentz structure lives on the two-mode ratio", "spinor", "retired"],
+  ["Gabriel’s horn is part of the model", "ref", "nothing follows a 1/x tail; the overlap falls exponentially. Its paradox of finite inside, infinite edge does appear, in the two rows above", "loop", "retired"],
   ["The size of the universe cycles forever", "ref", "the cyclic law is the unstable Simple Harmonic Universe, and an exact cycle keeps no record and no arrow", "loop", "retired"],
   ["The vortex view converts tribonacci to Fibonacci", "ref", "ratios and angles stay tribonacci", "trib", "retired"],
 
@@ -84,6 +91,7 @@ const LEDGER = [
   ["Is the definiteness arrow (|β| grows, the overlap falls) tied to entropy?", "opn", "both sides become more one-sided away from the confluence", "clocks", "open"],
   ["A radiation era, dark energy, and matter’s starting share", "opn", "not modeled", "matter", "open"],
   ["Did the phase leave a ripple? Estimate: ω = 7.14 per e-fold of size (14.3 per ln k in a matter era, 3.57 in a stiff era), frequency ÷ damping 2.381", "opn", "the model does not yet fix the amplitude or where in k it sits; Planck and DESI allow about 3%", "loop", "open"],
+  ["What switches the strengths on, starting the record?", "opn", "replaces the question of how two dimensions become 3+1", "loop", "open"],
   ["Is the outside a separate stage, or the same spiral read with the lap count ignored?", "opn", "the second needs no extra mechanism", "loop", "open"],
   ["What observation could test the model?", "opn", "the ripple estimate is a first candidate once its amplitude is fixed", "ledger", "open"]
 ];
@@ -91,7 +99,7 @@ const LEDGER = [
 /* Concept map: x, y as fractions of the stage; c is the status colour key. */
 const NODES = [
   { k: "qph", t: "Relative phase", s: "an angle is measurable", x: .12, y: .14, c: "std", ch: "qphase" },
-  { k: "pm",  t: "Two timeless modes", s: "the hypothesis", x: .12, y: .45, c: "ass", ch: "map" },
+  { k: "pm",  t: "Two timeless modes", s: "on a 2D loop", x: .12, y: .45, c: "ass", ch: "map" },
   { k: "orb", t: "Lobes and beats", s: "contrast = sech β", x: .29, y: .22, c: "std", ch: "orbit" },
   { k: "lad", t: "Two flip, three flow", s: "a turn needs a pair", x: .29, y: .52, c: "der", ch: "ladder" },
   { k: "ep",  t: "The merge", s: "collision at ε = 5/27", x: .29, y: .78, c: "der", ch: "ladder" },

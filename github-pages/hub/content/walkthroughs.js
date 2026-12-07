@@ -31,7 +31,8 @@ const walkthroughs = {
     ],
     read: [
       ["Compare the pitches", "The pitch is how much phase turns per unit of balance change. Tribonacci turns 2.381 radians per unit; neutral kaons, which decay into two pions, turn 0.950. Equal lifetimes give an infinite pitch: the phase turns but the balance never changes, the ladder chapter’s pure flip in continuous form."],
-      ["Why time is easier than space", "Lobes in space need a whole number of petals to close up around the circle. Beats in time have no such requirement, so a turn of 124.69° per step is natural. This is one reason the model reads the tribonacci phase as a clock."]
+      ["Why time is easier than space", "Lobes in space need a whole number of petals to close up around the circle. Beats in time have no such requirement, so a turn of 124.69° per step is natural. This is one reason the model reads the tribonacci phase as a clock."],
+      ["Two phases make a torus", "Each mode carries its own phase, an angle around a circle. Two angles together make the surface of a doughnut, a torus. Chapter 8 places the two modes on that two-dimensional surface, read as one direction of time and one of space, before there is any record."]
     ]
   },
   ladder: {
@@ -55,7 +56,8 @@ const walkthroughs = {
     read: [
       ["Compare the two rules from above", "Use Two terms to see Fibonacci. The remaining part flips left, right, left along a line. Use Three terms and the points wrap around the centre."],
       ["Look at true scale", "Choose True-scale spiral to see the shrinking lengths. Running backward reverses the turn and makes the shrinking component grow. The determinant readout shows +1: the rule can be undone exactly."],
-      ["What the fractal shows", "The fractal panel projects steps from a related substitution onto the shrinking plane. The points stay in a bounded pattern called the Rauzy fractal while the main sequence grows without bound."],
+      ["What the fractal shows", "The fractal panel projects steps from a related substitution onto the shrinking plane. The points stay in a bounded pattern called the Rauzy fractal while the main sequence grows without bound. Chapter 8 returns to it."],
+      ["Two to loop, one to record", "The three roots divide the rule into directions. The turning pair spans a flat plane in which the pattern only winds: two directions that loop. The growing root is one direction that only grows: the record. Fibonacci has one flipping direction and a record. The pure flip has no growth at all. Chapter 8 reads the two looping directions as the realm outside our universe."],
       ["Why this rule is a candidate", "Three means three values carried between steps. Identifying their growing and turning parts with physical precursors, or explaining what would keep that much memory, is a separate step."]
     ]
   },
@@ -114,7 +116,10 @@ const walkthroughs = {
       ["A loop that never repeats", "The walker never leaves the shape and never lands on an earlier point. Rauzy proved the word is equivalent to winding around a 2D torus by an irrational amount: it loops forever, never repeats, and never grows. The growth lives in the one direction the drawing leaves out."],
       ["The same pattern at every scale", "Each turn of the phase is a copy of the last, 0.0714 times as large. On the log scale the envelope is a straight line and the grey turn markers are evenly spaced. Physicists call this log-periodic. The Efimov effect, three quantum particles whose bound states repeat at a fixed size ratio, is a measured example of the same kind of pattern."],
       ["The ripple estimate", "If the phase marked the early universe, the mark would repeat every 0.880 e-folds of size, a factor 2.41, and fade by 0.0714 per turn. Measured in wavenumber, the frequency is 7.14, 14.3 or 3.57 depending on the era. Searches of Planck and DESI data for log-spaced oscillations allow amplitudes up to about 3%. The model does not fix the amplitude or where the feature sits, so this is not yet a test."],
-      ["What this does not show", "It does not show a realm outside the universe. The sphere and the torus are spaces of states, not places. Nor does it make the universe cyclical: the phase comes around, but the size, density and overlap pass once through the bounce."]
+      ["A realm where time loops", "Read one direction of the torus as time and the other as space. Time then goes around and around, and because the drift is at an irrational slope it never comes back to exactly the same point. In two dimensions Einstein’s equations are empty, so nothing happens to space itself there. And there is no room for a rotation, so the 124.69° turn has to appear inside."],
+      ["Two plus two make four", "Each mode is a strength and a phase. The loop supplies the two phases and the record supplies the two strengths. The light-cone chapter’s spinor map turns those four numbers into a point of 3+1 spacetime. One light ray uses three of them; the fourth appears as mass when two rays combine."],
+      ["Infinite inside finite", "The Rauzy fractal encloses a finite area, but its edge is a fractal about 1.09-dimensional and infinitely long. The spiral turns infinitely many times, yet its total length is finite, 3.90 times its widest radius on each side. This is the paradox of Gabriel’s horn. The horn itself does not appear: nothing in the model follows its 1/x curve."],
+      ["What this does not show", "It does not prove there is a realm outside the universe. Reading the torus as a 1+1 spacetime is the model’s bet. Nor does it make the universe cyclical: the phase comes around, but the size, density and overlap pass once through the bounce."]
     ]
   },
   clocks: {

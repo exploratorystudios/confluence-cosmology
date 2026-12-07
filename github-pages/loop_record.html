@@ -18,7 +18,7 @@
 
 <div class="grid">
   <div class="card">
-    <h2>A loop that never repeats <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>next letter 1</span><span><i class="dot" style="background:var(--energy)"></i>2</span><span><i class="dot" style="background:var(--gold)"></i>3</span></span></h2><p class="cap">The tribonacci word drawn in the turning plane. It winds around forever inside one bounded shape and never lands on the same point twice. One coloured piece is the whole shape, turned 124.69° and shrunk to 0.737.</p>
+    <h2>A loop that never repeats <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>next letter 1</span><span><i class="dot" style="background:var(--energy)"></i>2</span><span><i class="dot" style="background:var(--gold)"></i>3</span></span></h2><p class="cap">The tribonacci word drawn in the turning plane. It winds around forever inside one bounded shape and never lands on the same point twice. One coloured piece is the whole shape, turned 124.69° and shrunk to 0.737. Its edge is infinitely long.</p>
     <div class="cv"><canvas id="crz" role="img" aria-label="Rauzy fractal of the tribonacci word, coloured by the next letter, with an optional rotated and shrunk copy and a walker"></canvas></div>
   </div>
   <div class="right">
@@ -45,6 +45,7 @@
     <div class="btns">
       <label class="chk"><input type="checkbox" id="copy"> Show the turned copy</label>
       <label class="chk"><input type="checkbox" id="walk" checked> Walk the word</label>
+      <label class="chk"><input type="checkbox" id="edge"> Show the endless edge</label>
     </div>
     <div class="btns">
       <label class="chk" for="era">Ripple measured in</label>
@@ -68,7 +69,9 @@
       <tr><td>The word winds through a bounded 2D shape without repeating; one piece is the whole turned and shrunk by μ</td><td><span class="tag der">derived</span></td></tr>
       <tr><td>Boost per step = 1.5 × the growth rate of the history count (ln τ)</td><td><span class="tag der">derived</span></td></tr>
       <tr><td>Each turn is a scaled copy of the last: overlap × 0.0714 per turn</td><td><span class="tag der">derived</span></td></tr>
-      <tr><td>The realm outside the universe is this 2D loop</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>Two phases (loop) + two strengths (record) = four numbers → a 3+1 vector</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Finite area, infinitely long edge; infinitely many turns, finite length</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Outside the universe: a 2D torus, one time and one space direction</td><td><span class="tag ass">assumed</span></td></tr>
       <tr><td>The phase left a ripple in the early universe</td><td><span class="tag opn">open</span></td></tr>
       <tr><td>The size of the universe cycles</td><td><span class="tag ref">refuted</span></td></tr>
     </table>
@@ -80,6 +83,9 @@
   <p><b>Two motions in one step.</b> In the light-cone chapter one step acts on the ratio of the two modes as ζ → (μ/τ)ζ. Its size τ^(3/2) is a boost of rapidity 0.914 and its angle is a rotation of 124.69° about the same axis. A pure rotation is called elliptic: it circles one latitude forever. A pure boost is called hyperbolic. Both together are loxodromic, a spiral. The rotation is the loop and the boost is the record <span class="tag der">derived</span>.</p>
   <p><b>The loop needs the record.</b> If only the phase changed, lap 5 would look exactly like lap 1, so nothing would record which lap it was. A circle plus a lap counter is a spiral: the spiral is the circle unrolled. The balance, which only grows away from the confluence, is the counter.</p>
   <p><b>The Rauzy fractal.</b> The substitution 1 → 12, 2 → 13, 3 → 1 has the tribonacci matrix as its letter-count matrix. Iterating it from 1 gives an endless word. Each prefix has letter counts c, and z = w·c, with w the left eigenvector for μ, places it in the turning plane. Because the substitution multiplies counts by the matrix, z(σ(u)) = μ z(u). So the points followed by the letter 1 are exactly the whole set turned 124.69° and shrunk by 0.737: the shape contains a copy of itself. Rauzy (1982) proved the word is equivalent to a rotation by an irrational amount on a 2D torus. It loops forever, never repeats, and never grows. The growth by τ lives in the one direction this drawing leaves out <span class="tag der">derived</span>.</p>
+  <p><b>A realm where time loops.</b> Read the torus as a 1+1 spacetime: one closed direction of time, one of space. The word’s drift across it has an irrational slope, so a worldline loops forever without closing. In two dimensions the Einstein tensor vanishes identically, so space has no dynamics there, and the Lorentz group has boosts only, so the 124.69° turn must appear inside <span class="tag ass">assumed</span>.</p>
+  <p><b>Two plus two make four.</b> Each mode is a complex number: a strength and a phase. The loop supplies the two phases, the record the two strengths. The spinor map turns (a, b) into t = |a|² + |b|², z = |a|² − |b|², x + iy = 2āb, a vector of 3+1 spacetime. The shared phase drops out, so one light ray carries three independent numbers; two rays together carry mass, m² &gt; 0 <span class="tag der">derived</span>.</p>
+  <p><b>Infinite inside finite.</b> The Rauzy fractal has finite area, but its boundary has dimension about 1.09 (Ito and Kimura), so it is infinitely long. The spiral r = sech β, θ = 2.381 β turns infinitely often but has length 3.90 times its widest radius on each side. That is the paradox of Gabriel’s horn, though not its 1/x shape <span class="tag der">derived</span>.</p>
   <p><b>The history count.</b> Records with no three quiet results in a row (chapter 4) are the strings of the tribonacci β-shift, where β is a number base, not our rapidity. Their number grows by τ per step, a growth rate of ln τ = 0.609. The boost per step is ln τ − ln|μ|, and det = 1 makes |μ|² = 1/τ, so the boost is exactly 1.5 ln τ = 0.914 <span class="tag der">derived</span>. Reading the boost as the production of history is an interpretation <span class="tag ass">assumed</span>.</p>
   <p><b>The ripple estimate.</b> With one step = ½ ln τ = 0.305 e-folds of size (the calibration of the matter chapter, which also matches the loop quantum cosmology bounce, where cosh β = (a/a_B)³), the phase turns 2.176 radians per 0.305 e-folds: ω = 7.14 per e-fold of size. One turn spans 0.880 e-folds, a factor 2.41 in size. If the ripple is carried by the overlap, its envelope is sech β = (a_B/a)³ and falls by 0.0714 per turn, so only about one turn is visible. To compare with the sky, convert size to wavenumber k = aH. Then ω_k = ω / |d ln k / d ln a|: 7.14 when the expansion rate barely changes or in a radiation era, 14.3 in a matter era or a matter contraction, 3.57 in a stiff era. The ratio of frequency to damping, 2.381, is the same in every conversion. Planck and DESI searches for log-spaced oscillations allow amplitudes up to about 3% across this range of frequencies. The model does not fix the amplitude or where in k the feature sits, so it is not yet a test <span class="tag opn">open</span>.</p>
 </details>
@@ -94,7 +100,7 @@ const OMEGA = ARG / DLNA;                          // phase per e-fold of size
 const PITCH = ARG / K;                             // phase per unit rapidity
 const DAMP = K / DLNA;                             // envelope e-folds per e-fold of size (= 3)
 const ERA = { a: [1, "e-folds of size"], infl: [1, "ln k, inflation or radiation"], mat: [0.5, "ln k, matter era"], stiff: [2, "ln k, stiff era"] };
-const S = { n: -4, rec: "spiral", copy: false, walk: true, era: "a", scale: "lin", playing: !CC.reducedMotion(), spd: 1 };
+const S = { n: -4, rec: "spiral", copy: false, walk: true, edge: false, era: "a", scale: "lin", playing: !CC.reducedMotion(), spd: 1 };
 const NMIN = -6, NMAX = 6;
 const LETTER = [COL.MASS, COL.ENERGY, COL.GOLD];
 
@@ -119,7 +125,7 @@ function rzMap(w, h) {
 function drawRauzy() {
   const cv = $("crz"), { ctx, w, h } = fit(cv);
   if (w < 40 || h < 40) return;
-  const P = rzMap(w, h), key = w + "|" + h + "|" + S.copy;
+  const P = rzMap(w, h), key = w + "|" + h + "|" + S.copy + "|" + S.edge;
   if (!rzCache || rzCache.key !== key) {
     const dpr = Math.min(3, window.devicePixelRatio || 1), off = document.createElement("canvas");
     off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
@@ -132,6 +138,16 @@ function drawRauzy() {
       o.fillStyle = "rgba(255,255,255,0.35)";
       for (let i = 0; i < RZ.N; i += 2) { const z = C.mul(MU, [RZ.pts[2 * i], RZ.pts[2 * i + 1]]), p = P(z[0], z[1]); o.fillRect(p[0], p[1], 1, 1); }
     }
+    if (S.edge) {   // cells whose neighbour is empty or another piece: the edges, drawn white
+      const cs = 3, gw = Math.ceil(w / cs), gh = Math.ceil(h / cs), g = new Int8Array(gw * gh).fill(-1);
+      for (let i = 0; i < RZ.N; i++) { const p = P(RZ.pts[2 * i], RZ.pts[2 * i + 1]), gx = Math.floor(p[0] / cs), gy = Math.floor(p[1] / cs); if (gx >= 0 && gy >= 0 && gx < gw && gy < gh) g[gy * gw + gx] = RZ.w[i]; }
+      o.fillStyle = "rgba(255,255,255,0.95)";
+      for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
+        const v = g[y * gw + x]; if (v < 0) continue;
+        const nb = [g[y * gw + x - 1], g[y * gw + x + 1], g[(y - 1) * gw + x], g[(y + 1) * gw + x]];
+        if (nb.some(u => u !== v)) o.fillRect(x * cs, y * cs, cs - 1, cs - 1);
+      }
+    }
     rzCache = { key, off };
   }
   ctx.drawImage(rzCache.off, 0, 0, w, h);
@@ -143,13 +159,14 @@ function drawRauzy() {
       dot(ctx, p, j === 0 ? 4.5 : 2.5, `rgba(255,255,255,${j === 0 ? 1 : 0.7 * (1 - j / L)})`);
     }
   }
-  const msg = S.copy ? "white dots: every point multiplied by μ. They land exactly on the purple piece."
+  const msg = S.edge ? "white: the edges. Finer drawing shows more wiggles without end: the length is infinite, the area finite." : S.copy ? "white dots: every point multiplied by μ. They land exactly on the purple piece."
     : S.walk ? `walking the word: step ${walker.toLocaleString()} of ${RZ.N.toLocaleString()}, still inside, never on an earlier point` : `${RZ.N.toLocaleString()} prefixes of the endless word`;
   text(ctx, msg, 8, h - 7, { font: "11px system-ui", color: "#c3cce3" });
 }
 
 /* ---------- loop vs spiral ---------- */
 const overlap = t => 1 / Math.cosh(K * t);
+const SPIRAL_LEN = (() => { let s = 0; const dt = 0.001; for (let t = 0; t < 40; t += dt) { const tm = t + dt / 2, r = overlap(tm), dr = -K * Math.tanh(K * tm) * r; s += Math.hypot(dr, r * ARG) * dt; } return s; })();
 function drawLoop() {
   const { ctx, w, h } = fit($("cloop"));
   if (w < 40 || h < 40) return;
@@ -201,7 +218,8 @@ function readouts() {
     ["h", "One step"], ["Rotation", CC.deg(ARG, 2)], ["Boost 1.5 ln τ", K.toFixed(4)], ["History growth ln τ", Math.log(TAUC).toFixed(4)], ["Boost / history growth", (K / Math.log(TAUC)).toFixed(4)],
     ["h", "The ripple estimate"], ["Steps per turn", TRIB.stepsPerTurn.toFixed(3)], ["Size per step (e-folds)", DLNA.toFixed(4)],
     ["Frequency per e-fold of size", OMEGA.toFixed(3)], ["One turn in size", (2 * Math.PI / OMEGA).toFixed(3) + " e-folds (×" + Math.exp(2 * Math.PI / OMEGA).toFixed(2) + ")"],
-    ["Envelope per turn", Math.exp(-2 * Math.PI * DAMP / OMEGA).toFixed(4)], ["Frequency in " + ERA[S.era][1], (OMEGA / conv).toFixed(2)], ["Frequency ÷ damping (any era)", PITCH.toFixed(3)]];
+    ["Envelope per turn", Math.exp(-2 * Math.PI * DAMP / OMEGA).toFixed(4)], ["Frequency in " + ERA[S.era][1], (OMEGA / conv).toFixed(2)], ["Frequency ÷ damping (any era)", PITCH.toFixed(3)],
+    ["h", "Infinite inside finite"], ["Spiral turns on each side", "infinite"], ["Spiral length on each side", SPIRAL_LEN.toFixed(2) + " × widest radius"], ["Edge of the shape", "infinite, dimension ≈ 1.09"]];
   CC.readouts($("ro"), rows);
 }
 
@@ -215,6 +233,7 @@ $("era").addEventListener("change", e => { S.era = e.target.value; redraw(); });
 $("scale").addEventListener("change", e => { S.scale = e.target.value; redraw(); });
 $("copy").addEventListener("change", e => { S.copy = e.target.checked; redraw(); });
 $("walk").addEventListener("change", e => { S.walk = e.target.checked; redraw(); });
+$("edge").addEventListener("change", e => { S.edge = e.target.checked; redraw(); });
 $("stepf").onclick = () => setN(Math.floor(S.n + 1e-6) + 1);
 $("stepb").onclick = () => setN(Math.ceil(S.n - 1e-6) - 1);
 $("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
@@ -237,7 +256,8 @@ function frame(ts) {
   if (["loop", "spiral"].includes(hp.get("rec"))) { S.rec = hp.get("rec"); $("rec").value = S.rec; }
   if (ERA[hp.get("era")]) { S.era = hp.get("era"); $("era").value = S.era; }
   if (["lin", "log"].includes(hp.get("scale"))) { S.scale = hp.get("scale"); $("scale").value = S.scale; }
-  if (hp.get("copy") === "1") { S.copy = true; $("copy").checked = true; } }
+  if (hp.get("copy") === "1") { S.copy = true; $("copy").checked = true; }
+  if (hp.get("edge") === "1") { S.edge = true; $("edge").checked = true; } }
 syncOut(); redraw(); requestAnimationFrame(frame);
 </script>
 <script src="lib/bridge.js"></script>

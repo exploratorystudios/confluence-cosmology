@@ -69,6 +69,8 @@ q("ripple per ln k, matter era", 2 * np.angle(mu) / (0.5 * log(tau)), "14.3")
 q("ripple per ln k, stiff era", 0.5 * np.angle(mu) / (0.5 * log(tau)), "3.57")
 q("history growth ln tau", log(tau), "0.609")
 q("boost / history growth", rap / log(tau), "1.5")
+from scipy.integrate import quad
+q("spiral length per side", quad(lambda t: np.hypot(rap * np.tanh(rap * t) / np.cosh(rap * t), np.angle(mu) / np.cosh(rap * t)), 0, 60)[0], "3.90")
 # Friedmann exponents from the JS port are verified in the browser test; here we restate the targets
 bad = 0
 for label, value, shown, ok, present in checks:

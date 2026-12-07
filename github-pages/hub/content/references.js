@@ -26,6 +26,7 @@ const REFERENCES = [
   ]],
   ["Recurrences", [
     ["G. Rauzy, Nombres algébriques et substitutions, Bull. Soc. Math. France 110, 147 (1982)", "", "The tribonacci substitution and the Rauzy fractal; the word is equivalent to a rotation on a 2D torus (chapters 4 and 8)."],
+    ["S. Ito and M. Kimura, On Rauzy fractal, Japan J. Indust. Appl. Math. 8, 461 (1991)", "", "The boundary of the Rauzy fractal is a fractal curve of dimension about 1.09 (chapter 8)."],
     ["W. Parry, On the β-expansions of real numbers, Acta Math. Acad. Sci. Hungar. 11, 401 (1960)", "", "Number systems with a non-integer base. In base τ the allowed digit strings are the history records of chapter 4 (chapter 8)."],
     ["W. D. Heiss, The physics of exceptional points, J. Phys. A 45, 444016 (2012), arXiv 1210.7536", "https://arxiv.org/abs/1210.7536", "Exceptional points: where two eigenvalues collide and change character, as in the merge (chapter 3)."]
   ]],
