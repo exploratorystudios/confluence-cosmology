@@ -3,7 +3,7 @@
 "use strict";
 const CH = [
   { id: "map", act: "Start here", title: "The map of the idea", kind: "map" },
-  { id: "primordial", act: "Start here", title: "The Primordial Line", src: "primordial_line.html", unnumbered: true },
+  { id: "primordial", act: "Start here", title: "The Primordial Line", src: "primordial_line.html", unnumbered: true, fitWidth: 1060 },
 
   { id: "qphase", act: "I · Two primordial modes", title: "Two possibilities, one angle", src: "quantum_phase_explorer_v3.html" },
   { id: "orbit", act: "I · Two primordial modes", title: "Directions from a relationship", src: "orbital_bridge.html", hash: "tm=trib" },
@@ -35,5 +35,5 @@ const CH = [
   { id: "inv", act: "Side experiments", title: "Zero and infinity on a circle", src: "one_over_zero_explorer.html", hash: "src=inv&recip=1", side: "clocks" },
   { id: "pinch", act: "Side experiments", title: "Phase rate near cancellation", src: "one_over_zero_explorer.html", hash: "src=pinch&beta=0.12", side: "clocks" },
   { id: "bnc", act: "Side experiments", title: "Two infinities at a zero-size bounce", src: "one_over_zero_explorer.html", hash: "src=bounce&affine=1", side: "clocks" },
-  { id: "some", act: "Side experiments", title: "What zero and one stand for", src: "one_over_zero_explorer.html", hash: "src=pinch&beta=0.3", side: "ledger" }
+  { id: "some", act: "Side experiments", title: "What zero and one stand for", src: "one_over_zero_explorer.html", hash: "src=pinch&beta=0.3&analogy=some", side: "ledger" }
 ];

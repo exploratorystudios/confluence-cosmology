@@ -1,13 +1,10 @@
-/* Explorers for the primordial line and its three numerical comparisons. */
+/* Three numerical comparisons connected to the primordial-line chapter. */
 (() => {
   "use strict";
   const { $, fit, frame2D, axes, line, dot, poly, rgba, COL, TAU, TRIB, readouts } = CC;
   const value = id => Number($(id).value);
   const label = (id, text) => { $(id + "Value").textContent = text; };
-  const distance = [0, 8];
-  const distanceTicks = [0, 2, 4, 6, 8];
   const timeTicks = [-16, -8, 0, 8, 16];
-  const waveNumber = TAU / 4;
   const precision = n => n.toFixed(3);
 
   function plot(id, [xmin, xmax], [ymin, ymax], options) {
@@ -35,35 +32,6 @@
 
   function marker(graph, x, y) {
     dot(graph.ctx, graph.X(x), graph.Y(y), 4, rgba(COL.WHITE, 1));
-  }
-
-  function primordial() {
-    const position = value("position"), offset = value("offset");
-    const angle = offset * Math.PI / 180;
-    const phase = x => waveNumber * (x - position);
-    const slope = x => Math.floor((x - position) / 2) % 2 === 0 ? -1 : 1;
-    const first = x => Math.cos(phase(x) + angle / 2);
-    const second = x => Math.cos(phase(x) - angle / 2);
-    const spaceAxis = { xlabel: "Position along the open line", xticks: distanceTicks };
-    const space = plot("left", distance, [-1.4, 1.4], { ...spaceAxis, yticks: [-1, 0, 1] });
-    curve(space, x => Math.cos(phase(x)), COL.GREY, 1.5);
-    for (let i = -2; i < 7; i++) {
-      const start = position + 2 * i, end = start + 2;
-      const a = Math.max(start, distance[0]), b = Math.min(end, distance[1]);
-      if (a >= b) continue;
-      const reading = i % 2 === 0 ? -1 : 1;
-      space.ctx.strokeStyle = rgba(reading > 0 ? COL.GOLD : COL.CON, 1);
-      line(space.ctx, [space.X(a), space.Y(reading)], [space.X(b), space.Y(reading)]);
-      if (start > distance[0]) line(space.ctx, [space.X(start), space.Y(-1)], [space.X(start), space.Y(1)]);
-    }
-    marker(space, 4, slope(4));
-    const modes = plot("right", distance, [-2.1, 2.1], { ...spaceAxis, yticks: [-2, -1, 0, 1, 2] });
-    curve(modes, first, COL.MASS);
-    curve(modes, second, COL.ENERGY);
-    curve(modes, x => first(x) + second(x), COL.GOLD, 2.5);
-    label("position", position.toFixed(2)); label("offset", offset + "°");
-    readouts($("readouts"), [["Temporal reading at x = 4", slope(4) > 0 ? "+1" : "−1"],
-      ["Phase separation", offset + "°"], ["Peak combined amplitude", precision(2 * Math.cos(angle / 2))]]);
   }
 
   function feedback() {
@@ -141,34 +109,12 @@
       ["Intensity law · speed at p = 0.12", precision(speed(intensity(phase))) + " c"]]);
   }
 
-  const render = { primordial, feedback, wavebounce, masscompare }[document.body.dataset.explorer];
+  const render = { feedback, wavebounce, masscompare }[document.body.dataset.explorer];
   const hash = new URLSearchParams(location.hash.slice(1));
   for (const control of document.querySelectorAll(".ctl input, .ctl select")) {
     const initial = hash.get(control.id);
     if (initial !== null && (control.tagName !== "SELECT" || Array.from(control.options).some(option => option.value === initial))) control.value = initial;
     control.addEventListener(control.tagName === "SELECT" ? "change" : "input", render);
-  }
-  const play = $("play");
-  if (play) {
-    let frame, previous;
-    const position = $("position");
-    function advance(now) {
-      if (previous !== undefined) position.value = (Number(position.value) + (now - previous) / 1400) % 4;
-      previous = now;
-      render();
-      frame = requestAnimationFrame(advance);
-    }
-    play.addEventListener("click", () => {
-      if (frame === undefined) {
-        play.textContent = "Pause";
-        previous = undefined;
-        frame = requestAnimationFrame(advance);
-      } else {
-        cancelAnimationFrame(frame);
-        frame = undefined;
-        play.textContent = "Play";
-      }
-    });
   }
   $("fs").addEventListener("click", CC.toggleFullscreen);
   window.addEventListener("resize", render);

@@ -6,56 +6,123 @@
 <title>The Primordial Line | Confluence Cosmology</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="lib/theme.css">
-<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:var(--cream);font-style:italic}</style>
+<style>
+.cap{margin:2px 0 8px;color:var(--cream);font-size:12px;line-height:1.5}
+.walk{display:flex;flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap}
+.walk label{font-weight:600;color:var(--head)}
+.walk select{margin-right:auto}
+.walk .btns{margin:0}
+#scene{cursor:crosshair}
+.walk-next{border-color:#7a682d;color:var(--gold)}
+.scene-grid{grid-template-columns:1.6fr 1fr;height:clamp(340px,51vh,520px)}
+.scene-grid>.card{padding:12px;height:auto}
+.scene-grid canvas{border-radius:6px;background:#0d1220}
+.scene-grid .legend{margin-top:8px}
+.reading{margin-top:8px;min-height:22px;font-size:12px;color:var(--head)}
+.primer a{color:var(--energy)}
+.primer{margin:6px 0 0;color:var(--text);line-height:1.5}
+.ctl{grid-template-columns:auto minmax(0,1fr) 54px}
+[hidden]{display:none!important}
+@media(min-width:811px){.bottom{grid-template-columns:1.08fr 1fr 1.2fr}}
+@media(max-width:810px){
+  .scene-grid{grid-template-columns:1fr;height:auto;min-height:0}
+  .scene-grid>.card{height:410px}
+  .scene-grid>.card:last-child{height:320px}
+}
+</style>
 </head>
-<body data-explorer="primordial">
+<body>
 <header>
   <h1>The Primordial Line</h1>
-  <div class="sub">Follow two smooth waves along one open spatial line. A repeating two-state reading marks the outer rhythm. Their combined pattern is the confluence.</div>
-  <button id="fs">Full screen</button>
+  <div class="sub">Build the picture from a single place on the line to the pattern the two waves make together.</div>
+  <button id="fs" type="button">Full screen</button>
 </header>
-<main class="grid even">
+
+<nav class="card walk" aria-label="Walkthrough">
+  <label for="view">Explore</label>
+  <select id="view">
+    <option value="line">The spatial line</option>
+    <option value="flip">The time flip</option>
+    <option value="waves">The four waves together</option>
+    <option value="confluence">The confluence</option>
+  </select>
+    <div class="btns" id="motionButtons" hidden>
+      <button id="play" type="button">Play</button>
+      <button id="advance" type="button">Advance ¼ cycle</button>
+      <button id="nextFlip" type="button">Next flip</button>
+    </div>
+  <button id="previous" type="button" disabled>Back</button>
+  <button id="next" class="walk-next" type="button">Add the time flip →</button>
+</nav>
+
+<main class="grid scene-grid">
   <section class="card">
-    <h2>Space and the temporal flip</h2>
-    <p class="cap">The gray curve shows a property along one spatial direction. At the fixed marker, gold (+1) and blue (−1) alternate as the profile passes.</p>
-    <div class="cv"><canvas id="left" role="img" aria-label="Space and the temporal flip"></canvas></div>
-  </section>
-  <section class="card">
-    <h2>The waves and their confluence</h2>
-    <p class="cap">Purple and cyan are the two modes. Gold shows their signed sum. The vertical scale gives amplitude.</p>
-    <div class="cv"><canvas id="right" role="img" aria-label="The waves and their confluence"></canvas></div>
-  </section>
-</main>
-<div class="bottom">
-  <section class="card">
-    <h2>Controls</h2>
-    <div class="btns"><button id="play" type="button">Play</button></div>
-    <div class="ctl">
-      <label for="offset">Relative phase</label><input id="offset" type="range" min="0" max="180" value="45"><output id="offsetValue"></output>
-      <label for="position">Pattern advance</label><input id="position" type="range" min="0" max="4" step=".01" value="0"><output id="positionValue"></output>
+    <h2 id="sceneTitle">A place on the line</h2>
+    <p id="sceneCaption" class="cap">The arrows extend the line in both directions. Tap the diagram or use the White marker slider to choose a place.</p>
+    <div class="cv"><canvas id="scene" role="img" aria-labelledby="sceneTitle" aria-describedby="sceneCaption"></canvas></div>
+    <div class="legend" id="legend">
+      <span id="legendProfile"><i class="dot" style="background:#c3cce3"></i>Smooth spatial profile</span>
+      <span id="legendFlip" hidden><i class="dot" style="background:var(--green)"></i>+ reading <i class="dot" style="background:var(--con)"></i>− reading</span>
+      <span id="legendModes" hidden><i class="dot" style="background:var(--mass)"></i>Mass mode <i class="dot" style="background:var(--energy)"></i>Energy mode</span>
+      <span id="legendSum" hidden><i class="dot" style="background:var(--gold)"></i>Combined wave</span>
     </div>
   </section>
   <section class="card">
-    <h2>Readouts</h2><div class="ro" id="readouts"></div>
+    <h2 id="observerTitle">What does the marker tell you?</h2>
+    <p id="observerCaption" class="cap">One position is enough to locate the marker. The profile gives a separate reading at that place.</p>
+    <div class="cv"><canvas id="observerPlot" role="img" aria-labelledby="observerTitle" aria-describedby="observerCaption"></canvas></div>
+    <div id="observerReading" class="reading"></div>
+    <div id="tickReading" class="reading" hidden></div>
+  </section>
+</main>
+
+<div class="bottom">
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="ctl">
+      <label for="observer">White marker</label>
+      <input id="observer" type="range" min="0.5" max="7.5" step=".05" value="4">
+      <output id="observerValue" for="observer">4.00</output>
+    </div>
+    <div class="ctl" id="positionControl" hidden>
+      <label for="position">Pattern advance</label>
+      <input id="position" type="range" min="0" max="4" step=".01" value="0">
+      <output id="positionValue" for="position">0.00</output>
+    </div>
+    <div class="ctl" id="offsetControl" hidden>
+      <label for="offset">Relative phase</label>
+      <input id="offset" type="range" min="0" max="180" value="45">
+      <output id="offsetValue" for="offset">45°</output>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Read the picture</h2>
+    <p class="primer" id="prompt">Move the marker from the crest at x = 4 to the trough at x = 6. Its position tells you where you are. Its height gives the profile reading there.</p>
+    <p class="primer" id="timingLink" hidden>The square wave marks when to take a reading. <a href="feedback_paths.html">Feedback and the Record</a> tests what could happen if earlier readings return at that tick.</p>
+    <div class="btns" id="compare" hidden>
+      <button id="align" type="button">Align the waves</button>
+      <button id="oppose" type="button">Oppose the waves</button>
+    </div>
   </section>
   <section class="card">
     <h2>What is derived and what is assumed</h2>
     <table>
-      <tr><td>An open line carries a smooth spatial profile and two traveling modes.</td><td><span class="tag ass">assumed</span></td></tr>
-      <tr><td>At a marked place a binary reading can alternate as the profile passes.</td><td><span class="tag der">derived</span></td></tr>
-      <tr><td>An internal reading of the confluence could describe expansion and contraction.</td><td><span class="tag ass">assumed</span></td></tr>
-      <tr><td>How do three independent spatial directions arise?</td><td><span class="tag opn">open</span></td></tr>
+      <tr><td>The setting is an open spatial line carrying two traveling modes.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>A smooth profile can give a two-state slope reading.</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>The confluence can be read internally as an expanding or contracting universe.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>What turns that internal reading into three independent directions?</td><td><span class="tag opn">open</span></td></tr>
     </table>
   </section>
 </div>
+
 <details class="about">
   <summary>About the mathematics</summary>
-  <p><b>One spatial coordinate.</b> Walk along the line and you can go forward or back. The height drawn here represents a property at position x, so a crest and a trough can differ without another spatial direction.</p>
-  <p><b>Two readings of time.</b> This example labels the rising and falling slopes of a smooth traveling profile with opposite signs. The slider orders configurations by how far the profile has traveled. A physical law for that propagation and a time calibration are open.</p>
-  <p><b>The confluence.</b> The two smooth modes travel together in this illustration. Change their relative phase to see how the sum changes. The lesson on the bounce tries a law in which the alignment itself evolves.</p>
+  <p><b>One coordinate.</b> Position x measures distance along the line. Its plotted height is a smooth property q. The visual uses q = cos[π(x−s)/2], where s is the pattern advance. Once the motion begins, the two temporal readings label the rising and falling spatial slopes. At a crest or trough the next segment sets the reading.</p>
+  <p><b>How the four readings connect.</b> The spatial profile supplies the smooth shape in this illustration. The time square wave gives +1 on a rising spatial slope and −1 on a falling one. The two primordial modes use shifted copies of the smooth profile. Their sum has peak amplitude 2 cos(θ/2), where θ is their relative phase. The dots at each flip show the smooth amplitudes sampled at that instant. A physical law for what those readings do to subsequent waves remains open.</p>
+  <p><b>The confluence.</b> The combined trace shows how two smooth modes add. The <a href="wave_bounce.html">wave-alignment experiment</a> adds a separate law for alignment drift and tests whether an internal volume reading can reproduce a bounce.</p>
 </details>
 <script src="lib/core.js"></script>
-<script src="lib/confluence_trials.js"></script>
+<script src="lib/primordial_line.js"></script>
 <script src="hub/content/analogies.js"></script>
 <script src="lib/analogy.js" data-chapter="primordial"></script>
 <script src="lib/bridge.js"></script>

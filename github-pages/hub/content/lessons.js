@@ -4,36 +4,17 @@
 "use strict";
 const lessons = {
   primordial: {
-    "plain": "Imagine a single line of space. The two primordial waves move along it. At one marked spot, the reading of time flips back and forth as the pattern passes. Where the waves meet, they make a combined wave called the confluence. The proposal is that we experience its rise and fall as the expansion and contraction of our universe.",
+    "plain": "Imagine a single line of space. The two primordial waves move along it. At one marked spot, time alternates between two readings, like a square wave. The drawing uses its jumps as ticks at which you can read the two smooth waves. Where the waves meet, they make a combined wave called the confluence. The proposal is that we experience its rise and fall as the expansion and contraction of our universe.",
     "mid": "The primordial setting assumes an open spatial line, an ordered two-state temporal reading and two traveling modes. The smooth profile in this picture is a property along the line. The flip labels the two slope signs as the profile passes. The combined wave is the confluence. A volume reading and a durable internal clock require further dynamics.",
     "math": "For the illustration let q(x,s) = cos[k(x−s)] with k = π/2. The temporal reading uses the sign of ∂q/∂x. The two modes are cos[k(x−s) ± θ/2], so their sum is 2 cos(θ/2) cos[k(x−s)]. The advance s labels configurations along the line. At fixed θ their alignment is constant in the moving frame.",
-    "look": "Start with the marker at x = 4. Move the pattern until its reading flips. Then compare the sum with the two waves aligned and opposed.",
+    "look": "Start with the white marker and use <b>Add the time flip</b>. Advance the pattern and watch the marker’s reading change while the marker stays in place. Open <b>The four waves together</b> and press <b>Next flip</b>. The dots show the smooth wave heights at that tick. Then add the confluence to see their sum.",
     "next": "The next chapter isolates relative phase and shows how it changes the result when two amplitudes are compared.",
     "presets": [
-      [
-        "Aligned",
-        {
-          "pause": "play",
-          "offset": 0,
-          "position": 0
-        }
-      ],
-      [
-        "The other reading",
-        {
-          "pause": "play",
-          "offset": 45,
-          "position": 3
-        }
-      ],
-      [
-        "Opposed",
-        {
-          "pause": "play",
-          "offset": 180,
-          "position": 0
-        }
-      ]
+      ["Start at one place", { pause: "play", view: "line", observer: 4, position: 0, offset: 45 }],
+      ["Watch the flip", { pause: "play", view: "flip", observer: 4, position: 1 }],
+      ["See the four waves", { pause: "play", view: "waves", observer: 4, position: 0, offset: 45 }],
+      ["Align the waves", { pause: "play", view: "confluence", observer: 4, position: 0, offset: 0 }],
+      ["Oppose the waves", { pause: "play", view: "confluence", observer: 4, position: 0, offset: 180 }]
     ]
   },
   feedback: {

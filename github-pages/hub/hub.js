@@ -80,8 +80,8 @@ function controlsHTML(id) {
 const widget = (c, key, ...args) => (WIDGETS[c.id] && WIDGETS[c.id][key]) ? WIDGETS[c.id][key](...args) : "";
 
 function analogyHTML(id) {
-  const [title, explanation] = chapterAnalogies[id];
-  return `<section class="teach chapter-analogy"><h4>Analogies</h4><b>${title}</b><p>${explanation}</p></section>`;
+  const [title, example, activity] = chapterAnalogies[id];
+  return `<section class="teach chapter-analogy"><h4>Analogies</h4><b>${title}</b><p>${example}</p><p>${activity}</p></section>`;
 }
 function lessonHTML(c, printable = false) {
   const lesson = lessons[c.id], guide = walkthroughs[c.id];
@@ -341,7 +341,8 @@ const PAGE_W = 1400;
 let fitOn = true;
 function layout() {
   const m = $("main"), W = m.clientWidth, H = m.clientHeight, f = $("frame"), wrap = $("frameWrap");
-  if (fitOn && W < PAGE_W) { const s = W / PAGE_W; wrap.style.transform = `scale(${s})`; f.style.width = PAGE_W + "px"; f.style.height = (H / s) + "px"; }
+  const pageWidth = CH[cur]?.fitWidth || PAGE_W;
+  if (fitOn && W < pageWidth) { const s = W / pageWidth; wrap.style.transform = `scale(${s})`; f.style.width = pageWidth + "px"; f.style.height = (H / s) + "px"; }
   else { wrap.style.transform = "none"; f.style.width = W + "px"; f.style.height = H + "px"; }
 }
 window.addEventListener("resize", layout);

@@ -6,7 +6,7 @@ const walkthroughs = {
     "setup": [
       [
         "Start at one place",
-        "The fixed marker lets you see the binary reading switch as the waves advance. The blackboard height of the profile denotes a quantity on the line."
+        "The first view lets you move one marker along the line. Its plotted height describes a property at that place. Add the time flip and watch the same marker as the pattern passes. The second panel shows one cycle at that place."
       ]
     ],
     "read": [

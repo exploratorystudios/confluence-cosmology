@@ -1,28 +1,128 @@
-// Each comparison pairs a familiar scene with the specific feature to look for.
+// Each entry gives a familiar comparison and one concrete thing to try in the visualization.
 const chapterAnalogies = {
-  primordial: ["A line of seats", "A stadium wave travels along a row. Pick one seat and watch its two readings change. Now imagine two smooth wave profiles sharing the row. Their combined pattern can change without another direction along the row."],
-  feedback: ["Voices and echoes", "An echo returns a sound you made earlier. Imagine that each beat adds the present sound and an older sound. A third echo gives the next beat a third contribution."],
-  wavebounce: ["Two notes making a beat", "Two nearby notes can sound louder, then softer, as they go in and out of step. In this trial the changing alignment is what the volume reading responds to."],
-  masscompare: ["Two sounds in a quiet spot", "Two sounds can cancel at a microphone while both sources still run. A detector that reads the sum hears silence. A detector that reads each source separately still sees both."],
-  map: ["A tune and its notes", "Hum two notes together. You can hear a pulsing sound that neither note makes alone. Confluence asks whether a universe could arise from a relationship in a similar way. The pulse gives you a picture of the idea. Explaining three directions of space takes more physics."],
-  qphase: ["Two people turning a jump rope", "Turn your wrists together and the middle of the rope swings high. Get half a turn out of step and the motions work against each other. Slide the phase from alignment to opposition. The two contributions keep their strength while their sum changes."],
-  orbit: ["Ripples in a round basin", "Imagine ripples traveling both ways around the rim. At some places two crests coincide. At others a crest meets a trough. Look for that pattern around the circle in the explorer. The bright lobes show where the two angular patterns reinforce each other."],
-  ladder: ["A coin flip and a clock hand", "Turn a coin over and over. Heads and tails give two readings, but neither tells you which way you turned the coin. A clock hand stepping by roughly a third of a turn can visit different angles. Watch the rule’s second pattern go from flipping to turning as the roots merge and separate."],
-  trib: ["A game with three quiet turns", "Write down every possible run of clicks and silences. Cross out a run as soon as it has three silences in a row. After a click, a surviving run can end with zero, one, or two silences. Those three endings explain why the count draws on the previous three lengths. The cutoff is a rule of the game."],
-  spiral: ["A spiral staircase", "Walk one full turn up a spiral staircase. You face the same wall again, one floor higher. The clock’s phase works like the direction you face. Its changing balance works like the floor number. Read both to tell two otherwise identical turns apart."],
-  bridge: ["Two voices on a recording", "Imagine a recording with a steady rising hum and a softer wavering voice. The microphone gives you one signal, but listening to each track reveals how the sum was built. Here the recurrence supplies a growing contribution and a turning one. Treating those contributions as physical waves is a further step."],
-  turn: ["Two voices behind a duet", "With only one singer audible, changing the other singer’s timing has little effect. Give both voices equal strength and their timing matters most. Watch the overlap peak when the two mode strengths balance. Then vary their phase to see how much of that possible interference actually appears."],
-  spinor: ["A direction on the night sky", "Give a friend two instructions for where to aim a telescope: how far around the horizon and how high above it. The dot on the explorer’s sphere also specifies a direction. Relative phase takes it around the sphere, while balance moves it toward a pole. The light-cone calculation gives this pointing diagram its precise meaning."],
-  loop: ["A bicycle wheel and an odometer", "Paint a spot on a tire. It comes back to the top each revolution, while the odometer keeps advancing. The rotating phase plays the spot’s role. The changing balance distinguishes one turn from the next. Whether that distinction becomes an actual physical memory is a further question."],
-  clocks: ["A ball and a stopwatch", "Film a ball at the top of its toss. Its height is momentarily stationary and the same height occurs on both sides of the turn. The stopwatch distinguishes those moments. In the bounce, volume reaches a minimum while the field clock keeps going. The analogy concerns the two readings, regardless of what causes the turn."],
-  matter: ["Counting steps or counting distance", "Count one tick per footstep, then try one tick per metre traveled. When your stride changes the two counts drift apart. The explorer likewise compares counting rule steps by a field reading or by a fixed factor of expansion. Watch how the inferred physical mass depends on that choice."],
-  ledger: ["A recipe notebook", "A baker writes down the ingredients she chose, the weight she calculated from them, and what happened in the oven. Each entry answers a different question. Read a ledger row the same way: ask whether the claim was chosen, follows by calculation, or has independent evidence."],
-  refs: ["Following a trail in a field guide", "A field guide can point you to the original observation behind one bird call. It needn’t support every claim on the page. Pick one reference here and trace the specific piece it supports, such as a bounce solution or the geometry of two amplitudes."],
-  modes: ["Two pools of light", "Shine two soft-edged beams near one another on a wall. Move them closer and a larger region receives light from both. The bell-shaped strength profiles play a similar role. The explorer adds relative phase, which controls how their wave contributions combine."],
-  bounce: ["Three meters on a dashboard", "One meter can pass through zero while the other two still register something. The explorer combines three consecutive readings into one length. Watch which readings support that length near its smallest value. A dip in this numerical length is the starting point for comparing it with a bounce."],
-  cyclic: ["A bead between two stops", "Mark a nearest and a farthest point on a track and imagine a bead moving between them. The marks make it easy to picture a size bounded above and below. In the explorer, inspect the expansion law supplying the turning points. Drawing a repeating trip alone cannot tell us how long the cycle will survive."],
-  inv: ["A ramp standing upright", "Raise the far end of a ramp. Its rise divided by its horizontal run gets enormous as the run approaches zero. The ramp still has a direction when it stands upright. Keep rise and run as a pair to see what the division hides."],
-  pinch: ["Two arrows almost cancel", "Lay two nearly equal arrows head to tail, pointing almost opposite ways. Their tiny leftover arrow can swing round dramatically when you nudge one tip. Watch the combined wave’s phase near cancellation. At exact cancellation the leftover arrow has zero length and no angle to read."],
-  bnc: ["A runner reversing at a wall", "Sketch distance from a wall as a runner approaches, turns sharply, and leaves. At the corner the distance reaches zero and the slopes on the two sides have opposite signs. The toy zero-size bounce has the same corner. Compare the incoming and outgoing readings separately."],
-  some: ["Dividing one pie", "Give one person three quarters and another one quarter. Rearranging the shares keeps one whole pie. The mode weights have a fixed total in the same sense. Giving zero the meaning of extent and one the meaning of a primordial budget is the model’s interpretation."]
+  primordial: [
+    "A ribbon sliding past your finger",
+    "Pull a striped ribbon across a table while keeping one finger still. The ribbon moves. Your finger stays in place while the color underneath it changes.",
+    "Choose The time flip and press Advance ¼ cycle. The left panel shows the whole ribbon of colors. The white dot is your finger. The right panel shows the colors that pass under it in order."
+  ],
+  feedback: [
+    "Adding the last few scores",
+    "Keep a list of scores. Make each new score by adding the last two together. If you include one more score from earlier, the list starts growing faster.",
+    "Switch Third reading from Off to Full. The dots on the left are the new scores. Then choose Fades with overlap and look at the right panel to see how much of the oldest score still gets added."
+  ],
+  wavebounce: [
+    "Two guitar strings going in and out of step",
+    "Play two strings tuned almost alike. Their sound swells when the vibrations line up and fades when they oppose each other.",
+    "At Relative detuning 1.00, move Time through zero. The gold curve on the left shows the alignment fading and rising again. The green curve shows the trial volume going through its minimum."
+  ],
+  masscompare: [
+    "A quiet spot between two speakers",
+    "Two speakers can make a quiet spot where their sound waves cancel. The speakers themselves are both still playing.",
+    "Set Mass-mode share to 50% and Relative phase to 180°. The gold sum on the left goes flat while the purple and cyan waves remain. On the right, the gold intensity-based mass falls to zero and the purple pair-based mass stays at one."
+  ],
+  map: [
+    "A trail map with stops",
+    "A trail map lets you see where the paths lead before you start walking. Each stop has something different to look at.",
+    "Click The primordial line to see the two traveling waves. Use the arrows at the top to follow the tour from there. Open the Ledger to see which ideas are assumptions and which have calculations behind them."
+  ],
+  qphase: [
+    "Two people pushing the same cart",
+    "If both people push to the right, their pushes add. If they push equally in opposite directions, the pushes cancel.",
+    "Set Measurement reference to 0°. Click 0° and then 180° under Relative phase. The purple and amber curves are the two pushes. The teal curve shows what they add up to."
+  ],
+  orbit: [
+    "Ripples meeting around a round pond",
+    "Send ripples both ways around the rim. They reinforce where two crests meet and cancel where a crest meets a trough.",
+    "Set Balance β to zero and look at the left panel. The lobes are where the ripples reinforce. Move Balance away from zero so one wave dominates, and watch the lobes fade toward a circle."
+  ],
+  ladder: [
+    "A two-sided sign and a clock hand",
+    "An OPEN/CLOSED sign shows the same two faces over and over. A clock hand that advances by a third of a turn has a third place to land.",
+    "Choose Pure flip under Rule and look at the right panel for two alternating points. Switch to Tribonacci. The points now turn through different angles as their distance from the center changes."
+  ],
+  trib: [
+    "Stickers on a spinning lid",
+    "Put stickers on a lid as it turns. Half-turns put stickers along one straight line. Smaller turns can carry them around the lid.",
+    "Look at Looking straight down the spiral. Choose 2 terms and find the points along a line. Choose 3 terms to see points around the center. You are looking down the spiral like looking down at the lid."
+  ],
+  spiral: [
+    "A spiral staircase",
+    "After one full turn you face the same wall, one floor higher. Which way you face gives the angle. Which floor you reach gives the other reading.",
+    "Set Initial separation of the modes to zero. Notice the turns overlap in the large 3D view. Increase separation and watch the turns spread out. The axis shows how the balance changes between turns."
+  ],
+  bridge: [
+    "Two entries on a receipt",
+    "A receipt gives you each item and the total. A refund can appear as a negative entry and reduce the total.",
+    "Choose any Step n and read the highlighted row. Add Growing part and Turning part, keeping any minus sign. The result in Sum matches the rule’s number in that row."
+  ],
+  turn: [
+    "Two equal pushes can cancel",
+    "Two people on opposite sides of a cart can hold it still by pushing equally hard. One strong push and one weak push leave more motion.",
+    "In Phasors at the probe point, place the probe where the two arrows have equal lengths. Change Relative phase offset so the arrows point opposite ways. The combined trace can pinch to zero while the dotted overlap envelope stays high."
+  ],
+  spinor: [
+    "A pin on a globe",
+    "A pin can go around at the same latitude or slide north toward a pole. Both movements change where it points from the center.",
+    "Watch the gold direction on the sphere. Choose rotation only and move Step n to go around a latitude. Choose boost only and slide Step n again to move toward a pole."
+  ],
+  loop: [
+    "A wheel and its lap counter",
+    "A mark on a wheel comes back to the top every lap. A second reading, like the distance traveled, tells you how many laps have passed.",
+    "Under Loop panel, choose the loop only and play. The gold dot stays on one circle. Choose loop and record. Its changing distance from the center now gives you a reading that distinguishes the turns."
+  ],
+  clocks: [
+    "A ball reaching the bottom of a bowl",
+    "A ball passes the same height on the way down and up. If you also look at a running stopwatch, you can tell which pass you’re seeing.",
+    "Move Field clock φ across zero. The volume plot goes down to a minimum and comes back up. The field-clock slider is the stopwatch. Its reading changes through the turn in the volume."
+  ],
+  matter: [
+    "Two ways to count a walk",
+    "One person counts every second. Another counts every metre traveled. If you slow down, one count keeps going at the same rate while the other slows.",
+    "Look at Physical mass of the rule’s matter. The blue curve uses steps counted by the field clock. The gold curve uses steps counted by growth in size. At determinant 1, gold stays level while blue drops."
+  ],
+  ledger: [
+    "Notes in a recipe book",
+    "You choose how much flour goes in. You calculate the total weight from the ingredients. You observe what happens in the oven. Those are three different kinds of statements.",
+    "Find the row about the fixed growth in size per rule step. Its Assumed tag marks a choice, like choosing the flour. Then find the constant-mass result that follows from that choice."
+  ],
+  refs: [
+    "Following a footnote",
+    "A footnote tells you where one part of a story came from. Checking that one part helps you see what the author drew from the source.",
+    "In The bounce, read the note next to Ashtekar and Singh. It points to the equation used in Two branches, two clocks. Use the notes in the references list to trace the other pieces the same way."
+  ],
+  modes: [
+    "Two soft-edged flashlight beams",
+    "Point two flashlights at a wall. When you move the beams apart, the patch both beams reach gets smaller.",
+    "Choose Gaussian strength profiles and raise Separation of the modes. Watch the dotted envelope in Along the confluence axis. It shrinks like the patch reached by both beams."
+  ],
+  bounce: [
+    "Measuring across a box",
+    "A box has length, width, and height. Its corner-to-corner distance depends on all three. Flatten the box and the diagonal can still be long.",
+    "Turn the envelope off and watch Size over time. The line is the combined length of three successive numbers. Near the dip the three-number state is small, while the single Mass value trace below shows just one of those numbers."
+  ],
+  cyclic: [
+    "A swing going back and forth",
+    "A swing reaches one end, turns, and passes through the middle on the way to the other end. At either turning point its motion pauses briefly.",
+    "Drag Phase within iteration until the dot reaches the bottom or top of Scale factor a(t). The expansion-rate readout is zero at those turns. Between the turns the same size can occur once growing and once shrinking."
+  ],
+  inv: [
+    "Dividing a chocolate bar by smaller pieces",
+    "A bar has four quarters or eight eighths. Make the pieces smaller and more pieces fit into one bar. That is what 1/x does as x approaches zero from above.",
+    "Select Plain 1/x and enable Show the flip. The hollow dot tracks x and the filled dot tracks 1/x. As the hollow dot nears zero, the filled dot approaches the top of the circle, where the graph places infinity."
+  ],
+  pinch: [
+    "A tiny arrow left over",
+    "Put two nearly equal arrows head to tail in almost opposite directions. The little arrow from start to finish is what’s left. A small move can swing that leftover arrow around sharply.",
+    "In Phase rate of the combined wave, set Balance β just to either side of zero. The spike shows how fast the angle of the leftover arrow changes near cancellation. Compare which way it spikes when the stronger mode changes."
+  ],
+  bnc: [
+    "A quick turn at a wall",
+    "Walk toward a wall, turn at it and head away. Your distance gets smaller, reaches zero and then gets bigger. If you turn instantly, a plot of that distance has a sharp corner.",
+    "Select Toy expansion rate and enable Keep +∞ and −∞ apart. The filled and hollow dots on the bottom strip show the rate approaching the shrinking side of the corner and emerging on the growing side."
+  ],
+  some: [
+    "Sharing one chocolate bar",
+    "Give one person a quarter of a bar and the other person three quarters. Slide the dividing line and their shares change. Together they still have one whole bar.",
+    "Move Balance β and watch the dividing line in the two-color share bar. Check the total beside it. Purple and cyan trade space in the bar and still add up to one."
+  ]
 };
