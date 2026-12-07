@@ -64,6 +64,8 @@ const LEDGER = [
   ["field² = size² + (sech β · field)²", "der", "tanh² + sech² = 1", "clocks", "bounce"],
   ["Both sides grow away from the bounce: two arrows of time", "ass", "the Janus reading, used by Kiefer–Zeh and Barbour et al., disputed by Zeh", "clocks", "bounce"],
   ["Tribonacci ratios pass through +1/0, 0/0, 0/1, −1/0; Fibonacci only +1/0 and 0/1", "der", "extended sequences; tribonacci zeros at n = 0, 1, −3, −16", "clocks", "bounce"],
+  ["The model never divides a number by zero: 1/0 is shorthand for the pair [1 : 0], a point on the circle of ratios", "der", "the projective line, in use since the 1800s", "clocks", "bounce"],
+  ["The pairs [cosh β : sinh β] are unit split-complex numbers, the arithmetic of 1+1 spacetime, where every light-like number has no inverse", "der", "(cosh β + j sinh β); (1 + j)(1 − j) = 0", "clocks", "bounce"],
   ["Kept as a pair [cosh β : sinh β], the clock rate passes smoothly through the single point +1/0; both sides of the bounce share it, and −1/0 is never reached", "der", "oriented projective line: pairs up to positive scaling; cosh β > 0", "clocks", "bounce", "Revises the earlier reading that +∞ and −∞ are the two sides’ limits. The jump between them appears only after dividing."],
   ["The bounce is the size clock reversing while the field clock runs on; −1/0 would mean the field clock reverses", "ass", "an interpretation of the two oriented infinities", "clocks", "bounce"],
   ["The full tribonacci state never vanishes, so its direction is defined at every step; the 0/0 at n = 0 exists only in a two-number ratio", "der", "the rule is invertible, so a nonzero state stays nonzero; integer states keep length ≥ 1", "clocks", "bounce"],

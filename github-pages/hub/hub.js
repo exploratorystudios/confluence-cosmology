@@ -52,8 +52,10 @@ function overviewHTML(c) {
   return `<div class="lesson-section lesson-overview"><h4>${question}</h4><p>${explanation}</p></div>`;
 }
 function sofarHTML(c) {
-  const m = meaning[c.id]; if (!m || !m.sofar || c.kind === "map") return "";
-  return `<p class="sofar"><b>The story so far.</b> ${m.sofar}</p>`;
+  const m = meaning[c.id]; if (!m) return "";
+  const heads = m.heads ? `<p class="headsup"><b>${m.heads[0]}</b> ${m.heads[1]}</p>` : "";
+  if (!m.sofar || c.kind === "map") return heads;
+  return `<p class="sofar"><b>The story so far.</b> ${m.sofar}</p>${heads}`;
 }
 function meaningHTML(c) {
   const m = meaning[c.id]; if (!m) return "";

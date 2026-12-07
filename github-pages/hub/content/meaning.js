@@ -6,6 +6,7 @@
 "use strict";
 const meaning = {
   map: {
+    heads: ["A note on 1/0 before you start.", "Later chapters write 1/0 and −1/0. Nobody here divides a number by zero; that stays undefined. Keep a ratio as two numbers instead, a pair [top : bottom]. Then 1/0 is just the pair [1 : 0]: a direction, like a vertical slope, and an ordinary point on a circle of ratios. Mathematicians have used this since the 1800s, under the name projective line."],
     sofar: "Nothing yet. The tour starts from as little as possible: two patterns and the relationship between them.",
     means: {
       plain: "If this works, space and time are not the stage the universe plays on. They are what a relationship between two things looks like from the inside. The two things live on a loop with two dimensions, one of time and one of space, where time goes around without going anywhere. Our time is that loop plus a record of how far it has gone. The tour checks how far that idea gets before it needs help.",
@@ -96,13 +97,14 @@ const meaning = {
     not: "It does not prove a realm outside the universe; reading the torus as a 1+1 spacetime is the bet, and what switches on the record is open. It does not make the size of the universe cycle; that version is the unstable Simple Harmonic Universe. And the ripple is an estimate with no amplitude yet, so it is not a test until the model fixes one."
   },
   clocks: {
+    heads: ["Here is the 1/0 promised at the start.", "The size clock runs at tanh β = sinh β / cosh β compared with the field clock. The reverse rate would be cosh β / sinh β, and at the bounce sinh β = 0. The model never works out that quotient. It keeps the pair [cosh β : sinh β], which at the bounce is [1 : 0]: one clock momentarily standing still against the other. Nothing is divided and nothing becomes infinite."],
     sofar: "The overlap is a clock rate, and its square has the shape of a bounce density. Here we read it against a real cosmological clock.",
     means: {
       plain: "If the model is right, there was no first moment. The confluence is a bounce: the densest point, where a shrinking universe turns into a growing one. From either side, the bounce is in the past, so both sides have time running away from it. ‘Before the big bang’ is not nothing; it is another arrow of time pointing the other way. And at the bounce nothing breaks: kept as a pair, the clocks hand over as smoothly as a dial hand passing twelve.",
       mid: "The two-mode overlap matches loop quantum cosmology’s bounce density exactly when the balance is the field clock. That ties the project’s confluence to a standard, singularity-free picture. The 1/0 at the bounce is a change of clock, not a breakdown: as a pair it passes through +1/0 smoothly, and −1/0 would mean the other clock reversing.",
       math: "(2AₘAₑ)² = sech²β = ρ/ρ꜀ with β = √(12πG)φ. dn_size/dn_field = tanh β; as an oriented pair [cosh β : sinh β] the inverse rate is continuous through [1 : 0]. The Janus reading (time increasing away from the bounce on both sides) follows Kiefer–Zeh and Barbour–Koslowski–Mercati and is disputed."
     },
-    not: "It does not show our universe bounced, or that loop quantum cosmology is right. It shows the model’s confluence and that bounce have the same shape."
+    not: "It does not show our universe bounced, or that loop quantum cosmology is right. It shows the model’s confluence and that bounce have the same shape. And it never divides by zero: 1/0 here is the pair [1 : 0]."
   },
   matter: {
     sofar: "The model gives a bounce and two clocks. The last test: does the rule’s mass behave like the matter we actually have?",
@@ -161,6 +163,7 @@ const meaning = {
     not: "It does not show the universe is cyclic."
   },
   inv: {
+    heads: ["This page draws 1/x for real.", "At x = 0 there is no value, and the page does not pretend there is. The point where the circle’s ends meet is a picture of where 1/x heads from either side, not an answer to 1 ÷ 0."],
     sofar: "Side experiment: how can infinity be a place you pass through?",
     means: {
       plain: "Infinity is often a problem with the picture, not with the thing. Bend the line into a circle and ‘going off to infinity’ becomes passing a point. That is why the bounce chapter can treat 1/0 as a handover instead of a disaster.",

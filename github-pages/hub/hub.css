@@ -158,6 +158,7 @@
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .t-std{color:#9fb4ff;border-color:#2f3f6e}
+.headsup{margin:8px 0 4px;padding:8px 10px;border-left:2px solid #c59bff;background:#16122a;color:#e3dcf5;font-size:13.5px;line-height:1.5}
 .sofar{margin:10px 0 4px;padding:8px 10px;border-left:2px solid #7be0b0;background:#0f1a1c;color:#d9e6e2;font-size:13.5px;line-height:1.5}
 .meaning{border-left:2px solid #f1d36b;background:#17140c;padding:10px 12px;border-radius:0 6px 6px 0}
 .meaning h4 .tag,.argument .tag{font-size:10.5px;vertical-align:middle;margin-left:4px}
@@ -169,4 +170,4 @@
 .summary h3{margin:0;font-size:15px}.summary ul{margin:6px 0 0;padding-left:18px}.summary li{margin:0 0 6px;line-height:1.45;font-size:13px}
 .sum-solid h3{color:#7be0b0}.sum-bets h3{color:#ffc94d}.sum-missing h3{color:#c7a6ff}.sum-retired h3{color:#ff8f8f}
 @media(max-width:1100px){.summary{grid-template-columns:1fr 1fr}}
-@media print{.sofar,.meaning,.summary>div{background:#fff;color:#111}.meaning p,.notmean p{color:#111}}
+@media print{.headsup,.sofar,.meaning,.summary>div{background:#fff;color:#111}.meaning p,.notmean p{color:#111}}
