@@ -2,6 +2,62 @@
    story: the question each chapter answers, shown at the top of the card. */
 "use strict";
 const walkthroughs = {
+  primordial: {
+    "setup": [
+      [
+        "Start at one place",
+        "The fixed marker lets you see the binary reading switch as the waves advance. The blackboard height of the profile denotes a quantity on the line."
+      ]
+    ],
+    "read": [
+      [
+        "Where our universe fits",
+        "The proposal identifies our universe with the confluence as experienced from within. Three independent spatial directions would require a rule for distances and directions inside that pattern."
+      ]
+    ]
+  },
+  feedback: {
+    "setup": [
+      [
+        "Follow the echo",
+        "At a flip, add the two latest readings and an older return weighted by ε. The weight determines which stored readings contribute."
+      ]
+    ],
+    "read": [
+      [
+        "Find where the return weakens",
+        "At update 3, the overlap trial has weight about 0.128. Compare it with the 0.185 threshold line."
+      ]
+    ]
+  },
+  wavebounce: {
+    "setup": [
+      [
+        "Read the two strengths",
+        "Gold is a fraction of the available fringe. Purple is the actual summed intensity with changing balance."
+      ]
+    ],
+    "read": [
+      [
+        "Compare the three regimes",
+        "Only the threshold reproduces the reference bounce. The aligned limit reached by repeated phase slips makes this trial volume diverge."
+      ]
+    ]
+  },
+  masscompare: {
+    "setup": [
+      [
+        "Hold the balance fixed",
+        "Use the phase slider at equal strengths to change alignment while the pair overlap remains constant."
+      ]
+    ],
+    "read": [
+      [
+        "Test a different measurement",
+        "The speed comparison uses the same momentum for both probes. The phase readout uses zero momentum. At zero mass the moving packet travels at c."
+      ]
+    ]
+  },
   map: {
     setup: [
       ["Start with a relationship", "If the model is meant to describe where space and time come from, it needs a starting point that can be described without metres or seconds. Two modes are enough. You can compare their strengths and the angle between their rhythms in a single still picture."],
@@ -32,7 +88,7 @@ const walkthroughs = {
     read: [
       ["Compare the pitches", "The pitch is how much phase turns per unit of balance change. Tribonacci turns 2.381 radians per unit; neutral kaons, which decay into two pions, turn 0.950. Equal lifetimes give an infinite pitch: the phase turns but the balance never changes, the ladder chapter’s pure flip in continuous form."],
       ["Why time is easier than space", "Lobes in space need a whole number of petals to close up around the circle. Beats in time have no such requirement, so a turn of 124.69° per step is natural. This is one reason the model reads the tribonacci phase as a clock."],
-      ["Two phases make a torus", "Each mode carries its own phase, an angle around a circle. Two angles together make the surface of a doughnut, a torus. Chapter 8 places the two modes on that two-dimensional surface, read as one direction of time and one of space, before there is any record."]
+      ["Two phase readings", "Each of two phases is an angle. Together they can be plotted on a torus. The quantum measurement here responds to their difference. The Primordial Line uses position on an open line and a separate temporal flip."]
     ]
   },
   ladder: {
@@ -57,7 +113,7 @@ const walkthroughs = {
       ["Compare the two rules from above", "Use Two terms to see Fibonacci. The remaining part flips left, right, left along a line. Use Three terms and the points wrap around the centre."],
       ["Look at true scale", "Choose True-scale spiral to see the shrinking lengths. Running backward reverses the turn and makes the shrinking component grow. The determinant readout shows +1: the rule can be undone exactly."],
       ["What the fractal shows", "The fractal panel projects steps from a related substitution onto the shrinking plane. The points stay in a bounded pattern called the Rauzy fractal while the main sequence grows without bound. Chapter 8 returns to it."],
-      ["Two to loop, one to record", "The three roots divide the rule into directions. The turning pair spans a flat plane in which the pattern only winds: two directions that loop. The growing root is one direction that only grows: the record. Fibonacci has one flipping direction and a record. The pure flip has no growth at all. Chapter 8 reads the two looping directions as the realm outside our universe."],
+      ["Two to turn, one to grow", "The turning pair spans a plane and the growing root supplies a third direction in the recurrence state space. Fibonacci has a flip and a growing root. The feedback experiment asks what could retain a third reading."],
       ["Why this rule is a candidate", "Three means three values carried between steps. Identifying their growing and turning parts with physical precursors, or explaining what would keep that much memory, is a separate step."]
     ]
   },
@@ -116,10 +172,10 @@ const walkthroughs = {
       ["A loop that never repeats", "The walker never leaves the shape and never lands on an earlier point. Rauzy proved the word is equivalent to winding around a 2D torus by an irrational amount: it loops forever, never repeats, and never grows. The growth lives in the one direction the drawing leaves out."],
       ["The same pattern at every scale", "Each turn of the phase is a copy of the last, 0.0714 times as large. On the log scale the envelope is a straight line and the grey turn markers are evenly spaced. Physicists call this log-periodic. The Efimov effect, three quantum particles whose bound states repeat at a fixed size ratio, is a measured example of the same kind of pattern."],
       ["The ripple estimate", "If the phase marked the early universe, the mark would repeat every 0.880 e-folds of size, a factor 2.41, and fade by 0.0714 per turn. Measured in wavenumber, the frequency is 7.14, 14.3 or 3.57 depending on the era. Searches of Planck and DESI data for log-spaced oscillations allow amplitudes up to about 3%. The model does not fix the amplitude or where the feature sits, so this is not yet a test."],
-      ["A realm where time loops", "Read one direction of the torus as time and the other as space. Time then goes around and around, and because the drift is at an irrational slope it never comes back to exactly the same point. In two dimensions Einstein’s equations are empty, so nothing happens to space itself there. And there is no room for a rotation, so the 124.69° turn has to appear inside."],
-      ["Two plus two make four", "Each mode is a strength and a phase. The loop supplies the two phases and the record supplies the two strengths. The light-cone chapter’s spinor map turns those four numbers into a point of 3+1 spacetime. One light ray uses three of them; the fourth appears as mass when two rays combine."],
+      ["Three different readings", "The primordial flip is binary. The bounce trial uses the changing alignment of the traveling waves. The tribonacci turn belongs to an internal recurrence. A law connecting them remains open."],
+      ["A spinor gives a light-ray direction", "Two complex amplitudes map to a null vector. One shared phase drops out, leaving three independent values before normalization. The emergence of three physical directions requires additional geometry."],
       ["Infinite inside finite", "The Rauzy fractal encloses a finite area, but its edge is a fractal about 1.09-dimensional and infinitely long. The spiral turns infinitely many times, yet its total length is finite, 3.90 times its widest radius on each side. This is the paradox of Gabriel’s horn. The horn itself does not appear: nothing in the model follows its 1/x curve."],
-      ["What this does not show", "It does not prove there is a realm outside the universe. Reading the torus as a 1+1 spacetime is the model’s bet. Nor does it make the universe cyclical: the phase comes around, but the size, density and overlap pass once through the bounce."]
+      ["Open connections", "The Rauzy torus describes the symbolic walk. The physical link between the traveling waves and the internal recurrence remains open. The scalar-field bounce describes one minimum in volume."]
     ]
   },
   clocks: {
@@ -130,7 +186,7 @@ const walkthroughs = {
     ],
     read: [
       ["The handover", "Size per field runs at tanh β: negative before the bounce, zero at it, positive after. Field per size is coth β, which passes through 1/0. On the circle that is one point and nothing breaks. On the extended line the dot jumps from −∞ to +∞."],
-      ["The numbers of a 1+1 world", "A boost by rapidity β multiplies by cosh β + j sinh β, where j² = +1. These split-complex numbers are the natural arithmetic of one space and one time, so the pair [cosh β : sinh β] is one of them. In that arithmetic the whole light cone, not just zero, has no inverse: (1 + j)(1 − j) = 0. So a 1+1 world does not make division by zero possible. It adds more things you cannot divide by."],
+      ["The arithmetic of the clock pair", "Split-complex numbers cosh β + j sinh β with j² = +1 represent the hyperbolic clock pair. The identity (1 + j)(1 − j) = 0 shows the existence of nonzero elements without inverses."],
       ["Keep the pair, skip the division", "The middle circle never divides. It keeps the rate as two numbers [cosh β : sinh β], and the dot’s slope is their ratio. The gold dot slides straight through +1/0 at the top: both sides of the bounce pass through the same point, and the side you are on is the direction you are moving. The jump on the extended line came from dividing. The red ring at the bottom, −1/0, is a different place: reaching it would mean the field clock runs backward."],
       ["Two arrows of time", "Run the size clock forward on either side and the universe grows away from the bounce. This is the Janus picture: one confluence, two pasts meeting there, two futures leading away. Kiefer and Zeh discussed the same structure in quantum cosmology; Barbour, Koslowski and Mercati call the meeting point a Janus point."],
       ["Three clocks in one triangle", "Because tanh² + sech² = 1, the field clock, the size clock and the inner time form a right triangle. It is the same triangle special relativity draws for speed and clock rate: 1 = v² + 1/γ²."],
@@ -147,7 +203,7 @@ const walkthroughs = {
     read: [
       ["Clock A: no matter era", "Once matter dominates, the field stops changing much, so the clock stops ticking. The rule stops stepping, its comoving mass stops growing, and the physical mass decays like 1/a. Matter that loses mass that way behaves like radiation."],
       ["Clock B: a matter era", "Each step grows the comoving mass by √τ and the length by the same factor, so the physical mass stays at exactly 1. The universe settles to a ∝ t^(2/3)."],
-      ["Why only det = 1", "Move the determinant slider and the physical mass drifts by det^(2/3) per step. Only a reversible, orientation-keeping rule gives stable matter. That is a second, independent reason to prefer tribonacci."],
+      ["Why only det = 1", "Move the determinant slider and the physical mass drifts by det^(2/3) per step. In this calibration the mass stays constant at the volume-preserving endpoint."],
       ["What is still missing", "There is no radiation era, no dark energy, and no reason yet why a step should count e-folds of size. The matter’s starting share is a free input."]
     ]
   },
@@ -231,7 +287,11 @@ const walkthroughs = {
 };
 
 const story = {
-  map: ["Could space and time come from a relationship?", "Two timeless modes, a rule that turns their phase, and the physics that rule turns out to contain."],
+  primordial: ["What comes together?", "Two waves travel along a line. The hypothesis is that our universe arises within the pattern they make together."],
+  feedback: ["What keeps the third reading?", "Compare a full return with one that fades as the two modes become unequal."],
+  wavebounce: ["Could the combined wave give a bounce?", "Compare the wave-alignment trial with the reference free-scalar bounce."],
+  masscompare: ["Can mass survive cancellation?", "The two proposed probe laws give a measurable difference in their simulated motion."],
+  map: ["Could space and time come from a relationship?", "Two traveling modes form a confluence. A recurrence, a bounce model and a mass comparison test parts of that proposal."],
   qphase: ["Can an angle between two possibilities be real?", "Relative phase changes a measurement even when both strengths stay equal."],
   orbit: ["How can two directionless modes make a direction?", "Two counter-rotating modes interfere into lobes in space and beats in time."],
   ladder: ["Why can two terms only flip?", "A turn by any in-between angle needs a pair of roots, and progress needs one more."],

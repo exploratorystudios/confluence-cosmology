@@ -23,7 +23,7 @@
   </div>
   <div class="right">
     <div class="card">
-      <h2>Physical mass of the rule’s matter <span>constant only if det = 1 and clock B</span></h2><p class="cap">Real matter keeps its mass. The rule’s does only if its steps can be undone exactly (det = 1) and a step means a fixed growth in size.</p>
+      <h2>Physical mass of the rule’s matter <span>constant only if det = 1 and clock B</span></h2><p class="cap">In this calculation the mass stays constant when the update preserves state-space volume (det = 1) and each step counts a fixed growth in size.</p>
       <div class="cv"><canvas id="cmass" role="img" aria-label="Physical mass against log time"></canvas></div>
     </div>
     <div class="card">
@@ -67,9 +67,10 @@
 
 <details class="about">
   <summary>About the mathematics</summary>
+  <p><b>A separate mass comparison.</b> <a href="mass_at_cancellation.html">Mass at Cancellation</a> compares motion and phase in a two-component probe. Here the mass calibration instead identifies rule steps with e-folds of size.</p>
   <p><b>The setup.</b> Effective loop quantum cosmology: H² = ρ(1 − ρ) in units where 8πG/3 = 1 and ρ꜀ = 1. The density has a massless field part p²/(2a⁶) and a matter part K·M(n)/a⁴, where M(n) is the rule’s invariant pair mass in comoving units. For tribonacci it grows as M ∝ τ^(n/2) (m² grows by τ per step, see the light-cone chapter). The physical mass per particle is M(n)/a.</p>
   <p><b>Two clocks.</b> Clock A: one step is a fixed increment of the field, Δφ = 1.5 ln τ / √(12πG). The field freezes once matter takes over, so the steps stop, M stops growing, the physical mass falls as 1/a and the matter behaves like radiation: a ∝ t^(1/2). Clock B: one step is a fixed number of e-folds of size, Δ ln a = ½ ln τ (one third of the boost rapidity, because volume goes as a³). Then M ∝ a exactly, the physical mass is constant, and the late universe follows the matter law a ∝ t^(2/3) <span class="tag der">derived</span>.</p>
-  <p><b>Why det = 1.</b> For a rule with growing root λ and pair size ρ, M grows as (λρ)ⁿ while a grows as (λ/ρ)^(n/3). Their ratio, the physical mass, changes by (λρ²)^(2/3) = det^(2/3) per step. Constant mass needs det = 1, tribonacci’s reversible endpoint. Move the slider off 1 and the mass drifts and the exponent leaves 2/3.</p>
+  <p><b>Why det = 1.</b> For a rule with growing root λ and pair size ρ, M grows as (λρ)ⁿ while a grows as (λ/ρ)^(n/3). Their ratio, the physical mass, changes by (λρ²)^(2/3) = det^(2/3) per step. Constant mass needs det = 1, tribonacci’s volume-preserving endpoint. Move the slider off 1 and the mass drifts and the exponent leaves 2/3.</p>
   <p><b>What this does not show.</b> There is no radiation era here, no dark energy, and the matter’s starting share is a free input. Why a step should count e-folds of size is the main assumption <span class="tag ass">assumed</span>. Tetranacci was tested in the same way: its flip pattern shrinks by about 0.40 per step relative to growth and its invariant mass jumps around, so it does not supply a stable mass <span class="tag ref">not supported</span>.</p>
 </details>
 
@@ -145,6 +146,8 @@ window.addEventListener("resize", redraw);
 syncOut(); rebuild(); redraw();
 window.CCFriedmann = { simulate, S };   // exposed for the verification script
 </script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="matter"></script>
 <script src="lib/bridge.js"></script>
 </body>
 </html>

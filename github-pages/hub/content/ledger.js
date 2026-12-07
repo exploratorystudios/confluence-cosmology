@@ -2,7 +2,7 @@
    Status: der derived · ass assumed · std standard physics · tst tested · ref refuted · opn open. */
 "use strict";
 const LEDGER_GROUPS = [
-  ["core", "Two timeless modes"],
+  ["core", "Two primordial modes"],
   ["rule", "The rule: two to flip, three to flow"],
   ["lorentz", "The light-cone reading and the loop"],
   ["bounce", "The confluence as a bounce"],
@@ -12,14 +12,15 @@ const LEDGER_GROUPS = [
 ];
 const LEDGER = [
   ["Space and time come from the relationship between two primordial modes", "ass", "the central hypothesis", "map", "core"],
-  ["Outside our universe the two modes sit on a 2D torus with one time and one space direction, where time loops without repeating", "ass", "a 1+1 Lorentzian torus; the reading of the outside from chapter 8 on", "loop", "core"],
+  ["Two smooth modes travel along one open line with a repeating temporal flip", "ass", "the primordial-line proposal", "primordial", "core"],
+  ["The confluence is the waves’ joint pattern, whose change could supply an internal volume reading", "ass", "the wave-alignment trial uses a separate volume rule", "wavebounce", "core"],
   ["Interference follows 1 + cos θ and probabilities total 100%", "std", "standard quantum mechanics", "qphase", "core"],
   ["The two modes are precursors of matter and energy", "ass", "a label: nothing in the mathematics picks which mode is which", "qphase", "core"],
   ["Two counter-rotating modes make 2ℓ lobes with contrast sech β", "std", "superposition of ±ℓ angular modes; ⟨L_z⟩ = −ℓħ tanh β", "orbit", "core"],
   ["Tribonacci has the structure of a decaying two-level beat, pitch 2.381", "der", "turn per step arg μ over log-balance change per step 1.5 ln τ", "orbit", "core"],
   ["Neutral kaons show the same beat structure, pitch 0.950", "std", "Δm/(ΔΓ/2) from measured kaon parameters", "orbit", "core"],
   ["Normalized modes have overlap 2AₘAₑ = sech β", "der", "from Aₘ² + Aₑ² = 1", "turn", "core"],
-  ["The overlap is read as a density and as a clock rate", "ass", "an identification, supported by the exact identities in the light-cone and bounce chapters", "turn", "core", "Replaces the original reading of the phase-weighted overlap as the size of space."],
+  ["The overlap is read as a clock rate and its square as normalized bounce density", "ass", "an identification, supported by the exact identities in the light-cone and bounce chapters", "turn", "core", "Replaces the original reading of the phase-weighted overlap as the size of space."],
   ["Shares Aₘ² + Aₑ² = 1 by construction", "der", "normalization", "some", "core"],
   ["0 stands for zero extent, 1 for the fixed budget", "ass", "an interpretation laid on the arithmetic", "some", "core"],
 
@@ -28,7 +29,7 @@ const LEDGER = [
   ["Only k = 3 has one growing root and one turning pair with nothing extra", "der", "roots of xᵏ − xᵏ⁻¹ − … − 1 for k = 2 to 7", "ladder", "rule"],
   ["Tribonacci’s roots split into two directions that loop (the turning plane) and one that records (τ); Fibonacci has one flip and a record, the pure flip neither", "der", "sizes of the shrinking and growing directions of each rule", "trib", "rule"],
   ["The merge: roots collide at −1/3 when ε = 5/27, the turn is born at 180° and opens to 124.69°", "der", "discriminant 5 − 22ε − 27ε² vanishes; a forced exceptional point", "ladder", "rule"],
-  ["det = ε: irreversible at ε = 0, reversible and orientation-keeping at ε = 1", "der", "product of the roots", "ladder", "rule"],
+  ["det = ε. The merge is invertible for ε > 0 and preserves oriented volume at ε = 1", "der", "product of the roots", "ladder", "rule"],
   ["A three-result cutoff gives tribonacci counts", "der", "surviving records end in C, CQ or CQQ", "trib", "rule"],
   ["End a history after three quiet results", "ass", "the chosen cutoff", "trib", "rule"],
   ["τ = 1.83929, |μ| = 1/√τ = 0.73735, arg μ = 124.69°", "der", "roots of λ³ − λ² − λ − 1", "trib", "rule"],
@@ -49,11 +50,9 @@ const LEDGER = [
   ["Each step is a rotation that repeats (elliptic) times a boost that never repeats (hyperbolic): a loxodromic spiral", "der", "the SL(2,C) step factors about one axis", "loop", "lorentz"],
   ["The tribonacci word winds through a bounded 2D shape and never repeats; the piece before each 1 is the whole shape turned 124.69° and shrunk to 0.737", "der", "Rauzy (1982); z(σ(u)) = μ z(u)", "loop", "lorentz"],
   ["The history count grows by ln τ per step and the boost is exactly 1.5 times that", "der", "det = 1 gives |μ|² = 1/τ, so ln τ − ln|μ| = 1.5 ln τ", "loop", "lorentz"],
-  ["Each phase turn is a scaled copy of the last: overlap × 0.0714 per turn away from the bounce", "der", "e^(−2π × 0.914/2.176)", "loop", "lorentz"],
+  ["The overlap ratio approaches 0.0714 per phase turn far from the bounce", "der", "e^(−2π × 0.914/2.176)", "loop", "lorentz"],
   ["The boost is the production of history", "ass", "an interpretation of the 1.5 identity", "loop", "lorentz"],
-  ["In 1+1 dimensions Einstein’s equations are empty and the only Lorentz motion is a boost, so the 124.69° turn must appear inside", "std", "the Einstein tensor vanishes identically in two dimensions; SO(1,1) has no rotations", "loop", "lorentz"],
-  ["Two complex modes are four real numbers, two phases (the loop) and two strengths (the record); the spinor map turns them into a 3+1 vector", "der", "t, x, y, z from (a, b); the shared phase drops out", "loop", "lorentz"],
-  ["One light ray uses three of the four numbers; mass supplies the fourth", "ass", "light has t = |x|; two rays give m² > 0 (chapter 7)", "loop", "lorentz"],
+  ["A two-component spinor gives a null four-vector and the shared phase drops out", "der", "the vector is constrained to the light cone", "spinor", "lorentz"],
   ["The Rauzy fractal has finite area and an infinitely long fractal edge, of dimension about 1.09", "der", "Ito and Kimura (1991)", "loop", "lorentz"],
   ["The spiral makes infinitely many turns in a finite length: 3.90 times the widest ring’s radius on each side", "der", "length of r = sech β, θ = 2.381 β", "loop", "lorentz"],
 
@@ -79,29 +78,33 @@ const LEDGER = [
   ["One rule step is Δ ln a = ½ ln τ", "ass", "the calibration that gives a matter era", "matter", "matter"],
 
   ["The phase-weighted overlap is the size of space", "ref", "it peaks where LQC’s density peaks and the volume is smallest", "turn", "retired", "The project’s founding reading; retired in this version."],
+  ["Earlier interpretation of the primordial setting as a spacetime torus", "ass", "withdrawn interpretation of the Rauzy torus, which describes a symbolic walk", "primordial", "retired"],
   ["Tetranacci supplies the fourth dimension of general relativity", "ref", "its 4×4 rule preserves no metric, even up to scale", "ladder", "retired"],
   ["Tetranacci’s extra flip supplies mass", "ref", "the flip pattern fades by 0.402 per step relative to growth and its pair invariant is erratic", "matter", "retired"],
   ["The rule’s 3×3 matrix preserves a spacetime metric", "ref", "it preserves no quadratic form; the Lorentz structure lives on the two-mode ratio", "spinor", "retired"],
   ["Gabriel’s horn is part of the model", "ref", "nothing follows a 1/x tail; the overlap falls exponentially. Its paradox of finite inside, infinite edge does appear, in the two rows above", "loop", "retired"],
-  ["The size of the universe cycles forever", "ref", "the cyclic law is the unstable Simple Harmonic Universe, and an exact cycle keeps no record and no arrow", "loop", "retired"],
+  ["The tested Simple Harmonic Universe gives a stable eternal cycle", "ref", "the tested law allows quantum tunneling to zero size", "loop", "retired"],
   ["The vortex view converts tribonacci to Fibonacci", "ref", "ratios and angles stay tribonacci", "trib", "retired"],
 
-  ["Why would a rule step count e-folds of size?", "opn", "the main missing mechanism", "matter", "open"],
+  ["Why would a rule step count e-folds of size?", "opn", "the scalar-only bounce gives the same slope asymptotically", "matter", "open"],
+  ["With ε = sech β and the prescribed tribonacci balance, ε falls below 5/27 by update 3", "tst", "0.128 at the third update, compared with the fixed-rule threshold", "feedback", "rule"],
+  ["Threshold detuning gives the effective flat free-scalar bounce", "tst", "phase equation and volume law are inputs. Raw summed intensity and the trial volume differ", "wavebounce", "bounce"],
+  ["At balanced cancellation the pair coupling retains mass and the intensity coupling gives zero", "tst", "wave-packet motion and phase-interference simulation with two prescribed laws", "masscompare", "matter"],
   ["What drives the merge from ε = 0 to ε = 1?", "opn", "no dynamics for ε yet", "ladder", "open"],
   ["What could keep a three-result record, and why that cutoff?", "opn", "needed for the counting route to tribonacci", "trib", "open"],
   ["Which frame is the cosmic rest frame for the pair mass?", "opn", "the confluence frame and the covariant frame give different answers", "spinor", "open"],
   ["Is the definiteness arrow (|β| grows, the overlap falls) tied to entropy?", "opn", "both sides become more one-sided away from the confluence", "clocks", "open"],
   ["A radiation era, dark energy, and matter’s starting share", "opn", "not modeled", "matter", "open"],
-  ["Did the phase leave a ripple? Estimate: ω = 7.14 per e-fold of size (14.3 per ln k in a matter era, 3.57 in a stiff era), frequency ÷ damping 2.381", "opn", "the model does not yet fix the amplitude or where in k it sits; Planck and DESI allow about 3%", "loop", "open"],
-  ["What switches the strengths on, starting the record?", "opn", "replaces the question of how two dimensions become 3+1", "loop", "open"],
-  ["Is the outside a separate stage, or the same spiral read with the lap count ignored?", "opn", "the second needs no extra mechanism", "loop", "open"],
+  ["Did the phase leave a ripple? Asymptotic estimate: ω = 7.14 per e-fold of size (14.3 per ln k in a matter era, 3.57 in a stiff era), frequency ÷ damping 2.381", "opn", "the model does not yet fix the amplitude or where in k it sits; Planck and DESI allow about 3%", "loop", "open"],
+  ["What produces three independent spatial directions inside the confluence?", "opn", "requires an internal geometry and distance measurements", "primordial", "open"],
+  ["What connects the outer flip, the bounce alignment and the internal recurrence?", "opn", "the modeled phases follow different laws", "wavebounce", "open"],
   ["What observation could test the model?", "opn", "the ripple estimate is a first candidate once its amplitude is fixed", "ledger", "open"]
 ];
 
 /* Concept map: x, y as fractions of the stage; c is the status colour key. */
 const NODES = [
   { k: "qph", t: "Relative phase", s: "an angle is measurable", x: .12, y: .14, c: "std", ch: "qphase" },
-  { k: "pm",  t: "Two timeless modes", s: "on a 2D loop", x: .12, y: .45, c: "ass", ch: "map" },
+  { k: "pm",  t: "The primordial line", s: "two traveling modes", x: .12, y: .45, c: "ass", ch: "primordial" },
   { k: "orb", t: "Lobes and beats", s: "contrast = sech β", x: .29, y: .22, c: "std", ch: "orbit" },
   { k: "lad", t: "Two flip, three flow", s: "a turn needs a pair", x: .29, y: .52, c: "der", ch: "ladder" },
   { k: "ep",  t: "The merge", s: "collision at ε = 5/27", x: .29, y: .78, c: "der", ch: "ladder" },

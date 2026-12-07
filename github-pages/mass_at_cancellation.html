@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass at Cancellation | Confluence Cosmology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:var(--cream);font-style:italic}</style>
+</head>
+<body data-explorer="masscompare">
+<header>
+  <h1>Mass at Cancellation</h1>
+  <div class="sub">Compare two proposed couplings for a small disturbance on the same two-mode background. Both agree when the background modes are equally strong and aligned.</div>
+  <button id="fs">Full screen</button>
+</header>
+<main class="grid even">
+  <section class="card">
+    <h2>Two smooth modes and their sum</h2>
+    <p class="cap">Slide the relative phase. Purple and cyan keep their chosen strengths. At balance, the gold sum goes flat at 180°.</p>
+    <div class="cv"><canvas id="left" role="img" aria-label="Two smooth modes and their sum"></canvas></div>
+  </section>
+  <section class="card">
+    <h2>Mass as phase changes</h2>
+    <p class="cap">Purple shows the pair law, which depends on mode balance. Gold shows the intensity law, which also depends on alignment.</p>
+    <div class="cv"><canvas id="right" role="img" aria-label="Mass as phase changes"></canvas></div>
+  </section>
+</main>
+<div class="bottom">
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="ctl">
+      <label for="phase">Relative phase</label><input id="phase" type="range" min="0" max="180" step="1" value="90"><output id="phaseValue"></output>
+      <label for="share">Mass-mode share</label><input id="share" type="range" min="0" max="100" step="1" value="50"><output id="shareValue"></output>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Readouts</h2><div class="ro" id="readouts"></div>
+  </section>
+  <section class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>Either pair overlap or summed intensity sets the probe coupling.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>The two laws predict different masses at cancellation.</td><td><span class="tag tst">tested</span></td></tr>
+      <tr><td>Which coupling follows from the primordial waves?</td><td><span class="tag opn">open</span></td></tr>
+    </table>
+  </section>
+</div>
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>Two candidate couplings.</b> With mode share s and relative phase θ, use g = 2√[s(1−s)] for the pair law, or g = [1 + 2√[s(1−s)] cos θ]/2 for the intensity law. Both are normalized to 1 at balance and alignment.</p>
+  <p><b>Two measurements.</b> For the trial two-component probe, E² = p² + g² in units with ℏ = c = 1. Its group speed is p/E and its zero-momentum phase rate is g. The numerical experiment measured the displacement of a wave packet and the phase of coherent rest-mode arms separately. At exact cancellation the massless probe has no rest frame.</p>
+  <p><b>Interpretation.</b> Both laws are supplied to the simulation as inputs. Agreement between the two readings tests the probe calculation. A physical interaction would be needed to select a coupling.</p>
+</details>
+<script src="lib/core.js"></script>
+<script src="lib/confluence_trials.js"></script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="masscompare"></script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

@@ -72,6 +72,7 @@
 
 <details class="about">
   <summary>About the mathematics</summary>
+  <p><b>Reading this as physical mass.</b> The pair construction gives an invariant for two successive states. <a href="mass_at_cancellation.html">Mass at Cancellation</a> compares two ways a probe might couple to the background. Its operational mass depends on the supplied coupling.</p>
   <p><b>Spinor to light ray.</b> Write the two amplitudes as a column ψ = (a, b). The four numbers t = |a|² + |b|², z = |a|² − |b|², x + iy = 2 a̅ b form a vector with t² − x² − y² − z² = 0: it lies on the light cone. Normalizing so that t = 1 and writing β = ln(|a|/|b|) gives z = tanh β and a sideways part of length 2|a||b| = sech β pointing at the relative phase angle. Ratio ζ = b/a is the point on the sky (stereographic coordinate).</p>
   <p><b>The step is a Lorentz transformation.</b> Tribonacci multiplies the growing part by τ and the turning part by μ, so ζ → (μ/τ)ζ. The matrix diag((τ/μ)^½, (μ/τ)^½) has determinant 1, so it is in SL(2,C), which is the double cover of the Lorentz group. Its eigenvalue ratio τ/μ has size τ^(3/2) and angle −124.69°, so it is a boost along z with rapidity ln τ^(3/2) = 0.914 (speed tanh 0.914 = 0.723c) combined with a rotation by 124.69° about the same axis. Repeated, it traces a loxodrome on the sky <span class="tag der">derived</span>.</p>
   <p><b>Overlap is 1/γ.</b> A boost of rapidity β has γ = cosh β. The overlap of the normalized modes 2AₘAₑ = sech β = 1/γ. Read that way, the overlap is the rate at which a moving clock ticks compared with the frame’s own time. This replaces the project’s older reading of overlap as size.</p>
@@ -202,6 +203,8 @@ function frame(ts) {
   if (["both", "boost", "rot"].includes(h.get("part"))) { S.part = h.get("part"); $("part").value = S.part; } }
 syncOut(); redraw(); requestAnimationFrame(frame);
 </script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="spinor"></script>
 <script src="lib/bridge.js"></script>
 </body>
 </html>

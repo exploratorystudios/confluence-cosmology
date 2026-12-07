@@ -1,6 +1,6 @@
 # Confluence Cosmology
 
-A guided tour of one hypothesis: that space and time come from the relationship between two timeless modes. Every claim is labelled in the ledger as derived, assumed, standard physics, refuted, or open.
+A guided tour of one hypothesis: that our universe arises within the confluence of two traveling modes on a primordial line. Every claim is labelled in the ledger as derived, assumed, standard physics, refuted, or open.
 
 Open `index.html` to preview the site. It works from a local folder (file://) and from any static host. No build step and no dependencies.
 

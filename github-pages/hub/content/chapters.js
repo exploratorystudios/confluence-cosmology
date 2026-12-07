@@ -3,9 +3,10 @@
 "use strict";
 const CH = [
   { id: "map", act: "Start here", title: "The map of the idea", kind: "map" },
+  { id: "primordial", act: "Start here", title: "The Primordial Line", src: "primordial_line.html", unnumbered: true },
 
-  { id: "qphase", act: "I · Two timeless modes", title: "Two possibilities, one angle", src: "quantum_phase_explorer_v3.html" },
-  { id: "orbit", act: "I · Two timeless modes", title: "Directions from a relationship", src: "orbital_bridge.html", hash: "tm=trib" },
+  { id: "qphase", act: "I · Two primordial modes", title: "Two possibilities, one angle", src: "quantum_phase_explorer_v3.html" },
+  { id: "orbit", act: "I · Two primordial modes", title: "Directions from a relationship", src: "orbital_bridge.html", hash: "tm=trib" },
 
   { id: "ladder", act: "II · Two to flip, three to flow", title: "The ladder and the merge", src: "flip_ladder.html", hash: "rule=flip" },
   { id: "trib", act: "II · Two to flip, three to flow", title: "Why three?", src: "tribonacci_emergence.html" },
@@ -24,6 +25,9 @@ const CH = [
   { id: "ledger", act: "Summary", title: "Ledger: derived and assumed", kind: "ledger" },
   { id: "refs", act: "Summary", title: "References", kind: "refs" },
 
+  { id: "feedback", act: "Side experiments", title: "Feedback and the record", src: "feedback_paths.html", side: "ladder" },
+  { id: "wavebounce", act: "Side experiments", title: "A bounce from wave alignment", src: "wave_bounce.html", side: "clocks" },
+  { id: "masscompare", act: "Side experiments", title: "Mass at cancellation", src: "mass_at_cancellation.html", side: "matter" },
   { id: "modes", act: "Side experiments", title: "Two Gaussian modes", src: "confluence_explorer.html", hash: "src=gauss&clk=0&hel=1&flux=0", side: "orbit",
     extras: '<a href="confluence_explorer_before_tribonacci.html">Earlier confluence explorer (archive)</a> · <a href="confluence_explorer_loop.gif">Animation loop</a>' },
   { id: "bounce", act: "Side experiments", title: "A dip in the three-number state", src: "tribonacci_bounce.html", side: "bridge" },

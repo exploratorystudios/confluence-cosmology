@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Bounce from Wave Alignment | Confluence Cosmology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:var(--cream);font-style:italic}</style>
+</head>
+<body data-explorer="wavebounce">
+<header>
+  <h1>A Bounce from Wave Alignment</h1>
+  <div class="sub">Let two traveling modes drift in and out of alignment. Compare the trial volume with the actual summed intensity when the modes also change balance.</div>
+  <button id="fs">Full screen</button>
+</header>
+<main class="grid even">
+  <section class="card">
+    <h2>Alignment and volume</h2>
+    <p class="cap">The gold curve is the fraction of the available interference fringe. Green shows the trial volume, plotted on a logarithmic scale.</p>
+    <div class="cv"><canvas id="left" role="img" aria-label="Alignment and volume"></canvas></div>
+  </section>
+  <section class="card">
+    <h2>Density and summed intensity</h2>
+    <p class="cap">Blue is the free-scalar density. Purple is the measured sum intensity when the mode balance changes with the trial volume.</p>
+    <div class="cv"><canvas id="right" role="img" aria-label="Density and summed intensity"></canvas></div>
+  </section>
+</main>
+<div class="bottom">
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="ctl">
+      <label for="detuning">Relative detuning</label><input id="detuning" type="range" min=".99" max="1.01" step=".01" value="1"><output id="detuningValue"></output>
+      <label for="time">Time / bounce timescale</label><input id="time" type="range" min="-16" max="16" step=".01" value="0"><output id="timeValue"></output>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Readouts</h2><div class="ro" id="readouts"></div>
+  </section>
+  <section class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>The phase follows δ′ = cos δ − d.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>The volume is V/Vᴮ = 1/|sin(δ/2)|.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>At d = 1 the result matches the effective free-scalar bounce.</td><td><span class="tag tst">tested</span></td></tr>
+      <tr><td>Why would the modes sit at that threshold?</td><td><span class="tag opn">open</span></td></tr>
+    </table>
+  </section>
+</div>
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>The trial.</b> Set δ = π at the bounce. In units of the bounce timescale, δ′ = cos δ − d. At d = 1 this gives cot(δ/2) = t/tᴮ. The assumed volume rule then gives V/Vᴮ = √[1 + (t/tᴮ)²]. A free scalar gives ρ/ρ꜀ = (Vᴮ/V)². With tᴮ⁻² = 24πGρ꜀ this matches the effective flat LQC bounce in units with c = 1.</p>
+  <p><b>Try detuning.</b> Below 1 the relative phase approaches a fixed reading. Above 1 it keeps slipping around the cycle, and the trial volume diverges at alignment. The diagram shows the interval around the central bounce.</p>
+  <p><b>Two different phase readings.</b> At threshold the bounce phase turns by about 92.6° on the first tribonacci balance increment. The internal recurrence turns by 124.69° every step. Replacing that constant turn also changes the pair mass. A law connecting the two phases remains open.</p>
+</details>
+<script src="lib/core.js"></script>
+<script src="lib/confluence_trials.js"></script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="wavebounce"></script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

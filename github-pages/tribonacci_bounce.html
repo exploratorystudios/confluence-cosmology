@@ -339,6 +339,8 @@ function frame(ts) {
 (() => { for (const n of [-6, 0, 5, 10]) { const x = at(n).x, s = SEQ[n]; if (x.some((v, i) => Math.abs(v - s[i]) > 1e-6 * (1 + Math.abs(s[i])))) console.error("closed-form mismatch at n=" + n, x, s); } })();
 sample(); syncOut(); requestAnimationFrame(frame);
 </script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="bounce"></script>
 <script src="lib/bridge.js"></script>
 </body>
 </html>

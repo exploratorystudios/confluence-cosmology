@@ -1,6 +1,10 @@
 /* "Control reference": what each control in the chapter's explorer does. [name, what it does] */
 "use strict";
 const CONTROLS = {
+  primordial: [["Pattern advance", "Moves both smooth modes and the binary reading along the spatial line."], ["Relative phase", "Sets the separation of the two modes’ crests."]],
+  feedback: [["Third reading", "Selects zero, full, or overlap-weighted feedback."], ["Update", "Selects the reading and the feedback weight shown in the plots."]],
+  wavebounce: [["Relative detuning", "Sets the rate difference relative to the phase coupling."], ["Time", "Moves the marker in units of the bounce timescale."]],
+  masscompare: [["Relative phase", "Changes alignment at fixed strengths."], ["Mass-mode share", "Moves strength between modes while holding the total squared amplitude fixed."]],
   map: [["Boxes", "Click a box to open its chapter. Colour shows the status of the idea."], ["◀ ▶ or arrow keys", "Step through the main tour. Side experiments have their own route and a Return button."], ["Teaching notes (N)", "All chapters on one printable page."], ["Card (C) and Focus (F)", "Hide the teaching card, or everything but the visualization."]],
   qphase: [["Relative phase", "The angle between the two components."], ["Measurement basis", "Turns the reference axis of the + / − measurement."], ["Azimuth and elevation", "Rotate the view of the Bloch sphere. Dragging the sphere does the same."], ["Phase buttons", "Jump to common angles."]],
   orbit: [["Angular number ℓ", "How many times each mode winds around the circle. The pattern has 2ℓ lobes."], ["Balance β (space)", "Makes one rotating mode stronger. The lobes fade toward a circle."], ["Relative phase α", "Rotates the lobes. Play advances it steadily, like precession in a magnetic field."], ["Time model", "Chooses the two lifetimes and the frequency gap of the beat: tribonacci, neutral kaons, equal lifetimes, or custom."], ["Frequency gap and decay gap", "Set the custom beat. The pitch readout is their ratio."]],

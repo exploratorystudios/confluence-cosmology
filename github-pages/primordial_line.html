@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Primordial Line | Confluence Cosmology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:var(--cream);font-style:italic}</style>
+</head>
+<body data-explorer="primordial">
+<header>
+  <h1>The Primordial Line</h1>
+  <div class="sub">Follow two smooth waves along one open spatial line. A repeating two-state reading marks the outer rhythm. Their combined pattern is the confluence.</div>
+  <button id="fs">Full screen</button>
+</header>
+<main class="grid even">
+  <section class="card">
+    <h2>Space and the temporal flip</h2>
+    <p class="cap">The gray curve shows a property along one spatial direction. At the fixed marker, gold (+1) and blue (−1) alternate as the profile passes.</p>
+    <div class="cv"><canvas id="left" role="img" aria-label="Space and the temporal flip"></canvas></div>
+  </section>
+  <section class="card">
+    <h2>The waves and their confluence</h2>
+    <p class="cap">Purple and cyan are the two modes. Gold shows their signed sum. The vertical scale gives amplitude.</p>
+    <div class="cv"><canvas id="right" role="img" aria-label="The waves and their confluence"></canvas></div>
+  </section>
+</main>
+<div class="bottom">
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="btns"><button id="play" type="button">Play</button></div>
+    <div class="ctl">
+      <label for="offset">Relative phase</label><input id="offset" type="range" min="0" max="180" value="45"><output id="offsetValue"></output>
+      <label for="position">Pattern advance</label><input id="position" type="range" min="0" max="4" step=".01" value="0"><output id="positionValue"></output>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Readouts</h2><div class="ro" id="readouts"></div>
+  </section>
+  <section class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>An open line carries a smooth spatial profile and two traveling modes.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>At a marked place a binary reading can alternate as the profile passes.</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>An internal reading of the confluence could describe expansion and contraction.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>How do three independent spatial directions arise?</td><td><span class="tag opn">open</span></td></tr>
+    </table>
+  </section>
+</div>
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>One spatial coordinate.</b> Walk along the line and you can go forward or back. The height drawn here represents a property at position x, so a crest and a trough can differ without another spatial direction.</p>
+  <p><b>Two readings of time.</b> This example labels the rising and falling slopes of a smooth traveling profile with opposite signs. The slider orders configurations by how far the profile has traveled. A physical law for that propagation and a time calibration are open.</p>
+  <p><b>The confluence.</b> The two smooth modes travel together in this illustration. Change their relative phase to see how the sum changes. The lesson on the bounce tries a law in which the alignment itself evolves.</p>
+</details>
+<script src="lib/core.js"></script>
+<script src="lib/confluence_trials.js"></script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="primordial"></script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

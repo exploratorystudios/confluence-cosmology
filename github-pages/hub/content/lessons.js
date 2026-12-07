@@ -3,12 +3,142 @@
    no em dashes, and every physical claim labelled in the ledger. */
 "use strict";
 const lessons = {
+  primordial: {
+    "plain": "Imagine a single line of space. The two primordial waves move along it. At one marked spot, the reading of time flips back and forth as the pattern passes. Where the waves meet, they make a combined wave called the confluence. The proposal is that we experience its rise and fall as the expansion and contraction of our universe.",
+    "mid": "The primordial setting assumes an open spatial line, an ordered two-state temporal reading and two traveling modes. The smooth profile in this picture is a property along the line. The flip labels the two slope signs as the profile passes. The combined wave is the confluence. A volume reading and a durable internal clock require further dynamics.",
+    "math": "For the illustration let q(x,s) = cos[k(x−s)] with k = π/2. The temporal reading uses the sign of ∂q/∂x. The two modes are cos[k(x−s) ± θ/2], so their sum is 2 cos(θ/2) cos[k(x−s)]. The advance s labels configurations along the line. At fixed θ their alignment is constant in the moving frame.",
+    "look": "Start with the marker at x = 4. Move the pattern until its reading flips. Then compare the sum with the two waves aligned and opposed.",
+    "next": "The next chapter isolates relative phase and shows how it changes the result when two amplitudes are compared.",
+    "presets": [
+      [
+        "Aligned",
+        {
+          "pause": "play",
+          "offset": 0,
+          "position": 0
+        }
+      ],
+      [
+        "The other reading",
+        {
+          "pause": "play",
+          "offset": 45,
+          "position": 3
+        }
+      ],
+      [
+        "Opposed",
+        {
+          "pause": "play",
+          "offset": 180,
+          "position": 0
+        }
+      ]
+    ]
+  },
+  feedback: {
+    "plain": "Picture an echo returning one tick later. At each flip add the two latest readings and you get Fibonacci. Let the meeting of the waves return one older reading too, at full strength, and you get tribonacci. The trial asks whether that oldest echo keeps coming back when the two modes become uneven.",
+    "mid": "If the third feedback weight follows normalized overlap it starts at 1, then falls below 5/27 by the third update. At that weight the fixed-coefficient rule has real roots. An enduring tribonacci record would require continued feedback even as the overlap falls.",
+    "math": "xₙ₊₁ = xₙ + xₙ₋₁ + εₙxₙ₋₂. Compare εₙ = 0, εₙ = 1 and εₙ = sech(1.5n ln τ). The threshold 5/27 belongs to the frozen polynomial λ³ − λ² − λ − ε. The feedback trial prescribes the evolving balance.",
+    "look": "Compare Fibonacci with full feedback, then choose Fades with overlap at update 3.",
+    "next": "The ladder shows how the roots move as the weight of the third reading changes.",
+    "presets": [
+      [
+        "Fibonacci",
+        {
+          "feedback": "fib",
+          "step": 5
+        }
+      ],
+      [
+        "Tribonacci",
+        {
+          "feedback": "trib",
+          "step": 5
+        }
+      ],
+      [
+        "Fading at update 3",
+        {
+          "feedback": "fade",
+          "step": 3
+        }
+      ]
+    ]
+  },
+  wavebounce: {
+    "plain": "The two waves can reinforce or cancel as their alignment changes. This experiment gives an observer inside the combined wave a way to read its size. When the waves reach opposition, the volume bottoms out and starts growing again.",
+    "mid": "At the threshold between locking and repeated slips, the trial yields exactly the effective free-scalar bounce. Moving the detuning off threshold leads to either a fixed relative phase or repeated slips with divergent trial volume at alignment. The summed brightness and the inferred volume also have different shapes.",
+    "math": "For time in units of tᴮ, δ′ = cos δ − d, δ(0) = π and V/Vᴮ = 1/|sin(δ/2)|. At d = 1, cot(δ/2) = t/tᴮ. Thus V/Vᴮ = √[1+(t/tᴮ)²] and ρ/ρ꜀ = (Vᴮ/V)². The matching LQC calibration is tᴮ⁻² = 24πGρ꜀ in units c = 1.",
+    "look": "Try the central bounce and the readings on either side. Move the detuning down or up one step and compare the phase-behavior readout.",
+    "next": "Two branches, two clocks shows the scalar-field description of the same background at threshold.",
+    "presets": [
+      [
+        "Bounce",
+        {
+          "detuning": 1,
+          "time": 0
+        }
+      ],
+      [
+        "Phase locks",
+        {
+          "detuning": 0.99,
+          "time": 8
+        }
+      ],
+      [
+        "Repeated phase slips",
+        {
+          "detuning": 1.01,
+          "time": 8
+        }
+      ]
+    ]
+  },
+  masscompare: {
+    "plain": "Two waves can cancel in the sum while both still have full strength. If a small disturbance responds to their combined intensity, cancellation removes its mass in this test. If it responds to the pair overlap, it keeps its mass.",
+    "mid": "The two probe laws agree at equal strengths and alignment. A 90° separation already divides the predictions by a factor of two. At 180° the pair law stays at its baseline and the intensity law reaches zero. The simulation measures motion at fixed momentum and obtains a phase rate separately by interference.",
+    "math": "For a mode share s, g_pair = 2√[s(1−s)] and g_intensity = [1 + g_pair cos θ]/2. The assumed probe law gives E² = p² + g² and group speed p/E in units c = ℏ = 1. At p = 0, g is the phase rate relative to a coherent reference.",
+    "look": "Compare balanced alignment, 90°, and exact cancellation. Then change the balance to see its separate effect on both couplings.",
+    "next": "Does matter come out? tests a separate calibration linking the recurrence to an expanding background.",
+    "presets": [
+      [
+        "Aligned",
+        {
+          "phase": 0,
+          "share": 50
+        }
+      ],
+      [
+        "Quarter turn",
+        {
+          "phase": 90,
+          "share": 50
+        }
+      ],
+      [
+        "Cancellation",
+        {
+          "phase": 180,
+          "share": 50
+        }
+      ],
+      [
+        "90/10 shares",
+        {
+          "phase": 0,
+          "share": 90
+        }
+      ]
+    ]
+  },
   map: {
-    plain: "Imagine two wave patterns that exist before our space and time. They are not anywhere in our universe yet. The model’s bet is that they sit on a simple two-dimensional loop, one direction of time and one of space, where time goes around and around and nothing progresses. All they have is a relationship: how strong each is compared with the other, and how their rhythms line up. This tour asks how much of space and time could come out of that relationship alone. Some of it turns out to be ordinary mathematics. Some of it matches known physics surprisingly well. And some of it is still a guess. Every step is labelled so you can tell which is which.",
-    mid: "The tour builds up in six steps. Two modes with a relative phase can already pick out directions, like the lobes of an orbital. A rule that remembers two values can only flip that phase; a rule that remembers three can turn it and change the balance at once, and tribonacci is the simplest such rule. Each tribonacci step is a Lorentz transformation, a boost plus a rotation, so the balance between the modes behaves like a rapidity and their overlap like the rate of a moving clock. Read against a field clock, that overlap traces a bounce. With one more assumption, the rule’s invariant mass stays constant and the expansion follows the law of a matter-dominated universe. Chapter 8 then places the two modes on a two-dimensional loop where time circles without repeating, and shows how the rule’s record turns that loop into our time.",
+    plain: "Start with one open line of space. Two waves travel along it and a local time reading flips back and forth. Their combined pattern is the confluence. The model asks whether a universe with three independent directions and a clock that keeps a record could arise within it. The tour follows that idea and marks which parts are calculations and which are proposals.",
+    mid: "Begin with the primordial line, then isolate the phase and balance of the two modes. The recurrence chapters show how adding a retained reading can turn a flip into a rule with a growing part and a turning pair. The light-cone, bounce and matter chapters test separate physical readings of that mathematics.",
     math: "Two amplitudes Aₘ e^{iφₘ}, Aₑ e^{iφₑ} define a balance β = ln(Aₑ/Aₘ) and a relative phase θ. Under the tribonacci recurrence the ratio of its two root patterns changes by μ/τ per step, an SL(2,C) map with rapidity 1.5 ln τ = 0.914 and rotation arg μ = 124.69°. The normalized overlap is 2AₘAₑ = sech β = 1/γ, whose square equals the LQC effective bounce density ρ/ρ꜀ = sech²(√(12πG)φ). Physical mass per particle changes by det^(2/3) per step if a step counts Δ ln a = ½ ln τ, so det = 1 gives dust-like matter and a ∝ t^(2/3).",
-    look: "The map shows how the ideas lead to each other. Green boxes are derived, amber are assumptions, blue are standard physics the model connects to, and red dashed boxes are ideas that were tested and failed. Click <b>Two possibilities, one angle</b> to start, or any box to jump in.",
-    next: "Start with the smallest possible relationship: two quantum possibilities and the angle between them."
+    look: "Click <b>The Primordial Line</b> to see what moves, what flips and what the two waves make together.",
+    next: "Begin with the spatial line and the two-state temporal reading."
   },
 
   qphase: {
@@ -39,7 +169,7 @@ const lessons = {
   ladder: {
     plain: "Picture a rule that only remembers the last two things that happened. The best it can do with a second pattern is flip it: up, down, up, down. With the pure flip nothing else changes, so time just toggles between two states and never gets anywhere. Fibonacci adds a little growth, so the balance moves, but the second pattern still only flips. A rule that remembers three values can do something new: turn the second pattern by an in-between angle while the balance keeps moving. That is the first rule that flows. Slide the merge from Fibonacci to tribonacci and watch the moment the turning is born.",
     mid: "Each root of a rule is one pattern. Its size says how fast that pattern grows and its angle says how far it turns per step. A real negative root can only flip by 180°. A turn by any other angle needs a complex pair, and a pair has equal sizes, so the balance between the pair members never changes. To turn and progress at once you need a growing root plus a pair: three roots. In the merge rule, the flipping root of Fibonacci and a dormant root at zero slide together, collide at −1/3 when ε = 5/27, and leave the line as a pair that starts at 180° and opens to 124.69°.",
-    math: "xₙ₊₁ = xₙ + xₙ₋₁ + εxₙ₋₂ has characteristic polynomial λ³ − λ² − λ − ε with discriminant 5 − 22ε − 27ε² = 0 at ε = 5/27, roots 5/3, −1/3, −1/3. Two real roots must collide before becoming a conjugate pair: an exceptional point. det = ε, so ε = 0 is irreversible and ε = 1 is reversible and orientation preserving. Among xₙ = Σ_{i≤k} xₙ₋ᵢ, only k = 3 has exactly one growing root and one conjugate pair; k = 4 adds a flip at −0.7748 and has det −1.",
+    math: "xₙ₊₁ = xₙ + xₙ₋₁ + εxₙ₋₂ has characteristic polynomial λ³ − λ² − λ − ε with discriminant 5 − 22ε − 27ε² = 0 at ε = 5/27, roots 5/3, −1/3, −1/3. Two real roots must collide before becoming a conjugate pair: an exceptional point. det = ε. The merge is invertible for ε > 0 and preserves oriented volume at ε = 1. Among xₙ = Σ_{i≤k} xₙ₋ᵢ, only k = 3 has exactly one growing root and one conjugate pair; k = 4 adds a flip at −0.7748 and has det −1.",
     look: "Press <b>Pure flip</b> and watch the right panel: two points, back and forth. Try <b>Fibonacci</b>: still a line, but now it moves toward the centre. Press <b>Merge, ε = 0.1</b>, then <b>Near the collision</b>, then <b>Tribonacci</b>, and watch the root plot in the middle.",
     presets: [
       ["Pure flip", { rule: "flip" }],
@@ -81,8 +211,8 @@ const lessons = {
   },
 
   turn: {
-    plain: "The dotted line shows how strongly the two waves overlap at each step. It is highest where their strengths are equal and fades on both sides. The solid line also takes their angle into account, so it pinches to zero whenever they point opposite ways. The tour used to call this curve the size of space. It now reads the dotted envelope as how dense the confluence is, and how fast a clock there ticks.",
-    mid: "Two structures share this picture. The smooth envelope tracks how much overlap is available: ½ sech of the balance. The pinches inside it depend on the relative phase, one every 2.887 steps. Move the balance and the centre of the overlap shifts. The shaded window, about 8.56 steps wide, counts where the overlap clears a display threshold of 0.02. The envelope’s shape, sech, reappears as a boost’s clock rate in chapter 7 and as the bounce density in chapter 9.",
+    plain: "The dotted line shows how strongly the two waves overlap at each step. It is highest where their strengths are equal and fades on both sides. The solid line also takes their angle into account, so it pinches to zero whenever they point opposite ways. The tour used to call this curve the size of space. It now reads the dotted envelope as the amount of overlap available. The light-cone chapter reads it as a clock rate, and the bounce chapter uses its square for normalized density.",
+    mid: "Two structures share this picture. The smooth envelope tracks how much overlap is available: ½ sech of the balance. The pinches inside it depend on the relative phase, one every 2.887 steps. Move the balance and the centre of the overlap shifts. The shaded window, about 8.56 steps wide, counts where the overlap clears a display threshold of 0.02. The envelope’s shape, sech, reappears as a boost’s clock rate in chapter 7. Squaring the normalized overlap gives the density profile in chapter 9.",
     math: "For amplitude ratio r, normalization gives P = AₘAₑ = 1/(r + 1/r) = ½ sech(ln r), and in tribonacci mode ln r grows by 1.5 ln τ per step. The phase-weighted overlap is w = P(1 + cos θ). The contrast 2P/(Aₘ² + Aₑ²) = sech β is the visibility of the interference. The width of P > 0.02 is 2 arccosh(25)/(1.5 ln τ) = 8.56 steps.",
     look: "Look at the dotted and solid gold lines in the graph beside the tube. Press <b>Equal starting weights</b>, then <b>Shift the balance</b>. Notice which part of the graph the dotted hill moves toward. Then compare <b>Tribonacci step 0</b> and <b>step 1</b> with the table below.",
     presets: [
@@ -110,9 +240,9 @@ const lessons = {
   },
 
   loop: {
-    plain: "Each step of the rule does two things. It turns the phase by 124.69°, which goes around and around like a clock hand. And it shifts the balance by 0.914, which only ever goes one way, like a calendar. The turning is a loop. The shift is the record of how far the loop has gone. A loop with a record is a spiral: every turn repeats the same pattern, but each turn is a smaller copy of the last, so no moment ever repeats. The big panel shows the same idea in the rule’s own sequence: it winds around one bounded shape forever and never lands on the same point twice. The lower panel asks a new question: if this repeating pattern were real, what ripple would it leave in the early universe? In this reading, the loop is the realm outside our universe: two dimensions, one of time and one of space, where time circles forever without repeating. The record adds the two strengths. Two phases plus two strengths are exactly the four numbers that make one point of our 3+1 spacetime.",
-    mid: "One step is a rotation by 124.69° times a boost of rapidity 0.914 about the same axis. A pure rotation (elliptic) circles one latitude forever: a loop with no record, since lap 5 looks like lap 1. The boost is the lap counter. Together (loxodromic) they make a self-similar spiral: each phase turn is a scaled copy of the last, with the overlap falling by 0.0714 per turn. The Rauzy fractal shows the loop on its own: the tribonacci word winds through a bounded 2D shape without repeating, and one of its three pieces is the whole shape turned 124.69° and shrunk by 0.737. The record has a growth rate too: the chapter 4 history count grows by ln τ = 0.609 per step, and the boost is exactly 1.5 times that. The model reads the loop as a 1+1 torus outside our universe, with time looping around one direction. Two dimensions allow no rotation and no gravity, so the 124.69° turn and the 3D sky must appear inside, when the strengths switch on: two phases plus two strengths are the four numbers the spinor map turns into a 3+1 vector.",
-    math: "The step diag((τ/μ)^½, (μ/τ)^½) factors into commuting elliptic and hyperbolic parts about one axis. The substitution σ: 1 → 12, 2 → 13, 3 → 1 has letter-count matrix with characteristic polynomial λ³ − λ² − λ − 1. With w the left eigenvector for μ, z(u) = w·c(u) satisfies z(σ(u)) = μ z(u), so the piece R₁ (prefixes followed by 1) equals μR. Rauzy (1982): the system is measurably a translation on T². The no-QQQ shift has entropy ln τ, and det = 1 gives |μ|² = 1/τ, so the rapidity ln τ − ln|μ| = 1.5 ln τ. Ripple: with Δ ln a = ½ ln τ per step (cosh β = (a/a_B)³ in LQC), the phase runs at ω = arg μ/(½ ln τ) = 7.14 per e-fold of a, and the envelope falls as (a_B/a)³, so frequency/damping = 2.381. In wavenumber, ω_k = ω/|d ln k/d ln a|: 7.14 (H nearly constant or radiation), 14.3 (matter), 3.57 (stiff). Outside: a Lorentzian T² with an irrational timelike flow, where G_μν ≡ 0 and SO(1,1) has no rotations. (a, b) ∈ C² gives four reals; the null vector uses three (global phase drops out) and a second spinor supplies m² > 0. The Rauzy boundary has Hausdorff dimension about 1.09 (finite area, infinite length); the spiral r = sech β, θ = 2.381β has length 3.90 per side despite infinitely many turns.",
+    plain: "One tribonacci step turns the phase by 124.69° and shifts the balance by 0.914. The turning repeats around the dial while the balance distinguishes the turns. The Rauzy picture follows a different operation: taking the next letter of the substitution word. The primordial flip, the wave alignment used in the bounce trial and the internal turn are separate readings.",
+    mid: "A rotation and boost along the same axis make a loxodromic spiral. Far from the bounce, each full turn reduces the overlap by a factor of about 0.0714. The Rauzy fractal comes from projecting letter counts onto the contracting plane. Its torus translation describes that symbolic walk. The Primordial Line gives the separate proposal for the waves’ physical setting.",
+    math: "The SL(2,C) step factors into commuting rotation and boost. The substitution σ: 1 → 12, 2 → 13, 3 → 1 gives z(σ(u)) = μ z(u), while the next-letter walk corresponds to a translation on T². The history count grows by ln τ per step and the rapidity is 1.5 ln τ. With u = ln(a/a_B), the scalar bounce gives |β| = arcosh(e^(3u)). The phase rate per e-fold approaches 7.14 far from the bounce. The envelope is sech β = e^(−3u). In the same asymptotic regime, the frequency estimates per ln k are 14.3 in a matter era and 3.57 in a stiff era. The field-clock identity and the fixed e-fold calibration agree in slope far from the bounce. The Rauzy boundary dimension is about 1.09 and the spiral length is 3.90 in units of its widest radius per side.",
     look: "Press <b>The loop only</b>: every step lands on one circle and nothing tells the laps apart. Press <b>Loop and record</b>: each turn lands on a smaller ring. Then press <b>The turned copy</b>: the white dots are the whole shape turned 124.69° and shrunk, and they cover exactly the purple piece. Then press <b>Finite area, endless edge</b>: the white outline is infinitely long but encloses a finite area. Last, the ripple presets show one estimate measured three ways.",
     presets: [
       ["The loop only", { rec: "loop" }],
@@ -244,7 +374,7 @@ const lessons = {
 
 const firstReadings = {
   orbit: "Start with the dashed rings in the left panel. Each is one mode on its own: perfectly round. The gold petals appear only when both are present. Their number is 2ℓ and their sharpness is the contrast readout, sech β.",
-  ladder: "Start with the three badges above the readouts. Balance changes, phase turns, reversible: only tribonacci earns all three without an extra flip.",
+  ladder: "Start with the three badges above the readouts. Compare the standard Fibonacci, tribonacci and tetranacci rules. Then try the merge slider to see where turning first appears.",
   spiral: "Start with Pitch per revolution. At 0 the two arrow lengths keep the same ratio through a full turn. At about 0.524 on the balance scale, the energy arrow grows about 1.69 times larger relative to the mass arrow each turn.",
   trib: "Start with the sequence values 1, 1, 2, 4, 7. The value 1.839 is a multiplier for the growing component, and 124.69° is an angle for the turning component. The plotted sequence is made from both.",
   bounce: "Start with the solid size trace. A dip means the state is smaller there. The vertical axis is logarithmic, so equal spaces mark factors of size. The white marker locates a minimum of the smoothed trace.",

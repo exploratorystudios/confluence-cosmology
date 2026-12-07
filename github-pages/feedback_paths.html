@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback and the Record | Confluence Cosmology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:var(--cream);font-style:italic}</style>
+</head>
+<body data-explorer="feedback">
+<header>
+  <h1>Feedback and the Record</h1>
+  <div class="sub">Try an update at each temporal flip. Two retained readings give Fibonacci. A third contribution at full strength gives tribonacci.</div>
+  <button id="fs">Full screen</button>
+</header>
+<main class="grid even">
+  <section class="card">
+    <h2>The numbers the rule produces</h2>
+    <p class="cap">Each dot is one update. The vertical scale is logarithmic so that early and late readings stay visible.</p>
+    <div class="cv"><canvas id="left" role="img" aria-label="The numbers the rule produces"></canvas></div>
+  </section>
+  <section class="card">
+    <h2>How much of the third reading returns?</h2>
+    <p class="cap">Blue shows the returned fraction. The orange reference marks 5/27. Above it, a rule held at that weight has a complex turning pair.</p>
+    <div class="cv"><canvas id="right" role="img" aria-label="How much of the third reading returns?"></canvas></div>
+  </section>
+</main>
+<div class="bottom">
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="ctl">
+      <label for="feedback">Third reading</label><select id="feedback"><option value="fib">Off · Fibonacci</option><option value="trib" selected>Full · tribonacci</option><option value="fade">Fades with overlap</option></select><output id="feedbackValue"></output>
+      <label for="step">Update</label><input id="step" type="range" min="0" max="12" step="1" value="3"><output id="stepValue"></output>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Readouts</h2><div class="ro" id="readouts"></div>
+  </section>
+  <section class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>The flip could mark when a wave feeds back an earlier reading.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>Weights 0 and 1 for the third reading give Fibonacci and tribonacci.</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>The tested overlap-driven weight drops below 5/27 by update 3.</td><td><span class="tag tst">tested</span></td></tr>
+      <tr><td>What physical return path could sustain a third reading?</td><td><span class="tag opn">open</span></td></tr>
+    </table>
+  </section>
+</div>
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>Feedback rule.</b> Starting with x₋₂ = 0, x₋₁ = 0, x₀ = 1, each update uses xₙ₊₁ = xₙ + xₙ₋₁ + εxₙ₋₂. A delayed return along the line is one possible way to store an older reading.</p>
+  <p><b>The fading trial.</b> Set εₙ = sech(1.5 n ln τ). This borrows the tribonacci balance as a prescribed input. For a fixed ε, the discriminant of λ³ − λ² − λ − ε changes sign at 5/27. The marker compares the current ε with that fixed-rule threshold. The changing-coefficient sequence itself has no single characteristic polynomial.</p>
+</details>
+<script src="lib/core.js"></script>
+<script src="lib/confluence_trials.js"></script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="feedback"></script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

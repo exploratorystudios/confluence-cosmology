@@ -11,7 +11,7 @@ const LBL = { der: "derived", ass: "assumed", tst: "tested", ref: "refuted", opn
 /* ------------------------------------------------------------------ chapters */
 const chapterIndex = id => CH.findIndex(c => c.id === id);
 const mainChapters = CH.filter(c => !c.side && !c.parent);
-const chapterNumbers = Object.fromEntries(mainChapters.filter(c => !c.kind || c.kind === "map").map((c, i) => [c.id, i]));
+const chapterNumbers = Object.fromEntries(mainChapters.filter(c => !c.unnumbered && (!c.kind || c.kind === "map")).map((c, i) => [c.id, i]));
 const chapterLabel = c => c.side || chapterNumbers[c.parent || c.id] == null ? c.title : `${chapterNumbers[c.parent || c.id]}. ${c.title}`;
 const sideRoutes = id => CH.filter(c => c.side === id);
 function adjacentChapter(i, direction) {
@@ -59,7 +59,7 @@ function sofarHTML(c) {
 }
 function meaningHTML(c) {
   const m = meaning[c.id]; if (!m) return "";
-  const arg = c.kind === "map" ? `<div class="lesson-section argument"><h4>The whole argument in eight steps</h4><ol>${ARGUMENT.map(([t, ...st]) =>
+  const arg = c.kind === "map" ? `<div class="lesson-section argument"><h4>The whole argument</h4><ol>${ARGUMENT.map(([t, ...st]) =>
     `<li><span>${t}</span> ${st.map(k => T(k, LBL[k])).join(" ")}</li>`).join("")}</ol></div>` : "";
   return `<div class="lesson-section meaning"><h4>${m.title || "What this means, if the model is right"}${m.title ? "" : " " + T("ass", "interpretation")}</h4><p>${m.means[MODE]}</p></div>
     <div class="lesson-section notmean"><h4>What it doesn’t mean</h4><p>${m.not}</p></div>${arg}`;
@@ -79,6 +79,10 @@ function controlsHTML(id) {
 // Chapter widgets (experiments.js) may supply: exercise(printable), connection(), details(), comparison(printable)
 const widget = (c, key, ...args) => (WIDGETS[c.id] && WIDGETS[c.id][key]) ? WIDGETS[c.id][key](...args) : "";
 
+function analogyHTML(id) {
+  const [title, explanation] = chapterAnalogies[id];
+  return `<section class="teach chapter-analogy"><h4>Analogies</h4><b>${title}</b><p>${explanation}</p></section>`;
+}
 function lessonHTML(c, printable = false) {
   const lesson = lessons[c.id], guide = walkthroughs[c.id];
   const experiment = printable ? "" : experimentHTML(c);
@@ -112,7 +116,7 @@ function readerCard(c, i) {
   const returnIndex = c.side ? chapterIndex(c.side) : -1;
   const nextHeading = next ? (next.parent ? "How the next view builds on this" : next.side ? "Next side experiment" : "How the next chapter builds on this") : c.side ? "Back to the tour" : "Open questions";
   const nextLabel = next ? (next.parent ? next.part : chapterLabel(next)) : "";
-  return `<h2>${chapterLabel(c)}</h2>${parts}${sofarHTML(c)}${overviewHTML(c)}${modeBar()}${definitionsHTML(c)}
+  return `<h2>${chapterLabel(c)}</h2>${parts}${sofarHTML(c)}${overviewHTML(c)}${modeBar()}${analogyHTML(c.id)}${definitionsHTML(c)}
     ${lessonHTML(c)}
     ${controls ? `<details class="onpage"><summary>Control reference</summary>${controls}</details>` : ""}
     ${c.extras ? `<p class="hint extras">${c.extras}</p>` : ""}
@@ -123,7 +127,7 @@ function readerCard(c, i) {
 function notesHTML() {
   return `<div class="notes"><div class="nhead"><h2>Teaching notes</h2><button type="button" onclick="window.print()">Print / save as PDF</button></div>
     ${modeBar()}${CH.map((c, i) => `<section><h3><a data-go="${i}">${chapterLabel(c)}${c.part ? ` · ${c.part}` : ""}</a></h3>
-    ${sofarHTML(c)}${overviewHTML(c)}${lessonHTML(c, true)}${definitionsHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
+    ${sofarHTML(c)}${overviewHTML(c)}${analogyHTML(c.id)}${lessonHTML(c, true)}${definitionsHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
 }
 function setMode(m) {
   MODE = m;
