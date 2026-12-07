@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence and Derivations | Confluence Cosmology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>
+body{max-width:1100px;margin:auto;padding:clamp(12px,3vw,30px);font-size:15px;line-height:1.65}
+header{align-items:baseline;flex-wrap:wrap;gap:8px 18px;margin:0 0 20px}
+h1{font-size:clamp(24px,4vw,35px);margin:0;color:var(--head)}
+h2{font-size:21px;color:var(--head);margin:0 0 8px}
+h3{font-size:16px;color:var(--head);margin-bottom:0}
+a{color:var(--energy);text-underline-offset:3px}
+section,nav{margin:0 0 14px;padding:clamp(14px,2.5vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:10px;scroll-margin-top:12px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:4px 18px;padding:0;list-style:none}
+p{margin:8px 0 14px}
+p:last-child,ul:last-child{margin-bottom:0}
+cite{font-style:normal}
+code{font-family:ui-monospace,monospace;color:var(--head);overflow-wrap:anywhere}
+.table-scroll{overflow:auto}
+table{width:100%;font-size:inherit}
+table th,table td{padding:7px 10px;text-align:left;vertical-align:top}
+.why{display:block;color:var(--muted)}
+#bibliography li{margin-bottom:9px;scroll-margin-top:12px}
+#bibliography li:target{outline:2px solid var(--energy);outline-offset:5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Evidence and Derivations</h1>
+  <a href="index.html">Return to the guided tour</a>
+  <a href="index.html#ch=ledger">Claim ledger</a>
+</header>
+<main>
+<section id="overview">
+  <h2>What the Confluence model can establish</h2>
+  <p>The tour proposes two traveling modes on a primordial line and asks whether their interaction could give rise to a universe with its own clocks and geometry. The calculations below establish several conditional results. A passive delay network implements the recurrence, an independently prescribed phase law matches a free-scalar bounce, and a prescribed matter calibration reproduces the late dust expansion law. The links between these calculations are still research questions.</p>
+  <p><b>How to check a claim.</b> Each section specifies the inputs, shows the mathematical step that gives the result, and identifies outside references by the relevant equation, section or data table. The source list gives full bibliographic details. The runnable checks are calculations from this project. Experimental and observational results are attributed to their original sources.</p>
+  <p><b>Scope.</b> This audit covers the current guided tour, including its side experiments and the earlier hypotheses they retire. The archive links preserve historical versions with their original claims. Numerical checks and external results are identified where the argument relies on them.</p>
+</section>
+<nav aria-label="Audit contents">
+  <h2>Find a calculation</h2>
+  <ul class="toc">
+    <li><a href="#line">The primordial line</a></li>
+    <li><a href="#interference">Two-state interference</a></li>
+    <li><a href="#beats">Lobes and kaon beats</a></li>
+    <li><a href="#gaussians">Gaussian profiles</a></li>
+    <li><a href="#ladder">The recurrence ladder</a></li>
+    <li><a href="#histories">Counting histories</a></li>
+    <li><a href="#feedback">Fading feedback</a></li>
+    <li><a href="#echo">The third echo</a></li>
+    <li><a href="#phase-clock">Phase and relational clocks</a></li>
+    <li><a href="#two-modes">From roots to waves</a></li>
+    <li><a href="#state-dip">The three-number state dip</a></li>
+    <li><a href="#spinor">Spinors, boosts and pair mass</a></li>
+    <li><a href="#rauzy">The Rauzy walk and the spiral</a></li>
+    <li><a href="#ripple">Logarithmic ripple estimate</a></li>
+    <li><a href="#bounce">The scalar-field bounce</a></li>
+    <li><a href="#wave-bounce">The wave-alignment trial</a></li>
+    <li><a href="#ratios">Clock ratios, zero and infinity</a></li>
+    <li><a href="#phase-rate">Phase near cancellation</a></li>
+    <li><a href="#zero-size">The zero-size toy bounce</a></li>
+    <li><a href="#cyclic">The cyclic background</a></li>
+    <li><a href="#mass-probe">The mass probe</a></li>
+    <li><a href="#matter">Matter-era calculation</a></li>
+    <li><a href="#continuum">The continuum and Einstein’s equations</a></li>
+    <li><a href="#reproduce">Run the checks</a></li>
+    <li><a href="#sources">Bibliography</a></li>
+  </ul>
+</nav>
+<section id="line">
+  <h2>The primordial line</h2>
+  <p>The explorer takes position x on an open line and a configuration advance s. Set k = π/2 in the explorer’s units. The plotted profile is q(x,s) = cos[k(x−s)]. Its temporal reading is F(x,s) = sign(∂q/∂x), with a one-sided convention at a crest or trough. At a fixed x this alternates between +1 and −1 as s advances. Flips are separated by π/k. The spatial profile itself stays smooth at every flip.</p>
+  <p>The mass and energy modes in this illustration are q<sub>M</sub> = cos[k(x−s)+θ/2] and q<sub>E</sub> = cos[k(x−s)−θ/2]. Their sum is 2 cos(θ/2) q. The two smooth functions are supplied in the model and the flip samples them. The sign operation loses the size of the slope, so it cannot recover the smooth profile by itself. For example, q and 2q give the same F. The two supplied modes share their speed and k, so θ is constant unless the explorer changes it.</p>
+  <p>A repeat of F leaves x undetermined. If a sampling trajectory moves to a new x, the two positions remain distinct. For a trajectory holding x−s constant, even the mode heights repeat while x changes. A physical record requires a variable or observable that retains information about that difference. Identifying all events separated by a period would be an additional assumption.</p>
+  <p>The vertical height in the plot is a field value defined at x. A smooth positive intrinsic metric G(x)dx² on a line can be written locally as dℓ² using arclength dℓ = √G(x)dx. Bending a drawing of the line can show a profile or an embedding. A wave law for q and a map from the joint pattern to physical internal distances remain to be specified. <a href="primordial_line.html">Open the four-wave illustration</a>.</p>
+</section>
+<section id="interference">
+  <h2>Two-state interference</h2>
+  <p>Prepare (|A⟩ + e<sup>iθ</sup>|B⟩)/√2 in orthonormal basis states. A measurement in (|A⟩ ± |B⟩)/√2 gives P<sub>±</sub> = (1 ± cos θ)/2. Thus the + probability is 1, ½ and 0 at 0°, 90° and 180°. Applying Z multiplies one component by −1 and leaves both basis populations at ½. A shared phase cancels when taking the squared amplitude. The Bloch sphere here parametrizes normalized two-state rays. <a href="#source-born">MIT 8.04, amplitudes and probability</a>.</p>
+</section>
+<section id="beats">
+  <h2>Angular lobes and temporal beats</h2>
+  <p>For a circle, angular factors e<sup>±iℓφ</sup> are single-valued for integral ℓ. The normalized intensity adds the term C cos(2ℓφ−α), where C = 2A<sub>+</sub>A<sub>−</sub>/(A<sub>+</sub>²+A<sub>−</sub>²). This gives 2|ℓ| maxima when both modes are present and ℓ ≠ 0. With β = ln(A<sub>−</sub>/A<sub>+</sub>), C = sech β and the two eigenvalues ±ℓℏ give ⟨L<sub>z</sub>⟩ = −ℓℏ tanh β. Changing α shifts the pattern by α/(2ℓ).</p>
+  <p>For a temporal beat, amplitudes decay as e<sup>−Γt/2</sup> while probabilities of survival decay as e<sup>−Γt</sup>. The phase advances at Δω and the log of the short-lived to long-lived amplitude ratio changes at −(Γ<sub>S</sub>−Γ<sub>L</sub>)/2. For a common π⁺π⁻ decay channel, use Δω = 0.5293 × 10¹⁰ s⁻¹, τ<sub>S</sub> = 0.8954 × 10⁻¹⁰ s and τ<sub>L</sub> = 5.116 × 10⁻⁸ s. The resulting absolute pitch Δω/[(1/τ<sub>S</sub>−1/τ<sub>L</sub>)/2] is 0.9495. With the illustrated initial amplitude ratio |η<sub>+−</sub>| ≈ 0.002232, the two envelopes reach equal magnitude near 12.2 short lifetimes. This is the equal-envelope time for that preparation. The observed decay intensity also depends on relative phase and the initial kaon mixture. Equal lifetimes give constant balance with whatever phase rate is chosen. <a href="#source-ks">PDG K-short</a> · <a href="#source-kl">PDG K-long, lifetimes, Δm and η</a>.</p>
+</section>
+<section id="gaussians">
+  <h2>Gaussian overlap and alignment</h2>
+  <p>Use amplitudes A<sub>M</sub> = √p<sub>M</sub> exp[−(s+d/2)²/(2σ²)] and A<sub>E</sub> = √p<sub>E</sub> exp[−(s−d/2)²/(2σ²)]. Multiplying gives √(p<sub>M</sub>p<sub>E</sub>) exp[−s²/σ²−d²/(4σ²)]. Their balance is β = ln(A<sub>M</sub>/A<sub>E</sub>) = ½ ln(p<sub>M</sub>/p<sub>E</sub>) − ds/σ². The centre is fixed by the symmetric choice of centres. The phase θ = Δk s + φ controls where the factor 1 + cos θ vanishes. The visibility, phase-weighted overlap, and raw total intensity are different observables. <a href="confluence_explorer.html#src=gauss">Gaussian explorer</a>.</p>
+</section>
+<section id="ladder">
+  <h2>The minimum rule and the merge</h2>
+  <p>For real linear recurrences with constant coefficients, a rotation through an angle other than 0 or π requires two conjugate eigenvalues. Those eigenvalues share one modulus. To have a different exponential growth rate as well requires another root, so degree three is minimal within this class. The pure flip x<sub>n+1</sub> = x<sub>n−1</sub> has roots ±1. Fibonacci has roots φ and −1/φ, where φ is the golden ratio. Its forward growing branch and backward growing branch have the same asymptotic magnitude factor for generic initial data containing both. The complete sequences need a specified choice of seeds to compare under reversal.</p>
+  <p>For C<sub>ε</sub> = [[1,1,ε],[1,0,0],[0,1,0]], the polynomial is λ³−λ²−λ−ε. Its discriminant is 5−22ε−27ε². At ε = 5/27 the roots are −1/3, −1/3, 5/3. A companion matrix is cyclic, so the double root has a single eigenvector. This is the degeneracy in the chosen interpolation. The determinant is ε, so ε ≠ 0 gives invertibility and ε = 1 preserves oriented volume in the plotted family. Fibonacci at ε = 0 is still invertible as a two-dimensional recurrence. <a href="#source-heiss">Heiss, exceptional points</a>.</p>
+  <p>At ε = 1 the roots are τ = 1.839286755…, μ and its conjugate. Since τ|μ|² = 1, |μ| = 0.737352706… and the positive angle is 124.689…°. Higher-order companions can add additional modes. For example, tetranacci adds a negative eigenvalue about −0.7748, with |λ<sub>flip</sub>|/λ<sub>grow</sub> ≈ 0.402. The additional mode gives no metric or physical mass construction by itself. <a href="#spinor">Metric test</a>.</p>
+</section>
+<section id="histories">
+  <h2>Counting histories and conditioning a quantum update</h2>
+  <p>Forbid QQQ in binary words over clicks C and quiet outcomes Q. The numbers with final quiet streak 0, 1 and 2 update by C<sub>1</sub>. Starting from the empty word, the totals are 1, 2, 4, 7, 13, 24, 44, … . Decomposition by streak partitions the legal words and proves the update. The same admissibility applies to the base-τ shift with C = 0 and Q = 1. Since 1 = τ⁻¹ + τ⁻² + τ⁻³, the greedy expansion of 1 terminates as 111. The infinite upper word in the associated shift is (110)<sup>∞</sup>. Its lexicographic suffix condition excludes the block 111. <a href="#source-parry">Parry, admissibility of β-expansions</a>.</p>
+  <p>For a separate quantum realization let K = C<sub>1</sub>/2. The largest eigenvalue of K†K is (2+√3)/4 ≈ 0.933, so L = √(I−K†K) supplies the complementary Kraus operator. Conditional on that designated K outcome at each step, the unnormalized state is Kⁿψ and the joint probability is ‖Kⁿψ‖² for unit input ψ. On the growing eigenstate the ratio of successive success probabilities is τ²/4. Word counts, conditioned quantum probabilities and determinant preservation describe three distinct quantities. An experimental partial-collapse comparison illustrates the conditioning procedure. <a href="#source-katz">Katz et al., Figs. 2–3</a>.</p>
+</section>
+<section id="feedback">
+  <h2>What happens when the third feedback fades</h2>
+  <p>Choose x<sub>−2</sub> = x<sub>−1</sub> = 0, x<sub>0</sub> = 1 and set x<sub>n+1</sub> = x<sub>n</sub> + x<sub>n−1</sub> + ε<sub>n</sub>x<sub>n−2</sub>. Holding ε at 0 or 1 gives the Fibonacci or tribonacci run. For ε<sub>n</sub> = sech(1.5n ln τ), the weight is about 0.128 at n = 3, below the fixed-rule collision at 5/27 ≈ 0.185. This comparison freezes the weight to calculate roots. The actual varying-weight update is a product of different matrices. It has no single characteristic polynomial. <a href="feedback_paths.html">Feedback explorer</a>.</p>
+</section>
+<section id="echo">
+  <h2>The Third Echo</h2>
+  <p><b>Inputs.</b> Three channels on an open coordinate return after 1, 2 and 3 intervals, with wave speed v and reflector distances v/2, v and 3v/2 when one interval is the time unit. Two reflectors are fixed. At the third, the pump intensities have coincident peaks and |uv|² = |u<sub>0</sub>v<sub>0</sub>|² exp[−2(t/2)²]. The switch starts at m = −1 and evolves as ṁ = m−m³+0.9|uv|². With zero drive, its stable equilibria are ±1 and the separating equilibrium is 0. The prescribed amplitude reflection is r = sin(π(clip(m,−1,1)+1)/4). The complementary transmission carries the rest of the probe intensity. The write dynamics is dissipative and uses prescribed pumps.</p>
+  <p><b>Why the returns have those weights.</b> With three balanced splitters, the outgoing intensity fractions to the three routes and the unused port are ½, ¼, ⅛, ⅛. An outgoing amplitude and its matched return each pick up the square root of that route’s fraction. The product is the fraction itself. In-phase full returns therefore give a<sub>n</sub> = a<sub>n−1</sub>/2 + a<sub>n−2</sub>/4 + a<sub>n−3</sub>/8 for n ≥ 1, with a<sub>0</sub> = 1 and earlier amplitudes zero. Multiplying by 2ⁿ gives x<sub>n</sub> = x<sub>n−1</sub> + x<sub>n−2</sub> + x<sub>n−3</sub>. The first two routes alone give the two-term rule. This argument uses a reversed matched recombiner and counts the energy in all outgoing and escaped ports. <a href="#source-delay">Schlecht and Habets, delayed scattering networks</a>.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">Run</th><th scope="col">Third reflector at launch</th><th scope="col">First eight scaled amplitudes</th></tr></thead>
+    <tbody>
+      <tr><td>Balanced collision</td><td>On</td><td>1, 1, 2, 4, 7, 13, 24, 44</td></tr>
+      <tr><td>One mode, equal total pump intensity</td><td>Off</td><td>1, 1, 2, 3, 5, 8, 13, 21</td></tr>
+      <tr><td>90/10 shares, equal total pump intensity</td><td>Off</td><td>1, 1, 2, 3, 5, 8, 13, 21</td></tr>
+      <tr><td>Instantaneous overlap</td><td>Off</td><td>1, 1, 2, 3, 5, 8, 13, 21</td></tr>
+      <tr><td>Balanced, third return reversed</td><td>On</td><td>1, 1, 2, 2, 3, 3, 4, 4</td></tr>
+      <tr><td>Balanced, third round trip now 4 ticks</td><td>On</td><td>The first discrepancy from tribonacci is 3 in place of 4 at tick 3</td></tr>
+    </tbody>
+  </table></div>
+  <p>With the third phase reversed the scaled characteristic polynomial is λ³−λ²−λ+1 = (λ−1)²(λ+1). The stated impulse seeds give x<sub>n</sub> = 1+⌊n/2⌋. Moving the third reflector to four ticks changes its scaled term to 2x<sub>n−4</sub>. In the one-mode runs the two fixed reflectors already supply the two lags for Fibonacci.</p>
+  <p><b>Checks and limits.</b> At probe launch t = 12 the balanced pump overlap is about 5.38 × 10⁻³². The physical roots are the scaled-rule roots divided by 2, and the late intensity ratio is τ²/4 ≈ 0.845744. The physical intensity at tick 100 is about 2.03 × 10⁻⁸ of the injected pulse. The largest propagation budget residual across the six runs is about 1.2 × 10⁻¹⁵. The switch stores one bit. Probe detectability for a given tick requires a noise model. Ballistic routes, prescribed pumps, bistability, balanced splitting and phase matching are inputs, and the static threshold 2/(3√3) differs from the pulse threshold for the specified width. <a href="echo_memory.html">Open the experiment</a> · <a href="research/test_confluence_feedback.py" download>Download the event-driven simulation</a>.</p>
+  <p>The code finds a pump coefficient near 0.754542 for the balanced Gaussian to reach the switch’s separating state at t = 12. Halving the integration step cap changes this threshold by less than 10⁻⁶. At total peak intensity 2 and coefficient 0.9, the threshold corresponds to modal shares between about 0.299 and 0.701.</p>
+  <p>The switch is a proposed degree of freedom of the interaction. The temporal flip has the same two readings in every run. Fibonacci and tribonacci describe the returned amplitudes after calibration. A spatially unbound pair of waves would need its own dynamics to produce the assumed switch and return paths.</p>
+</section>
+<section id="phase-clock">
+  <h2>Phase and a nonrepeating reading</h2>
+  <p>The reading e<sup>iθ</sup> is invariant under θ → θ + 2π. For the separated Gaussian profiles, β changes by −2πd/(Δkσ²) per full forward phase turn, when Δk ≠ 0. At d = 0, β is constant. In the default illustrated case |Δβ| ≈ 0.524. For the recurrence the inverse pitch is |arg μ|/(ln τ−ln|μ|) ≈ 2.381 radians per unit β. The extra reading can identify laps in these models. In the constrained framework of Chataignier and colleagues, winding of the unwound clock changes under a gauge transformation, while periodic relational observables can still be defined. This comparison concerns what a reading can distinguish. Connecting growth of |β| to an entropy or record arrow requires further physics. <a href="#source-periodic">Chataignier et al., §II.4–6</a>.</p>
+</section>
+<section id="two-modes">
+  <h2>From a real sequence to two complex amplitudes</h2>
+  <p>For real seeds the exact form is x<sub>n</sub> = Aτⁿ + Bμⁿ + B*μ*ⁿ, with one real coefficient A and one complex coefficient B. The wave view compares Aτⁿ with Bμⁿ and uses the conjugate through 2Re(Bμⁿ) in reconstructing the real coordinate. In the plotted bridge the convention for the rotating amplitude is stated in the explorer. At each step b/a multiplies by μ/τ. If both components are present, normalizing the amplitudes to A<sub>M</sub>²+A<sub>E</sub>² = 1 gives 2A<sub>M</sub>A<sub>E</sub> = sech β, where β = ln(A<sub>M</sub>/A<sub>E</sub>).</p>
+  <p>The raw intensity of the two normalized complex modes is 1 + sech β cos θ. The displayed phase-weighted overlap is w = (sech β/2)(1+cos θ). At balanced step zero the unweighted overlap A<sub>M</sub>A<sub>E</sub> = ½. With β = 1.5n ln τ, its window above 0.02 has width 2 acosh(25)/(1.5 ln τ) ≈ 8.56 steps. Continuous interpolation has phase zeros separated by 2π/arg μ ≈ 2.887 steps. A discrete sample need not land on a zero. The normalized visibility and its square have separate roles in the light-cone and bounce comparisons. <a href="rule_to_waves_bridge.html">Live coefficient check</a>.</p>
+</section>
+<section id="state-dip">
+  <h2>A dip in the length of the three-number state</h2>
+  <p>The trial uses the Euclidean length of (x<sub>n+2</sub>,x<sub>n+1</sub>,x<sub>n</sub>). If both eigenspaces contribute, the growing real mode dominates for large positive n and the pair dominates for large negative n. Invertibility and integer seeds keep the length at least 1 at integer n. The curve between those integers uses the selected complex angle and real powers of the moduli. The reported minima near −1.4 (raw) and −0.5 (averaging log length over a turn) depend on the seed, interpolation and smoothing. Adding a Gaussian envelope supplies an extra free profile. <a href="tribonacci_bounce.html">State-length explorer</a>.</p>
+</section>
+<section id="spinor">
+  <h2>Null directions, Lorentz lift and pair mass</h2>
+  <p>For ψ = (a,b), set P = 2ψψ† = tI + xσ<sub>x</sub> + yσ<sub>y</sub> + zσ<sub>z</sub>. This gives t = |a|²+|b|², z = |a|²−|b|², x+iy = 2a*b and det P = t²−|<b>x</b>|² = 0. With t normalized to 1 the direction is described by z = tanh β and a transverse component sech β at the relative phase. The overall phase cancels and the null equation constrains the four components. Interpreting these components as emergent physical coordinates requires a geometry beyond this state map. <a href="#source-penrose">Penrose and Rindler, vol. 1, ch. 3</a>.</p>
+  <p>The raw recurrence on the two complex amplitudes has D = diag(τ,μ). Projectively the map is ζ = b/a → (μ/τ)ζ, with modulus τ<sup>−3/2</sup> and turn arg μ. The lift L = D/√(τμ) has determinant 1 and acts by P → LPL†. It gives a Lorentz boost of magnitude ln(τ/|μ|) ≈ 0.914 and an axial rotation of 124.69° in the chosen convention. Identifying β with a physical relative rapidity gives γ = cosh β and a kinematic clock-rate ratio 1/γ = sech β.</p>
+  <p>For two rays, det(P<sub>1</sub>+P<sub>2</sub>) = 4|det[ψ<sub>1</sub>,ψ<sub>2</sub>]|². Acting on both with D multiplies this squared mass by |det D|² = τ each step for tribonacci. Acting on both with L leaves mass unchanged. The projective trajectory therefore fixes the turn and boost but cannot set the mass normalization. The matter experiment uses the raw lift and a separate conversion to physical units.</p>
+  <p>The full companion matrix C acts on a different space. If an invertible real quadratic form G obeyed CᵀGC = sG, determinants give |s| = 1 for |det C| = 1, and the eigenvalues of C would be paired under λ → s/λ. The inverse of the growing modulus is absent for the tribonacci and tetranacci matrices. Consequently neither full matrix preserves a nondegenerate metric, even up to overall real scale. The measured spectrum of a two-component probe is a separate mass construction. <a href="#mass-probe">Operational mass comparison</a>.</p>
+</section>
+<section id="rauzy">
+  <h2>The Rauzy walk, the shrinking copy and the spiral</h2>
+  <p>For σ: 1 → 12, 2 → 13, 3 → 1, the letter-count matrix is C<sub>1</sub>. Project a prefix count c(u) to z(u) = w·c(u) with w a left eigenvector of μ. The count update gives z(σ(u)) = μ z(u). Every substituted letter starts with 1, so prefixes immediately before a 1 correspond to the contracted copy of the full prefix set. The next-letter move advances a prefix by adding one letter. Rauzy’s torus translation codes this latter walk. The torus concerns the symbolic walk, and the primordial line uses its own coordinates. <a href="#source-rauzy">Rauzy (1982)</a>.</p>
+  <p>The compact Rauzy tile has finite area. The boundary has Hausdorff dimension ≈ 1.093364, hence infinite one-dimensional Hausdorff measure. Equivalently the exponent d satisfies 2|μ|<sup>3d</sup> + |μ|<sup>4d</sup> = 1 for the boundary scaling. Separately, the polar spiral r = R sech β, θ = pβ, p = |arg μ|/(1.5 ln τ), has arc length on β ≥ 0 given by R∫₀<sup>∞</sup> sech β √(tanh² β + p²) dβ ≈ 3.90R. It makes infinitely many turns while its length converges. <a href="#source-ito">Ito and Kimura, boundary dimension</a> · <a href="#source-dimension">Open formula and locator</a>.</p>
+  <p>The Lyapunov gap ln τ−ln|μ| is exactly 1.5 ln τ. The equality follows from the determinant, and ln τ is also the asymptotic exponential growth rate of admissible word counts. Interpreting the gap as creation of a physical history is an additional identification. The rotation factor is periodic as an angular coordinate. The boost coordinate distinguishes different n in this construction.</p>
+</section>
+<section id="ripple">
+  <h2>What a candidate ripple would have to predict</h2>
+  <p>The free-scalar bounce gives ln(a/a<sub>B</sub>) = (ln cosh β)/3. The signed display uses sign(β) ln(a/a<sub>B</sub>), since both branches have a ≥ a<sub>B</sub>. On either branch, far from the bounce, |d ln a/dβ| approaches 1/3. With θ = arg(μ)β/(1.5 ln τ), this gives |dθ/d ln a| ≈ 7.14 and an asymptotic turn spacing ≈ 0.880 e-folds, or a size factor ≈ 2.41. An envelope sech β = (a<sub>B</sub>/a)³ then approaches a fall factor of 0.0714 per turn. The asymptotic frequency divided by the envelope’s logarithmic decay rate is 2.381.</p>
+  <p>For the illustrative conversion k = a|H| in a constant-w GR era, |d ln k/d ln a| = |1+3w|/2. The estimate per ln k is 7.14 (w ≈ −1 or w = 1/3), 14.3 (w = 0), or 3.57 (w = 1). A constant-w conversion applies on a chosen branch away from the bounce. At the bounce H = 0, so the graph’s origin is a plotting convention rather than a physical pivot wavenumber.</p>
+  <p>Planck and SPT-3G searches use specified primordial power-spectrum templates. The DESI DR1 preprint reports A<sub>log</sub> &lt; 0.031 with Planck 2018 cosmology fixed and &lt; 0.035 with ΛCDM parameters varied, at 95% over 2.5 &lt; ω<sub>log</sub> &lt; 80 for its constant-amplitude logarithmic template. The preference near ω<sub>log</sub> ≈ 15 in the fixed run disappears when the cosmology is varied. To compare Confluence, a perturbation calculation must supply a primordial spectrum with amplitude, envelope, phase and pivot. That spectrum can then be propagated to the measured quantities and tested with a likelihood. <a href="#source-planck">Planck</a> · <a href="#source-spt">Antony et al., §2–3</a> · <a href="#source-desi">Chen et al., Eq. (13) and Fig. 5</a>.</p>
+  <p>Efimov resonances give an experimental example of discrete scale invariance with a different system and ratio. <a href="#source-efimov">Kraemer et al., first resonance</a> · <a href="#source-efimov2">Huang et al., second resonance</a>.</p>
+</section>
+<section id="bounce">
+  <h2>The free-scalar bounce and its clocks</h2>
+  <p>Assume flat FLRW, a free massless scalar and positive scalar momentum p<sub>φ</sub>. For α = ln a the associated Wheeler–DeWitt wave equation in this quantization is ∂<sub>φ</sub>²Ψ = (4πG/3)∂<sub>α</sub>²Ψ. It has left- and right-moving solutions relative to φ. The single LQC bounce uses a different gravitational dynamics.</p>
+  <p>In units c = 1, the effective law H² = (8πG/3)ρ(1−ρ/ρ꜀) and ρ = p<sub>φ</sub>²/(2V²) give V/V<sub>B</sub> = cosh β and ρ/ρ꜀ = sech² β with β = √(12πG)(φ−φ<sub>B</sub>). With t<sub>B</sub> = 1/√(24πGρ꜀), t/t<sub>B</sub> = sinh β. Differentiation gives d ln(V/V<sub>B</sub>)/dβ = tanh β and dφ/dt = p<sub>φ</sub>/V. The clock-rate ratio (dφ/dt)/(dφ/dt)<sub>B</sub> is sech β. Squaring normalized overlap matches normalized density once the mode balance and the dimensionless field clock are identified. The rate identity tanh² β + sech² β = 1 is algebraic. The conversion to proper time uses the scalar equation and effective background. <a href="#source-dewitt">Canonical setting</a> · <a href="#source-aps">Ashtekar, Pawłowski and Singh</a> · <a href="#source-slqc">Ashtekar, Corichi and Singh, §II and IV A</a> · <a href="#source-lqc">Ashtekar and Singh, §V B 1</a>.</p>
+  <p>Moving along the chosen scalar clock keeps φ monotonic through the bounce, while the derivative of volume changes sign. Both directions away from the bounce have increasing |β|. Assigning an arrow of records or entropy to each direction takes an extra boundary condition and a theory of records. The references use different dynamics or different measures of an arrow. <a href="#source-kiefer">Kiefer and Zeh</a> · <a href="#source-janus">Barbour, Koslowski and Mercati</a> · <a href="#source-zeh">Zeh’s comment</a> · <a href="#source-janus-reply">Response</a>.</p>
+</section>
+<section id="wave-bounce">
+  <h2>A separate trial for wave alignment</h2>
+  <p>Prescribe δ′ = cos δ − d with δ(0) = π, the prime denoting the derivative with respect to t/t<sub>B</sub>. At d = 1, the identity cos δ−1 = −2 sin²(δ/2) gives [cot(δ/2)]′ = 1. If the trial clock reads volume by V/V<sub>B</sub> = 1/|sin(δ/2)|, then V/V<sub>B</sub> = √(1+(t/t<sub>B</sub>)²). Together with ρ/ρ꜀ = (V<sub>B</sub>/V)² this recovers the same effective background as above. For 0 &lt; d &lt; 1 the phase approaches arccos d in this solution. For d &gt; 1 the slip period is ∫₀<sup>2π</sup>dδ/(d−cos δ) = 2π/√(d²−1). The prescribed volume diverges at alignment on the slipping trajectory.</p>
+  <p>The actual summed intensity in the normalized illustration is (1 + cos δ/Ṽ)/2, with Ṽ = V/V<sub>B</sub>. At d = 1 it peaks at |t|/t<sub>B</sub> = √5 and subsequently decreases while volume grows. Across a constant β increment of 1.5 ln τ, the phase drift starts at 92.62° at the bounce and falls below 0.05° by β = 8. The internal recurrence gives 124.69° each step. A shared law for the switch, alignment and volume remains open. <a href="research/test_confluence_bounce.py" download>Download the phase integration</a> · <a href="#source-lqc">Reference effective background</a>.</p>
+</section>
+<section id="ratios">
+  <h2>Clock ratios, zero and infinity</h2>
+  <p>The field-to-size rate is coth β away from zero. Its one-sided limits are −∞ and +∞ on the extended real line. The oriented pair [cosh β : sinh β] passes continuously through [1 : 0] with positive numerator. Taking pairs up to positive scalars gives the circle of oriented directions, with [−1 : 0] distinct. Taking pairs up to all nonzero scalars gives the ordinary real projective line, where the two representatives are identified. The zero vector cannot represent a direction in either space. The split-complex expression cosh β + j sinh β, j² = 1, has norm squared 1. The relation (1+j)(1−j) = 0 illustrates zero divisors separately from projective ratios.</p>
+  <p>For the tour seeds x<sub>0</sub> = x<sub>1</sub> = 0, x<sub>2</sub> = 1, the extended x<sub>n</sub> equals T<sub>n−1</sub> in the seed convention T<sub>0</sub> = 0, T<sub>1</sub> = T<sub>2</sub> = 1. The exact zero set shifts from {0, −1, −4, −17} to {1, 0, −3, −16}. Examples are x<sub>2</sub>/x<sub>1</sub> = 1/0, x<sub>1</sub>/x<sub>0</sub> = 0/0, x<sub>0</sub>/x<sub>−1</sub> = 0/1 and x<sub>−2</sub>/x<sub>−3</sub> = −1/0. The chosen Fibonacci sequence has only the zero at n = 0 and exhibits 1/0 and 0/1. These are properties of these particular seeds. The entire nonzero tribonacci state retains a direction, including at n = 0. <a href="#source-zeros">Mignotte and Tzanakis, exact zero set</a> · <a href="#source-zeros-index">Bilu et al., §1 and indexing</a>.</p>
+  <p>Normalized shares sum to 1 by construction. Interpreting a share of zero as zero physical extent requires the proposed physical meaning of the modes.</p>
+</section>
+<section id="phase-rate">
+  <h2>Frequency near exact cancellation</h2>
+  <p>For a smooth complex sum Z(t) ≠ 0, the instantaneous phase rate is Im(Ż/Z). At opposition between two components of constant positive amplitudes A<sub>M</sub> and A<sub>E</sub> and different angular frequencies, this equals (ω<sub>M</sub>A<sub>M</sub>−ω<sub>E</sub>A<sub>E</sub>)/(A<sub>M</sub>−A<sub>E</sub>). It grows without bound with opposite signs as the difference approaches zero from either side. At exact equality and opposition the total amplitude vanishes and its phase is undefined. Individual mode frequencies remain finite. <a href="one_over_zero_explorer.html#src=pinch">Cancellation explorer</a>.</p>
+</section>
+<section id="zero-size">
+  <h2>A zero-size bounce as a comparison</h2>
+  <p>For a(t) = |sin(ωt)| with ω &gt; 0, a ≈ ω|t−t<sub>b</sub>| near a zero. The limits of (ȧ,a) are (−ω,0) and (+ω,0). These are distinct for the oriented pairs, so the jump survives even without division. H = ȧ/a has a simple pole with signed behavior 1/(t−t<sub>b</sub>). The kink and zero size are inputs to this toy. <a href="one_over_zero_explorer.html#src=bounce">Zero-size explorer</a>.</p>
+</section>
+<section id="cyclic">
+  <h2>The sinusoidal cyclic background</h2>
+  <p>At zero cycle growth, a(t) = (a<sub>max</sub>+a<sub>min</sub>)/2 − (a<sub>max</sub>−a<sub>min</sub>)cos(ωt)/2. Squaring ȧ yields ω²(a−a<sub>min</sub>)(a<sub>max</sub>−a). In H² the terms scale as a⁰, a⁻¹ and a⁻², with the signs of a negative Λ, a w = −2/3 fluid and positive curvature respectively. The curvature normalization sets the units of a and ω. The turning points lie at the endpoints. The cycle-growth slider adds a prescribed sequence of peak sizes. The quantum interference panel separately assigns amplitudes to expanding and contracting basis states.</p>
+  <p>Mithani and Vilenkin’s minisuperspace calculation finds a WKB tunneling channel to zero size for this Simple Harmonic Universe. The main tour retires the claim of a stable eternal cycle for that implementation. Other gravitational dynamics or matter contents require their own calculation. The free-scalar comparison alone cannot decide whether our universe will eventually recollapse. <a href="#source-shu">Graham et al., §2</a> · <a href="#source-tunnel">Mithani and Vilenkin, §II</a>.</p>
+</section>
+<section id="mass-probe">
+  <h2>Mass in a two-component probe</h2>
+  <p>The two prescribed laws are g<sub>pair</sub> = 2√[s(1−s)] and g<sub>intensity</sub> = [1+g<sub>pair</sub>cos θ]/2, where s is the mass-mode share. For the assumed H = pσ<sub>z</sub>+gσ<sub>x</sub> in units c = ℏ = 1, H² = (p²+g²)I, so the positive branch gives E = √(p²+g²), v<sub>g</sub> = p/E and m from p√(v<sub>g</sub><sup>−2</sup>−1). The coherent rest-phase comparison gives phase rate g against its reference. At g = 0 the moving probe is massless and the p = 0 Hamiltonian is degenerate. The resulting phase difference has no massless rest-clock interpretation.</p>
+  <p>At s = ½ and θ = π, the pair law gives g = 1 while the intensity law gives g = 0. The wave-packet displacement and the reference-phase calculation reproduce the two different assigned couplings. For two spinor rays each at β = 0 with unit energy and azimuthal difference Δθ, their total pair mass is 2|sin(Δθ/2)|. The three mass readings have different dependencies on phase. Physical selection requires an interaction. Ordinary quantum mechanics ties rest energy to a phase rate m c²/ℏ. An independent primordial mass wave would need its own field and dynamics. <a href="#source-dirac">Bisio et al., a distinct Dirac construction</a> · <a href="#source-compton">Peil and Ekstrom, rest phase and clock readout</a> · <a href="research/test_confluence_mass.py" download>Mass probe</a> · <a href="research/compare_confluence_phase.py" download>Phase comparison</a>.</p>
+  <p>The probe script also varies the background spinor’s overall amplitude B independently of the probe amplitude. The consecutive-ray invariant mass scales as B². Assigning g proportional to that mass makes both measured probe masses scale with B². Holding g fixed while changing B leaves the probe readings fixed. This control tests which quantity was supplied to the probe Hamiltonian.</p>
+</section>
+<section id="matter">
+  <h2>When the mass prescription gives dust</h2>
+  <p>Take the raw lift with growth λ and pair modulus r, so M(n) ∝ (λr)ⁿ. Prescribe m = M/a, number density proportional to a⁻³, and thus ρ<sub>pair</sub> = KM/a⁴. Use an independently given free-scalar density p²/(2a⁶) and the expanding root of H² = ρ(1−ρ) in units 8πG/3 = ρ꜀ = 1. Clock B identifies n = 3 ln a/ln(λ/r). For det = λr² = 1, m is constant and ρ<sub>pair</sub> scales as a⁻³. In general the exponent is q = 4−3 ln(λr)/ln(λ/r), so the late low-density law is a ∝ t<sup>2/q</sup> when the pair term dominates and 0 &lt; q &lt; 6. The slider range lies in this case.</p>
+  <p>Clock A identifies n = √(12πG) φ/ln(λ/r) and continues to use φ̇ = p/a³. Since a grows and M is nondecreasing on this branch, at sufficiently small density the pair term gives a lower bound of order t<sup>1/2</sup> on a. Hence ∫dt/a³ converges, φ and M approach finite limits and the pair density becomes radiation-like, scaling as a⁻⁴. Its late expansion exponent is ½. A consistent matter action, pressure and energy transfer between components are additional questions.</p>
+  <p>The old solver launched arbitrarily close to ρ = 1 with increasing M(φ) and silently clamped ρ(1−ρ) when it became negative. At ρ = 1 the expansion rate is zero. With K &gt; 0, φ̇ &gt; 0 and dM/dφ &gt; 0 the prescribed Clock A density derivative there is positive, so those initial data do not describe an expanding bounce in this ansatz. The revised runs start at a = 1.01, φ = 0 with p = √(2(1−K)), safely on the expanding branch. The browser uses fourth-order Runge–Kutta in log time and checks the density domain. The independent check below uses adaptive integration and verifies the late exponents. <a href="#source-lqc">Source of the effective Friedmann equation</a> · <a href="friedmann_matter.html">Revised explorer</a> · <a href="#reproduce">Reproduction commands</a>.</p>
+</section>
+<section id="continuum">
+  <h2>Which continuum limit has been checked?</h2>
+  <p>The low-density limit of the <em>imported</em> effective flat FLRW law is H² → (8πG/3)ρ. With the usual continuity law ρ̇ + 3H(ρ + P) = 0, differentiation on the expanding branch gives Ḣ = −4πG(ρ+P)(1−2ρ/ρ꜀), which likewise tends to its GR value. This recovers the usual homogeneous equations within that prescription. The microphysical line or the recurrence has yet to give a local metric or a conserved stress tensor.</p>
+  <p>The passive echo rule gives a concrete check of a different limit. Shrinking a tick Δ with fixed weights leaves the leading eigenvalue τ/2 &lt; 1 fixed. Its decay rate in physical time, −ln(τ/2)/Δ, diverges. To get a finite slow rate, consider weights c<sub>j</sub>(Δ) with sum 1−γΔ+O(Δ²) and first delay moment ∑j c<sub>j</sub> → M<sub>1</sub> &gt; 0. A Taylor expansion of a(t) = ∑c<sub>j</sub>a(t−jΔ) for a smooth amplitude then gives M<sub>1</sub>ȧ = −γa to leading order. This equation describes attenuation of a single amplitude. It contains no equation for a metric field.</p>
+  <p>A minimal next gravitational calculation would specify internal spatial observables that can distinguish independent directions, an effective metric g<sub>μν</sub>, and a dynamical law with a controlled large-scale limit. It would then test perturbations. For example, a transverse-traceless mode on a flat FLRW background must obey ḧ + 3Hḣ + (k²/a²)h = 0 in GR at c = 1 when anisotropic stress vanishes. Matching a homogeneous scale factor tests the background. Matching tensor modes would impose an independent condition on the continuum theory. <a href="#source-gr">Hughes, lectures on gravitational radiation and cosmology</a> · <a href="#source-tensors">Baumann, tensor action Eq. (208)</a> · <a href="#source-lqc">Low-density limit, §V B 1</a>.</p>
+</section>
+<section id="reproduce">
+  <h2>Run the checks</h2>
+  <p>Use Python 3 with NumPy and SciPy. The optional image output uses Matplotlib. Download the scripts to one folder, or run these commands from <code>github-pages/</code> in the source tree.</p>
+  <ul>
+    <li><code>python research/check_model.py</code> · <a href="research/check_model.py" download>Identity and solver checks</a></li>
+    <li><code>python research/test_confluence_feedback.py</code> · <a href="research/test_confluence_feedback.py" download>Switch and echo controls</a></li>
+    <li><code>python research/test_confluence_feedback.py --data research/feedback_data.js</code> · <a href="research/feedback_data.js">Data used by the echo explorer</a></li>
+    <li><code>python research/test_confluence_bounce.py</code> · <a href="research/test_confluence_bounce.py" download>Phase integration and detuning</a></li>
+    <li><code>python research/test_confluence_mass.py</code> and <code>python research/compare_confluence_phase.py</code> · <a href="research/test_confluence_mass.py" download>Wave-packet and rest phase tests</a> · <a href="research/compare_confluence_phase.py" download>Cross-model phase comparison</a></li>
+  </ul>
+  <p>The scripts check the stated inputs and outputs. Checking the literature or testing the proposed cosmology against observations requires the separate steps indicated in the relevant sections.</p>
+</section>
+<section id="sources">
+  <h2>Bibliography</h2>
+  <div id="bibliography"></div>
+</section>
+</main>
+<script src="hub/content/references.js"></script>
+<script>document.getElementById("bibliography").innerHTML = referenceListHTML();</script>
+</body>
+</html>

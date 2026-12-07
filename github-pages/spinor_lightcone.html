@@ -63,7 +63,7 @@
       <tr><td>Each normalized pair of amplitudes is a null direction: t = 1, z = tanh β, sideways = sech β</td><td><span class="tag der">derived</span></td></tr>
       <tr><td>The step ζ → (μ/τ)ζ is a Lorentz transformation: boost 0.914 (0.723c) + turn 124.69°</td><td><span class="tag der">derived</span></td></tr>
       <tr><td>Balance β = rapidity, overlap 2AₘAₑ = sech β = 1/γ</td><td><span class="tag der">derived</span></td></tr>
-      <tr><td>Consecutive rays give m² growing by exactly τ per step</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>The raw recurrence lift gives pair m² growing by τ per step</td><td><span class="tag der">derived</span></td></tr>
       <tr><td>The primordial modes <i>are</i> a spinor of our spacetime</td><td><span class="tag ass">assumed</span></td></tr>
       <tr><td>The rule’s 3×3 matrix itself preserves a spacetime metric</td><td><span class="tag ref">refuted</span></td></tr>
     </table>
@@ -76,7 +76,7 @@
   <p><b>Spinor to light ray.</b> Write the two amplitudes as a column ψ = (a, b). The four numbers t = |a|² + |b|², z = |a|² − |b|², x + iy = 2 a̅ b form a vector with t² − x² − y² − z² = 0: it lies on the light cone. Normalizing so that t = 1 and writing β = ln(|a|/|b|) gives z = tanh β and a sideways part of length 2|a||b| = sech β pointing at the relative phase angle. Ratio ζ = b/a is the point on the sky (stereographic coordinate).</p>
   <p><b>The step is a Lorentz transformation.</b> Tribonacci multiplies the growing part by τ and the turning part by μ, so ζ → (μ/τ)ζ. The matrix diag((τ/μ)^½, (μ/τ)^½) has determinant 1, so it is in SL(2,C), which is the double cover of the Lorentz group. Its eigenvalue ratio τ/μ has size τ^(3/2) and angle −124.69°, so it is a boost along z with rapidity ln τ^(3/2) = 0.914 (speed tanh 0.914 = 0.723c) combined with a rotation by 124.69° about the same axis. Repeated, it traces a loxodrome on the sky <span class="tag der">derived</span>.</p>
   <p><b>Overlap is 1/γ.</b> A boost of rapidity β has γ = cosh β. The overlap of the normalized modes 2AₘAₑ = sech β = 1/γ. Read that way, the overlap is the rate at which a moving clock ticks compared with the frame’s own time. This replaces the project’s older reading of overlap as size.</p>
-  <p><b>Mass from two light rays.</b> Two null vectors k₁, k₂ add to a timelike vector with m² = 2 k₁·k₂ = 4|a₁b₂ − a₂b₁|². For consecutive tribonacci steps |a₁b₂ − a₂b₁|² ∝ |τμ|²ⁿ = τⁿ, so m² grows by exactly τ per step. In a frame where lengths also grow, that is how a constant physical mass looks in comoving units (see the Friedmann chapter). In the light-cone reading, light rays have t = |x| (three numbers fix the fourth), while a mass carries an extra, internal time m² = t² − |x|² <span class="tag ass">interpretation</span>.</p>
+  <p><b>Mass from two light rays.</b> Two nonparallel future null vectors add to a timelike vector with m² = 2 k₁·k₂ = 4|a₁b₂ − a₂b₁|². The raw lift D = diag(τ, μ) gives m² ∝ |τμ|²ⁿ = τⁿ on consecutive pairs. The determinant-one lift D/√(τμ) gives the same phase and balance trajectory and preserves m². Using the raw mass in comoving units and dividing it by the scale factor is a separate choice in the matter chapter. <a href="evidence.html#spinor">Spinor derivation and source</a>.</p>
 </details>
 
 <script src="lib/core.js"></script>

@@ -1,4 +1,4 @@
-/* The ledger: [claim, status, how, chapter id, group, optional revision note].
+/* The ledger: [claim, status, how, chapter id, group, optional revision note, optional evidence section].
    Status: der derived · ass assumed · std standard physics · tst tested · ref refuted · opn open. */
 "use strict";
 const LEDGER_GROUPS = [
@@ -24,17 +24,17 @@ const LEDGER = [
   ["Shares Aₘ² + Aₑ² = 1 by construction", "der", "normalization", "some", "core"],
   ["0 stands for zero extent, 1 for the fixed budget", "ass", "an interpretation laid on the arithmetic", "some", "core"],
 
-  ["A two-term rule can only flip its second pattern", "der", "a real negative root turns by exactly 180°", "ladder", "rule"],
-  ["Three terms is the minimum to turn and progress at once", "der", "a turn needs a conjugate pair, which has equal sizes; a change of balance needs a third root", "ladder", "rule"],
-  ["Only k = 3 has one growing root and one turning pair with nothing extra", "der", "roots of xᵏ − xᵏ⁻¹ − … − 1 for k = 2 to 7", "ladder", "rule"],
-  ["Tribonacci’s roots split into two directions that loop (the turning plane) and one that records (τ); Fibonacci has one flip and a record, the pure flip neither", "der", "sizes of the shrinking and growing directions of each rule", "trib", "rule"],
+  ["Fibonacci’s negative root flips the sign of its contribution each step", "der", "the roots are φ and −1/φ", "ladder", "rule"],
+  ["Three roots are minimal for a nontrivial turn and a separate exponential growth rate", "der", "a conjugate pair has equal moduli in a real linear recurrence with constant coefficients", "ladder", "rule"],
+  ["Among the plotted k-step sequences, k = 3 has one growing root and one turning pair alone", "der", "roots of xᵏ − xᵏ⁻¹ − … − 1 for k = 2 to 7", "ladder", "rule"],
+  ["The pure flip alternates without growth. Fibonacci adds a growing component and tribonacci has a growing component and a contracting turning pair", "der", "eigenvalues and moduli of each rule", "ladder", "rule"],
   ["The merge: roots collide at −1/3 when ε = 5/27, the turn is born at 180° and opens to 124.69°", "der", "discriminant 5 − 22ε − 27ε² vanishes; a forced exceptional point", "ladder", "rule"],
   ["det = ε. The merge is invertible for ε > 0 and preserves oriented volume at ε = 1", "der", "product of the roots", "ladder", "rule"],
   ["A three-result cutoff gives tribonacci counts", "der", "surviving records end in C, CQ or CQQ", "trib", "rule"],
   ["End a history after three quiet results", "ass", "the chosen cutoff", "trib", "rule"],
   ["τ = 1.83929, |μ| = 1/√τ = 0.73735, arg μ = 124.69°", "der", "roots of λ³ − λ² − λ − 1", "trib", "rule"],
   ["A changing balance distinguishes repeated phase readings", "der", "the balance is monotonic when the profiles differ", "spiral", "rule"],
-  ["A periodic clock needs a second, non-periodic reading", "std", "windings of a periodic clock give no invariant observables (Chataignier, Höhn et al.)", "spiral", "rule"],
+  ["A periodic phase reading cannot distinguish laps on its own", "der", "the phase repeats modulo 2π. Chataignier et al. examine gauge dependence of winding in a constrained-clock framework", "spiral", "rule"],
   ["Every rule number = growing part + turning part; their ratio changes ×τ^1.5 per step", "der", "eigen-decomposition of the rule", "bridge", "rule"],
   ["Treat the two parts as normalized, interfering modes", "ass", "the link from the rule to the wave picture", "bridge", "rule"],
   ["Overlap window 8.56 steps above 0.02; one pinch per 2.887 steps", "der", "½ sech(1.5 ln τ · n) and 360°/124.69°", "turn", "rule"],
@@ -43,7 +43,7 @@ const LEDGER = [
   ["Each normalized mode pair is a light-ray direction: z = tanh β, sideways sech β", "der", "spinor to null vector, t² = |x|²", "spinor", "lorentz"],
   ["One step is a Lorentz transformation: boost 0.914 (0.723c) plus rotation 124.69°", "der", "ζ → (μ/τ)ζ with matrix in SL(2,C)", "spinor", "lorentz"],
   ["The balance is a rapidity and the overlap is 1/γ", "der", "follows from the two rows above", "spinor", "lorentz"],
-  ["Consecutive rays give m² growing by exactly τ per step", "der", "4|a₁b₂ − a₂b₁|² ∝ |τμ|²ⁿ = τⁿ", "spinor", "lorentz"],
+  ["Consecutive rays in the raw lift give m² growing by τ per step", "der", "4|a₁b₂ − a₂b₁|² ∝ |τμ|²ⁿ = τⁿ. The determinant-one lift preserves pair mass", "spinor", "lorentz"],
   ["The primordial modes are a spinor of our spacetime", "ass", "the identification that turns the identities above into physics", "spinor", "lorentz"],
   ["Mass is an inner time, m² = t² − |x|²; for light the three space numbers fix t", "ass", "a reading of invariant mass", "spinor", "lorentz"],
 
@@ -61,44 +61,47 @@ const LEDGER = [
   ["(Overlap)² is exactly the LQC density profile when β is the field clock", "der", "1/(AₘAₑ) = 2 cosh β", "clocks", "bounce"],
   ["The size clock runs at tanh β; the inverse rate passes through 1/0 at the bounce", "der", "d ln cosh φ / dφ = tanh φ", "clocks", "bounce"],
   ["field² = size² + (sech β · field)²", "der", "tanh² + sech² = 1", "clocks", "bounce"],
-  ["Both sides grow away from the bounce: two arrows of time", "ass", "the Janus reading, used by Kiefer–Zeh and Barbour et al., disputed by Zeh", "clocks", "bounce"],
-  ["Tribonacci ratios pass through +1/0, 0/0, 0/1, −1/0; Fibonacci only +1/0 and 0/1", "der", "extended sequences; tribonacci zeros at n = 0, 1, −3, −16", "clocks", "bounce"],
+  ["The arrow of records points away from the bounce on both branches", "ass", "motivated by distinct models of arrows of time. An entropy or record law is needed here", "clocks", "bounce"],
+  ["The chosen tribonacci seeds give ratios +1/0, 0/0, 0/1 and −1/0", "der", "exact zero theorem and index shift. The chosen Fibonacci seeds give +1/0 and 0/1", "clocks", "bounce", "", "ratios"],
   ["The model never divides a number by zero: 1/0 is shorthand for the pair [1 : 0], a point on the circle of ratios", "der", "the projective line, in use since the 1800s", "clocks", "bounce"],
   ["The pairs [cosh β : sinh β] are unit split-complex numbers, the arithmetic of 1+1 spacetime, where every light-like number has no inverse", "der", "(cosh β + j sinh β); (1 + j)(1 − j) = 0", "clocks", "bounce"],
   ["Kept as a pair [cosh β : sinh β], the clock rate passes smoothly through the single point +1/0; both sides of the bounce share it, and −1/0 is never reached", "der", "oriented projective line: pairs up to positive scaling; cosh β > 0", "clocks", "bounce", "Revises the earlier reading that +∞ and −∞ are the two sides’ limits. The jump between them appears only after dividing."],
   ["The bounce is the size clock reversing while the field clock runs on; −1/0 would mean the field clock reverses", "ass", "an interpretation of the two oriented infinities", "clocks", "bounce"],
   ["The full tribonacci state never vanishes, so its direction is defined at every step; the 0/0 at n = 0 exists only in a two-number ratio", "der", "the rule is invertible, so a nonzero state stays nonzero; integer states keep length ≥ 1", "clocks", "bounce"],
   ["At a zero-size bounce the pair (ȧ, a) genuinely jumps from −1/0 to +1/0", "der", "|sin ωt| has a kink where a = 0, so ȧ changes sign while a = 0", "bnc", "bounce"],
-  ["The cyclic law is the Simple Harmonic Universe, which is quantum unstable", "std", "arXiv 1109.0282 and 1110.4096", "cyclic", "bounce"],
+  ["The zero-growth cyclic law matches the Simple Harmonic Universe", "std", "the specific closed background has a minisuperspace tunneling channel in Mithani and Vilenkin’s treatment", "cyclic", "bounce"],
   ["The phase rate near cancellation diverges with opposite signs on the two sides", "der", "(ωₘAₘ − ωₑAₑ)/(Aₘ − Aₑ) at opposition", "pinch", "bounce"],
 
-  ["Step = ½ ln τ e-folds of size with det = 1: constant mass and a ∝ t^0.667", "der", "numerical solution; RK4 and scipy LSODA agree", "matter", "matter"],
-  ["Step = a fixed field tick: mass fades and a ∝ t^0.50, no matter era", "der", "same calculation", "matter", "matter"],
-  ["Physical mass changes by det^(2/3) per step", "der", "(λρ²)^(2/3) for growth λ and pair size ρ", "matter", "matter"],
-  ["One rule step is Δ ln a = ½ ln τ", "ass", "the calibration that gives a matter era", "matter", "matter"],
+  ["Clock B with det = 1 gives constant mass and late a ∝ t^0.667", "der", "the assigned pair density scales as a⁻³. Numerical checks start on the expanding branch", "matter", "matter"],
+  ["Clock A gives fading mass and late a ∝ t^0.50", "der", "the prescribed field rate tends to zero and the pair density becomes radiation-like", "matter", "matter"],
+  ["Under Clock B, physical mass changes by det^(2/3) per step", "der", "(λr²)^(2/3) for growth λ and pair modulus r", "matter", "matter"],
+  ["Clock B sets Δ ln a = ln(λ/r)/3 per step", "ass", "this becomes ½ ln τ at the tribonacci spectrum", "matter", "matter"],
 
   ["The phase-weighted overlap is the size of space", "ref", "it peaks where LQC’s density peaks and the volume is smallest", "turn", "retired", "The project’s founding reading; retired in this version."],
   ["Earlier interpretation of the primordial setting as a spacetime torus", "ass", "withdrawn interpretation of the Rauzy torus, which describes a symbolic walk", "primordial", "retired"],
   ["Tetranacci supplies the fourth dimension of general relativity", "ref", "its 4×4 rule preserves no metric, even up to scale", "ladder", "retired"],
-  ["Tetranacci’s extra flip supplies mass", "ref", "the flip pattern fades by 0.402 per step relative to growth and its pair invariant is erratic", "matter", "retired"],
+  ["Tetranacci’s extra flip identifies a stable physical mass", "ass", "withdrawn interpretation. The flip pattern fades by 0.402 per step relative to growth in this recurrence", "ladder", "retired"],
   ["The rule’s 3×3 matrix preserves a spacetime metric", "ref", "it preserves no quadratic form; the Lorentz structure lives on the two-mode ratio", "spinor", "retired"],
-  ["Gabriel’s horn is part of the model", "ref", "nothing follows a 1/x tail; the overlap falls exponentially. Its paradox of finite inside, infinite edge does appear, in the two rows above", "loop", "retired"],
-  ["The tested Simple Harmonic Universe gives a stable eternal cycle", "ref", "the tested law allows quantum tunneling to zero size", "loop", "retired"],
+  ["Gabriel’s horn gives the loop geometry", "ref", "the overlap spiral has an exponential tail. The Rauzy tile supplies the separate infinite-boundary example", "loop", "retired"],
+  ["The tested Simple Harmonic Universe is a stable eternal quantum cycle", "ref", "a tunneling channel is present in the specific minisuperspace treatment", "cyclic", "retired"],
   ["The vortex view converts tribonacci to Fibonacci", "ref", "ratios and angles stay tribonacci", "trib", "retired"],
 
   ["Why would a rule step count e-folds of size?", "opn", "the scalar-only bounce gives the same slope asymptotically", "matter", "open"],
   ["With ε = sech β and the prescribed tribonacci balance, ε falls below 5/27 by update 3", "tst", "0.128 at the third update, compared with the fixed-rule threshold", "feedback", "rule"],
+  ["Two incident modes can write a bistable third reflector in the trial", "ass", "specified Gaussian pumps, joint-intensity drive and switch response", "echo", "rule"],
+  ["The delayed probe recovers scaled tribonacci with three aligned, matched returns", "tst", "checks one mode, unequal modes, instantaneous overlap, delay shift and phase reversal. Scaled amplitudes grow as the physical signal fades", "echo", "rule"],
+  ["The switch state persists after the overlap has faded", "tst", "the balanced Gaussian run crosses into the second well. The switch stores one bit", "echo", "rule"],
   ["Threshold detuning gives the effective flat free-scalar bounce", "tst", "phase equation and volume law are inputs. Raw summed intensity and the trial volume differ", "wavebounce", "bounce"],
   ["At balanced cancellation the pair coupling retains mass and the intensity coupling gives zero", "tst", "wave-packet motion and phase-interference simulation with two prescribed laws", "masscompare", "matter"],
-  ["What drives the merge from ε = 0 to ε = 1?", "opn", "no dynamics for ε yet", "ladder", "open"],
+  ["What sets the third return and its delay and phase in the primordial model?", "opn", "a bistable switch supplies an implementation. The primordial wave law and route geometry are still required", "echo", "open"],
   ["What could keep a three-result record, and why that cutoff?", "opn", "needed for the counting route to tribonacci", "trib", "open"],
   ["Which frame is the cosmic rest frame for the pair mass?", "opn", "the confluence frame and the covariant frame give different answers", "spinor", "open"],
   ["Is the definiteness arrow (|β| grows, the overlap falls) tied to entropy?", "opn", "both sides become more one-sided away from the confluence", "clocks", "open"],
   ["A radiation era, dark energy, and matter’s starting share", "opn", "not modeled", "matter", "open"],
-  ["Did the phase leave a ripple? Asymptotic estimate: ω = 7.14 per e-fold of size (14.3 per ln k in a matter era, 3.57 in a stiff era), frequency ÷ damping 2.381", "opn", "the model does not yet fix the amplitude or where in k it sits; Planck and DESI allow about 3%", "loop", "open"],
+  ["Did the phase leave a ripple? Asymptotic estimate: ω = 7.14 per e-fold of size (14.3 per ln k in a matter era, 3.57 in a stiff era), frequency ÷ damping 2.381", "opn", "conditional on an asymptotic clock and a horizon conversion. A derived power-spectrum template is needed to compare with data", "loop", "open", "", "ripple"],
   ["What produces three independent spatial directions inside the confluence?", "opn", "requires an internal geometry and distance measurements", "primordial", "open"],
   ["What connects the outer flip, the bounce alignment and the internal recurrence?", "opn", "the modeled phases follow different laws", "wavebounce", "open"],
-  ["What observation could test the model?", "opn", "the ripple estimate is a first candidate once its amplitude is fixed", "ledger", "open"]
+  ["Does a microscopic continuum limit recover the Einstein equations?", "opn", "the imported Friedmann law gives the homogeneous GR limit. A metric, matter dynamics and perturbation limit must be derived", "matter", "open", "", "continuum"]
 ];
 
 /* Concept map: x, y as fractions of the stage; c is the status colour key. */

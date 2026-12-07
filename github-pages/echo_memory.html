@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Third Echo | Confluence Cosmology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>
+.cap{margin:2px 0 8px;color:var(--cream);font-size:11.5px;line-height:1.4}
+.source-links a,.about a{color:var(--energy)}
+.source-links{margin-bottom:0}
+.ctl{grid-template-columns:auto minmax(0,1fr) 3ch}
+.ctl select{min-width:0}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 0;padding:0}
+.routes div{min-width:0;padding:6px 8px;border-radius:5px;background:var(--bg)}
+.routes dt{color:var(--head)}
+.routes dd{margin:0;color:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Third Echo</h1>
+  <div class="sub">Two waves pass a reflector that can rest in either of two states. Send a weak probe after they pass to see whether a third echo still returns.</div>
+  <button id="fs" type="button">Full screen</button>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>Does the reflector remember the meeting?</h2>
+    <p class="cap">Gray shows the product of the two arriving intensities. Purple shows how strongly the third reflector responds to a probe. The dotted line marks when that probe is launched.</p>
+    <div class="cv"><canvas id="gate" role="img" aria-label="Background overlap and third reflectivity across the collision and probe launch"></canvas></div>
+    <dl class="routes" aria-label="Probe return routes">
+      <div><dt>First return</dt><dd>1 tick · weight ½</dd></div>
+      <div><dt>Second return</dt><dd>2 ticks · weight ¼</dd></div>
+      <div><dt>Third return</dt><dd id="thirdRoute">3 ticks · weight ⅛</dd></div>
+    </dl>
+  </section>
+  <div class="right">
+    <section class="card">
+      <h2>The echo readings after correcting for attenuation</h2>
+      <p class="cap">Multiply the measured amplitude at tick n by 2ⁿ. The first eight readings are listed below.</p>
+      <div class="cv"><canvas id="scaled" role="img" aria-label="Scaled echo amplitudes against flip count"></canvas></div>
+    </section>
+    <section class="card">
+      <h2>The intensity the probe actually has</h2>
+      <p class="cap">The logarithmic scale shows how much of the original intensity is left at each reading.</p>
+      <div class="cv"><canvas id="raw" role="img" aria-label="Raw probe intensity against flip count"></canvas></div>
+    </section>
+  </div>
+</main>
+<div class="bottom">
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="ctl">
+      <label for="background">Experiment</label>
+      <select id="background">
+        <option value="balanced">Two balanced modes</option><option value="single">One mode</option>
+        <option value="unequal">Two modes, 90/10 shares</option><option value="instant">Instantaneous overlap only</option>
+        <option value="reverse">Third return with opposite phase</option><option value="late">Third return one tick late</option>
+      </select><span></span>
+      <label for="tick">Probe reading</label><input id="tick" type="range" min="0" max="100" step="1" value="7"><output id="tickValue" for="tick"></output>
+    </div>
+    <p class="note">The flip marks the ticks in every run. Changing a route changes what the probe reads at those ticks.</p>
+  </section>
+  <section class="card">
+    <h2>Readouts</h2><div class="ro" id="readouts"></div>
+    <p class="source-links note"><a href="evidence.html#echo">Derivation and sources</a> · <a href="research/test_confluence_feedback.py" download>Download the simulation</a></p>
+  </section>
+  <section class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>The overlap drives a local bistable switch.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>Matched splitters and three aligned returns give weights ½, ¼ and ⅛.</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>A late probe recovers the scaled tribonacci readings after a sufficiently strong collision.</td><td><span class="tag tst">tested</span></td></tr>
+      <tr><td>What sets the choice of reflectors, their delays, and the phase of the returns?</td><td><span class="tag opn">open</span></td></tr>
+    </table>
+  </section>
+</div>
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p>The prescribed pump pulses drive ṁ = m − m³ + 0.9|uv|² in units of one flip interval. With the drive removed the stable states are m = −1 and m = +1. A weak probe sees these as transmission and reflection. The propagation and readout preserve the probe’s flux when the escaped pulses are counted. The driven switch uses a separate dissipative model.</p>
+  <p>Choose the round trips to take one, two, and three flips. The matched splitters give a<sub>n</sub> = a<sub>n−1</sub>/2 + a<sub>n−2</sub>/4 + a<sub>n−3</sub>/8 when the returns are in phase and the last reflector is on. Put x<sub>n</sub> = 2ⁿa<sub>n</sub> to recover the tribonacci recurrence. The probe fades in physical units. The persistent state of the switch stores one bit. The recurrence describes the interaction’s readout, while the temporal marker continues to alternate.</p>
+  <p>The browser plots data exported from the event-driven Python calculation. For the pump law, route geometry, numerical controls and links to the wave-network literature, see the <a href="evidence.html#echo">echo audit</a>.</p>
+</details>
+<script src="lib/core.js"></script>
+<script src="research/feedback_data.js"></script>
+<script src="lib/echo_memory.js"></script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="echo"></script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

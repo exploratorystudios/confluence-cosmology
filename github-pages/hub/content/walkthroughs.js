@@ -30,6 +30,13 @@ const walkthroughs = {
       ]
     ]
   },
+  echo: {
+    setup: [["Separate the collision and the probe", "Gray tracks the product of the arriving intensities during the collision. Purple tracks what the switch would reflect. The dotted line marks when the later probe is sent. In the balanced case the gray curve has faded and the purple curve is still high."]],
+    read: [
+      ["Read the two scales", "On the right, the upper graph multiplies amplitudes by 2ⁿ, making the count rule visible. The lower graph keeps the original probe intensity. Advance Probe reading to 100 and compare the large scaled reading with the small physical signal."],
+      ["Change which echo returns", "In the late and reversed experiments the switch still reflects. The pulse arrives a tick later or comes back with its sign reversed. Either change alters the sequence, so the routing and relative phase matter."]
+    ]
+  },
   wavebounce: {
     "setup": [
       [
@@ -65,7 +72,7 @@ const walkthroughs = {
     ],
     read: [
       ["Read the map as a sequence of questions", "The arrows show which idea led to which experiment. For example, Two primordial modes leads to Directions from a relationship. That step says how the picture is constructed. The physical question is whether constructions like these describe our universe."],
-      ["What changed in this version", "Earlier versions read the overlap of the modes as the size of space. The tests in chapters 7 and 9 showed the overlap behaves like a density and a clock rate instead, so the size reading was retired. The ledger keeps a record of it."]
+      ["What changed in this version", "The original size interpretation is now retired. The normalized overlap gives a clock-rate ratio under the boost interpretation. Squaring it gives the density in the free-scalar bounce comparison."]
     ]
   },
   qphase: {
@@ -86,7 +93,7 @@ const walkthroughs = {
       ["The same two modes in time", "The middle panel uses two lifetimes instead of two directions. The dashed lines are each mode alone, fading at its own rate. The gold line is both together: a fading beat. The right panel draws the same beat as a spiral: the angle is the relative phase and the radius is the short-lived mode’s share."]
     ],
     read: [
-      ["Compare the pitches", "The pitch is how much phase turns per unit of balance change. Tribonacci turns 2.381 radians per unit; neutral kaons, which decay into two pions, turn 0.950. Equal lifetimes give an infinite pitch: the phase turns but the balance never changes, the ladder chapter’s pure flip in continuous form."],
+      ["Compare the pitches", "The pitch is how much phase turns per unit of balance change. Tribonacci turns 2.381 radians per unit; neutral kaons, which decay into two pions, turn 0.950. Equal lifetimes keep the balance fixed. The phase still turns at the chosen rate."],
       ["Why time is easier than space", "Lobes in space need a whole number of petals to close up around the circle. Beats in time have no such requirement, so a turn of 124.69° per step is natural. This is one reason the model reads the tribonacci phase as a clock."],
       ["Two phase readings", "Each of two phases is an angle. Together they can be plotted on a torus. The quantum measurement here responds to their difference. The Primordial Line uses position on an open line and a separate temporal flip."]
     ]
@@ -165,46 +172,46 @@ const walkthroughs = {
     setup: [
       ["Two motions in one step", "The light-cone chapter showed each step is a boost plus a rotation about the same axis. This chapter pulls them apart. The rotation repeats; the boost does not."],
       ["The big panel", "Each dot is one prefix of the endless tribonacci word, placed in the turning plane and coloured by the letter that comes next. The white dot walks the word one letter at a time."],
-      ["The ripple panel", "The horizontal axis is how many e-folds of size you are from the bounce, negative before it. The green curve is the overlap times the cosine of the phase. The dashed lines are the overlap alone."]
+      ["The ripple panel", "The horizontal axis is the change in the logarithm of size, with a minus sign to mark the contracting branch. The green curve is the overlap times the cosine of the phase. The dashed lines are the overlap alone."]
     ],
     read: [
       ["Why a loop alone keeps no record", "If only the phase changed, every lap would look the same, so nothing could tell lap 5 from lap 1. The balance is the lap counter. A circle plus a lap counter is a spiral."],
       ["A loop that never repeats", "The walker never leaves the shape and never lands on an earlier point. Rauzy proved the word is equivalent to winding around a 2D torus by an irrational amount: it loops forever, never repeats, and never grows. The growth lives in the one direction the drawing leaves out."],
-      ["The same pattern at every scale", "Each turn of the phase is a copy of the last, 0.0714 times as large. On the log scale the envelope is a straight line and the grey turn markers are evenly spaced. Physicists call this log-periodic. The Efimov effect, three quantum particles whose bound states repeat at a fixed size ratio, is a measured example of the same kind of pattern."],
-      ["The ripple estimate", "If the phase marked the early universe, the mark would repeat every 0.880 e-folds of size, a factor 2.41, and fade by 0.0714 per turn. Measured in wavenumber, the frequency is 7.14, 14.3 or 3.57 depending on the era. Searches of Planck and DESI data for log-spaced oscillations allow amplitudes up to about 3%. The model does not fix the amplitude or where the feature sits, so this is not yet a test."],
+      ["The same pattern at every scale", "On the log scale the envelope falls linearly with log size. The grey turn markers approach even spacing far from the bounce. The overlap ratio approaches 0.0714 per turn. The Efimov effect gives an independently measured example of discrete scale invariance."],
+      ["The ripple estimate", "Far from the bounce the trial spacing tends to 0.880 e-folds of size, a factor 2.41. An illustrative conversion to wavenumber gives 7.14, 14.3 or 3.57 radians per unit of ln k depending on the era. The evidence page gives the exact observational templates and the inputs needed to compare with them."],
       ["Three different readings", "The primordial flip is binary. The bounce trial uses the changing alignment of the traveling waves. The tribonacci turn belongs to an internal recurrence. A law connecting them remains open."],
       ["A spinor gives a light-ray direction", "Two complex amplitudes map to a null vector. One shared phase drops out, leaving three independent values before normalization. The emergence of three physical directions requires additional geometry."],
-      ["Infinite inside finite", "The Rauzy fractal encloses a finite area, but its edge is a fractal about 1.09-dimensional and infinitely long. The spiral turns infinitely many times, yet its total length is finite, 3.90 times its widest radius on each side. This is the paradox of Gabriel’s horn. The horn itself does not appear: nothing in the model follows its 1/x curve."],
+      ["Infinite inside finite", "The Rauzy fractal encloses a finite area, but its edge is a fractal about 1.09-dimensional and infinitely long. The spiral turns infinitely many times, yet its total length is finite, 3.90 times its widest radius on each side. The tile and the spiral give two different examples of how size and length can behave."],
       ["Open connections", "The Rauzy torus describes the symbolic walk. The physical link between the traveling waves and the internal recurrence remains open. The scalar-field bounce describes one minimum in volume."]
     ]
   },
   clocks: {
     setup: [
       ["Time without an outside clock", "In quantum cosmology the wavefunction of the universe has no time variable. One part of the universe serves as the clock for the rest. Here the clock is a massless field φ and the thing it measures is the volume."],
-      ["Two branches", "The dashed lines are the plain Wheeler–DeWitt picture: a shrinking branch and a growing branch, each hitting zero volume. The green curve is loop quantum cosmology’s bounce, which joins them smoothly."],
+      ["Two branches", "The dashed lines are the plain Wheeler–DeWitt picture: a shrinking branch and a growing branch that tend toward zero volume at opposite ends of scalar time. The green curve is loop quantum cosmology’s bounce, which joins them smoothly."],
       ["Overlap and density", "The lower-left panel draws the bounce density sech² and the overlap sech. The white dots are the square of the two-mode overlap: they sit on the density curve exactly."]
     ],
     read: [
       ["The handover", "Size per field runs at tanh β: negative before the bounce, zero at it, positive after. Field per size is coth β, which passes through 1/0. On the circle that is one point and nothing breaks. On the extended line the dot jumps from −∞ to +∞."],
       ["The arithmetic of the clock pair", "Split-complex numbers cosh β + j sinh β with j² = +1 represent the hyperbolic clock pair. The identity (1 + j)(1 − j) = 0 shows the existence of nonzero elements without inverses."],
       ["Keep the pair, skip the division", "The middle circle never divides. It keeps the rate as two numbers [cosh β : sinh β], and the dot’s slope is their ratio. The gold dot slides straight through +1/0 at the top: both sides of the bounce pass through the same point, and the side you are on is the direction you are moving. The jump on the extended line came from dividing. The red ring at the bottom, −1/0, is a different place: reaching it would mean the field clock runs backward."],
-      ["Two arrows of time", "Run the size clock forward on either side and the universe grows away from the bounce. This is the Janus picture: one confluence, two pasts meeting there, two futures leading away. Kiefer and Zeh discussed the same structure in quantum cosmology; Barbour, Koslowski and Mercati call the meeting point a Janus point."],
-      ["Three clocks in one triangle", "Because tanh² + sech² = 1, the field clock, the size clock and the inner time form a right triangle. It is the same triangle special relativity draws for speed and clock rate: 1 = v² + 1/γ²."],
-      ["+1/0, 0/1 and −1/0", "Extend tribonacci backward from 0, 0, 1. The ratios of consecutive terms pass through +1/0, then 0/0, then 0/1, then −1/0 around the origin. Fibonacci reaches only +1/0 and 0/1, because its second pattern flips instead of winding. Three terms are needed to reach both infinities."],
+      ["Two arrows of time", "Volume grows in either direction away from the bounce. The Janus interpretation also assigns an outward arrow of records on each branch. The external papers consider arrows in other dynamical systems. A record or entropy law would test the assignment here."],
+      ["Two normalized rates in one triangle", "The triangle shows tanh² + sech² = 1. The free-scalar equation separately gives a field rate relative to proper time proportional to sech β."],
+      ["+1/0, 0/1 and −1/0", "Extend tribonacci backward from 0, 0, 1. The ratio graph contains examples of +1/0, 0/0, 0/1 and −1/0. The Fibonacci example uses its own seeds and has 1/0 and 0/1. The evidence page gives the index of each example."],
       ["The 0/0 is only in the ratio", "The strip under the ratios shows the whole three-number state, scaled to length 1. Where the ratio says 0/0, the state is (1, 0, 0): perfectly well defined. The rule can be run backward exactly, so a state that is not zero never becomes zero. The undefined step comes from looking at two numbers out of three."]
     ]
   },
   matter: {
     setup: [
-      ["What is being solved", "The universe starts at its bounce, filled mostly with the clock field and a small amount of the rule’s matter. The equations of loop quantum cosmology then decide how it grows."],
+      ["What is being solved", "The run starts on the expanding branch with most of its density in the clock field. It uses the effective Friedmann equation with a prescribed pair density."],
       ["Two meanings of a step", "Clock A ties one rule step to a fixed change of the field. Clock B ties one step to a fixed growth of size: a factor e^{½ ln τ} = 1.36 per step in length. The rule is the same; only the calibration differs."],
       ["How to read the exponent", "If a grows like tⁿ, the left panel shows n. A field-dominated universe has n = 1/3, radiation 1/2, and matter 2/3."]
     ],
     read: [
-      ["Clock A: no matter era", "Once matter dominates, the field stops changing much, so the clock stops ticking. The rule stops stepping, its comoving mass stops growing, and the physical mass decays like 1/a. Matter that loses mass that way behaves like radiation."],
+      ["Clock A: no matter era", "The field approaches a constant as expansion proceeds. The comoving mass approaches a constant too, so the physical mass falls as 1/a and the pair density falls like radiation."],
       ["Clock B: a matter era", "Each step grows the comoving mass by √τ and the length by the same factor, so the physical mass stays at exactly 1. The universe settles to a ∝ t^(2/3)."],
-      ["Why only det = 1", "Move the determinant slider and the physical mass drifts by det^(2/3) per step. In this calibration the mass stays constant at the volume-preserving endpoint."],
-      ["What is still missing", "There is no radiation era, no dark energy, and no reason yet why a step should count e-folds of size. The matter’s starting share is a free input."]
+      ["Why only det = 1", "Move the determinant slider and the physical mass drifts by det^(2/3) per step. In this calibration the mass stays constant when the update preserves volume."],
+      ["What is still missing", "A radiation sector, dark energy and a physical explanation of the step calibration are open. The reference pair density is a free input."]
     ]
   },
   ledger: {
@@ -289,16 +296,17 @@ const walkthroughs = {
 const story = {
   primordial: ["What comes together?", "Two waves travel along a line. The hypothesis is that our universe arises within the pattern they make together."],
   feedback: ["What keeps the third reading?", "Compare a full return with one that fades as the two modes become unequal."],
+  echo: ["Can the meeting leave a switch on?", "Send a probe once the two waves have passed. Its echoes read the switch and show which recurrence the three routes implement."],
   wavebounce: ["Could the combined wave give a bounce?", "Compare the wave-alignment trial with the reference free-scalar bounce."],
   masscompare: ["Can mass survive cancellation?", "The two proposed probe laws give a measurable difference in their simulated motion."],
   map: ["Could space and time come from a relationship?", "Two traveling modes form a confluence. A recurrence, a bounce model and a mass comparison test parts of that proposal."],
   qphase: ["Can an angle between two possibilities be real?", "Relative phase changes a measurement even when both strengths stay equal."],
   orbit: ["How can two directionless modes make a direction?", "Two counter-rotating modes interfere into lobes in space and beats in time."],
-  ladder: ["Why can two terms only flip?", "A turn by any in-between angle needs a pair of roots, and progress needs one more."],
+  ladder: ["What does the third root add?", "A turn by any in-between angle needs a pair of roots, and progress needs one more."],
   trib: ["Where does a three-term rule come from?", "Counting measurement histories with a three-result cutoff gives tribonacci."],
   spiral: ["How can a clock tell one turn from the next?", "A repeating phase plus a changing balance gives a non-repeating reading."],
   bridge: ["What are the rule’s two waves?", "Every tribonacci number splits exactly into a growing part and a turning part."],
-  turn: ["What does their overlap look like?", "A sech envelope with pinches inside it, now read as density and clock rate."],
+  turn: ["What does their overlap look like?", "A sech envelope with phase pinches. A normalized overlap and its square supply the clock rate and the trial density respectively."],
   spinor: ["What kind of transformation is one step?", "A Lorentz boost of rapidity 0.914 combined with a rotation of 124.69°."],
   loop: ["What repeats, and what keeps the record?", "The rotation loops forever; the boost keeps count. Together they repeat the same pattern at every scale, never the same state."],
   clocks: ["What happens at the confluence?", "Two branches meet in a bounce, the overlap peaks, and the clocks hand over through 1/0."],

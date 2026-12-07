@@ -26,7 +26,7 @@
 <div class="grid">
   <div class="left">
     <div class="card">
-      <h2>Volume read against the field clock <span class="legend"><span><i class="dot" style="background:var(--green)"></i>bounce (LQC)</span><span><i class="dot" style="background:var(--con)"></i>shrinking branch</span><span><i class="dot" style="background:var(--exp)"></i>growing branch</span></span></h2><p class="cap">The field serves as the clock for volume. Classically there are two separate stories that hit zero; the bounce joins them into one.</p>
+      <h2>Volume read against the field clock <span class="legend"><span><i class="dot" style="background:var(--green)"></i>bounce (LQC)</span><span><i class="dot" style="background:var(--con)"></i>shrinking branch</span><span><i class="dot" style="background:var(--exp)"></i>growing branch</span></span></h2><p class="cap">The field serves as the clock for volume. Classically there are two separate stories that hit zero; the LQC curve gives an effective trajectory passing from contraction to expansion.</p>
       <div class="cv"><canvas id="cvol" role="img" aria-label="Log volume against the field clock with two classical branches and the bounce curve joining them"></canvas></div>
     </div>
     <div class="card">
@@ -36,12 +36,12 @@
   </div>
   <div class="right">
     <div class="card">
-      <h2>The clock handover <span>circle: ±∞ glued · pairs: nothing divided · bar: ±∞ kept apart</span></h2><p class="cap">At the bounce the size clock stops and the other takes over. Divided, the rate jumps from −∞ to +∞; kept as a pair, it passes smoothly through +1/0.</p>
+      <h2>The clock handover <span>circle: ±∞ glued · pairs: nothing divided · bar: ±∞ kept apart</span></h2><p class="cap">At the bounce the size clock stops and the field keeps changing. The inverse rate has opposite infinite limits. Its oriented pair passes smoothly through +1/0.</p>
       <div class="cv"><canvas id="cclk" role="img" aria-label="Projective circle, oriented circle of pairs, and extended number line showing the rates between the two clocks"></canvas></div>
     </div>
     <div class="card">
-      <h2>Three clocks in one triangle <span>field² = size² + inner time²</span></h2><p class="cap">Field clock, size clock and inner time always form a right triangle: the same triangle relativity draws for speed and clock rate.</p>
-      <div class="cv"><canvas id="ctri" role="img" aria-label="Right triangle relating the field clock, the size clock and the proper time"></canvas></div>
+      <h2>The clock-rate identity <span>1 = tanh² β + sech² β</span></h2><p class="cap">The triangle uses the normalized rates. The free scalar’s rate relative to proper time falls as sech β.</p>
+      <div class="cv"><canvas id="ctri" role="img" aria-label="Right triangle for tanh beta and sech beta"></canvas></div>
     </div>
   </div>
 </div>
@@ -68,7 +68,7 @@
     <div class="ro" id="ro"></div>
   </div>
   <div class="card" id="ratioCard">
-    <h2>+1/0, 0/1 and −1/0 in one sequence <span>ratio of consecutive terms on the extended line</span></h2><p class="cap">A three-term rule reaches +1/0, 0/1 and −1/0. Its one 0/0 is only in the ratio: the whole state below is always defined.</p>
+    <h2>+1/0, 0/1 and −1/0 in one sequence <span>ratio of consecutive terms on the extended line</span></h2><p class="cap">With these seeds, tribonacci reaches +1/0, 0/1 and −1/0. Its 0/0 is a projection of a well-defined state.</p>
     <div class="cv"><canvas id="crat" role="img" aria-label="Ratios of consecutive terms of the sequence around its origin"></canvas></div>
     <div class="sublbl">The whole state, scaled to length 1: never undefined, because the rule can be run backward exactly</div>
     <div class="cv"><canvas id="cstate" role="img" aria-label="Direction of the full state vector at each step, which is defined even where the two-number ratio is 0/0"></canvas></div>
@@ -80,10 +80,10 @@
   <p><b>A separate phase trial.</b> <a href="wave_bounce.html">A Bounce from Wave Alignment</a> reproduces this volume and density at a chosen threshold. Its alignment phase and the internal tribonacci turn follow different laws.</p>
   <p><b>Two branches.</b> For a flat universe filled with a massless scalar field, the Wheeler–DeWitt equation is a wave equation in α = ln a and φ: ∂²Ψ/∂φ² = (4πG/3)·∂²Ψ/∂α². Its solutions split into waves moving toward larger α and toward smaller α as φ increases. Each branch on its own runs into a singularity <span class="tag ref">standard result</span>.</p>
   <p><b>The bounce.</b> Loop quantum cosmology’s effective equations, H² = (8πG/3)ρ(1 − ρ/ρ꜀), have the solution v = v_B cosh(√(12πG)(φ − φ_B)) and ρ = ρ꜀ sech²(√(12πG)(φ − φ_B)). The shrinking branch turns into the growing one when the density reaches ρ꜀ <span class="tag ref">standard result</span>.</p>
-  <p><b>Overlap as density.</b> For normalized modes with balance β, 1/(AₘAₑ) = 2 cosh β. So the overlap 2AₘAₑ = sech β, and its square is exactly the LQC density profile when β is the field clock in these units. The overlap peaks at the bounce, where the density peaks and the volume is smallest. That is why the project now reads overlap as density (and, in the light-cone chapter, as the clock rate 1/γ), not as size <span class="tag der">derived identity</span> <span class="tag ass">the identification</span>.</p>
-  <p><b>The handover.</b> Read the size clock as n_size = ln v and the field clock as n_field = φ. Then dn_size/dn_field = tanh β exactly, so dn_field/dn_size = coth β, which passes through 1/0 at the bounce. On the projective circle that is one point and the reading is continuous: a change of chart, not a breakdown. On the affinely extended line the one-sided limits are −∞ before the bounce and +∞ after it <span class="tag der">derived</span>. Because tanh² + sech² = 1, the three rates form a right triangle: dn_field² = dn_size² + (sech β · dn_field)². The overlap times the field clock behaves like a proper time.</p>
+  <p><b>Overlap as density.</b> For normalized modes with balance β, 1/(AₘAₑ) = 2 cosh β. So the overlap 2AₘAₑ = sech β, and its square is exactly the LQC density profile when β is the field clock in these units. The overlap peaks at the bounce, where the density peaks and the volume is smallest. The comparison identifies the square of the overlap with normalized density. The light-cone chapter instead uses the overlap itself for the rate ratio 1/γ <span class="tag der">derived identity</span> <span class="tag ass">the identification</span>.</p>
+  <p><b>The handover.</b> Read the clocks as n_size = ln(v/v_B) and n_field = β = √(12πG)(φ − φ_B). Then dn_size/dn_field = tanh β and its inverse coth β has one-sided limits −∞ before the bounce and +∞ after it. The algebraic rate identity is tanh² β + sech² β = 1. In the effective free-scalar solution, dφ/dt = p_φ/v, so its ratio to the bounce value is sech β. Proper time itself obeys t/t_B = sinh β.</p>
   <p><b>Pairs instead of quotients.</b> Do not divide. Keep the rate as a pair [u : v] = [cosh β : sinh β] and treat two pairs as the same only if one is a <i>positive</i> multiple of the other (oriented projective geometry). Then +1/0 = [1 : 0] and −1/0 = [−1 : 0] are two distinct, ordinary points, and so are +0 and −0. On the middle circle the slope of the dot is the ratio u/v. Since cosh β is never negative, the gold pair moves smoothly through the single point +1/0 at the bounce: both sides of the bounce share it, and which side you are on is the direction of travel (the sign of sinh β), not a separate infinity. The jump from −∞ to +∞ on the extended line is produced by dividing. −1/0 is never reached here: it would need the field clock itself to run backward <span class="tag der">derived</span>. Reading the bounce as “the size clock reverses while the field clock keeps going”, and −1/0 as “the other clock reverses”, is the project’s interpretation <span class="tag ass">assumed</span>. This revises an earlier reading in which +∞ and −∞ were the two sides’ limits.</p>
-  <p><b>The ratio sequence.</b> Extend tribonacci with seeds 0, 0, 1 in both directions. Its zeros sit at n = 0, 1, −3 and −16. Around the origin, consecutive ratios run x₂/x₁ = 1/0, x₁/x₀ = 0/0, x₀/x₋₁ = 0/1 and x₋₂/x₋₃ = −1/0. Fibonacci only reaches 1/0 and 0/1: its second pattern flips instead of winding, so it never comes back to zero. Reaching both infinities takes the winding that only three terms provide <span class="tag der">derived</span>.</p>
+  <p><b>The ratio sequence.</b> Extend tribonacci with seeds 0, 0, 1 in both directions. Its exact zero indices are n = 0, 1, −3, −16. Examples of ratios are x₂/x₁ = 1/0, x₁/x₀ = 0/0, x₀/x₋₁ = 0/1 and x₋₂/x₋₃ = −1/0. For the chosen Fibonacci seeds, the only zero is at n = 0, yielding 1/0 and 0/1. <a href="evidence.html#ratios">Zero theorem and indexing</a>.</p>
   <p><b>The 0/0 is only in the ratio.</b> The lower strip draws the whole state (xₙ₊₂, xₙ₊₁, xₙ), scaled to length 1. At n = 0 the ratio of two numbers is 0/0, but the state is (1, 0, 0), so its direction is perfectly defined. This holds at every step in both directions: the rule can be run backward exactly (its determinant is not zero), so a nonzero state can never become zero, and with integer seeds its length never drops below 1 <span class="tag der">derived</span>. The undefined step comes from looking at two of the three numbers, not from the rule.</p>
 </details>
 
@@ -195,11 +195,11 @@ function drawTri() {
   ctx.strokeStyle = rgba(COL.GREEN, 1); line(ctx, A, Cc);
   ctx.strokeStyle = "rgba(255,255,255,0.3)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ox, oy, L, -Math.PI / 2, 0); ctx.stroke();
   text(ctx, "size clock |tanh β| = " + Math.abs(t).toFixed(3) + (t >= 0 ? "  (growing)" : "  (shrinking)"), ox, oy + 18, { color: t >= 0 ? "#f58c79" : "#82a3ff" });
-  text(ctx, "inner time sech β = " + s.toFixed(3), Cc[0] + 8, (B[1] + Cc[1]) / 2, { color: "#ffc94d" });
+  text(ctx, "field rate sech β = " + s.toFixed(3), Cc[0] + 8, (B[1] + Cc[1]) / 2, { color: "#ffc94d" });
   text(ctx, "field clock = 1", (A[0] + Cc[0]) / 2 - 10, (A[1] + Cc[1]) / 2 - 8, { align: "right", color: "#7be0b0" });
   const wx = Math.max(Cc[0] + 150, w * 0.62);
   text(ctx, "dn_field² = dn_size² + (sech β · dn_field)²", Math.min(wx, w - 250), 24, { color: "#dfe6f5" });
-  text(ctx, "the same triangle as 1 = v² + 1/γ²", Math.min(wx, w - 250), 42, { color: "#8d98b5" });
+  text(ctx, "tanh² β + sech² β = 1", Math.min(wx, w - 250), 42, { color: "#8d98b5" });
 }
 
 // ---------- the extended ratio sequence ----------

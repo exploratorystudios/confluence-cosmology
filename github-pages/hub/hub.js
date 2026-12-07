@@ -104,6 +104,9 @@ function lessonHTML(c, printable = false) {
   }
   return `${explanation}${meaningHTML(c)}${setup}${exercise}${connection}${details}${comparison}`;
 }
+function evidenceLink(id, section = AUDIT_TOPICS[id]) {
+  return `<a href="evidence.html#${section}">Derivation and sources</a>`;
+}
 function readerCard(c, i) {
   const controls = controlsHTML(c.id);
   const nextIndex = adjacentChapter(i, 1), next = CH[nextIndex];
@@ -119,6 +122,7 @@ function readerCard(c, i) {
   return `<h2>${chapterLabel(c)}</h2>${parts}${sofarHTML(c)}${overviewHTML(c)}${modeBar()}${analogyHTML(c.id)}${definitionsHTML(c)}
     ${lessonHTML(c)}
     ${controls ? `<details class="onpage"><summary>Control reference</summary>${controls}</details>` : ""}
+    <p class="hint">${evidenceLink(c.id)}</p>
     ${c.extras ? `<p class="hint extras">${c.extras}</p>` : ""}
     <div class="lesson-section lesson-next"><h4>${nextHeading}</h4><p>${lessons[c.id].next}</p>
     <div class="guided">${next ? `<button type="button" data-go="${nextIndex}">Next: ${nextLabel}</button>` : ""}
@@ -127,7 +131,7 @@ function readerCard(c, i) {
 function notesHTML() {
   return `<div class="notes"><div class="nhead"><h2>Teaching notes</h2><button type="button" onclick="window.print()">Print / save as PDF</button></div>
     ${modeBar()}${CH.map((c, i) => `<section><h3><a data-go="${i}">${chapterLabel(c)}${c.part ? ` · ${c.part}` : ""}</a></h3>
-    ${sofarHTML(c)}${overviewHTML(c)}${analogyHTML(c.id)}${lessonHTML(c, true)}${definitionsHTML(c, true)}<p>${lessons[c.id].next}</p></section>`).join("")}</div>`;
+    ${sofarHTML(c)}${overviewHTML(c)}${analogyHTML(c.id)}${lessonHTML(c, true)}${definitionsHTML(c, true)}<p>${lessons[c.id].next}</p><p>${evidenceLink(c.id)}</p></section>`).join("")}</div>`;
 }
 function setMode(m) {
   MODE = m;
@@ -183,24 +187,23 @@ document.addEventListener("click", event => {
 function ledgerHTML() {
   const groups = LEDGER_GROUPS.map(([key, title]) => {
     const rows = LEDGER.filter(r => r[4] === key);
-    return `<tr class="group"><td colspan="4">${title}</td></tr>` + rows.map(([claim, s, how, ch, , rev]) => {
+    return `<tr class="group"><td colspan="4">${title}</td></tr>` + rows.map(([claim, s, how, ch, , rev, section]) => {
       const i = chapterIndex(ch);
-      return `<tr><td>${claim}${rev ? `<span class="rev">${rev}</span>` : ""}</td><td>${T(s, LBL[s])}</td><td class="hint">${how}</td><td><a href="#ch=${ch}" data-go="${i}">${CH[i].part || chapterLabel(CH[i])}</a></td></tr>`;
+      return `<tr><td>${claim}${rev ? `<span class="rev">${rev}</span>` : ""}</td><td>${T(s, LBL[s])}</td><td class="hint">${how}</td><td><a href="#ch=${ch}" data-go="${i}">${CH[i].part || chapterLabel(CH[i])}</a><br>${evidenceLink(ch, section)}</td></tr>`;
     }).join("");
   }).join("");
   return `<div class="ledger"><h2>Ledger: what is derived, what is assumed</h2>
-  <div class="hint">Every claim on the site, with its status. Click a chapter link to see it live.</div>
+  <div class="hint">Claims from the guided tour with links to their evidence and the corresponding explorer. <a href="evidence.html">Read the full audit</a>.</div>
   <div class="legend-row">${Object.entries(LBL).map(([k, v]) => T(k, v)).join("")}</div>
   <div class="summary">${[["solid", "Solid", "follows from the mathematics, or is standard physics"], ["bets", "Bets", "assumptions that turn the mathematics into physics"], ["missing", "Missing", "needed before the model can be tested"], ["retired", "Retired", "tested and dropped"]].map(([k, t, sub]) =>
     `<div class="sum-${k}"><h3>${t}</h3><p class="hint">${sub}</p><ul>${LEDGER_SUMMARY[k].map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
-  <div class="callout"><b>Revised claim.</b> The project began by reading the phase-weighted overlap as the size of space. The overlap peaks where the two modes are balanced, which in loop quantum cosmology is where the density peaks and the volume is smallest. The size reading has been retired; the overlap is now read as density and as the clock rate 1/γ.</div>
+  <div class="callout"><b>Revised claim.</b> The original size reading was retired. The normalized overlap gives the clock-rate ratio 1/γ when the balance is interpreted as a rapidity. Its square gives the normalized bounce density when the balance is identified with the free-scalar clock.</div>
   <table><thead><tr><th>Claim</th><th>Status</th><th>How</th><th>See</th></tr></thead><tbody>${groups}</tbody></table></div>`;
 }
 function refsHTML() {
   return `<div class="refs"><h2>References and further reading</h2>
-    <p class="hint">Published work the tour relies on or compares with. The project itself is a speculative model; these sources support the standard results it uses, not the hypothesis.</p>
-    ${REFERENCES.map(([section, items]) => `<h3>${section}</h3><ul>${items.map(([cite, url, why]) =>
-      `<li>${url ? `<a href="${url}" target="_blank" rel="noopener">${cite}</a>` : cite}<span class="why">${why}</span></li>`).join("")}</ul>`).join("")}</div>`;
+    <p class="hint"><a href="evidence.html">Read the derivations, evidence notes and reproduction commands</a>. The bibliography gives a locator and the claim each source supports.</p>
+    ${referenceListHTML()}</div>`;
 }
 
 /* ------------------------------------------------------------------ concept map */

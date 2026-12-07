@@ -26,6 +26,7 @@ const CH = [
   { id: "refs", act: "Summary", title: "References", kind: "refs" },
 
   { id: "feedback", act: "Side experiments", title: "Feedback and the record", src: "feedback_paths.html", side: "ladder" },
+  { id: "echo", act: "Side experiments", title: "The Third Echo", src: "echo_memory.html", side: "ladder" },
   { id: "wavebounce", act: "Side experiments", title: "A bounce from wave alignment", src: "wave_bounce.html", side: "clocks" },
   { id: "masscompare", act: "Side experiments", title: "Mass at cancellation", src: "mass_at_cancellation.html", side: "matter" },
   { id: "modes", act: "Side experiments", title: "Two Gaussian modes", src: "confluence_explorer.html", hash: "src=gauss&clk=0&hel=1&flux=0", side: "orbit",

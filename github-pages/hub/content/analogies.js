@@ -10,6 +10,11 @@ const chapterAnalogies = {
     "Keep a list of scores. Make each new score by adding the last two together. If you include one more score from earlier, the list starts growing faster.",
     "Switch Third reading from Off to Full. The dots on the left are the new scores. Then choose Fades with overlap and look at the right panel to see how much of the oldest score still gets added."
   ],
+  echo: [
+    "A gate that stays open",
+    "Picture a gate across the longest of three echo corridors. Two people arriving together can latch it open. Later a clap tests which corridors return an echo.",
+    "Choose Two balanced modes, then One mode. The gray collision is over at the dotted line in both cases. The purple line shows whether the third corridor is still open when you clap. Compare the first eight readings in the two cases."
+  ],
   wavebounce: [
     "Two guitar strings going in and out of step",
     "Play two strings tuned almost alike. Their sound swells when the vibrations line up and fades when they oppose each other.",

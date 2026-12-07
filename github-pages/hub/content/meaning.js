@@ -23,6 +23,16 @@ const meaning = {
     },
     "not": "The storage, its timing and the continued strength of the third feedback path remain open."
   },
+  echo: {
+    sofar: "The fading-feedback trial asks what could keep the third route available. This trial puts a switch at its end and tests it with a fresh pulse.",
+    title: "What the experiment establishes",
+    means: {
+      plain: "The meeting can leave a trace that a later pulse can read. In this experiment the trace is the state of a single reflector.",
+      mid: "The prescribed bistability keeps one bit after the pump has gone. The matched delay network then converts that bit into a change of recurrence. The decay in raw intensity limits how long the probe can be read.",
+      math: "For unit reflectivities and aligned phases, the characteristic roots of the passive probe are τ/2 and μ/2 with its conjugate. They give a late intensity ratio τ²/4 ≈ 0.845744. Scaling the amplitude by 2ⁿ restores the recurrence coefficients."
+    },
+    not: "An application to the primordial setting needs a wave law that generates the switch, route geometry, and matching phases."
+  },
   wavebounce: {
     "sofar": "The effective scalar-field bounce gives us a reference shape to reproduce.",
     "means": {
@@ -72,7 +82,7 @@ const meaning = {
   ladder: {
     sofar: "Two modes can make directions and beats, but we set their balance and phase by hand. Now we ask which rules change them on their own.",
     means: {
-      plain: "Time needs at least three. A rule that remembers two things can only flip back and forth: time that ticks but never goes anywhere. Three is the smallest memory that can turn and move forward at once. If time came from a rule, it had to be at least this rich, and tribonacci is the simplest that is.",
+      plain: "Fibonacci flips one pattern each step. A pair of complex roots can turn by an angle between a flip and a full turn. A third root can grow at a different rate, so the turn and the balance can both change.",
       mid: "The ladder turns a vague intuition into a count: flip-only (two states), flip plus progress (Fibonacci), turn plus progress (three terms). The merge shows the step from two to three is not gradual: the turning is born at one exact point, an exceptional point, like an overdamped spring that suddenly starts to ring.",
       math: "A real recurrence turns by a non-trivial angle only through a conjugate pair, which has equal moduli and so cannot shift the balance on its own; adding a dominant real root is the minimum. k = 3 is the unique clean case, and det = ε means only the full merge is reversible."
     },
@@ -115,11 +125,11 @@ const meaning = {
     not: "It does not mean the overlap is the size of anything. That reading is retired and kept in the ledger."
   },
   spinor: {
-    sofar: "The overlap behaves like a clock rate. Here is why: one step of the rule is a transformation from special relativity.",
+    sofar: "The ratio of the recurrence’s two amplitudes gives a particular boost and rotation on the spinor sphere.",
     means: {
-      plain: "If the model is right, relativity’s time dilation is not added to the universe later. It is already in how unequal the two modes are. Where they are balanced, at the confluence, the inner clock runs at full rate. As one mode takes over, it slows, the way a fast-moving clock does. Each step of the rule is the same as speeding up to 72% of light speed and turning. And two light rays together make mass, which grows step by step in exactly the way the matter chapter needs.",
-      mid: "The pair of amplitudes is a spinor, the most basic object of relativity, and one step is a Lorentz transformation of it. So the balance is a rapidity, the overlap is 1/γ, and ‘inner time’ (mass) can be built from light-like pieces. The model’s two modes are not just any two numbers: they transform like spacetime itself.",
-      math: "ζ → (μ/τ)ζ is a loxodromic element of SL(2,C), the double cover of the Lorentz group: boost rapidity ln τ^(3/2) = 0.914, rotation 124.69° about the same axis. Null vectors from consecutive spinors sum to a timelike vector with m² ∝ τⁿ. The 3×3 matrix preserves no metric; the Lorentz structure lives on the ratio."
+      plain: "The two amplitudes can be drawn as a light-ray direction. Changing their strengths tips the ray toward a pole, and changing their alignment turns it around that pole. Two rays can have mass together. Its value depends on how the model assigns their energies.",
+      mid: "A determinant-one lift of the amplitude ratio gives a Lorentz transformation. Interpreting the balance as a relative rapidity gives a clock-rate ratio 1/γ. Pair mass is invariant under this lift. The raw recurrence lift instead gives growing pair mass.",
+      math: "ζ → (μ/τ)ζ has an SL(2,C) lift with rapidity 1.5 ln τ = 0.914 and axial rotation 124.69°. The raw lift det D = τμ gives m² ∝ τⁿ for consecutive rays. Dividing D by √(τμ) preserves the ratio and pair invariant."
     },
     not: "It does not mean anything is literally moving at 0.723c, or that this has been shown to be our spacetime. The identification of the modes with a spinor of our spacetime is the bet."
   },
@@ -134,20 +144,20 @@ const meaning = {
   },
   clocks: {
     heads: ["Here is the 1/0 promised at the start.", "The size clock runs at tanh β = sinh β / cosh β compared with the field clock. The reverse rate would be cosh β / sinh β, and at the bounce sinh β = 0. The model never works out that quotient. It keeps the pair [cosh β : sinh β], which at the bounce is [1 : 0]: one clock momentarily standing still against the other. Nothing is divided and nothing becomes infinite."],
-    sofar: "The overlap is a clock rate, and its square has the shape of a bounce density. Here we read it against a real cosmological clock.",
+    sofar: "The square of the overlap has the shape of the effective free-scalar bounce density when the balance serves as the scalar clock.",
     means: {
-      plain: "If the model is right, there was no first moment. The confluence is a bounce: the densest point, where a shrinking universe turns into a growing one. From either side, the bounce is in the past, so both sides have time running away from it. ‘Before the big bang’ is not nothing; it is another arrow of time pointing the other way. And at the bounce nothing breaks: kept as a pair, the clocks hand over as smoothly as a dial hand passing twelve.",
-      mid: "The two-mode overlap matches loop quantum cosmology’s bounce density exactly when the balance is the field clock. That ties the project’s confluence to a standard, singularity-free picture. The 1/0 at the bounce is a change of clock, not a breakdown: as a pair it passes through +1/0 smoothly, and −1/0 would mean the other clock reversing.",
-      math: "(2AₘAₑ)² = sech²β = ρ/ρ꜀ with β = √(12πG)φ. dn_size/dn_field = tanh β; as an oriented pair [cosh β : sinh β] the inverse rate is continuous through [1 : 0]. The Janus reading (time increasing away from the bounce on both sides) follows Kiefer–Zeh and Barbour–Koslowski–Mercati and is disputed."
+      plain: "The compared universe is densest at its smallest size. Its size briefly stops changing while the field clock keeps going. The clock pair shows this as a dial hand passing twelve. The idea that observers on both sides would remember the bounce as their past is a further proposal.",
+      mid: "The squared overlap matches loop quantum cosmology’s normalized density in the flat free-scalar model under the field-clock identification. The oriented inverse rate passes continuously through +1/0 at the minimum volume.",
+      math: "(2AₘAₑ)² = sech²β = ρ/ρ꜀ with β = √(12πG)(φ − φ_B). With n_size = ln(V/V_B), dn_size/dβ = tanh β. The oriented inverse rate passes through [1 : 0]. The Janus interpretation adds an arrow of records to the geometric bounce."
     },
     not: "It does not show our universe bounced, or that loop quantum cosmology is right. It shows the model’s confluence and that bounce have the same shape. And it never divides by zero: 1/0 here is the pair [1 : 0]."
   },
   matter: {
     sofar: "The model gives a bounce and two clocks. The last test: does the rule’s mass behave like the matter we actually have?",
     means: {
-      plain: "If one step of the rule means the universe grew by a fixed amount, then the rule produces matter that keeps its mass, and the universe grows the way ours did when matter dominated. That uses the volume-preserving determinant of tribonacci. So the same property that makes the rule reversible is what makes its matter stable.",
-      mid: "This is the first place the model reproduces a quantitative cosmological fact, the t^(2/3) matter law, and it singles out det = 1 for a second, independent reason. The price is one calibration: a step must count e-folds of size, not ticks of the field.",
-      math: "With n = ln a/(½ ln τ), m_phys = M/a changes by det^(2/3) per step, so det = 1 gives constant mass and w = 0, hence a ∝ t^(2/3) (RK4 and LSODA agree to 0.001). With n ∝ φ the field freezes, the mass redshifts like radiation, and a ∝ t^(1/2)."
+      plain: "Counting each step by a fixed change in size gives constant mass for tribonacci under the chosen mass rule. As the pair density takes over, the expansion approaches the dust law.",
+      mid: "The expanding-branch calculation recovers the t^(2/3) law when det = 1 and the step counts growth in size. The result uses an assigned density and a separate effective Friedmann equation.",
+      math: "With n = 3 ln a/ln(λ/r), m_phys = M/a changes by det^(2/3) per step. For det = 1, ρ_pair ∝ a⁻³ and a ∝ t^(2/3) at late times. In the n ∝ φ run, M approaches a constant and ρ_pair ∝ a⁻⁴."
     },
     not: "It does not produce a radiation era, dark energy, or the amount of matter. And nothing yet explains why a step should count growth in size: that is the main open question."
   },
@@ -155,9 +165,9 @@ const meaning = {
     title: "What it adds up to",
     sofar: "That is the whole chain. Here it is laid out claim by claim, with what holds and what is a bet.",
     means: {
-      plain: "The honest verdict: the mathematics hangs together surprisingly well, and it lands on several real pieces of physics. But the step from ‘this mathematics’ to ‘our universe’ rests on a few assumptions that nobody has yet justified, and the model makes no prediction that could be checked.",
-      mid: "Five identities are exact (minimal rule, Lorentz step, sech = 1/γ, sech² = bounce density, det = 1 ⇒ dust). Four bets turn them into physics. Three things are missing, the biggest being a mechanism for the step calibration.",
-      math: "The derived rows are statements about the recurrence and standard equations under the model’s identifications. The model becomes testable only if the identifications fix a scale, which they currently do not."
+      plain: "Several calculations work with their stated inputs. The next physical question is whether one law for the traveling waves can supply the echoes, distances, clocks and matter behavior together.",
+      mid: "The audit gives exact identities, numerical checks, and source locators for comparisons with standard physics. The echo network, wave alignment and matter prescription use separate dynamics.",
+      math: "The imported effective Friedmann equation gives a homogeneous GR limit at low density. The proposed microscopic variables still require an internal metric, dynamical stress tensor and perturbation limit."
     },
     not: "It is not a list of results proving the model. It is a map of where it stands."
   },
@@ -166,7 +176,7 @@ const meaning = {
     sofar: "The standard results the tour uses come from published work.",
     means: {
       plain: "The physics the model connects to is real and peer reviewed. The connections themselves are this project’s.",
-      mid: "Every ‘standard physics’ tag in the ledger points here. None of these sources discusses this model.",
+      mid: "The ledger points to the relevant derivations. Each bibliography entry names the part of the source used for the comparison.",
       math: "Use the arXiv numbers to check the equations directly."
     },
     not: "A citation here does not mean the source supports the hypothesis."
@@ -241,38 +251,40 @@ const meaning = {
 const ARGUMENT = [
   ["Start with two modes traveling along one open spatial line and a two-state temporal reading. Their combined wave is the confluence.", "ass"],
   ["A relationship like that is already real and can make directions, the way two counter-rotating waves make the petals of an orbital.", "std"],
-  ["To change on their own, balance and phase need a rule. Two terms can only flip the phase. Three is the smallest rule that turns it and shifts the balance together: tribonacci.", "der"],
+  ["With real constant coefficients, a rotation and a separate growth rate need at least three roots. Tribonacci is the three-term example with equal recurrence weights.", "der"],
+  ["A trial switch can hold a third echo route open after two waves pass. The preset delays and phases give the three-term rule in the scaled probe readings.", "tst", "ass"],
   ["In the tribonacci rule the phase winds and the balance keeps changing. The two readings distinguish successive turns.", "der"],
-  ["Each tribonacci step is exactly a Lorentz transformation, a boost plus a rotation. So the balance behaves like speed, and the overlap like the tick rate of a moving clock.", "der", "ass"],
-  ["Each internal step turns the phase and changes the balance. The phase winds repeatedly and the balance distinguishes successive turns.", "der", "ass"],
+  ["The two-mode ratio of the recurrence has a Lorentz lift with a boost and a rotation. Interpreting the balance as rapidity makes the overlap a clock-rate ratio.", "der", "ass"],
   ["The spinor map gives a null vector from two complex amplitudes. A physical geometry for three spatial directions remains to be derived.", "der", "ass"],
   ["Read against a field clock, the overlap squared is the density of loop quantum cosmology’s bounce. The bounce is the minimum-volume point in the confluence’s history. The two-arrow interpretation is a separate assumption.", "der", "ass"],
-  ["If one step counts a fixed growth in size, the rule’s mass stays constant and the universe grows like one filled with matter. The calculation uses the volume-preserving determinant.", "der", "ass"],
-  ["Still missing: why a step should count growth in size, what drives the change from two terms to three, and a prediction that could be checked.", "opn"]
+  ["With the size-clock and mass prescriptions, det = 1 gives constant physical mass and a late dust expansion law.", "der", "ass"],
+  ["Derive the delay paths, clock calibration and internal metric from a common wave law. A perturbation calculation would enable a test against observations.", "opn"]
 ];
 
 const LEDGER_SUMMARY = {
   solid: [
-    "Three terms is the smallest rule that turns and progresses; tribonacci is the only clean case.",
-    "One tribonacci step is a boost of rapidity 0.914 plus a 124.69° rotation.",
-    "The normalized overlap is sech of the balance, which is 1/γ; its square is the bounce density of loop quantum cosmology.",
+    "A real linear recurrence needs at least three roots for a turning pair and a separate growth rate.",
+    "The amplitude ratio has a Lorentz lift with rapidity 0.914 and rotation 124.69°.",
+    "The normalized overlap gives 1/γ under the rapidity reading. Its square gives the LQC free-scalar bounce density under the field-clock reading.",
     "The spinor map turns two complex amplitudes into a null four-vector with a shared phase removed.",
     "Each step is a loop (the rotation) plus a record (the boost); the boost is exactly 1.5 times the growth rate of the history count.",
     "Kept as a pair, the clock rate passes smoothly through +1/0 at the bounce.",
-    "With det = 1 and steps counted in size, the mass is constant and the universe grows as t^(2/3)."
+    "With det = 1 and the size-clock calibration, the assigned mass is constant and the late expansion follows t^(2/3).",
+    "The switch and matched delay network produce the three-term recurrence in the scaled probe readings."
   ],
   bets: [
     "Space and time come from the relationship of two primordial modes.",
     "A primordial spatial line carries two smooth modes and a repeating temporal reading.",
     "Those modes are a spinor of our spacetime.",
     "The rule’s balance is the bounce’s field clock.",
-    "One step is a fixed growth in size, ½ ln τ e-folds."
+    "The raw lift supplies a comoving mass and Clock B sets the size increase per step.",
+    "Two given waves write a bistable switch and three specified routes return the probe."
   ],
   missing: [
-    "What sustains the third feedback path as the two traveling modes become unequal.",
-    "A mechanism for that calibration, and for the merge from two terms to three.",
-    "A radiation era, dark energy, and the matter’s starting share.",
-    "A prediction that observation could test. The ripple estimate has a frequency but no amplitude yet."
+    "A law that generates the third return, its phase and the clock calibration.",
+    "An internal spatial geometry, a dynamical stress tensor and a continuum perturbation limit.",
+    "A radiation sector, dark energy, and the reference pair density.",
+    "A primordial spectrum that fixes the amplitude and scale of the proposed ripple."
   ],
   retired: [
     "The overlap as the size of space.",

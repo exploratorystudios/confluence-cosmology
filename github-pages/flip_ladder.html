@@ -19,7 +19,7 @@
 <body>
 <header>
   <h1>Two to Flip, Three to Flow</h1>
-  <div class="sub">A rule that remembers two values can only flip its second pattern. A rule that remembers three can turn it. Pick a rule and compare the sequence, its roots, and the second pattern seen from the first. The <b>merge</b> rule slides from Fibonacci to tribonacci and shows the moment a turning pair is born.</div>
+  <div class="sub">Fibonacci has a growing pattern and a sign flip. Tribonacci has a growing pattern and a turning pair of roots. Compare the sequence and roots, or use the merge slider to find where the two real roots collide.</div>
   <button id="fs">Full screen</button>
 </header>
 
@@ -65,17 +65,17 @@
     <div class="ro" id="ro"></div>
   </div>
   <div class="card">
-    <h2>Every “add the last k” rule <span>only k = 3 has one growth pattern and one turning pair, nothing else</span></h2><p class="cap">More terms always add more patterns. Only three give exactly one grower and one turning pair, with nothing left over.</p>
+    <h2>Rules adding the last k values <span>k = 2 to 7</span></h2><p class="cap">Three terms give the smallest real recurrence with a turning pair and a separate growing root.</p>
     <table id="ktab"><thead><tr><th>k</th><th class="num">growth</th><th>other patterns (size ∠ turn)</th><th class="num">det</th></tr></thead><tbody></tbody></table>
   </div>
 </div>
 
 <details class="about">
   <summary>About the mathematics</summary>
-  <p><b>A proposed physical reading.</b> The temporal flip could supply the tick for delayed feedback. <a href="feedback_paths.html">Feedback and the Record</a> compares full feedback with an overlap-driven return that fades below the turning threshold.</p>
+  <p><b>A proposed physical reading.</b> The temporal flip could supply the tick for delayed feedback. <a href="feedback_paths.html">Feedback and the Record</a> compares full feedback with an overlap-driven return that fades below the turning threshold. <a href="echo_memory.html">The Third Echo</a> demonstrates a way to retain the third route.</p>
   <p><b>Patterns are roots.</b> Trying xₙ = λⁿ in a linear rule gives a polynomial whose roots λ are the rule’s patterns. A root’s size says how much that pattern grows or shrinks per step; its angle says how far it turns. Real negative roots can only flip (turn by 180°). A turn by any other angle needs a complex pair of equal size, and a pair alone has no growth relative to its partner. So a rule that both <i>turns</i> and <i>changes balance</i> needs at least three roots: a growing one and a turning pair. That is the sense in which tribonacci is the smallest rule that flows <span class="tag der">derived</span>.</p>
   <p><b>The merge.</b> xₙ₊₁ = xₙ + xₙ₋₁ + ε xₙ₋₂ has the polynomial λ³ − λ² − λ − ε. At ε = 0 it is Fibonacci (Φ and −1/Φ) plus a dormant root at 0. As ε grows, the dormant root and the flipping root slide toward each other along the negative axis. They collide at λ = −1/3 when ε = 5/27 (the discriminant 5 − 22ε − 27ε² vanishes), then leave the axis as a complex pair. The turn is born at 180° and opens to 124.69° at ε = 1. A collision of two roots like this is called an exceptional point. It cannot be avoided: two real roots on one axis must meet before they can become a pair <span class="tag der">derived</span>.</p>
-  <p><b>Reversibility.</b> The product of the roots is the determinant of the rule’s matrix: ε for the merge. At ε = 0 the rule forgets the third value and cannot be run backward. For ε > 0 the rule is invertible. At ε = 1 the determinant is +1 and the rule preserves orientation. Tetranacci has determinant −1, an orientation flip, and it adds a flipping pattern on top of tribonacci’s pair. Whether that extra flip means anything physical was tested in the Friedmann chapter and is not supported <span class="tag ref">refuted as the GR piece</span>.</p>
+  <p><b>Reversibility.</b> The merge’s determinant is ε. At zero its three-coordinate update forgets the third coordinate, while Fibonacci’s separate two-coordinate update is invertible. At ε = 1 the determinant is +1 and the merge preserves oriented volume. Tetranacci has a different spectrum with an additional negative root and determinant −1. <a href="evidence.html#ladder">Spectral and exceptional-point derivation</a>.</p>
   <p><b>What is assumed.</b> Reading the root patterns as “time without space” (pure flip), “progress with flipping” (Fibonacci) and “turning progress” (tribonacci) is the project’s interpretation <span class="tag ass">assumed</span>.</p>
 </details>
 
