@@ -5,7 +5,7 @@ import pathlib, sys, numpy as np
 from math import log, sqrt, acosh, atan2, pi, degrees, cosh
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "github-pages"
 TEXT = "\n".join(p.read_text() for p in (ROOT / "hub" / "content").glob("*.js"))
-TEXT += "\n".join((ROOT / f).read_text() for f in ["flip_ladder.html", "spinor_lightcone.html", "bounce_clocks.html", "orbital_bridge.html", "friedmann_matter.html"])
+TEXT += "\n".join((ROOT / f).read_text() for f in ["flip_ladder.html", "spinor_lightcone.html", "bounce_clocks.html", "orbital_bridge.html", "friedmann_matter.html", "loop_record.html"])
 
 r = np.roots([1, -1, -1, -1]); tau = max(r.real); mu = [z for z in r if z.imag > 0][0]
 argmu = degrees(np.angle(mu)); rap = 1.5 * log(tau)
@@ -60,6 +60,15 @@ for n in range(-1, -40, -1): seq[n] = seq[n + 3] - seq[n + 2] - seq[n + 1]
 zeros = sorted(n for n, v in seq.items() if v == 0)
 ok = zeros == [-16, -3, 0, 1]
 checks.append(("extended tribonacci zeros", zeros, "0, 1, −3, −16", ok, "n = 0, 1, −3, −16" in TEXT))
+# loop chapter: ripple estimate and the 1.5 identity
+q("phase per e-fold of size", np.angle(mu) / (0.5 * log(tau)), "7.14")
+q("one turn in e-folds of size", 2 * pi * 0.5 * log(tau) / np.angle(mu), "0.880")
+q("size factor per turn", np.exp(2 * pi * 0.5 * log(tau) / np.angle(mu)), "2.41")
+q("envelope per turn", np.exp(-2 * pi * rap / np.angle(mu)), "0.0714")
+q("ripple per ln k, matter era", 2 * np.angle(mu) / (0.5 * log(tau)), "14.3")
+q("ripple per ln k, stiff era", 0.5 * np.angle(mu) / (0.5 * log(tau)), "3.57")
+q("history growth ln tau", log(tau), "0.609")
+q("boost / history growth", rap / log(tau), "1.5")
 # Friedmann exponents from the JS port are verified in the browser test; here we restate the targets
 bad = 0
 for label, value, shown, ok, present in checks:

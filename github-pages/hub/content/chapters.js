@@ -14,7 +14,8 @@ const CH = [
   { id: "bridge", act: "III · The spiral clock", title: "Back to the two waves", src: "rule_to_waves_bridge.html", part: "Build the waves" },
   { id: "turn", act: "III · The spiral clock", title: "Back to the two waves", src: "confluence_explorer.html", hash: "src=trib&clk=1&hel=0", part: "Read the overlap", parent: "bridge" },
 
-  { id: "spinor", act: "IV · The light cone", title: "The light-cone reading", src: "spinor_lightcone.html" },
+  { id: "spinor", act: "IV · The light cone and the loop", title: "The light-cone reading", src: "spinor_lightcone.html" },
+  { id: "loop", act: "IV · The light cone and the loop", title: "The loop and the record", src: "loop_record.html", hash: "n=-4" },
 
   { id: "clocks", act: "V · The confluence as a bounce", title: "Two branches, two clocks", src: "bounce_clocks.html" },
 

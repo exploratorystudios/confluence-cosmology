@@ -57,7 +57,7 @@ const meaning = {
       mid: "In a timeless theory, time has to be read from the system itself. A periodic phase alone fails, because its readings repeat. A monotonic second reading (the balance) breaks the repeat. That is exactly the structure the tribonacci rule supplies on its own.",
       math: "Relational observables built on a periodic clock lose their winding information (Chataignier, Höhn et al.). Pairing θ with a monotone β restores an injective clock. For tribonacci the pitch dθ/dβ = arg μ/(1.5 ln τ) = 2.381."
     },
-    not: "It does not give seconds. It gives an ordering. Calibrating it to physical time is a separate step (chapters 8 and 9)."
+    not: "It does not give seconds. It gives an ordering. Calibrating it to physical time is a separate step (chapters 9 and 10)."
   },
   bridge: {
     sofar: "The rule has two parts, one growing and one turning. Here they become the two waves of the opening chapters.",
@@ -72,7 +72,7 @@ const meaning = {
     sofar: "The rule now drives two waves by itself. What does their overlap look like, step by step?",
     means: {
       plain: "The two waves share the most where they are equal, and less and less as one takes over. The project first read that as the size of space. It turned out to behave like something else: how dense things are, and how fast an inner clock ticks. The confluence is the moment of most sharing, the densest and most ‘in time’ moment.",
-      mid: "The overlap envelope sech β is one curve with two physical readings, both exact: the clock rate 1/γ of a boost (chapter 7) and the square root of the bounce density (chapter 8). The size reading failed because the overlap peaks exactly where the volume is smallest.",
+      mid: "The overlap envelope sech β is one curve with two physical readings, both exact: the clock rate 1/γ of a boost (chapter 7) and the square root of the bounce density (chapter 9). The size reading failed because the overlap peaks exactly where the volume is smallest.",
       math: "2AₘAₑ = sech β is the interference visibility. sech β = 1/cosh β = 1/γ for rapidity β, and sech²β = ρ/ρ꜀ for the LQC effective bounce with β the scalar-field clock. The pinches, every 2.887 steps, are the phase."
     },
     not: "It does not mean the overlap is the size of anything. That reading is retired and kept in the ledger."
@@ -85,6 +85,15 @@ const meaning = {
       math: "ζ → (μ/τ)ζ is a loxodromic element of SL(2,C), the double cover of the Lorentz group: boost rapidity ln τ^(3/2) = 0.914, rotation 124.69° about the same axis. Null vectors from consecutive spinors sum to a timelike vector with m² ∝ τⁿ. The 3×3 matrix preserves no metric; the Lorentz structure lives on the ratio."
     },
     not: "It does not mean anything is literally moving at 0.723c, or that this has been shown to be our spacetime. The identification of the modes with a spinor of our spacetime is the bet."
+  },
+  loop: {
+    sofar: "One step is a boost plus a rotation. Those are two very different kinds of motion. What does each one do?",
+    means: {
+      plain: "If the model is right, the two modes meet on a loop: their relative phase goes around and around, and that shared loop is what lets them interact at all. But a loop alone keeps no record, so it cannot be time. Time is the loop plus a counter. The universe then repeats the same pattern at every scale without ever repeating a moment. There is no first step, because the rule runs backward too, and no exact cycle, because the counter never comes back.",
+      mid: "The step’s rotation half is elliptic: it loops, and it supplies the shared phase that interference needs. The boost half is the record: it never repeats, and it grows at exactly 1.5 times the rate at which the chapter 4 history count grows. Their product is a self-similar spiral. That gives ‘eternal’ without ‘cyclical’: the pattern recurs, the state does not. It also gives the model its first estimate of something observable, a log-spaced ripple with frequency/damping 2.381.",
+      math: "Loxodromic = elliptic × hyperbolic about one axis. The elliptic part alone is the period-free winding of Rauzy’s T² translation; the hyperbolic part adds the expanding direction with entropy ln τ, and rapidity = 1.5 h_top because det = 1. The resulting discrete scale invariance predicts, under Δ ln a = ½ ln τ, a damped log-periodic feature with ω = 7.14 per e-fold of a and envelope (a_B/a)³."
+    },
+    not: "It does not show a realm outside the universe; the sphere and torus are state spaces. It does not make the size of the universe cycle; that version is the unstable Simple Harmonic Universe. And the ripple is an estimate with no amplitude yet, so it is not a test until the model fixes one."
   },
   clocks: {
     sofar: "The overlap is a clock rate, and its square has the shape of a bounce density. Here we read it against a real cosmological clock.",
@@ -172,7 +181,7 @@ const meaning = {
   bnc: {
     sofar: "Side experiment: what do the two infinities do when the size really reaches zero?",
     means: {
-      plain: "If the universe’s size truly hit zero, its growth rate would jump from minus infinity to plus infinity, a genuine break. The smooth bounce of chapter 8 never reaches zero, so its clocks pass through 1/0 without breaking. The difference between those two is the difference between a singularity and a bounce.",
+      plain: "If the universe’s size truly hit zero, its growth rate would jump from minus infinity to plus infinity, a genuine break. The smooth bounce of chapter 9 never reaches zero, so its clocks pass through 1/0 without breaking. The difference between those two is the difference between a singularity and a bounce.",
       mid: "Here the jump survives even with pairs, because the size has a corner at zero. That contrast is the cleanest way to see what the smooth bounce gains.",
       math: "For a = |sin ωt|, (ȧ, a) jumps from (−ω, 0) to (+ω, 0): a genuine discontinuity on the oriented line, unlike [cosh β : sinh β]."
     },
@@ -196,6 +205,7 @@ const ARGUMENT = [
   ["To change on their own, balance and phase need a rule. Two terms can only flip the phase. Three is the smallest rule that turns it and shifts the balance together: tribonacci.", "der"],
   ["The phase repeats and the balance never does, so together they label every step uniquely. That is what a clock needs when there is no outside time.", "der"],
   ["Each tribonacci step is exactly a Lorentz transformation, a boost plus a rotation. So the balance behaves like speed, and the overlap like the tick rate of a moving clock.", "der", "ass"],
+  ["Each step is a rotation that loops plus a boost that keeps the record. Together they repeat the same pattern at every scale and never the same moment: no first step, and no exact cycle.", "der", "ass"],
   ["Read against a field clock, the overlap squared is the density of loop quantum cosmology’s bounce. The confluence is the bounce: the densest moment, with an arrow of time pointing away from it on each side.", "der", "ass"],
   ["If one step counts a fixed growth in size, the rule’s mass stays constant and the universe grows like one filled with matter. That works only because the rule can be undone exactly.", "der", "ass"],
   ["Still missing: why a step should count growth in size, what drives the change from two terms to three, and a prediction that could be checked.", "opn"]
@@ -206,6 +216,7 @@ const LEDGER_SUMMARY = {
     "Three terms is the smallest rule that turns and progresses; tribonacci is the only clean case.",
     "One tribonacci step is a boost of rapidity 0.914 plus a 124.69° rotation.",
     "The normalized overlap is sech of the balance, which is 1/γ; its square is the bounce density of loop quantum cosmology.",
+    "Each step is a loop (the rotation) plus a record (the boost); the boost is exactly 1.5 times the growth rate of the history count.",
     "Kept as a pair, the clock rate passes smoothly through +1/0 at the bounce.",
     "With det = 1 and steps counted in size, the mass is constant and the universe grows as t^(2/3)."
   ],
@@ -218,10 +229,11 @@ const LEDGER_SUMMARY = {
   missing: [
     "A mechanism for that calibration, and for the merge from two terms to three.",
     "A radiation era, dark energy, and the matter’s starting share.",
-    "A prediction that observation could test."
+    "A prediction that observation could test. The ripple estimate has a frequency but no amplitude yet."
   ],
   retired: [
     "The overlap as the size of space.",
+    "A universe whose size cycles forever.",
     "Tetranacci as the fourth dimension or as the source of mass.",
     "The rule’s 3×3 matrix as a spacetime metric."
   ]

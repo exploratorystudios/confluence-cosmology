@@ -82,7 +82,7 @@ const lessons = {
 
   turn: {
     plain: "The dotted line shows how strongly the two waves overlap at each step. It is highest where their strengths are equal and fades on both sides. The solid line also takes their angle into account, so it pinches to zero whenever they point opposite ways. The tour used to call this curve the size of space. It now reads the dotted envelope as how dense the confluence is, and how fast a clock there ticks.",
-    mid: "Two structures share this picture. The smooth envelope tracks how much overlap is available: ½ sech of the balance. The pinches inside it depend on the relative phase, one every 2.887 steps. Move the balance and the centre of the overlap shifts. The shaded window, about 8.56 steps wide, counts where the overlap clears a display threshold of 0.02. The envelope’s shape, sech, reappears as a boost’s clock rate in chapter 7 and as the bounce density in chapter 8.",
+    mid: "Two structures share this picture. The smooth envelope tracks how much overlap is available: ½ sech of the balance. The pinches inside it depend on the relative phase, one every 2.887 steps. Move the balance and the centre of the overlap shifts. The shaded window, about 8.56 steps wide, counts where the overlap clears a display threshold of 0.02. The envelope’s shape, sech, reappears as a boost’s clock rate in chapter 7 and as the bounce density in chapter 9.",
     math: "For amplitude ratio r, normalization gives P = AₘAₑ = 1/(r + 1/r) = ½ sech(ln r), and in tribonacci mode ln r grows by 1.5 ln τ per step. The phase-weighted overlap is w = P(1 + cos θ). The contrast 2P/(Aₘ² + Aₑ²) = sech β is the visibility of the interference. The width of P > 0.02 is 2 arccosh(25)/(1.5 ln τ) = 8.56 steps.",
     look: "Look at the dotted and solid gold lines in the graph beside the tube. Press <b>Equal starting weights</b>, then <b>Shift the balance</b>. Notice which part of the graph the dotted hill moves toward. Then compare <b>Tribonacci step 0</b> and <b>step 1</b> with the table below.",
     presets: [
@@ -105,6 +105,23 @@ const lessons = {
       ["Boost and rotation", { part: "both" }],
       ["At equal strengths", { pause: "play", n: 0 }],
       ["Three steps on", { pause: "play", n: 3 }]
+    ],
+    next: "The step is two motions at once. Next, pull them apart: a rotation that loops and a boost that keeps the record."
+  },
+
+  loop: {
+    plain: "Each step of the rule does two things. It turns the phase by 124.69°, which goes around and around like a clock hand. And it shifts the balance by 0.914, which only ever goes one way, like a calendar. The turning is a loop. The shift is the record of how far the loop has gone. A loop with a record is a spiral: every turn repeats the same pattern, but each turn is a smaller copy of the last, so no moment ever repeats. The big panel shows the same idea in the rule’s own sequence: it winds around one bounded shape forever and never lands on the same point twice. The lower panel asks a new question: if this repeating pattern were real, what ripple would it leave in the early universe?",
+    mid: "One step is a rotation by 124.69° times a boost of rapidity 0.914 about the same axis. A pure rotation (elliptic) circles one latitude forever: a loop with no record, since lap 5 looks like lap 1. The boost is the lap counter. Together (loxodromic) they make a self-similar spiral: each phase turn is a scaled copy of the last, with the overlap falling by 0.0714 per turn. The Rauzy fractal shows the loop on its own: the tribonacci word winds through a bounded 2D shape without repeating, and one of its three pieces is the whole shape turned 124.69° and shrunk by 0.737. The record has a growth rate too: the chapter 4 history count grows by ln τ = 0.609 per step, and the boost is exactly 1.5 times that.",
+    math: "The step diag((τ/μ)^½, (μ/τ)^½) factors into commuting elliptic and hyperbolic parts about one axis. The substitution σ: 1 → 12, 2 → 13, 3 → 1 has letter-count matrix with characteristic polynomial λ³ − λ² − λ − 1. With w the left eigenvector for μ, z(u) = w·c(u) satisfies z(σ(u)) = μ z(u), so the piece R₁ (prefixes followed by 1) equals μR. Rauzy (1982): the system is measurably a translation on T². The no-QQQ shift has entropy ln τ, and det = 1 gives |μ|² = 1/τ, so the rapidity ln τ − ln|μ| = 1.5 ln τ. Ripple: with Δ ln a = ½ ln τ per step (cosh β = (a/a_B)³ in LQC), the phase runs at ω = arg μ/(½ ln τ) = 7.14 per e-fold of a, and the envelope falls as (a_B/a)³, so frequency/damping = 2.381. In wavenumber, ω_k = ω/|d ln k/d ln a|: 7.14 (H nearly constant or radiation), 14.3 (matter), 3.57 (stiff).",
+    look: "Press <b>The loop only</b>: every step lands on one circle and nothing tells the laps apart. Press <b>Loop and record</b>: each turn lands on a smaller ring. Then press <b>The turned copy</b>: the white dots are the whole shape turned 124.69° and shrunk, and they cover exactly the purple piece. Last, the ripple presets show one estimate measured three ways.",
+    presets: [
+      ["The loop only", { rec: "loop" }],
+      ["Loop and record", { rec: "spiral" }],
+      ["The turned copy", { copy: true, walk: false }],
+      ["Walk the word", { copy: false, walk: true }],
+      ["Ripple in size", { era: "a", scale: "lin" }],
+      ["Same pattern every turn", { era: "a", scale: "log" }],
+      ["Ripple, matter era", { era: "mat", scale: "lin" }]
     ],
     next: "In relativity, a clock’s rate depends on how it moves. Next, read the overlap against a different clock and find a bounce."
   },
@@ -150,7 +167,7 @@ const lessons = {
 
   refs: {
     plain: "These are the published papers the tour leans on. They establish the standard pieces: how quantum cosmology handles time, how loop quantum cosmology produces a bounce, how a cyclic universe with these properties behaves, and how real particles show the same beat structure. None of them is about this project’s hypothesis.",
-    mid: "Each entry says what it supports. Where a source is a critique, it is listed too, because the time-symmetric picture used in chapter 8 is debated.",
+    mid: "Each entry says what it supports. Where a source is a critique, it is listed too, because the time-symmetric picture used in chapter 9 is debated.",
     math: "The arXiv identifiers are given so the derivations can be checked directly.",
     look: "Open any reference in a new tab. The archive links at the bottom lead to earlier versions of this site.",
     next: "Return to the map or the ledger to follow any result back to its chapter."
@@ -207,7 +224,7 @@ const lessons = {
 
   bnc: {
     plain: "Changing by one unit is a much bigger deal when your size is two units than when it’s a hundred. The expansion rate divides the change by the current size. Near zero the rate becomes very negative while shrinking and very positive while growing. The circle joins those two ends at one seam. With the extended-line option on, the seam is split again so you can see which end each crossing left from.",
-    mid: "Compare the two history strips. The number-line plot has spikes. On the circle, both extremes approach the same added point. With the two infinities kept apart, each crossing exits at one end and re-enters at the other, and the readout counts them by direction. This toy assumes a zero-size bounce, unlike the smooth LQC bounce in chapter 8. Here the jump is real even for pairs: the size has a kink at zero, so (ȧ, a) leaps from (−1, 0) to (+1, 0). In chapter 8 the pair passes smoothly through one point.",
+    mid: "Compare the two history strips. The number-line plot has spikes. On the circle, both extremes approach the same added point. With the two infinities kept apart, each crossing exits at one end and re-enters at the other, and the readout counts them by direction. This toy assumes a zero-size bounce, unlike the smooth LQC bounce in chapter 9. Here the jump is real even for pairs: the size has a kink at zero, so (ȧ, a) leaps from (−1, 0) to (+1, 0). In chapter 9 the pair passes smoothly through one point.",
     math: "For a(t) = |sin(ωt)|, H = ȧ/a = ω cot(ωt) away from the zeros of a. At t₀ = kπ/ω the one-sided limits are −∞ and +∞. The projective line identifies them; the affinely extended line does not.",
     look: "Press <b>Slower cycles</b>. In the lower strip, find the filled dot where the rate leaves at −∞ and the hollow dot where it returns at +∞. Press <b>Faster cycles</b> to see those events come closer together.",
     presets: [["Slower cycles", { src: "bounce", wM: 1, affine: true }], ["Faster cycles", { src: "bounce", wM: 2, affine: true }], ["Join the ends", { src: "bounce", affine: false }]],
@@ -233,6 +250,7 @@ const firstReadings = {
   bridge: "Start with one highlighted row of the table. Growing part plus turning contribution gives the rule’s number. The turning size further right is the length of that rotating arrow, so it can be positive even when the contribution in the sum is negative.",
   turn: "Start with the dotted and solid gold lines at the same step. The dotted height is the overlap envelope, 2AₘAₑ. The solid height also includes the alignment factor, so it pinches at opposition.",
   spinor: "Start with the readouts: balance β, γ = cosh β, and clock rate 1/γ. Check that the clock rate equals twice the overlap at every step.",
+  loop: "Start with the readout ‘Boost / history growth’: exactly 1.5. Then watch ‘Phase (the loop)’ come back around while ‘Balance β (the record)’ keeps moving one way.",
   clocks: "Start with the triangle at the right. Its long side is always 1. The other two sides are the size clock and the inner time, and they trade length as you pass the bounce.",
   matter: "Start with the readout ‘Exponent: clock B · clock A’ at log t = 8: 0.667 and 0.500, the matter and radiation laws.",
   inv: "Start with x and its reciprocal. For x = 0.1, 1/x = 10. The circle gives each value an angle for display.",

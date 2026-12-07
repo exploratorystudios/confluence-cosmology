@@ -9,7 +9,7 @@ const walkthroughs = {
     ],
     read: [
       ["Read the map as a sequence of questions", "The arrows show which idea led to which experiment. For example, Two primordial modes leads to Directions from a relationship. That step says how the picture is constructed. The physical question is whether constructions like these describe our universe."],
-      ["What changed in this version", "Earlier versions read the overlap of the modes as the size of space. The tests in chapters 7 and 8 showed the overlap behaves like a density and a clock rate instead, so the size reading was retired. The ledger keeps a record of it."]
+      ["What changed in this version", "Earlier versions read the overlap of the modes as the size of space. The tests in chapters 7 and 9 showed the overlap behaves like a density and a clock rate instead, so the size reading was retired. The ledger keeps a record of it."]
     ]
   },
   qphase: {
@@ -67,7 +67,7 @@ const walkthroughs = {
     read: [
       ["Make the spiral flatten and stretch", "Start with Hold balance fixed. The turns pile up in one plane. Choose Let balance change. One profile now peaks earlier and the other later, the ratio changes as you move along, and the turns spread out."],
       ["Bring the pinches back in", "Choose Show phase pinches. The axis still tracks the changing balance, but the radius now shrinks to zero when the phases oppose."],
-      ["Where the clock analogy ends", "The balance supplies a coordinate that can distinguish repeats. A calibration in seconds would require further physics. Chapter 8 gives one candidate: a field clock in quantum cosmology."]
+      ["Where the clock analogy ends", "The balance supplies a coordinate that can distinguish repeats. A calibration in seconds would require further physics. Chapter 9 gives one candidate: a field clock in quantum cosmology."]
     ]
   },
   bridge: {
@@ -87,7 +87,7 @@ const walkthroughs = {
     ],
     read: [
       ["Slide the envelope and watch the pinches", "Compare Equal starting weights and Shift the balance. The centre moves because the equal-strength point moved. The phase still advances 124.69° per step."],
-      ["What the envelope is", "For normalized modes the envelope is sech β. In chapter 7 that is the clock rate 1/γ of a boost with rapidity β. In chapter 8, its square is the density of a bouncing universe. Neither is a size, which is why the size reading was retired."]
+      ["What the envelope is", "For normalized modes the envelope is sech β. In chapter 7 that is the clock rate 1/γ of a boost with rapidity β. In chapter 9, its square is the density of a bouncing universe. Neither is a size, which is why the size reading was retired."]
     ]
   },
   spinor: {
@@ -99,8 +99,22 @@ const walkthroughs = {
     read: [
       ["One step, two motions", "Each step turns the sky by 124.69° and boosts it with rapidity 0.914, which is 72.3% of light speed. Together they trace a loxodrome, the spiral a ship makes when it keeps a constant compass heading."],
       ["A clock rate from the overlap", "The readout clock rate 1/γ equals twice the overlap at every step. A moving clock ticks slower by 1/γ, so the overlap is the rate of the modes’ own time compared with the frame’s."],
-      ["Mass from two light rays", "Two light rays heading in different directions add up to something with mass, m² = t² − |x|². For consecutive tribonacci steps m² grows by exactly τ = 1.839 per step. In chapter 9 that growth is what a constant mass looks like when lengths also grow."],
+      ["Mass from two light rays", "Two light rays heading in different directions add up to something with mass, m² = t² − |x|². For consecutive tribonacci steps m² grows by exactly τ = 1.839 per step. In chapter 10 that growth is what a constant mass looks like when lengths also grow."],
       ["What this does not show", "The three-by-three rule matrix itself preserves no spacetime metric; the Lorentz structure lives in the ratio of the two modes. Whether the primordial modes really are a spinor of our spacetime is an assumption."]
+    ]
+  },
+  loop: {
+    setup: [
+      ["Two motions in one step", "The light-cone chapter showed each step is a boost plus a rotation about the same axis. This chapter pulls them apart. The rotation repeats; the boost does not."],
+      ["The big panel", "Each dot is one prefix of the endless tribonacci word, placed in the turning plane and coloured by the letter that comes next. The white dot walks the word one letter at a time."],
+      ["The ripple panel", "The horizontal axis is how many e-folds of size you are from the bounce, negative before it. The green curve is the overlap times the cosine of the phase. The dashed lines are the overlap alone."]
+    ],
+    read: [
+      ["Why a loop alone keeps no record", "If only the phase changed, every lap would look the same, so nothing could tell lap 5 from lap 1. The balance is the lap counter. A circle plus a lap counter is a spiral."],
+      ["A loop that never repeats", "The walker never leaves the shape and never lands on an earlier point. Rauzy proved the word is equivalent to winding around a 2D torus by an irrational amount: it loops forever, never repeats, and never grows. The growth lives in the one direction the drawing leaves out."],
+      ["The same pattern at every scale", "Each turn of the phase is a copy of the last, 0.0714 times as large. On the log scale the envelope is a straight line and the grey turn markers are evenly spaced. Physicists call this log-periodic. The Efimov effect, three quantum particles whose bound states repeat at a fixed size ratio, is a measured example of the same kind of pattern."],
+      ["The ripple estimate", "If the phase marked the early universe, the mark would repeat every 0.880 e-folds of size, a factor 2.41, and fade by 0.0714 per turn. Measured in wavenumber, the frequency is 7.14, 14.3 or 3.57 depending on the era. Searches of Planck and DESI data for log-spaced oscillations allow amplitudes up to about 3%. The model does not fix the amplitude or where the feature sits, so this is not yet a test."],
+      ["What this does not show", "It does not show a realm outside the universe. The sphere and the torus are spaces of states, not places. Nor does it make the universe cyclical: the phase comes around, but the size, density and overlap pass once through the bounce."]
     ]
   },
   clocks: {
@@ -175,7 +189,7 @@ const walkthroughs = {
     ],
     read: [
       ["Follow a number and its reciprocal", "Choose Show both markers. When the input marker gets close to zero, its reciprocal approaches the top. At either end of the number line, the plot approaches that same point."],
-      ["One point or two?", "The circle glues +∞ and −∞ together. The extended line keeps them apart. Chapter 8 adds a third way: keep the numerator and denominator as a pair and never divide. Then +1/0 and −1/0 are two ordinary points, and the bounce passes smoothly through one of them."]
+      ["One point or two?", "The circle glues +∞ and −∞ together. The extended line keeps them apart. Chapter 9 adds a third way: keep the numerator and denominator as a pair and never divide. Then +1/0 and −1/0 are two ordinary points, and the bounce passes smoothly through one of them."]
     ]
   },
   pinch: {
@@ -195,7 +209,7 @@ const walkthroughs = {
     ],
     read: [
       ["Find the same event in two plots", "The number-line history shows one rate running off the bottom and the next entering from the top. The angular history places those limits at the two edges of the strip."],
-      ["What the split records", "With the ends kept apart, every crossing in this toy leaves at −∞ and returns at +∞. Here the jump survives even if you keep pairs instead of dividing, because the size has a sharp corner at zero. The smooth bounce of chapter 8 has no corner, and its pair passes through a single point."]
+      ["What the split records", "With the ends kept apart, every crossing in this toy leaves at −∞ and returns at +∞. Here the jump survives even if you keep pairs instead of dividing, because the size has a sharp corner at zero. The smooth bounce of chapter 9 has no corner, and its pair passes through a single point."]
     ]
   },
   some: {
@@ -220,6 +234,7 @@ const story = {
   bridge: ["What are the rule’s two waves?", "Every tribonacci number splits exactly into a growing part and a turning part."],
   turn: ["What does their overlap look like?", "A sech envelope with pinches inside it, now read as density and clock rate."],
   spinor: ["What kind of transformation is one step?", "A Lorentz boost of rapidity 0.914 combined with a rotation of 124.69°."],
+  loop: ["What repeats, and what keeps the record?", "The rotation loops forever; the boost keeps count. Together they repeat the same pattern at every scale, never the same state."],
   clocks: ["What happens at the confluence?", "Two branches meet in a bounce, the overlap peaks, and the clocks hand over through 1/0."],
   matter: ["Does the rule’s mass behave like real matter?", "Yes, if a step counts growth in size and the determinant is 1."],
   ledger: ["What is derived, what is assumed, what failed?", "Every claim with its status, including the readings that were retired."],

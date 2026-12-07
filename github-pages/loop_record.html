@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Loop and the Record | Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>.grid{grid-template-columns:1.15fr 1fr}</style>
+<style>.cap{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:#e8d9a8;font-style:italic}</style>
+</head>
+<body>
+<header>
+  <h1>The Loop and the Record</h1>
+  <div class="sub">Every tribonacci step is two motions. A <b>rotation</b> of 124.69° goes around and around: the loop. A <b>boost</b> of 0.914 only goes one way: the record. Together they make a spiral, which repeats the same pattern at every scale but never the same state.</div>
+  <button id="fs">Full screen</button>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>A loop that never repeats <span class="legend"><span><i class="dot" style="background:var(--mass)"></i>next letter 1</span><span><i class="dot" style="background:var(--energy)"></i>2</span><span><i class="dot" style="background:var(--gold)"></i>3</span></span></h2><p class="cap">The tribonacci word drawn in the turning plane. It winds around forever inside one bounded shape and never lands on the same point twice. One coloured piece is the whole shape, turned 124.69° and shrunk to 0.737.</p>
+    <div class="cv"><canvas id="crz" role="img" aria-label="Rauzy fractal of the tribonacci word, coloured by the next letter, with an optional rotated and shrunk copy and a walker"></canvas></div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>The loop and the record <span>one dot per step</span></h2><p class="cap">Left alone, the phase just goes around one circle. Add the record and each turn lands on a smaller ring: the same loop, now keeping count.</p>
+      <div class="cv"><canvas id="cloop" role="img" aria-label="Phase of each step drawn on one circle, or on rings whose radius is the overlap"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>The ripple a repeating pattern would leave <span>across the size of the universe</span></h2><p class="cap">If the phase left a mark on the early universe, it would be a ripple that repeats every 0.88 e-folds of size and fades by a fixed factor each turn. This is the estimate, not an observation.</p>
+      <div class="cv"><canvas id="crip" role="img" aria-label="Damped log-periodic ripple plotted against the logarithm of the size, both sides of the bounce"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="btns">
+      <button id="play">Pause</button>
+      <button id="stepb">◀ one step</button><button id="stepf">one step ▶</button>
+      <label class="chk" for="rec">Loop panel</label>
+      <select id="rec"><option value="loop">the loop only (angle)</option><option value="spiral" selected>loop and record (spiral)</option></select>
+    </div>
+    <div class="btns">
+      <label class="chk"><input type="checkbox" id="copy"> Show the turned copy</label>
+      <label class="chk"><input type="checkbox" id="walk" checked> Walk the word</label>
+    </div>
+    <div class="btns">
+      <label class="chk" for="era">Ripple measured in</label>
+      <select id="era"><option value="a" selected>e-folds of size</option><option value="infl">wavenumber, inflation or radiation era</option><option value="mat">wavenumber, matter era (or matter contraction)</option><option value="stiff">wavenumber, stiff era (right after the bounce)</option></select>
+      <label class="chk" for="scale">Ripple scale</label>
+      <select id="scale"><option value="lin" selected>linear</option><option value="log">log of the envelope</option></select>
+    </div>
+    <div class="ctl">
+      <label for="n">Step n</label><input id="n" type="range" min="-6" max="6" step="0.01" value="-4"><output id="no"></output>
+      <label for="spd">Speed</label><input id="spd" type="range" min="0.2" max="3" step="0.1" value="1"><output id="spdo"></output>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Readouts</h2>
+    <div class="ro" id="ro" aria-live="off"></div>
+  </div>
+  <div class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>Each step = rotation 124.69° (repeats) + boost 0.914 (never repeats)</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>The word winds through a bounded 2D shape without repeating; one piece is the whole turned and shrunk by μ</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Boost per step = 1.5 × the growth rate of the history count (ln τ)</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Each turn is a scaled copy of the last: overlap × 0.0714 per turn</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>The realm outside the universe is this 2D loop</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>The phase left a ripple in the early universe</td><td><span class="tag opn">open</span></td></tr>
+      <tr><td>The size of the universe cycles</td><td><span class="tag ref">refuted</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>Two motions in one step.</b> In the light-cone chapter one step acts on the ratio of the two modes as ζ → (μ/τ)ζ. Its size τ^(3/2) is a boost of rapidity 0.914 and its angle is a rotation of 124.69° about the same axis. A pure rotation is called elliptic: it circles one latitude forever. A pure boost is called hyperbolic. Both together are loxodromic, a spiral. The rotation is the loop and the boost is the record <span class="tag der">derived</span>.</p>
+  <p><b>The loop needs the record.</b> If only the phase changed, lap 5 would look exactly like lap 1, so nothing would record which lap it was. A circle plus a lap counter is a spiral: the spiral is the circle unrolled. The balance, which only grows away from the confluence, is the counter.</p>
+  <p><b>The Rauzy fractal.</b> The substitution 1 → 12, 2 → 13, 3 → 1 has the tribonacci matrix as its letter-count matrix. Iterating it from 1 gives an endless word. Each prefix has letter counts c, and z = w·c, with w the left eigenvector for μ, places it in the turning plane. Because the substitution multiplies counts by the matrix, z(σ(u)) = μ z(u). So the points followed by the letter 1 are exactly the whole set turned 124.69° and shrunk by 0.737: the shape contains a copy of itself. Rauzy (1982) proved the word is equivalent to a rotation by an irrational amount on a 2D torus. It loops forever, never repeats, and never grows. The growth by τ lives in the one direction this drawing leaves out <span class="tag der">derived</span>.</p>
+  <p><b>The history count.</b> Records with no three quiet results in a row (chapter 4) are the strings of the tribonacci β-shift, where β is a number base, not our rapidity. Their number grows by τ per step, a growth rate of ln τ = 0.609. The boost per step is ln τ − ln|μ|, and det = 1 makes |μ|² = 1/τ, so the boost is exactly 1.5 ln τ = 0.914 <span class="tag der">derived</span>. Reading the boost as the production of history is an interpretation <span class="tag ass">assumed</span>.</p>
+  <p><b>The ripple estimate.</b> With one step = ½ ln τ = 0.305 e-folds of size (the calibration of the matter chapter, which also matches the loop quantum cosmology bounce, where cosh β = (a/a_B)³), the phase turns 2.176 radians per 0.305 e-folds: ω = 7.14 per e-fold of size. One turn spans 0.880 e-folds, a factor 2.41 in size. If the ripple is carried by the overlap, its envelope is sech β = (a_B/a)³ and falls by 0.0714 per turn, so only about one turn is visible. To compare with the sky, convert size to wavenumber k = aH. Then ω_k = ω / |d ln k / d ln a|: 7.14 when the expansion rate barely changes or in a radiation era, 14.3 in a matter era or a matter contraction, 3.57 in a stiff era. The ratio of frequency to damping, 2.381, is the same in every conversion. Planck and DESI searches for log-spaced oscillations allow amplitudes up to about 3% across this range of frequencies. The model does not fix the amplitude or where in k the feature sits, so it is not yet a test <span class="tag opn">open</span>.</p>
+</details>
+
+<script src="lib/core.js"></script>
+<script>
+"use strict";
+const { $, C, fit, rgba, mix, COL, fmt, text, dot, line, TAU, TRIB } = CC;
+const K = TRIB.rapidity, ARG = TRIB.argMu, TAUC = TRIB.tau;
+const DLNA = 0.5 * Math.log(TAUC);                 // e-folds of size per step
+const OMEGA = ARG / DLNA;                          // phase per e-fold of size
+const PITCH = ARG / K;                             // phase per unit rapidity
+const DAMP = K / DLNA;                             // envelope e-folds per e-fold of size (= 3)
+const ERA = { a: [1, "e-folds of size"], infl: [1, "ln k, inflation or radiation"], mat: [0.5, "ln k, matter era"], stiff: [2, "ln k, stiff era"] };
+const S = { n: -4, rec: "spiral", copy: false, walk: true, era: "a", scale: "lin", playing: !CC.reducedMotion(), spd: 1 };
+const NMIN = -6, NMAX = 6;
+const LETTER = [COL.MASS, COL.ENERGY, COL.GOLD];
+
+/* ---------- the tribonacci word in the turning plane ---------- */
+const MU = [TRIB.absMu * Math.cos(ARG), TRIB.absMu * Math.sin(ARG)];
+// left eigenvector of the letter-count matrix for μ: w = (1, μ − 1, 1/μ)
+const W = [[1, 0], C.sub(MU, [1, 0]), C.div([1, 0], MU)];
+const RZ = (() => {
+  let w = [0]; while (w.length < 40000) { const nw = []; for (const ch of w) { if (ch === 0) nw.push(0, 1); else if (ch === 1) nw.push(0, 2); else nw.push(0); } w = nw; }
+  const N = w.length, pts = new Float64Array(2 * N); let z = [0, 0];
+  for (let i = 0; i < N; i++) { pts[2 * i] = z[0]; pts[2 * i + 1] = z[1]; z = C.add(z, W[w[i]]); }
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (let i = 0; i < N; i++) { x0 = Math.min(x0, pts[2 * i]); x1 = Math.max(x1, pts[2 * i]); y0 = Math.min(y0, pts[2 * i + 1]); y1 = Math.max(y1, pts[2 * i + 1]); }
+  return { w, N, pts, box: [x0, x1, y0, y1] };
+})();
+let rzCache = null, walker = 0;
+function rzMap(w, h) {
+  const [x0, x1, y0, y1] = RZ.box, T = 8, B = 22, sc = Math.min((w - 20) / (x1 - x0), (h - T - B) / (y1 - y0));
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return (x, y) => [w / 2 + (x - cx) * sc, T + (h - T - B) / 2 - (y - cy) * sc];
+}
+function drawRauzy() {
+  const cv = $("crz"), { ctx, w, h } = fit(cv);
+  if (w < 40 || h < 40) return;
+  const P = rzMap(w, h), key = w + "|" + h + "|" + S.copy;
+  if (!rzCache || rzCache.key !== key) {
+    const dpr = Math.min(3, window.devicePixelRatio || 1), off = document.createElement("canvas");
+    off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+    const o = off.getContext("2d"); o.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let i = 0; i < RZ.N; i++) {
+      const p = P(RZ.pts[2 * i], RZ.pts[2 * i + 1]), lab = RZ.w[i];
+      o.fillStyle = rgba(LETTER[lab], S.copy ? (lab === 0 ? 0.75 : 0.18) : 0.6); o.fillRect(p[0], p[1], 1.2, 1.2);
+    }
+    if (S.copy) {   // the whole set multiplied by μ: lands on the letter-1 piece
+      o.fillStyle = "rgba(255,255,255,0.35)";
+      for (let i = 0; i < RZ.N; i += 2) { const z = C.mul(MU, [RZ.pts[2 * i], RZ.pts[2 * i + 1]]), p = P(z[0], z[1]); o.fillRect(p[0], p[1], 1, 1); }
+    }
+    rzCache = { key, off };
+  }
+  ctx.drawImage(rzCache.off, 0, 0, w, h);
+  if (S.walk) {   // a point hopping along the word: bounded, never repeating
+    const L = 24;
+    for (let j = L; j >= 0; j--) {
+      const i = walker - j; if (i < 0) continue;
+      const p = P(RZ.pts[2 * i], RZ.pts[2 * i + 1]);
+      dot(ctx, p, j === 0 ? 4.5 : 2.5, `rgba(255,255,255,${j === 0 ? 1 : 0.7 * (1 - j / L)})`);
+    }
+  }
+  const msg = S.copy ? "white dots: every point multiplied by μ. They land exactly on the purple piece."
+    : S.walk ? `walking the word: step ${walker.toLocaleString()} of ${RZ.N.toLocaleString()}, still inside, never on an earlier point` : `${RZ.N.toLocaleString()} prefixes of the endless word`;
+  text(ctx, msg, 8, h - 7, { font: "11px system-ui", color: "#c3cce3" });
+}
+
+/* ---------- loop vs spiral ---------- */
+const overlap = t => 1 / Math.cosh(K * t);
+function drawLoop() {
+  const { ctx, w, h } = fit($("cloop"));
+  if (w < 40 || h < 40) return;
+  const cx = w / 2, cy = h / 2 + 4, R = Math.min(w, h) / 2 - 18;
+  ctx.strokeStyle = "rgba(140,155,190,0.25)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+  const pos = t => { const r = S.rec === "loop" ? R : R * overlap(t), a = -ARG * t; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  if (S.rec === "spiral") {   // the continuous spiral, before (blue) and after (purple) the confluence
+    ctx.lineWidth = 1.5; let prev = null;
+    for (let t = NMIN; t <= NMAX + 1e-9; t += 0.02) { const p = pos(t); if (prev) { ctx.strokeStyle = rgba(t < 0 ? COL.CON : COL.MASS, 0.55); line(ctx, prev, p); } prev = p; }
+    for (const k of [1, 2, 3]) { ctx.strokeStyle = "rgba(140,155,190,0.12)"; ctx.beginPath(); ctx.arc(cx, cy, R * overlap(k * TRIB.stepsPerTurn), 0, TAU); ctx.stroke(); }
+  }
+  for (let n = NMIN; n <= NMAX; n++) { const p = pos(n); dot(ctx, p, 3, rgba(n < 0 ? COL.CON : n > 0 ? COL.MASS : COL.WHITE, 0.9)); }
+  const p = pos(S.n); dot(ctx, p, 6, rgba(COL.GOLD, 1)); ctx.strokeStyle = rgba(COL.GOLD, 0.7); line(ctx, [cx, cy], p);
+  text(ctx, S.rec === "loop" ? "angle only: every step lands on the same circle. Nothing says which lap." : "radius = overlap: biggest at the confluence (white), a smaller ring each turn on both sides", 8, 13, { font: "11px system-ui", color: "#c3cce3" });
+}
+
+/* ---------- the ripple ---------- */
+function drawRipple() {
+  const { ctx, w, h } = fit($("crip"));
+  if (w < 40 || h < 40) return;
+  const conv = ERA[S.era][0], X = 2.4;
+  const log = S.scale === "log";
+  const F = CC.frame2D(w, h, -X, X, log ? -8 : -1.05, log ? 0.3 : 1.05, { l: 34, r: 10, t: 16, b: 26 });
+  CC.axes(ctx, F, { xticks: [-2, -1, 0, 1, 2], yticks: log ? [-8, -6, -4, -2, 0] : [-1, 0, 1], xlabel: S.era === "a" ? "ln(a / a_bounce), negative = before the bounce" : "ln(k / k_bounce) for this era (one side shown both ways)" });
+  // u = signed e-folds of size away from the bounce; in LQC cosh β = (a/a_B)³ exactly
+  const betaOf = u => Math.sign(u) * Math.acosh(Math.exp(3 * Math.abs(u)));
+  const yOf = x => { const u = x / conv, b = betaOf(u), env = 1 / Math.cosh(b); return log ? Math.log(env) : env * Math.cos(PITCH * b); };
+  if (!log) {
+    ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(255,201,77,0.45)"; ctx.lineWidth = 1;
+    for (const s of [1, -1]) { ctx.beginPath(); for (let x = -X; x <= X; x += 0.01) { const b = betaOf(x / conv), p = [F.X(x), F.Y(s / Math.cosh(b))]; x === -X ? ctx.moveTo(...p) : ctx.lineTo(...p); } ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+  ctx.strokeStyle = rgba(COL.GREEN, 0.95); ctx.lineWidth = 1.8; ctx.beginPath();
+  for (let x = -X; x <= X + 1e-9; x += 0.005) { const p = [F.X(x), F.Y(Math.max(log ? -8 : -1.05, yOf(x)))]; x === -X ? ctx.moveTo(...p) : ctx.lineTo(...p); }
+  ctx.stroke();
+  // one tick per turn of the phase
+  const per = 2 * Math.PI / OMEGA * conv;
+  for (let k = -6; k <= 6; k++) { const x = k * per; if (Math.abs(x) > X) continue; ctx.strokeStyle = "rgba(195,204,227,0.25)"; line(ctx, [F.X(x), F.m.t], [F.X(x), F.m.t + F.H]); }
+  // the current step
+  const xn = S.n * DLNA * conv;
+  if (Math.abs(xn) <= X) { const p = [F.X(xn), F.Y(Math.max(log ? -8 : -1.05, yOf(xn)))]; dot(ctx, p, 5, rgba(COL.GOLD, 1)); }
+  text(ctx, log ? "on a log scale the envelope is straight: each turn (grey lines) is the same factor 0.0714 smaller" : `one turn every ${fmt(per, { p: 3 })} units · amplitude × 0.0714 per turn · frequency ω = ${fmt(OMEGA / conv, { p: 3 })}`, F.m.l + 4, 11, { font: "10.5px system-ui", color: "#c3cce3" });
+}
+
+function readouts() {
+  const conv = ERA[S.era][0], b = K * S.n, th = ((-ARG * S.n % TAU) + TAU) % TAU;
+  const rows = [["h", "At the current step"], ["Step n", S.n.toFixed(2)], ["Phase (the loop)", CC.deg(th, 1)], ["Laps since the confluence", (S.n / TRIB.stepsPerTurn).toFixed(2)],
+    ["Balance β (the record)", b.toFixed(3)], ["Overlap sech β = ring radius", (1 / Math.cosh(b)).toFixed(4)],
+    ["h", "One step"], ["Rotation", CC.deg(ARG, 2)], ["Boost 1.5 ln τ", K.toFixed(4)], ["History growth ln τ", Math.log(TAUC).toFixed(4)], ["Boost / history growth", (K / Math.log(TAUC)).toFixed(4)],
+    ["h", "The ripple estimate"], ["Steps per turn", TRIB.stepsPerTurn.toFixed(3)], ["Size per step (e-folds)", DLNA.toFixed(4)],
+    ["Frequency per e-fold of size", OMEGA.toFixed(3)], ["One turn in size", (2 * Math.PI / OMEGA).toFixed(3) + " e-folds (×" + Math.exp(2 * Math.PI / OMEGA).toFixed(2) + ")"],
+    ["Envelope per turn", Math.exp(-2 * Math.PI * DAMP / OMEGA).toFixed(4)], ["Frequency in " + ERA[S.era][1], (OMEGA / conv).toFixed(2)], ["Frequency ÷ damping (any era)", PITCH.toFixed(3)]];
+  CC.readouts($("ro"), rows);
+}
+
+function syncOut() { $("no").textContent = S.n.toFixed(2); $("spdo").textContent = S.spd.toFixed(1) + "×"; }
+function redraw() { drawRauzy(); drawLoop(); drawRipple(); readouts(); }
+const setN = v => { S.n = Math.max(NMIN, Math.min(NMAX, v)); $("n").value = S.n; syncOut(); redraw(); };
+CC.bindRange("n", v => S.n = v, () => { syncOut(); redraw(); });
+CC.bindRange("spd", v => S.spd = v, syncOut);
+$("rec").addEventListener("change", e => { S.rec = e.target.value; redraw(); });
+$("era").addEventListener("change", e => { S.era = e.target.value; redraw(); });
+$("scale").addEventListener("change", e => { S.scale = e.target.value; redraw(); });
+$("copy").addEventListener("change", e => { S.copy = e.target.checked; redraw(); });
+$("walk").addEventListener("change", e => { S.walk = e.target.checked; redraw(); });
+$("stepf").onclick = () => setN(Math.floor(S.n + 1e-6) + 1);
+$("stepb").onclick = () => setN(Math.ceil(S.n - 1e-6) - 1);
+$("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
+$("play").textContent = S.playing ? "Pause" : "Play";
+$("fs").onclick = CC.toggleFullscreen;
+window.addEventListener("resize", () => { rzCache = null; redraw(); });
+let last = performance.now(), acc = 0;
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (S.playing) {
+    S.n += dt * S.spd * 0.6; if (S.n > NMAX) S.n = NMIN; if (document.activeElement !== $("n")) $("n").value = S.n;
+    acc += dt * S.spd * 30; walker = (walker + Math.floor(acc)) % RZ.N; acc -= Math.floor(acc);
+    syncOut(); redraw();
+  }
+  requestAnimationFrame(frame);
+}
+{ const hp = new URLSearchParams(location.hash.slice(1));
+  if (hp.get("play") === "0") { S.playing = false; $("play").textContent = "Play"; }
+  if (hp.has("n")) { S.n = +hp.get("n"); $("n").value = S.n; }
+  if (["loop", "spiral"].includes(hp.get("rec"))) { S.rec = hp.get("rec"); $("rec").value = S.rec; }
+  if (ERA[hp.get("era")]) { S.era = hp.get("era"); $("era").value = S.era; }
+  if (["lin", "log"].includes(hp.get("scale"))) { S.scale = hp.get("scale"); $("scale").value = S.scale; }
+  if (hp.get("copy") === "1") { S.copy = true; $("copy").checked = true; } }
+syncOut(); redraw(); requestAnimationFrame(frame);
+</script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>
