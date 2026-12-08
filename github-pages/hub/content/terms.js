@@ -46,7 +46,7 @@ const sharedTerms = {
 };
 
 const chapterTerms = {
-  primordial: [["Primordial line", "The model’s proposed open spatial path."], ["Confluence", "The pattern the two traveling modes make together."], ["Temporal flip", "A repeating two-state reading at one place."]],
+  primordial: [["Primordial line", "The model’s proposed open spatial path."], ["Confluence", "The pattern the two traveling modes make together."], ["Temporal flip", "A repeating two-state reading."], ["Fundamental", "The sinusoidal part of a repeating waveform with the same period as the full pattern."]],
   feedback: [["Feedback", "An earlier reading that contributes to the next update."], ["Frozen coefficients", "The rule one gets by holding all weights at their selected values."]],
   echo: [["Bistability", "Two stable resting states. A strong enough push can switch which one the system approaches."], ["Probe", "A pulse sent after the collision to read the reflector’s state."], ["Matched splitters", "The outward splitter and an inverse recombiner that return a fixed fraction of each delayed amplitude to the common route."]],
   wavebounce: [["Detuning", "The difference in the modes’ uncoupled phase rates relative to the interaction strength."], ["Fringe fraction", "The relative alignment as a fraction of the available interference contrast."]],

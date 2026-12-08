@@ -12,7 +12,7 @@
 .walk label{font-weight:600;color:var(--head)}
 .walk select{margin-right:auto}
 .walk .btns{margin:0}
-#scene{cursor:crosshair}
+#scene[data-position="true"]{cursor:crosshair}
 .walk-next{border-color:#7a682d;color:var(--gold)}
 .scene-grid{grid-template-columns:1.6fr 1fr;height:clamp(340px,51vh,520px)}
 .scene-grid>.card{padding:12px;height:auto}
@@ -22,6 +22,10 @@
 .primer a{color:var(--energy)}
 .primer{margin:6px 0 0;color:var(--text);line-height:1.5}
 .ctl{grid-template-columns:auto minmax(0,1fr) 54px}
+.ctl.choice{grid-template-columns:auto minmax(0,1fr)}
+.ctl select,.walk select{min-width:0;max-width:100%}
+.bottom>.card:first-child[hidden] + .card{grid-column:span 2}
+@media(max-width:810px){.bottom>.card:first-child[hidden] + .card{grid-column:auto}}
 [hidden]{display:none!important}
 @media(min-width:811px){.bottom{grid-template-columns:1.08fr 1fr 1.2fr}}
 @media(max-width:810px){
@@ -34,50 +38,53 @@
 <body>
 <header>
   <h1>The Primordial Line</h1>
-  <div class="sub">Build the picture from a single place on the line to the pattern the two waves make together.</div>
+  <div class="sub">Start with one flip and one line. Follow the traveling square wave, the line’s response and the two waves that form the confluence.</div>
   <button id="fs" type="button">Full screen</button>
 </header>
 
 <nav class="card walk" aria-label="Walkthrough">
   <label for="view">Explore</label>
   <select id="view">
-    <option value="line">The spatial line</option>
-    <option value="flip">The time flip</option>
+    <option value="time">Time alone</option>
+    <option value="line">Space alone</option>
+    <option value="flip">The traveling time wave</option>
+    <option value="response">The spatial response</option>
     <option value="waves">The four waves together</option>
     <option value="confluence">The confluence</option>
   </select>
-    <div class="btns" id="motionButtons" hidden>
-      <button id="play" type="button">Play</button>
-      <button id="advance" type="button">Advance ¼ cycle</button>
-      <button id="nextFlip" type="button">Next flip</button>
-    </div>
+  <button id="flipState" type="button">Flip state</button>
+  <div class="btns" id="motionButtons" hidden>
+    <button id="play" type="button">Play</button>
+    <button id="advance" type="button">Advance ¼ cycle</button>
+    <button id="nextFlip" type="button">Next flip</button>
+  </div>
   <button id="previous" type="button" disabled>Back</button>
-  <button id="next" class="walk-next" type="button">Add the time flip →</button>
+  <button id="next" class="walk-next" type="button">Look at space alone →</button>
 </nav>
 
 <main class="grid scene-grid">
   <section class="card">
-    <h2 id="sceneTitle">A place on the line</h2>
-    <p id="sceneCaption" class="cap">The arrows extend the line in both directions. Tap the diagram or use the White marker slider to choose a place.</p>
+    <h2 id="sceneTitle">Time alone</h2>
+    <p id="sceneCaption" class="cap">One reading switches back and forth between two states.</p>
     <div class="cv"><canvas id="scene" role="img" aria-labelledby="sceneTitle" aria-describedby="sceneCaption"></canvas></div>
-    <div class="legend" id="legend">
-      <span id="legendProfile"><i class="dot" style="background:#c3cce3"></i>Smooth spatial profile</span>
+    <div class="legend" id="legend" hidden>
+      <span id="legendProfile" hidden><i class="dot" style="background:#c3cce3"></i>Spatial response</span>
       <span id="legendFlip" hidden><i class="dot" style="background:var(--green)"></i>+ reading <i class="dot" style="background:var(--con)"></i>− reading</span>
       <span id="legendModes" hidden><i class="dot" style="background:var(--mass)"></i>Mass mode <i class="dot" style="background:var(--energy)"></i>Energy mode</span>
       <span id="legendSum" hidden><i class="dot" style="background:var(--gold)"></i>Combined wave</span>
     </div>
   </section>
   <section class="card">
-    <h2 id="observerTitle">What does the marker tell you?</h2>
-    <p id="observerCaption" class="cap">One position is enough to locate the marker. The profile gives a separate reading at that place.</p>
+    <h2 id="observerTitle">What a flip does</h2>
+    <p id="observerCaption" class="cap">A flip swaps the two readings. Another flip brings back the original one.</p>
     <div class="cv"><canvas id="observerPlot" role="img" aria-labelledby="observerTitle" aria-describedby="observerCaption"></canvas></div>
-    <div id="observerReading" class="reading"></div>
+    <div id="observerReading" class="reading" role="status"></div>
     <div id="tickReading" class="reading" hidden></div>
   </section>
 </main>
 
 <div class="bottom">
-  <section class="card">
+  <section class="card" id="spatialControls" hidden>
     <h2>Controls</h2>
     <div class="ctl">
       <label for="observer">White marker</label>
@@ -86,8 +93,16 @@
     </div>
     <div class="ctl" id="positionControl" hidden>
       <label for="position">Pattern advance</label>
-      <input id="position" type="range" min="0" max="4" step=".01" value="0">
+      <input id="position" type="range" min="0" max="4" step=".01" value="0.75">
       <output id="positionValue" for="position">0.00</output>
+    </div>
+    <div class="ctl choice" id="timingControl" hidden>
+      <label for="timing">Flip timing</label>
+      <select id="timing"><option value="together">Together</option><option value="staggered" selected>Staggered along the line</option></select>
+    </div>
+    <div class="ctl choice" id="responseControl" hidden>
+      <label for="response">Response</label>
+      <select id="response"><option value="direct">Direct push and pull</option><option value="smooth">Smoothed response</option></select>
     </div>
     <div class="ctl" id="offsetControl" hidden>
       <label for="offset">Relative phase</label>
@@ -97,7 +112,7 @@
   </section>
   <section class="card">
     <h2>Read the picture</h2>
-    <p class="primer" id="prompt">Move the marker from the crest at x = 4 to the trough at x = 6. Its position tells you where you are. Its height gives the profile reading there.</p>
+    <p class="primer" id="prompt">Press Flip state twice. The reading returns to the state you started in.</p>
     <p class="primer" id="timingLink" hidden>The square wave marks when to take a reading. <a href="feedback_paths.html">Feedback and the Record</a> tests what could happen if earlier readings return at that tick.</p>
     <div class="btns" id="compare" hidden>
       <button id="align" type="button">Align the waves</button>
@@ -107,18 +122,19 @@
   <section class="card">
     <h2>What is derived and what is assumed</h2>
     <table>
-      <tr><td>The setting is an open spatial line carrying two traveling modes.</td><td><span class="tag ass">assumed</span></td></tr>
-      <tr><td>A smooth profile can give a two-state slope reading.</td><td><span class="tag der">derived</span></td></tr>
-      <tr><td>The confluence can be read internally as an expanding or contracting universe.</td><td><span class="tag ass">assumed</span></td></tr>
-      <tr><td>What turns that internal reading into three independent directions?</td><td><span class="tag opn">open</span></td></tr>
+      <tr><td>Start with a two-state flip and an open line with a flat profile.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>Staggered timing makes the boundaries between states travel.</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>Driving the slope directly gives a triangle. Keeping the fundamental gives the illustrated smooth wave.</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>What physical law sets the stagger, the response and the two modes?</td><td><span class="tag opn">open</span></td></tr>
     </table>
   </section>
 </div>
 
 <details class="about">
   <summary>About the mathematics</summary>
-  <p><b>One coordinate.</b> Position x measures distance along the line. Its plotted height is a smooth property q. The visual uses q = cos[π(x−s)/2], where s is the pattern advance. Once the motion begins, the two temporal readings label the rising and falling spatial slopes. At a crest or trough the next segment sets the reading.</p>
-  <p><b>How the four readings connect.</b> The spatial profile supplies the smooth shape in this illustration. The time square wave gives +1 on a rising spatial slope and −1 on a falling one. The two primordial modes use shifted copies of the smooth profile. Their sum has peak amplitude 2 cos(θ/2), where θ is their relative phase. The dots at each flip show the sampled smooth amplitudes. The delayed-return experiment demonstrates memory using prescribed reflectors. <a href="echo_memory.html">The Third Echo</a>.</p>
+  <p><b>Timing along one line.</b> Start with a binary flip and a flat profile q = 0. Give neighboring positions different flip phases to obtain F(x,s) = −sgn(sin[k(x−s)]), with k = π/2 and s the pattern advance. Along the line, the boundaries translate with s. At a fixed position, the flip repeats after one wavelength of advance.</p>
+  <p><b>Two responses to the push and pull.</b> If the spatial slope ∂q/∂x follows F directly, integrating each constant slope gives the triangle wave. Keeping the fundamental of F gives a sine slope, so integrating gives q = cos[k(x−s)] with the chosen amplitude. The stagger and the choice of response are inputs.</p>
+  <p><b>How the four readings connect.</b> The two primordial modes are drawn as shifted copies of the smoothed profile. Their sum has peak amplitude 2 cos(θ/2), where θ is their relative phase. The dots at each flip show the sampled smooth amplitudes. The delayed-return experiment demonstrates memory using prescribed reflectors. <a href="echo_memory.html">The Third Echo</a>.</p>
   <p><b>The confluence.</b> The combined trace shows how two smooth modes add. The <a href="wave_bounce.html">wave-alignment experiment</a> adds a separate law for alignment drift and tests whether an internal volume reading can reproduce a bounce. <a href="evidence.html#line">Derivation and assumptions</a>.</p>
 </details>
 <script src="lib/core.js"></script>

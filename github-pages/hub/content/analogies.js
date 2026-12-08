@@ -1,9 +1,9 @@
 // Each entry gives a familiar comparison and one concrete thing to try in the visualization.
 const chapterAnalogies = {
   primordial: [
-    "A ribbon sliding past your finger",
-    "Pull a striped ribbon across a table while keeping one finger still. The ribbon moves. Your finger stays in place while the color underneath it changes.",
-    "Choose The time flip and press Advance ¼ cycle. The left panel shows the whole ribbon of colors. The white dot is your finger. The right panel shows the colors that pass under it in order."
+    "A wave through a row of seats",
+    "One person can sit or stand. In a row, everyone can stand together, or each person can stand a moment after their neighbor. The stagger sends a wave down the row while everyone keeps their seat.",
+    "In The traveling time wave, set Flip timing to Together and press Next flip. Then choose Staggered along the line and press Advance ¼ cycle. The white marker is one seat. Both panels show the reading at that seat."
   ],
   feedback: [
     "Adding the last few scores",

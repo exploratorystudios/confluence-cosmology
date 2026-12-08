@@ -1,7 +1,7 @@
 /* "Control reference": what each control in the chapter's explorer does. [name, what it does] */
 "use strict";
 const CONTROLS = {
-  primordial: [["Pattern advance", "Moves both smooth modes and the binary reading along the spatial line."], ["Relative phase", "Sets the separation of the two modes’ crests."]],
+  primordial: [["Flip state", "Swaps the isolated reading."], ["White marker", "Chooses one place on the line."], ["Flip timing", "Compare simultaneous changes with a square wave that travels."], ["Pattern advance", "Move forward through the pattern’s cycle."], ["Response", "Compare constant slopes with the smoothed profile."], ["Relative phase", "Sets the separation of the two modes’ crests."]],
   feedback: [["Third reading", "Selects zero, full, or overlap-weighted feedback."], ["Update", "Selects the reading and the feedback weight shown in the plots."]],
   echo: [["Experiment", "Change the pump pulses, let the reflector forget, or change the timing or sign of the third return."], ["Probe reading", "Moves the white markers to the chosen return tick and displays the intensity there."]],
   wavebounce: [["Relative detuning", "Sets the rate difference relative to the phase coupling."], ["Time", "Moves the marker in units of the bounce timescale."]],

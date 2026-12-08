@@ -13,6 +13,8 @@ const LEDGER_GROUPS = [
 const LEDGER = [
   ["Space and time come from the relationship between two primordial modes", "ass", "the central hypothesis", "map", "core"],
   ["Two smooth modes travel along one open line with a repeating temporal flip", "ass", "the primordial-line proposal", "primordial", "core"],
+  ["Neighboring flips have staggered phases and the line responds to their push and pull", "ass", "the primordial explorer prescribes the stagger and compares two choices of spatial slope", "primordial", "core"],
+  ["A direct slope response gives a triangle and the fundamental gives a sinusoidal profile", "der", "integrate the square wave or just its fundamental with respect to position", "primordial", "core"],
   ["The confluence is the waves’ joint pattern, whose change could supply an internal volume reading", "ass", "the wave-alignment trial uses a separate volume rule", "wavebounce", "core"],
   ["Interference follows 1 + cos θ and probabilities total 100%", "std", "standard quantum mechanics", "qphase", "core"],
   ["The two modes are precursors of matter and energy", "ass", "a label: nothing in the mathematics picks which mode is which", "qphase", "core"],

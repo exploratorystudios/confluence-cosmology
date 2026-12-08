@@ -4,14 +4,17 @@
 "use strict";
 const lessons = {
   primordial: {
-    "plain": "Imagine a single line of space. The two primordial waves move along it. At one marked spot, time alternates between two readings, like a square wave. The drawing uses its jumps as ticks at which you can read the two smooth waves. Where the waves meet, they make a combined wave called the confluence. The proposal is that we experience its rise and fall as the expansion and contraction of our universe.",
-    "mid": "The primordial setting assumes an open spatial line, an ordered two-state temporal reading and two traveling modes. The smooth profile in this picture is a property along the line. The flip labels the two slope signs as the profile passes. The combined wave is the confluence. A volume reading and a durable internal clock require further dynamics.",
-    "math": "For the illustration let q(x,s) = cos[k(x−s)] with k = π/2. The temporal reading uses the sign of ∂q/∂x. The two modes are cos[k(x−s) ± θ/2], so their sum is 2 cos(θ/2) cos[k(x−s)]. The advance s labels configurations along the line. At fixed θ their alignment is constant in the moving frame.",
-    "look": "Start with the white marker and use <b>Add the time flip</b>. Advance the pattern and watch the marker’s reading change while the marker stays in place. Open <b>The four waves together</b> and press <b>Next flip</b>. The dots show the smooth wave heights at that tick. Then add the confluence to see their sum.",
+    "plain": "Time alone flips between two states. Space alone starts as a flat line. Let neighboring places flip a little after one another and a square wave travels along the line. In this illustration its push and pull give the line a profile, and a smoothed response gives the shape used for the mass and energy waves. Their sum is the confluence.",
+    "mid": "The explorer prescribes staggered flip phases along one open line. Each state drives one sign of the spatial slope. A direct response yields a triangle wave. Retaining the fundamental of the drive yields the smooth profile, and the two modes are drawn as shifted copies. The summed wave is a candidate for a pattern with its own internal volume and clock.",
+    "math": "The drive is F = −sgn(sin[k(x−s)]), with k = π/2 and configuration advance s. Integrating ∂q/∂x = F gives the triangle. Keeping only the fundamental of F and normalizing the amplitude gives q = cos[k(x−s)]. The modes cos[k(x−s) ± θ/2] sum to 2 cos(θ/2)q.",
+    "look": "Press <b>Flip state</b> twice in Time alone, then move the marker in Space alone. In The traveling time wave, compare <b>Together</b> with <b>Staggered along the line</b>. In The spatial response, compare <b>Direct push and pull</b> with <b>Smoothed response</b>. Then add the two modes and see their sum.",
     "next": "The next chapter isolates relative phase and shows how it changes the result when two amplitudes are compared.",
     "presets": [
-      ["Start at one place", { pause: "play", view: "line", observer: 4, position: 0, offset: 45 }],
-      ["Watch the flip", { pause: "play", view: "flip", observer: 4, position: 1 }],
+      ["Time alone", { pause: "play", view: "time" }],
+      ["Space alone", { pause: "play", view: "line", observer: 4, position: 0.75 }],
+      ["Watch the flip travel", { pause: "play", view: "flip", timing: "staggered", observer: 4, position: 0.75 }],
+      ["Compare the direct response", { pause: "play", view: "response", response: "direct", observer: 4, position: 0.75 }],
+      ["Show the smoothed response", { pause: "play", view: "response", response: "smooth", observer: 4, position: 0.75 }],
       ["See the four waves", { pause: "play", view: "waves", observer: 4, position: 0, offset: 45 }],
       ["Align the waves", { pause: "play", view: "confluence", observer: 4, position: 0, offset: 0 }],
       ["Oppose the waves", { pause: "play", view: "confluence", observer: 4, position: 0, offset: 180 }]

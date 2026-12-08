@@ -5,11 +5,13 @@ const walkthroughs = {
   primordial: {
     "setup": [
       [
-        "Start at one place",
-        "The first view lets you move one marker along the line. Its plotted height describes a property at that place. Add the time flip and watch the same marker as the pattern passes. The second panel shows one cycle at that place."
-      ]
+        "Start with the two parts",
+        "The Time alone view swaps a single reading between two states. Space alone gives you a ruler. Any marker you pick has the same starting profile value."
+      ],
+      ["Let the flip travel", "Give neighboring places staggered timing. The square wave travels past the white marker. The left panel compares positions and the right panel follows one position through a cycle."]
     ],
     "read": [
+      ["Compare two ways the line can respond", "Follow the slopes under Direct push and pull. Then select Smoothed response and see what changes between the same flip boundaries."],
       [
         "Where our universe fits",
         "The proposal identifies our universe with the confluence as experienced from within. Three independent spatial directions would require a rule for distances and directions inside that pattern."
@@ -294,7 +296,7 @@ const walkthroughs = {
 };
 
 const story = {
-  primordial: ["What comes together?", "Two waves travel along a line. The hypothesis is that our universe arises within the pattern they make together."],
+  primordial: ["How do a flip and a line make a wave?", "Start with time and space separately. Follow the traveling flip, the line’s response and the sum of the two primordial modes."],
   feedback: ["What keeps the third reading?", "Compare a full return with one that fades as the two modes become unequal."],
   echo: ["Can the meeting leave a switch on?", "Send a probe once the two waves have passed. Its echoes read the switch and show which recurrence the three routes implement."],
   wavebounce: ["Could the combined wave give a bounce?", "Compare the wave-alignment trial with the reference free-scalar bounce."],

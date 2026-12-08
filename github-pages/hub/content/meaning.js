@@ -6,13 +6,13 @@
 "use strict";
 const meaning = {
   primordial: {
-    "sofar": "The map starts with the primordial line and the relationship between two traveling modes.",
+    "sofar": "The map starts with a flip for Time and an open line for Space.",
     "means": {
-      "plain": "Imagine a single line of space. The two primordial waves move along it. At one marked spot, the reading of time flips back and forth as the pattern passes. Where the waves meet, they make a combined wave called the confluence. The proposal is that we experience its rise and fall as the expansion and contraction of our universe.",
-      "mid": "The primordial setting assumes an open spatial line, an ordered two-state temporal reading and two traveling modes. The smooth profile in this picture is a property along the line. The flip labels the two slope signs as the profile passes. The combined wave is the confluence. A volume reading and a durable internal clock require further dynamics.",
-      "math": "For the illustration let q(x,s) = cos[k(x−s)] with k = π/2. The temporal reading uses the sign of ∂q/∂x. The two modes are cos[k(x−s) ± θ/2], so their sum is 2 cos(θ/2) cos[k(x−s)]. The advance s labels configurations along the line. At fixed θ their alignment is constant in the moving frame."
+      "plain": "The model asks whether the pattern made by the two waves could be experienced from within as a universe. In that proposal, the expansion and contraction would be an internal reading of the pattern.",
+      "mid": "The flip supplies a repeated reading and a possible input to the spatial profile. The confluence combines the two smooth modes. Interpreting that sum as an evolving volume requires a dynamical rule for what an observer inside measures.",
+      "math": "The displayed modes share k and configuration advance s. At fixed phase offset their alignment is constant in the moving frame. The volume and record experiments introduce separate dynamics."
     },
-    "not": "What gives the line its profile and produces three independent distances inside the confluence remains open."
+    "not": "A physical law must still explain the stagger, the smoothing response and the emergence of three independent internal directions."
   },
   feedback: {
     "sofar": "The ladder supplies exact recurrences. Now give their stored values a possible physical interpretation.",

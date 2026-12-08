@@ -19,6 +19,7 @@ const REFERENCES = [
     ["A. T. Mithani and A. Vilenkin, Collapse of Simple Harmonic Universe, JCAP 01, 028 (2012). DOI 10.1088/1475-7516/2012/01/028", "https://arxiv.org/pdf/1110.4096", "§II applies the Wheeler–DeWitt and WKB calculations to the simple harmonic model. The conclusion concerns its minisuperspace tunneling channel.", "tunnel"]
   ]],
   ["Interference, wave networks and mass", [
+    ["G. Strang, MIT 18.085 Computational Science and Engineering I, Fourier Series", "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/f1da5a16ff5dfd980ef4dfeb46bd76b7_cse41.pdf#page=3", "§4.1, Example 1 gives the square wave’s odd sine harmonics, including its fundamental coefficient 4/π.", "square-wave"],
     ["A. Adams, MIT 8.04 Quantum Physics I (2013), lecture notes", "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/resources/lecture-notes/", "The two-slit and wavefunction notes introduce adding amplitudes followed by the Born probability rule.", "born"],
     ["Particle Data Group, Review of Particle Physics (2024), K-short listing", "https://pdg.lbl.gov/2024/listings/rpp2024-list-K-zero-S.pdf#page=1", "Mean life, p. 1: τ_S = (0.8954 ± 0.0004) × 10⁻¹⁰ s.", "ks"],
     ["Particle Data Group, Review of Particle Physics (2024), K-long listing", "https://pdg.lbl.gov/2024/listings/rpp2024-list-K-zero-L.pdf", "Mean life, p. 1. Search for the π⁺π⁻ amplitude ratio |η₊₋| and for Δm = 0.5293 × 10¹⁰ ℏ s⁻¹ in the CP violation and interference listings. These are inputs to the kaon comparison.", "kl"],
