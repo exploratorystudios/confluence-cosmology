@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Echoes to Collective States | Confluence Cosmology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lib/theme.css">
+<style>
+.cap{margin:2px 0 8px;color:var(--cream);font-size:11.5px;line-height:1.45}
+.walk{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+.walk select,.ctl select{min-width:0;max-width:100%}
+.walk .choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.walk .btns{margin:0 0 0 auto}
+.walk-next{border-color:#7a682d;color:var(--gold)}
+.collective-grid{height:clamp(410px,55vh,600px)}
+.collective-grid .cv canvas{border-radius:5px;background:#0d1220}
+.legend{margin-top:6px}
+.ctl{grid-template-columns:auto minmax(0,1fr) 4ch}
+.ctl select{grid-column:2/-1}
+.notes a,.about a{color:var(--energy)}
+.notes{margin-bottom:0}
+.ro{grid-template-columns:1fr auto}
+.ro .v{text-align:right;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:1100px){
+  .collective-grid{height:auto}
+  .collective-grid>.card{height:380px}
+  .collective-grid .right{grid-template-rows:245px 245px}
+}
+@media(max-width:480px){
+  .walk .btns{margin:0}
+  .collective-grid>.card{height:335px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>From Echoes to Collective States</h1>
+  <div class="sub">Read the returning pulse, keep a record of its states, then see how changing the input changes the record.</div>
+  <button type="button" id="fs">Full screen</button>
+</header>
+<nav class="walk card" aria-label="Experiment walkthrough">
+  <label for="view">Explore</label>
+  <select id="view">
+    <option value="echo">Read the echoes</option>
+    <option value="record">Keep a record</option>
+    <option value="control">Change the preparation</option>
+  </select>
+  <div class="choice" id="echoChoice">
+    <label for="reflector">Third reflector</label>
+    <select id="reflector"><option value="on">On</option><option value="off">Off</option></select>
+  </div>
+  <div class="choice" id="recordChoice" hidden>
+    <label for="policy">Record</label>
+    <select id="policy">
+      <option value="cumulative">Keep every reading</option>
+      <option value="rolling">Keep only the last two</option>
+    </select>
+  </div>
+  <div class="choice" id="controlChoice" hidden>
+    <label for="receiver">Receiver</label>
+    <select id="receiver">
+      <option value="weighted">Full record, weighted by intensity</option>
+      <option value="ordinary">Full record, ordinary sum</option>
+      <option value="early">Ordinary sum, first eight readings</option>
+      <option value="shared">Shared-carrier pulses, weighted record</option>
+    </select>
+  </div>
+  <div class="btns">
+    <button type="button" id="previous" disabled>Back</button>
+    <button type="button" class="walk-next" id="next">Keep a record →</button>
+  </div>
+</nav>
+<main class="grid collective-grid">
+  <section class="card">
+    <h2 id="mainTitle">The detected pulse and its two modes</h2>
+    <p class="cap" id="mainCaption">The white trace is the detected intensity. The two colored traces come from decoding successive pulse readings.</p>
+    <div class="cv">
+      <canvas id="signalPlot" role="img" aria-labelledby="mainTitle" aria-describedby="mainCaption"></canvas>
+      <canvas id="shapePlot" class="drag" role="img" aria-labelledby="mainTitle" aria-describedby="mainCaption" hidden></canvas>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <div class="right">
+    <section class="card">
+      <h2 id="upperTitle">Relative phase</h2>
+      <p class="cap" id="upperCaption">Each point is one reading around the dial.</p>
+      <div class="cv"><canvas id="upperPlot" role="img" aria-labelledby="upperTitle" aria-describedby="upperCaption"></canvas></div>
+    </section>
+    <section class="card">
+      <h2 id="lowerTitle">Log-amplitude balance</h2>
+      <p class="cap" id="lowerCaption">Both modes fade. Their ratio changes because one fades faster.</p>
+      <div class="cv"><canvas id="lowerPlot" role="img" aria-labelledby="lowerTitle" aria-describedby="lowerCaption"></canvas></div>
+    </section>
+  </div>
+</main>
+<div class="bottom">
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="ctl" id="tickControls">
+      <label for="tick">Echo tick</label><input type="range" id="tick" min="0" max="24" step="1" value="3"><output id="tickValue" for="tick">3</output>
+    </div>
+    <div class="ctl" id="sphereControls" hidden>
+      <label for="seed">Sphere readings</label>
+      <select id="seed"><option value="probe">Recovered echo modes</option><option value="equal">Equal-start example</option></select>
+      <label for="interval">Compare over</label>
+      <select id="interval"><option value="1">One tick</option><option value="2" selected>Two ticks</option></select>
+    </div>
+    <div class="ctl" id="moveControls" hidden>
+      <label for="move">Replay a change</label>
+      <select id="move">
+        <option value="reference">Reference pulses</option>
+        <option value="plus1">Increase X₁/T</option><option value="minus1">Decrease X₁/T</option>
+        <option value="plus2">Increase X₂/T</option><option value="minus2">Decrease X₂/T</option>
+        <option value="plus3">Increase X₃/T</option><option value="minus3">Decrease X₃/T</option>
+      </select>
+    </div>
+    <div class="ctl" id="phaseControls" hidden>
+      <label for="carrier">Phase at first flip</label>
+      <select id="carrier"><option value="ahead">0.15 rad</option><option value="behind">1.85 rad</option></select>
+    </div>
+    <div class="ctl" id="viewControls" hidden>
+      <label for="yaw">View yaw</label><input id="yaw" type="range" min="-180" max="180" value="-30"><output id="yawValue" for="yaw">−30°</output>
+      <label for="pitch">View pitch</label><input id="pitch" type="range" min="-75" max="75" value="22"><output id="pitchValue" for="pitch">22°</output>
+    </div>
+    <p class="notes note" id="prompt">Try turning the third reflector off and compare the phase readings.</p>
+  </section>
+  <section class="card">
+    <h2>Readouts</h2>
+    <div class="ro" id="readouts"></div>
+    <p class="notes note"><a href="evidence.html#collective">Derivations and sources</a> · <a href="research/test_confluence_collective.py" download>Download the experiment</a></p>
+  </section>
+  <section class="card">
+    <h2>What is derived and what is assumed</h2>
+    <table>
+      <tr><td>The echo readout recovers the turn and changing balance.</td><td><span class="tag tst">tested</span></td></tr>
+      <tr><td>Adding a nonzero ray gives a future-null record increment.</td><td><span class="tag der">derived</span></td></tr>
+      <tr><td>The intensity-weighted record allows three independently adjustable coordinates in the trial.</td><td><span class="tag tst">tested</span></td></tr>
+      <tr><td>Timed input pulses, a passive coupler and a receiver law are supplied.</td><td><span class="tag ass">assumed</span></td></tr>
+      <tr><td>What internal interaction could produce the pulsing and allow signals between collective states?</td><td><span class="tag opn">open</span></td></tr>
+    </table>
+  </section>
+</div>
+<details class="about">
+  <summary>About the mathematics</summary>
+  <p><b>From pulses to amplitudes.</b> Read the unused outgoing port of <a href="echo_memory.html">The Third Echo</a>. Fit the recurrence to the early pulse readings, then use a short linear filter to recover the two modes from successive readings. The measured ratio changes by μ/τ per tick while the raw probe fades.</p>
+  <p><b>From rays to a record.</b> Each modal pair ψ gives a matrix K = 2ψψ†. The receiver accumulates matrices from different ticks. An interval uses the determinant of the difference of two unnormalized records. Dividing the three shape coordinates by T = Tr(H)/2 gives the sphere and ball coordinates used in the left panel.</p>
+  <p><b>From input pulses to different preparations.</b> Five signed pulse amplitudes enter through a lossless coupler. The receiver can add the modal matrices directly or weight each one by the detector’s instantaneous pulse intensity. The coordinate-replay presets use pulse sequences verified at fixed incoming energy and final T within each case. The left plot magnifies the differences between preparations. <a href="evidence.html#collective">Full derivation, tests, and open links</a>.</p>
+</details>
+<script src="lib/core.js"></script>
+<script src="research/collective_data.js"></script>
+<script src="lib/collective_states.js"></script>
+<script src="hub/content/analogies.js"></script>
+<script src="lib/analogy.js" data-chapter="collective"></script>
+<script src="lib/bridge.js"></script>
+</body>
+</html>

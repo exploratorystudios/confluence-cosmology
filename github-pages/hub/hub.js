@@ -113,7 +113,7 @@ function readerCard(c, i) {
   const group = c.parent || (CH.some(x => x.parent === c.id) ? c.id : null);
   const parts = group ? `<div class="chapter-parts" role="group" aria-label="Views in this chapter">${CH.map((p, index) =>
     (p.id === group || p.parent === group) ? `<button type="button" data-go="${index}" aria-pressed="${i === index}" class="${i === index ? "on" : ""}">${p.part}</button>` : "").join("")}</div>` : "";
-  const related = sideRoutes(c.parent || c.id);
+  const related = [...sideRoutes(c.parent || c.id), ...(c.related || []).map(id => CH[chapterIndex(id)])];
   const optional = related.length ? `<div class="lesson-section"><h4>Side experiments</h4><div class="guided">${related.map(r =>
     `<button type="button" data-go="${chapterIndex(r.id)}">${r.title}</button>`).join("")}</div></div>` : "";
   const returnIndex = c.side ? chapterIndex(c.side) : -1;

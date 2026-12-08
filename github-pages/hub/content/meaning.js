@@ -5,6 +5,16 @@
    ARGUMENT: the whole case in order, for the map. LEDGER_SUMMARY: the one-page verdict for the ledger. */
 "use strict";
 const meaning = {
+  collective: {
+    sofar: "The Third Echo supplies a fading pulse with three return times. We can now ask which properties of that pulse a receiver can read and keep.",
+    title: "What the experiment establishes",
+    means: {
+      plain: "The receiver finds the spiral in the pulse readings. By keeping earlier readings, it can build up a record, and changing the prepared pulses can change that record in three independent ways in the weighted receiver.",
+      mid: "The prescribed echo network supplies the phase and balance to a causal filter. A separate receiver accumulates positive ray matrices. The three independently adjustable coordinates belong to records prepared across separate runs.",
+      math: "The fitted roots τ/2 and μ/2 give the relative multiplier μ/τ. Hₙ = Σⱼ≤ₙwⱼKⱼ has positive semidefinite increments for wⱼ ≥ 0. Intensity weighting gives a rank-three Jacobian for X/T at fixed injected energy and T under the tested source controls."
+    },
+    not: "The model still needs a dynamics that supplies the pulse preparations internally and allows collective states to exchange signals."
+  },
   primordial: {
     "sofar": "The map starts with a flip for Time and an open line for Space.",
     "means": {
@@ -56,8 +66,8 @@ const meaning = {
     sofar: "Nothing yet. The tour starts from as little as possible: two patterns and the relationship between them.",
     means: {
       plain: "The primordial line gives the waves room to travel. Their combined pattern is the confluence. The model asks whether rulers and clocks made from that pattern could experience three directions and a time that keeps a count.",
-      mid: "The tour tests how much of the proposal follows from the phase and balance of two modes, the recurrence that might store their history, and candidate rules for volume and mass.",
-      math: "Concretely: a balance β and a phase θ, evolved by the minimal recurrence that both rotates θ and shifts β, turn out to carry an SL(2,C) action, the sech profile of the LQC bounce, and (with one calibration) a dust-like equation of state. The open question is whether those identities are physics or coincidence."
+      mid: "The tour checks what the phase and balance can describe. It follows a pulse through the echo network, then tests the collective states a receiver can build. A physical law for local signals would determine whether those changes act like spatial directions.",
+      math: "The prescribed echoes recover the two-mode ratio with an SL(2,C) lift. A receiver can accumulate null matrices and give three controlled changes of its normalized record. The LQC density profile and dust-like expansion use separate clock and matter identifications."
     },
     not: "The links from the traveling waves to the recurrence and to three physical spatial directions remain open."
   },
@@ -136,7 +146,7 @@ const meaning = {
   loop: {
     sofar: "One step is a boost plus a rotation. Those are two very different kinds of motion. What does each one do?",
     means: {
-      plain: "The fixed turn is the part of the internal rule that comes around again. The changing balance distinguishes one turn from the next.",
+      plain: "The angle wraps around the dial, and the changing balance distinguishes the interpolated turns. The echo receiver also stores a separate record by accumulating past samples.",
       mid: "The rotation and boost of the internal step commute. The boost rapidity is 1.5 times the growth rate of the counted histories. The Rauzy walk tracks prefix counts of the word, so its next-letter step and the recurrence step are distinct operations.",
       math: "Tribonacci gives dθ/dβ = 2.381 in the smooth interpolation. In the scalar bounce, d ln a/dβ = tanh β/3, so the phase per e-fold of size approaches 7.14 far from the bounce. The LQC size clock stalls at the bounce."
     },
@@ -153,7 +163,7 @@ const meaning = {
     not: "It does not show our universe bounced, or that loop quantum cosmology is right. It shows the model’s confluence and that bounce have the same shape. And it never divides by zero: 1/0 here is the pair [1 : 0]."
   },
   matter: {
-    sofar: "The model gives a bounce and two clocks. The last test: does the rule’s mass behave like the matter we actually have?",
+    sofar: "The free-scalar comparison gives a bounce and two clocks. This test asks what the separately calibrated pair invariant does to expansion.",
     means: {
       plain: "Counting each step by a fixed change in size gives constant mass for tribonacci under the chosen mass rule. As the pair density takes over, the expansion approaches the dust law.",
       mid: "The expanding-branch calculation recovers the t^(2/3) law when det = 1 and the step counts growth in size. The result uses an assigned density and a separate effective Friedmann equation.",
@@ -253,9 +263,10 @@ const ARGUMENT = [
   ["A relationship like that is already real and can make directions, the way two counter-rotating waves make the petals of an orbital.", "std"],
   ["With real constant coefficients, a rotation and a separate growth rate need at least three roots. Tribonacci is the three-term example with equal recurrence weights.", "der"],
   ["A trial switch can hold a third echo route open after two waves pass. The preset delays and phases give the three-term rule in the scaled probe readings.", "tst", "ass"],
-  ["In the tribonacci rule the phase winds and the balance keeps changing. The two readings distinguish successive turns.", "der"],
+  ["The simulated output recovers the tribonacci turn and balance increment through a filter on three successive pulse readings.", "tst"],
   ["The two-mode ratio of the recurrence has a Lorentz lift with a boost and a rotation. Interpreting the balance as rapidity makes the overlap a clock-rate ratio.", "der", "ass"],
-  ["The spinor map gives a null vector from two complex amplitudes. A physical geometry for three spatial directions remains to be derived.", "der", "ass"],
+  ["The spinor map gives a null vector. Four consecutive normalized readings span a tetrahedron.", "der"],
+  ["An intensity-weighted receiver gives three independent changes in the prepared record under specified source controls. Propagation among collective states remains open.", "tst", "ass"],
   ["Read against a field clock, the overlap squared is the density of loop quantum cosmology’s bounce. The bounce is the minimum-volume point in the confluence’s history. The two-arrow interpretation is a separate assumption.", "der", "ass"],
   ["With the size-clock and mass prescriptions, det = 1 gives constant physical mass and a late dust expansion law.", "der", "ass"],
   ["Derive the delay paths, clock calibration and internal metric from a common wave law. A perturbation calculation would enable a test against observations.", "opn"]
@@ -267,10 +278,11 @@ const LEDGER_SUMMARY = {
     "The amplitude ratio has a Lorentz lift with rapidity 0.914 and rotation 124.69°.",
     "The normalized overlap gives 1/γ under the rapidity reading. Its square gives the LQC free-scalar bounce density under the field-clock reading.",
     "The spinor map turns two complex amplitudes into a null four-vector with a shared phase removed.",
-    "Each step is a loop (the rotation) plus a record (the boost); the boost is exactly 1.5 times the growth rate of the history count.",
+    "Each step turns the phase and shifts the balance. The boost is exactly 1.5 times the growth rate of the history count.",
     "Kept as a pair, the clock rate passes smoothly through +1/0 at the bounce.",
     "With det = 1 and the size-clock calibration, the assigned mass is constant and the late expansion follows t^(2/3).",
-    "The switch and matched delay network produce the three-term recurrence in the scaled probe readings."
+    "The switch and matched delay network produce the three-term recurrence and recover its turn and balance from the raw probe.",
+    "With controlled inputs, the intensity-weighted receiver retains three independently adjustable coordinates."
   ],
   bets: [
     "Space and time come from the relationship of two primordial modes.",
@@ -278,10 +290,11 @@ const LEDGER_SUMMARY = {
     "Those modes are a spinor of our spacetime.",
     "The rule’s balance is the bounce’s field clock.",
     "The raw lift supplies a comoving mass and Clock B sets the size increase per step.",
-    "Two given waves write a bistable switch and three specified routes return the probe."
+    "Two given waves write a bistable switch and three specified routes return the probe.",
+    "Five prepared pulses and a time-resolved receiver supply the collective-record experiment."
   ],
   missing: [
-    "A law that generates the third return, its phase and the clock calibration.",
+    "A law that generates the third return, the controlled pulse shapes, and the clock calibration.",
     "An internal spatial geometry, a dynamical stress tensor and a continuum perturbation limit.",
     "A radiation sector, dark energy, and the reference pair density.",
     "A primordial spectrum that fixes the amplitude and scale of the proposed ripple."

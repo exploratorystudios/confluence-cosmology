@@ -6,7 +6,7 @@ const lessons = {
   primordial: {
     "plain": "Time alone flips between two states. Space alone starts as a flat line. Let neighboring places flip a little after one another and a square wave travels along the line. In this illustration its push and pull give the line a profile, and a smoothed response gives the shape used for the mass and energy waves. Their sum is the confluence.",
     "mid": "The explorer prescribes staggered flip phases along one open line. Each state drives one sign of the spatial slope. A direct response yields a triangle wave. Retaining the fundamental of the drive yields the smooth profile, and the two modes are drawn as shifted copies. The summed wave is a candidate for a pattern with its own internal volume and clock.",
-    "math": "The drive is F = −sgn(sin[k(x−s)]), with k = π/2 and configuration advance s. Integrating ∂q/∂x = F gives the triangle. Keeping only the fundamental of F and normalizing the amplitude gives q = cos[k(x−s)]. The modes cos[k(x−s) ± θ/2] sum to 2 cos(θ/2)q.",
+    "math": "The drive is F = −sgn(sin[k(x−s)]), with k = π/2 and configuration advance s. Integrating ∂q/∂x = F gives the triangle. Keeping only the fundamental of F gives q = cos[k(x−s)] after normalization. The two shifted cosines sum to 2 cos(θ/2)q. Successive flip samples at one position are (−1)ⁿ times a constant. The collective-state explorer tests that input.",
     "look": "Press <b>Flip state</b> twice in Time alone, then move the marker in Space alone. In The traveling time wave, compare <b>Together</b> with <b>Staggered along the line</b>. In The spatial response, compare <b>Direct push and pull</b> with <b>Smoothed response</b>. Then add the two modes and see their sum.",
     "next": "The next chapter isolates relative phase and shows how it changes the result when two amplitudes are compared.",
     "presets": [
@@ -55,7 +55,7 @@ const lessons = {
     mid: "The pilot overlap writes a bistable reflector. A later probe tests it after the overlap has decayed. With two fixed routes and a third on, matched splitters return amplitudes delayed by one, two, and three ticks. The physical probe decays, and the scaled amplitude follows tribonacci when all three returns are in phase.",
     math: "The write law is ṁ = m − m³ + 0.9|uv|². For a latched reflector, the balanced reciprocal splitter tree gives aₙ = aₙ₋₁/2 + aₙ₋₂/4 + aₙ₋₃/8. The rescaling xₙ = 2ⁿaₙ makes all three coefficients 1. The passive recurrence has leading eigenvalue τ/2. The lasting state in this test is the reflector’s bit.",
     look: "Compare <b>Balanced collision</b> and <b>One mode</b>. On the left check the purple reflectivity at the dotted probe-launch line. Then compare the first eight readings. Under <b>Reverse the third echo</b>, the switch stays on and the numbers change.",
-    next: "The ladder compares the update rules by looking at how their patterns grow and turn. The echo experiment supplies one way to implement the weights with waves.",
+    next: "From Echoes to Collective States decodes the raw probe signal and tests what a separate receiver can keep from its readings.",
     presets: [
       ["Balanced collision", { background: "balanced", tick: 7 }],
       ["One mode", { background: "single", tick: 7 }],
@@ -64,6 +64,23 @@ const lessons = {
       ["Reverse the third echo", { background: "reverse", tick: 7 }],
       ["Delay the third echo", { background: "late", tick: 7 }],
       ["Read tick 100", { background: "balanced", tick: 100 }]
+    ]
+  },
+  collective: {
+    plain: "The echo arrives as a series of pulse readings. The detector uses three at a time to recover two modes and see how they turn and fade. A receiver can add the readings to a running record. With different prepared pulses and an intensity-weighted receiver, you can adjust three coordinates of that record independently.",
+    mid: "The two decoded modes recover the Tribonacci phase and balance on held-out echo ticks. Accumulation gives positive future-directed increments in the unnormalized record. The ordinary full receiver permits two independent normalized changes at fixed incoming energy and record strength. Weighting by intensity permits three in the tested preparation. The shared carrier produces a fixed record shape at fixed energy.",
+    math: "Let Kₙ = 2ψₙψₙ† for the decoded pair and Hₙ = Σⱼ≤ₙwⱼKⱼ. Normalize T = Tr(H)/2 to plot X/T. Use det(H′−H) for the interval between unnormalized records. The full ordinary lag Gram matrix has only three Toeplitz correlations. With T fixed that leaves at most two shape changes. The intensity-weighted full record has a rank-three shape Jacobian for the specified source.",
+    look: "Try <b>Third reflector off</b>, then <b>Four readings on the sphere</b>. Compare <b>Keep every reading</b> with <b>Keep only the last two</b> at the same tick. Under Change the preparation, compare the ordinary receiver and the intensity-weighted receiver, then replay a change in one coordinate.",
+    next: "Return to the light-cone chapter to compare the sphere with the Lorentz boost and pair-mass calculation.",
+    presets: [
+      ["Read a turning pair", { view: "echo", reflector: "on", tick: 12 }],
+      ["Third reflector off", { view: "echo", reflector: "off", tick: 12 }],
+      ["Four readings on the sphere", { view: "record", seed: "equal", policy: "cumulative", tick: 3, interval: "2" }],
+      ["Keep every reading", { view: "record", seed: "probe", policy: "cumulative", tick: 6, interval: "2" }],
+      ["Keep only the last two", { view: "record", seed: "probe", policy: "rolling", tick: 6, interval: "2" }],
+      ["Ordinary full record", { view: "control", receiver: "ordinary", move: "reference" }],
+      ["Change one coordinate", { view: "control", receiver: "weighted", move: "plus2" }],
+      ["Shared-carrier control", { view: "control", receiver: "shared", carrier: "behind" }]
     ]
   },
   wavebounce: {
@@ -135,7 +152,7 @@ const lessons = {
   },
   map: {
     plain: "Start with one open line of space. Two waves travel along it and a local time reading flips back and forth. Their combined pattern is the confluence. The model asks whether a universe with three independent directions and a clock that keeps a record could arise within it. The tour follows that idea and marks which parts are calculations and which are proposals.",
-    mid: "Begin with the primordial line, then isolate the phase and balance of the two modes. The recurrence chapters show how adding a retained reading can turn a flip into a rule with a growing part and a turning pair. The light-cone, bounce and matter chapters test separate physical readings of that mathematics.",
+    mid: "Begin with the primordial line and the phase and balance of the two modes. The recurrence chapters show what changes when a third reading returns. The echo receiver then measures the turning mode and tests which changes a collective record can store. The light-cone, bounce and matter chapters explore physical interpretations of these relationships.",
     math: "Two amplitudes Aₘ e^{iφₘ}, Aₑ e^{iφₑ} define a balance β = ln(Aₘ/Aₑ) and a relative phase θ. Under the tribonacci recurrence the ratio of its two root patterns changes by μ/τ per step, an SL(2,C) map with rapidity 1.5 ln τ = 0.914 and rotation arg μ = 124.69°. The normalized overlap is 2AₘAₑ = sech β = 1/γ, whose square equals the LQC effective bounce density ρ/ρ꜀ = sech²(√(12πG)φ). Physical mass per particle changes by det^(2/3) per step if a step counts Δ ln a = ln(λ/r)/3, so det = 1 gives dust-like matter and a ∝ t^(2/3).",
     look: "Click <b>The Primordial Line</b> to see what moves, what flips and what the two waves make together.",
     next: "Begin with the spatial line and the two-state temporal reading."
@@ -234,16 +251,17 @@ const lessons = {
       ["Boost only", { part: "boost" }],
       ["Boost and rotation", { part: "both" }],
       ["At equal strengths", { pause: "play", n: 0 }],
-      ["Three steps on", { pause: "play", n: 3 }]
+      ["Three steps on", { pause: "play", n: 3 }],
+      ["Four readings", { pause: "play", part: "both", n: 3, b0: 0, p0: 0, tetra: true }]
     ],
-    next: "The step is two motions at once. Next, pull them apart: a rotation that loops and a boost that keeps the record."
+    next: "The collective-state experiment tests what a receiver can make from several readings. Continue to Loop and Record to see how the phase and balance shape the spiral."
   },
 
   loop: {
-    plain: "One tribonacci step turns the phase by 124.69° and shifts the balance by 0.914. The turning repeats around the dial while the balance distinguishes the turns. The Rauzy picture follows a different operation: taking the next letter of the substitution word. The primordial flip, the wave alignment used in the bounce trial and the internal turn are separate readings.",
+    plain: "One tribonacci step turns the phase by 124.69° and shifts the balance by 0.914. The angle wraps on the dial, and the changing balance moves the point along the spiral. The exact whole-step angles never coincide. The Rauzy picture follows a different operation: taking the next letter of the substitution word. The primordial flip, the wave alignment used in the bounce trial and the internal turn are separate readings.",
     mid: "A rotation and boost along the same axis make a loxodromic spiral. Far from the bounce, each full turn reduces the overlap by a factor of about 0.0714. The Rauzy fractal comes from projecting letter counts onto the contracting plane. Its torus translation describes that symbolic walk. The Primordial Line gives the separate proposal for the waves’ physical setting.",
     math: "The SL(2,C) step factors into commuting rotation and boost. The substitution σ: 1 → 12, 2 → 13, 3 → 1 gives z(σ(u)) = μ z(u), while the next-letter walk corresponds to a translation on T². The history count grows by ln τ per step and the rapidity is 1.5 ln τ. With u = ln(a/a_B), the scalar bounce gives |β| = arcosh(e^(3u)). The phase rate per e-fold approaches 7.14 far from the bounce. The envelope is sech β = e^(−3u). In the same asymptotic regime, the frequency estimates per ln k are 14.3 in a matter era and 3.57 in a stiff era. The field-clock identity and the fixed e-fold calibration agree in slope far from the bounce. The Rauzy boundary dimension is about 1.09 and the spiral length is 3.90 in units of its widest radius per side.",
-    look: "Press <b>The loop only</b>: every step lands on one circle and nothing tells the laps apart. Press <b>Loop and record</b>: each turn lands on a smaller ring. Then press <b>The turned copy</b>: the white dots are the whole shape turned 124.69° and shrunk, and they cover exactly the purple piece. Then press <b>Finite area, endless edge</b>: the white outline is infinitely long but encloses a finite area. Last, the ripple presets show one estimate measured three ways.",
+    look: "Press <b>The loop only</b> to put all the phase dots on one circle. Press <b>Loop and record</b> to make the radius depend on balance. Then press <b>The turned copy</b>: the white dots are the whole shape turned 124.69° and shrunk, and they cover exactly the purple piece. Then press <b>Finite area, endless edge</b>: the white outline is infinitely long but encloses a finite area. Last, the ripple presets show one estimate measured three ways.",
     presets: [
       ["The loop only", { rec: "loop" }],
       ["Loop and record", { rec: "spiral" }],

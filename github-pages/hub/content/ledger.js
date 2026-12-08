@@ -5,6 +5,7 @@ const LEDGER_GROUPS = [
   ["core", "Two primordial modes"],
   ["rule", "The rule: two to flip, three to flow"],
   ["lorentz", "The light-cone reading and the loop"],
+  ["collective", "Echo readouts and collective states"],
   ["bounce", "The confluence as a bounce"],
   ["matter", "Matter"],
   ["retired", "Tested and refuted"],
@@ -36,7 +37,7 @@ const LEDGER = [
   ["End a history after three quiet results", "ass", "the chosen cutoff", "trib", "rule"],
   ["τ = 1.83929, |μ| = 1/√τ = 0.73735, arg μ = 124.69°", "der", "roots of λ³ − λ² − λ − 1", "trib", "rule"],
   ["A changing balance distinguishes repeated phase readings", "der", "the balance is monotonic when the profiles differ", "spiral", "rule"],
-  ["A periodic phase reading cannot distinguish laps on its own", "der", "the phase repeats modulo 2π. Chataignier et al. examine gauge dependence of winding in a constrained-clock framework", "spiral", "rule"],
+  ["A wrapped phase leaves the lap index undetermined in a continuous interpolation", "der", "θ and θ + 2π give the same reading. The exact integer Tribonacci samples are aperiodic", "spiral", "rule"],
   ["Every rule number = growing part + turning part; their ratio changes ×τ^1.5 per step", "der", "eigen-decomposition of the rule", "bridge", "rule"],
   ["Treat the two parts as normalized, interfering modes", "ass", "the link from the rule to the wave picture", "bridge", "rule"],
   ["Overlap window 8.56 steps above 0.02; one pinch per 2.887 steps", "der", "½ sech(1.5 ln τ · n) and 360°/124.69°", "turn", "rule"],
@@ -57,6 +58,14 @@ const LEDGER = [
   ["A two-component spinor gives a null four-vector and the shared phase drops out", "der", "the vector is constrained to the light cone", "spinor", "lorentz"],
   ["The Rauzy fractal has finite area and an infinitely long fractal edge, of dimension about 1.09", "der", "Ito and Kimura (1991)", "loop", "lorentz"],
   ["The spiral makes infinitely many turns in a finite length: 3.90 times the widest ring’s radius on each side", "der", "length of r = sech β, θ = 2.381 β", "loop", "lorentz"],
+
+  ["The returning pulse gives a 124.689° turn and 0.914067 log-balance change per tick", "tst", "fit the raw output early and recover both modes on held-out ticks. Closing the third reflector to returns gives real roots", "collective", "collective", "", "echo-modal"],
+  ["Four consecutive normalized readings span a tetrahedron", "der", "four distinct exponential factors give an invertible Vandermonde system when both modes are present", "collective", "collective", "", "four-readings"],
+  ["The receiver accumulates separate intensity and correlation readings", "ass", "a rule for adding ray matrices with nonnegative weights", "collective", "collective", "", "collective-order"],
+  ["Accumulation gives future-null single increments and future-timelike increments for two nonparallel readings", "der", "a difference of cumulative records is a sum of newly added ray matrices", "collective", "collective", "", "collective-order"],
+  ["The trial supplies five source pulses and a passive input coupler", "ass", "external preparations specify the amplitudes and phases", "collective", "collective", "", "collective-controls"],
+  ["Three independently adjustable coordinates survive in the weighted full record", "tst", "six replays hold injected energy and final T fixed. The full ordinary receiver has two adjustable coordinates in the test", "collective", "collective", "", "collective-controls"],
+  ["The shared-carrier control gives a fixed normalized record at fixed input energy", "tst", "the current Primordial Line modes sampled at their flips supply an alternating train up to scale", "collective", "collective", "", "collective-controls"],
 
   ["A massless-field universe has expanding and contracting Wheeler–DeWitt branches", "std", "a wave equation in ln a and φ", "clocks", "bounce"],
   ["Loop quantum cosmology joins them: v = v_B cosh φ, ρ = ρ꜀ sech² φ", "std", "effective LQC equations", "clocks", "bounce"],
@@ -101,7 +110,8 @@ const LEDGER = [
   ["Is the definiteness arrow (|β| grows, the overlap falls) tied to entropy?", "opn", "both sides become more one-sided away from the confluence", "clocks", "open"],
   ["A radiation era, dark energy, and matter’s starting share", "opn", "not modeled", "matter", "open"],
   ["Did the phase leave a ripple? Asymptotic estimate: ω = 7.14 per e-fold of size (14.3 per ln k in a matter era, 3.57 in a stiff era), frequency ÷ damping 2.381", "opn", "conditional on an asymptotic clock and a horizon conversion. A derived power-spectrum template is needed to compare with data", "loop", "open", "", "ripple"],
-  ["What produces three independent spatial directions inside the confluence?", "opn", "requires an internal geometry and distance measurements", "primordial", "open"],
+  ["What generates the independently shaped pulses within the confluence?", "opn", "the weighted receiver uses prescribed source pulses. The shared carrier produces one fixed shape", "collective", "open", "", "collective-controls"],
+  ["What produces three independent spatial directions inside the confluence?", "opn", "requires local signalling and distance measurements between collective states", "collective", "open", "", "continuum"],
   ["What connects the outer flip, the bounce alignment and the internal recurrence?", "opn", "the modeled phases follow different laws", "wavebounce", "open"],
   ["Does a microscopic continuum limit recover the Einstein equations?", "opn", "the imported Friedmann law gives the homogeneous GR limit. A metric, matter dynamics and perturbation limit must be derived", "matter", "open", "", "continuum"]
 ];
@@ -118,7 +128,7 @@ const NODES = [
   { k: "brg", t: "Rule → two waves", s: "overlap ½ sech", x: .49, y: .86, c: "der", ch: "bridge" },
   { k: "lor", t: "Boost + rotation", s: "0.914 and 124.69°", x: .69, y: .16, c: "der", ch: "spinor" },
   { k: "ov",  t: "Overlap = 1/γ", s: "a clock rate", x: .69, y: .42, c: "ass", ch: "turn" },
-  { k: "siz", t: "Overlap = size", s: "retired", x: .69, y: .68, c: "ref", ch: "turn" },
+  { k: "col", t: "Collective states", s: "3 adjustable readings", x: .69, y: .68, c: "tst", ch: "collective" },
   { k: "lop", t: "Loop + record", s: "same pattern, every scale", x: .87, y: .09, c: "der", ch: "loop" },
   { k: "lqc", t: "A bounce", s: "density sech²", x: .87, y: .30, c: "std", ch: "clocks" },
   { k: "clk", t: "Clock handover", s: "smooth through +1/0", x: .87, y: .54, c: "der", ch: "clocks" },
@@ -126,4 +136,4 @@ const NODES = [
   { k: "opn", t: "Why a step = e-folds?", s: "open", x: .69, y: .92, c: "opn", ch: "ledger" }
 ];
 const EDGES = [["qph", "pm"], ["qph", "orb"], ["pm", "orb"], ["pm", "lad"], ["lad", "ep"], ["ep", "tri"], ["lad", "tri"], ["orb", "spi"], ["tri", "spi"],
-  ["tri", "brg"], ["brg", "ov"], ["spi", "lor"], ["lor", "ov"], ["ov", "siz"], ["ov", "lqc"], ["lqc", "clk"], ["tri", "clk"], ["lor", "mat"], ["lor", "lop"], ["clk", "mat"], ["mat", "opn"]];
+  ["tri", "brg"], ["brg", "ov"], ["spi", "lor"], ["lor", "ov"], ["brg", "col"], ["lor", "col"], ["ov", "lqc"], ["lqc", "clk"], ["tri", "clk"], ["lor", "mat"], ["lor", "lop"], ["clk", "mat"], ["mat", "opn"]];

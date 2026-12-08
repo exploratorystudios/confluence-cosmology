@@ -15,6 +15,11 @@ const chapterAnalogies = {
     "Picture a gate across the longest of three echo corridors. Two people arriving together can latch it open. Later a clap tests which corridors return an echo.",
     "Choose Two balanced modes, then One mode. The gray collision is over at the dotted line in both cases. The purple line shows whether the third corridor is still open when you clap. Compare the first eight readings in the two cases."
   ],
+  collective: [
+    "An echo recorder that keeps a running total",
+    "Imagine a recorder hearing one clap and the echoes that come back. It can keep adding readings to its total, or overwrite the oldest reading whenever a new one arrives. A setting can also make louder echoes count more.",
+    "In Keep a record, set echo tick 6 and compare both Record settings. Check the interval readout. Then in Change the preparation, choose Full record, weighted by intensity and Increase X₂/T. The input bars change and the readout shows which coordinate moved."
+  ],
   wavebounce: [
     "Two guitar strings going in and out of step",
     "Play two strings tuned almost alike. Their sound swells when the vibrations line up and fades when they oppose each other.",

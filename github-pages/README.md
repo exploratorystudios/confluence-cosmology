@@ -15,7 +15,7 @@ Open `index.html` to preview the site. It works from a local folder (file://) an
 | `lib/bridge.js` | Lets the hub set an explorer's controls by `postMessage`. Every explorer includes it. |
 | `*.html` | The explorers. Each also runs on its own; most accept settings in the URL hash, e.g. `flip_ladder.html#rule=merge&eps=0.185`. |
 | `evidence.html` | Derivations and source locators for the current tour. The chapter links use `AUDIT_TOPICS` in `hub/content/references.js`. |
-| `research/` | Public reproduction scripts and the generated data for The Third Echo. The scripts require NumPy and SciPy. |
+| `research/` | Public reproduction scripts and the generated data for The Third Echo and From Echoes to Collective States. The scripts require NumPy and SciPy. |
 | `universe_model_hub.html`, `confluence_explorer_before_tribonacci.html`, `confluence_explorer_loop.gif` | Archived earlier versions, linked from References. |
 
 ## Editing content
@@ -41,6 +41,7 @@ From the repository root, with the Python virtual environment:
 .venv/bin/python tools/shot.py URL ...    # headless screenshots plus console errors
 .venv/bin/python github-pages/research/check_model.py
 .venv/bin/python github-pages/research/test_confluence_feedback.py --data github-pages/research/feedback_data.js
+.venv/bin/python github-pages/research/test_confluence_collective.py --data github-pages/research/collective_data.js
 ```
 
 `check_presets.py` needs `python3 -m http.server 8765 --bind 127.0.0.1` running in `github-pages/`.

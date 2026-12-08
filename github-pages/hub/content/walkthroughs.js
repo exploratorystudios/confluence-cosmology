@@ -2,6 +2,17 @@
    story: the question each chapter answers, shown at the top of the card. */
 "use strict";
 const walkthroughs = {
+  collective: {
+    setup: [
+      ["Find the two modes in the pulse", "The receiver decodes three consecutive pulse readings into two modes. The white trace plots the raw intensity. The colored traces show the two decoded intensities. Switch the third reflector off to see the turning mode become a sign flip."],
+      ["Read the sphere", "Blue marks individual normalized readings. Orange connects four consecutive blue points. Gold is the accumulated record with its total divided out. Choose Equal-start example to place the first reading on the equator."]
+    ],
+    read: [
+      ["Check the interval", "Compare Keep every reading and Keep only the last two at tick 6. The two-tick interval changes sign. To see that one new reading is null in the cumulative case, select One tick."],
+      ["Change the input", "Replay Increase X₂/T and compare the five pulse bars with their white reference marks. Check the readouts for the two fixed totals and the coordinate that changed."],
+      ["Try the controls", "The ordinary full record loses its third independent response. With the shared carrier, changing the phase can change the sign of every pulse together while the record shape stays fixed. The intensity-weighted test supplies its pulse train separately."]
+    ]
+  },
   primordial: {
     "setup": [
       [
@@ -161,12 +172,13 @@ const walkthroughs = {
     setup: [
       ["From two amplitudes to a light ray", "Write the two modes as a column of two complex numbers. Four combinations of them, t, x, y and z, always satisfy t² = x² + y² + z²: a vector on the light cone. Its direction is a point on the sphere, the same sphere as the qubit’s Bloch sphere in chapter 1."],
       ["Where the balance and phase go", "The balance sets the latitude: equal strengths sit on the equator, and a dominant growing part sits near the top pole. The relative phase sets the longitude."],
+      ["Four readings", "Turn on Four consecutive readings. Boost and rotation give four points with nonzero tetrahedron volume. Turn either motion off and the four points lie in a plane. The collective-state experiment then varies how the records are prepared."],
       ["The boost on its own", "The upper-right panel strips away the rotation. The gold point sits on the hyperbola t² − z² = 1 at rapidity β. Its height is γ. The light cone is the dashed pair of lines."]
     ],
     read: [
       ["One step, two motions", "Each step turns the sky by 124.69° and boosts it with rapidity 0.914, which is 72.3% of light speed. Together they trace a loxodrome, the spiral a ship makes when it keeps a constant compass heading."],
       ["A clock rate from the overlap", "The readout clock rate 1/γ equals twice the overlap at every step. A moving clock ticks slower by 1/γ, so the overlap is the rate of the modes’ own time compared with the frame’s."],
-      ["Mass from two light rays", "Two light rays heading in different directions add up to something with mass, m² = t² − |x|². For consecutive tribonacci steps m² grows by exactly τ = 1.839 per step. In chapter 10 that growth is what a constant mass looks like when lengths also grow."],
+      ["Mass from two light rays", "Two light rays heading in different directions give a positive invariant, m² = t² − |x|². The raw rule multiplies m² by τ at each step. Its determinant-one Lorentz lift preserves m². The matter chapter tests what the raw scaling means under a separate calibration."],
       ["What this does not show", "The three-by-three rule matrix itself preserves no spacetime metric; the Lorentz structure lives in the ratio of the two modes. Whether the primordial modes really are a spinor of our spacetime is an assumption."]
     ]
   },
@@ -177,7 +189,7 @@ const walkthroughs = {
       ["The ripple panel", "The horizontal axis is the change in the logarithm of size, with a minus sign to mark the contracting branch. The green curve is the overlap times the cosine of the phase. The dashed lines are the overlap alone."]
     ],
     read: [
-      ["Why a loop alone keeps no record", "If only the phase changed, every lap would look the same, so nothing could tell lap 5 from lap 1. The balance is the lap counter. A circle plus a lap counter is a spiral."],
+      ["Reading angle and balance", "The continuous angle looks the same one full turn later. The exact angles sampled at whole tribonacci steps never coincide. Balance gives the spiral its changing radius. The receiver in the collective-state experiment keeps a separate record of previous samples."],
       ["A loop that never repeats", "The walker never leaves the shape and never lands on an earlier point. Rauzy proved the word is equivalent to winding around a 2D torus by an irrational amount: it loops forever, never repeats, and never grows. The growth lives in the one direction the drawing leaves out."],
       ["The same pattern at every scale", "On the log scale the envelope falls linearly with log size. The grey turn markers approach even spacing far from the bounce. The overlap ratio approaches 0.0714 per turn. The Efimov effect gives an independently measured example of discrete scale invariance."],
       ["The ripple estimate", "Far from the bounce the trial spacing tends to 0.880 e-folds of size, a factor 2.41. An illustrative conversion to wavenumber gives 7.14, 14.3 or 3.57 radians per unit of ln k depending on the era. The evidence page gives the exact observational templates and the inputs needed to compare with them."],
@@ -296,6 +308,7 @@ const walkthroughs = {
 };
 
 const story = {
+  collective: ["What can we build from the returning pulse?", "Recover the two modes, accumulate their readings, and test which changes the resulting record can hold."],
   primordial: ["How do a flip and a line make a wave?", "Start with time and space separately. Follow the traveling flip, the line’s response and the sum of the two primordial modes."],
   feedback: ["What keeps the third reading?", "Compare a full return with one that fades as the two modes become unequal."],
   echo: ["Can the meeting leave a switch on?", "Send a probe once the two waves have passed. Its echoes read the switch and show which recurrence the three routes implement."],
@@ -310,7 +323,7 @@ const story = {
   bridge: ["What are the rule’s two waves?", "Every tribonacci number splits exactly into a growing part and a turning part."],
   turn: ["What does their overlap look like?", "A sech envelope with phase pinches. A normalized overlap and its square supply the clock rate and the trial density respectively."],
   spinor: ["What kind of transformation is one step?", "A Lorentz boost of rapidity 0.914 combined with a rotation of 124.69°."],
-  loop: ["What repeats, and what keeps the record?", "The rotation loops forever; the boost keeps count. Together they repeat the same pattern at every scale, never the same state."],
+  loop: ["What repeats, and what keeps the record?", "The interpolated angle wraps. The changing balance separates the turns, and a receiver can also store past readings."],
   clocks: ["What happens at the confluence?", "Two branches meet in a bounce, the overlap peaks, and the clocks hand over through 1/0."],
   matter: ["Does the rule’s mass behave like real matter?", "Yes, if a step counts growth in size and the determinant is 1."],
   ledger: ["What is derived, what is assumed, what failed?", "Every claim with its status, including the readings that were retired."],

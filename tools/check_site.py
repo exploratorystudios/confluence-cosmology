@@ -51,6 +51,8 @@ for c in d["CH"]:
                 if tgt not in have: errs.append(f"{i}: preset '{label}' key {k} -> no #{tgt} in {src}")
     for k in ("parent", "side"):
         if c.get(k) and c[k] not in ids: errs.append(f"{i}: {k} {c[k]} unknown")
+    for related in c.get("related", []):
+        if related not in ids: errs.append(f"{i}: related chapter {related} unknown")
 for row in d["LEDGER"]:
     if row[3] not in ids: errs.append(f"ledger row '{row[0][:40]}' -> unknown chapter {row[3]}")
     if len(row) > 6 and row[6] not in audit_ids: errs.append(f"ledger row '{row[0][:40]}' -> missing audit anchor {row[6]}")

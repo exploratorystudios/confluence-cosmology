@@ -27,7 +27,7 @@
       <div class="cv"><canvas id="cboost" role="img" aria-label="Spacetime diagram with light cone, unit hyperbola and the current rapidity"></canvas></div>
     </div>
     <div class="card">
-      <h2>Two light rays make a mass <span>log₁₀ m² for consecutive steps</span></h2><p class="cap">Two light rays in different directions add up to mass. Each pair is τ times heavier here, which is what constant mass looks like as the universe grows.</p>
+      <h2>Two light rays give a pair mass <span>log₁₀ m² for consecutive steps</span></h2><p class="cap">Under the raw recurrence lift, squared pair mass grows by a factor τ per step. The determinant-one Lorentz lift preserves pair mass.</p>
       <div class="cv"><canvas id="cmass" role="img" aria-label="Bar chart of the invariant mass squared of consecutive pairs of light rays"></canvas></div>
     </div>
   </div>
@@ -41,6 +41,7 @@
       <button id="stepb">◀ one step</button><button id="stepf">one step ▶</button>
       <label class="chk" for="part">Show the step as</label>
       <select id="part"><option value="both" selected>boost + rotation</option><option value="boost">boost only</option><option value="rot">rotation only</option></select>
+      <label class="chk"><input type="checkbox" id="tetra"> Four consecutive readings</label>
       <button id="rv">Reset view</button>
     </div>
     <div class="ctl">
@@ -74,6 +75,7 @@
   <summary>About the mathematics</summary>
   <p><b>Reading this as physical mass.</b> The pair construction gives an invariant for two successive states. <a href="mass_at_cancellation.html">Mass at Cancellation</a> compares two ways a probe might couple to the background. Its operational mass depends on the supplied coupling.</p>
   <p><b>Spinor to light ray.</b> Write the two amplitudes as a column ψ = (a, b). The four numbers t = |a|² + |b|², z = |a|² − |b|², x + iy = 2 a̅ b form a vector with t² − x² − y² − z² = 0: it lies on the light cone. Normalizing so that t = 1 and writing β = ln(|a|/|b|) gives z = tanh β and a sideways part of length 2|a||b| = sech β pointing at the relative phase angle. Ratio ζ = b/a is the point on the sky (stereographic coordinate).</p>
+  <p><b>Four readings on the sphere.</b> Turn on Four consecutive readings to connect four sampled directions. Boost and rotation give a tetrahedron. Rotation alone puts all four on one latitude, and boost alone puts them on one meridian. Mixtures can lie inside the sphere when a receiver accumulates readings. <a href="collective_states.html#view=record&amp;seed=equal&amp;tick=3" target="_top">From Echoes to Collective States</a> · <a href="evidence.html#four-readings">Rank derivation</a>.</p>
   <p><b>The step is a Lorentz transformation.</b> Tribonacci multiplies the growing part by τ and the turning part by μ, so ζ → (μ/τ)ζ. The matrix diag((τ/μ)^½, (μ/τ)^½) has determinant 1, so it is in SL(2,C), which is the double cover of the Lorentz group. Its eigenvalue ratio τ/μ has size τ^(3/2) and angle −124.69°, so it is a boost along z with rapidity ln τ^(3/2) = 0.914 (speed tanh 0.914 = 0.723c) combined with a rotation by 124.69° about the same axis. Repeated, it traces a loxodrome on the sky <span class="tag der">derived</span>.</p>
   <p><b>Overlap is 1/γ.</b> A boost of rapidity β has γ = cosh β. The overlap of the normalized modes 2AₘAₑ = sech β = 1/γ. Read that way, the overlap is the rate at which a moving clock ticks compared with the frame’s own time. This replaces the project’s older reading of overlap as size.</p>
   <p><b>Mass from two light rays.</b> Two nonparallel future null vectors add to a timelike vector with m² = 2 k₁·k₂ = 4|a₁b₂ − a₂b₁|². The raw lift D = diag(τ, μ) gives m² ∝ |τμ|²ⁿ = τⁿ on consecutive pairs. The determinant-one lift D/√(τμ) gives the same phase and balance trajectory and preserves m². Using the raw mass in comoving units and dividing it by the scale factor is a separate choice in the matter chapter. <a href="evidence.html#spinor">Spinor derivation and source</a>.</p>
@@ -95,6 +97,15 @@ const dir = t => { const b = beta(t), th = phase(t), s = 1 / Math.cosh(b); retur
 // unnormalized spinor for the mass panel: a = τ^t e^{β0/2}, b = μ^t e^{−β0/2} (complex)
 const spinor = t => [C.scale([Math.pow(TRIB.tau, t), 0], Math.exp(S.b0 / 2)), C.scale(C.mul(C.polar(Math.pow(TRIB.absMu, t), ARG * t), C.polar(1, S.p0 * Math.PI / 180)), Math.exp(-S.b0 / 2))];
 const pairMass2 = n => { const [a1, b1] = spinor(n), [a2, b2] = spinor(n + 1); return 4 * Math.pow(C.abs(C.sub(C.mul(a1, b2), C.mul(a2, b1))), 2); };
+
+function fourReadings() {
+  const n = Math.min(NMAX - 3, Math.max(NMIN, Math.floor(S.n) - 3));
+  const vertices = [n, n + 1, n + 2, n + 3].map(dir);
+  const [a, b, c] = vertices.slice(1).map(point => point.map((value, i) => value - vertices[0][i]));
+  const volume = Math.abs(a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2])
+    + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
+  return { n, vertices, volume: S.part === "both" ? volume : 0 };
+}
 
 function drawSky() {
   const cv = $("csky"), { ctx, w, h } = fit(cv);
@@ -121,6 +132,15 @@ function drawSky() {
     prev = p;
   }
   for (let n = NMIN; n <= NMAX; n++) { const p = Q(dir(n)); dot(ctx, p, 3.2, p[2] > 0 ? "rgba(255,255,255,0.35)" : "#fff"); if (Math.abs(n) <= 3) text(ctx, String(n).replace("-", "−"), p[0] + 6, p[1] + 3, { font: "10px system-ui", color: "#c3cce3" }); }
+  if ($("tetra").checked) {
+    const points = fourReadings().vertices.map(Q);
+    ctx.strokeStyle = rgba(COL.MATTER, .9);
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 4]);
+    points.forEach((point, i) => points.slice(i + 1).forEach(other => line(ctx, point, other)));
+    ctx.setLineDash([]);
+    points.forEach(point => dot(ctx, point, 4, rgba(COL.MATTER)));
+  }
   // current ray from the centre
   const O = P(0, 0, 0), d = dir(S.n), p = Q(d);
   ctx.strokeStyle = rgba(COL.GOLD, 0.95); ctx.lineWidth = 2.4; line(ctx, O, p); dot(ctx, p, 6, rgba(COL.GOLD, 1));
@@ -167,6 +187,11 @@ function readouts() {
     ["γ = cosh β", fmt(g, { p: 4 })], ["Clock rate 1/γ = sech β", (1 / g).toFixed(4)], ["Overlap AₘAₑ = ½ sech β", (0.5 / g).toFixed(4)], ["Relative phase", CC.deg(th, 1)],
     ["h", "One tribonacci step"], ["Boost rapidity 1.5 ln τ", K.toFixed(4)], ["Boost speed", TRIB.speed.toFixed(4) + " c"], ["Rotation arg μ", CC.deg(ARG, 2)],
     ["Pair m² ratio (next / this)", (m1 / m0).toFixed(5)], ["τ for comparison", TRIB.tau.toFixed(5)]];
+  if ($("tetra").checked) {
+    const { n, volume } = fourReadings();
+    rows.push(["h", "Four normalized readings"], ["Sample ticks", n + "–" + (n + 3)],
+      ["Tetrahedron volume", S.part === "both" ? fmt(volume, { p: 5 }) : "0 (coplanar)"]);
+  }
   CC.readouts($("ro"), rows);
 }
 
@@ -183,6 +208,7 @@ CC.bindRange("spd", v => S.spd = v, syncOut);
 CC.bindRange("yaw", v => S.yaw = v * Math.PI / 180, () => { syncOut(); redraw(); });
 CC.bindRange("pit", v => S.pitch = v * Math.PI / 180, () => { syncOut(); redraw(); });
 $("part").addEventListener("change", e => { S.part = e.target.value; redraw(); });
+$("tetra").addEventListener("change", redraw);
 $("stepf").onclick = () => setN(Math.floor(S.n + 1e-6) + 1);
 $("stepb").onclick = () => setN(Math.ceil(S.n - 1e-6) - 1);
 $("play").onclick = () => { S.playing = !S.playing; $("play").textContent = S.playing ? "Pause" : "Play"; };
@@ -199,8 +225,9 @@ function frame(ts) {
 }
 { const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("play") === "0") { S.playing = false; $("play").textContent = "Play"; }
-  if (h.has("n")) { S.n = +h.get("n"); $("n").value = S.n; }
-  if (["both", "boost", "rot"].includes(h.get("part"))) { S.part = h.get("part"); $("part").value = S.part; } }
+  if (h.has("n") && Number.isFinite(+h.get("n"))) { S.n = Math.min(NMAX, Math.max(NMIN, +h.get("n"))); $("n").value = S.n; }
+  if (["both", "boost", "rot"].includes(h.get("part"))) { S.part = h.get("part"); $("part").value = S.part; }
+  $("tetra").checked = h.get("tetra") === "1"; }
 syncOut(); redraw(); requestAnimationFrame(frame);
 </script>
 <script src="hub/content/analogies.js"></script>

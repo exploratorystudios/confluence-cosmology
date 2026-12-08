@@ -12,7 +12,7 @@ const CH = [
   { id: "trib", act: "II · Two to flip, three to flow", title: "Why three?", src: "tribonacci_emergence.html" },
 
   { id: "spiral", act: "III · The spiral clock", title: "The time spiral", src: "spiral_time_explorer.html" },
-  { id: "bridge", act: "III · The spiral clock", title: "Back to the two waves", src: "rule_to_waves_bridge.html", part: "Build the waves" },
+  { id: "bridge", act: "III · The spiral clock", title: "Back to the two waves", src: "rule_to_waves_bridge.html", part: "Build the waves", related: ["collective"] },
   { id: "turn", act: "III · The spiral clock", title: "Back to the two waves", src: "confluence_explorer.html", hash: "src=trib&clk=1&hel=0", part: "Read the overlap", parent: "bridge" },
 
   { id: "spinor", act: "IV · The light cone and the loop", title: "The light-cone reading", src: "spinor_lightcone.html" },
@@ -26,7 +26,8 @@ const CH = [
   { id: "refs", act: "Summary", title: "References", kind: "refs" },
 
   { id: "feedback", act: "Side experiments", title: "Feedback and the record", src: "feedback_paths.html", side: "ladder" },
-  { id: "echo", act: "Side experiments", title: "The Third Echo", src: "echo_memory.html", side: "ladder" },
+  { id: "echo", act: "Side experiments", title: "The Third Echo", src: "echo_memory.html", side: "ladder", related: ["collective"] },
+  { id: "collective", act: "Side experiments", title: "From Echoes to Collective States", src: "collective_states.html", side: "spinor" },
   { id: "wavebounce", act: "Side experiments", title: "A bounce from wave alignment", src: "wave_bounce.html", side: "clocks" },
   { id: "masscompare", act: "Side experiments", title: "Mass at cancellation", src: "mass_at_cancellation.html", side: "matter" },
   { id: "modes", act: "Side experiments", title: "Two Gaussian modes", src: "confluence_explorer.html", hash: "src=gauss&clk=0&hel=1&flux=0", side: "orbit",
