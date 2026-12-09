@@ -20,19 +20,6 @@ const lessons = {
       ["Oppose the waves", { pause: "play", view: "confluence", observer: 4, position: 0, offset: 180 }]
     ]
   },
-  feedback: {
-    plain: "At one place on the primordial line, the time square wave switches between + and −. Two flips bring the same sign back. Now suppose earlier wave readings can return right at the flips. On the move from tick 2 to tick 3, two returns carry 2 and 1, giving 3. A third return brings one more 1, giving 4. The schedule is the same in both cases. The wave readings carry the difference.",
-    mid: "Each boundary of the time square wave cues an update. The colors show returns that have taken one, two, or three ticks to arrive. At full strength the third return gives tribonacci. When its strength follows the prescribed overlap, the fraction drops below 5/27 between ticks 2 and 3. An actual return path and its timing would have to come from a physical mechanism.",
-    math: "The flip state is (−1)ⁿ at one sampling position. At the n → n+1 transition the trial adds xₙ + xₙ₋₁ + εₙxₙ₋₂. Compare εₙ = 0, 1 and sech(1.5n ln τ). The flip sets the cadence and the return paths set the lags. The threshold 5/27 belongs to the fixed polynomial λ³ − λ² − λ − ε. The fading trial uses a variable coefficient and a prescribed balance.",
-    look: "Start with <b>Time flip alone</b> and press <b>Next flip</b> twice. Compare <b>Two returns</b> and <b>Three returns</b> at tick 2. Follow the arrows to tick 3 and check why the sum changes from 3 to 4. Then use <b>Compare fading at tick 3</b> to see how much of the third reading gets through.",
-    next: "The Third Echo tests a switch that can keep the third route open after the overlap fades.",
-    presets: [
-      ["Time flip alone", { pause: "play", feedback: "flip", step: 0 }],
-      ["Two returns", { pause: "play", feedback: "fib", step: 2 }],
-      ["Three returns", { pause: "play", feedback: "trib", step: 2 }],
-      ["Compare fading at tick 3", { pause: "play", feedback: "fade", step: 3 }]
-    ]
-  },
   echo: {
     plain: "When two strong waves pass the switch together, they can leave it in its second resting state. Send a fresh pulse after they pass. It comes back by three routes if the switch stayed on and by two if it stayed off. The numbers from the two cases follow different rules.",
     mid: "The pilot overlap writes a bistable reflector. A later probe tests it after the overlap has decayed. With two fixed routes and a third on, matched splitters return amplitudes delayed by one, two, and three ticks. The physical probe decays, and the scaled amplitude follows tribonacci when all three returns are in phase.",

@@ -49,7 +49,6 @@ table th,table td{padding:7px 10px;text-align:left;vertical-align:top}
     <li><a href="#gaussians">Gaussian profiles</a></li>
     <li><a href="#ladder">The recurrence ladder</a></li>
     <li><a href="#histories">Counting histories</a></li>
-    <li><a href="#feedback">Fading feedback</a></li>
     <li><a href="#echo">The third echo</a></li>
     <li><a href="#phase-clock">Phase and relational clocks</a></li>
     <li><a href="#two-modes">From roots to waves</a></li>
@@ -103,12 +102,6 @@ table th,table td{padding:7px 10px;text-align:left;vertical-align:top}
   <h2>Counting histories and conditioning a quantum update</h2>
   <p>Forbid QQQ in binary words over clicks C and quiet outcomes Q. The numbers with final quiet streak 0, 1 and 2 update by C<sub>1</sub>. Starting from the empty word, the totals are 1, 2, 4, 7, 13, 24, 44, … . Decomposition by streak partitions the legal words and proves the update. The same admissibility applies to the base-τ shift with C = 0 and Q = 1. Since 1 = τ⁻¹ + τ⁻² + τ⁻³, the greedy expansion of 1 terminates as 111. The infinite upper word in the associated shift is (110)<sup>∞</sup>. Its lexicographic suffix condition excludes the block 111. <a href="#source-parry">Parry, admissibility of β-expansions</a>.</p>
   <p>For a separate quantum realization let K = C<sub>1</sub>/2. The largest eigenvalue of K†K is (2+√3)/4 ≈ 0.933, so L = √(I−K†K) supplies the complementary Kraus operator. Conditional on that designated K outcome at each step, the unnormalized state is Kⁿψ and the joint probability is ‖Kⁿψ‖² for unit input ψ. On the growing eigenstate the ratio of successive success probabilities is τ²/4. Word counts, conditioned quantum probabilities and determinant preservation describe three distinct quantities. An experimental partial-collapse comparison illustrates the conditioning procedure. <a href="#source-katz">Katz et al., Figs. 2–3</a>.</p>
-</section>
-<section id="feedback">
-  <h2>What happens when the third feedback fades</h2>
-  <p>At a fixed point of the <a href="#line">primordial line</a>, successive half-cycles alternate the state of the time square wave. Choose the first marked state to be +, so the sign at tick n is (−1)<sup>n</sup>. The same sign recurs at n and n+2. The trial uses the edges of that square wave to schedule updates. It supplies separate return paths with delays of one, two, and three flip intervals and assumes the contributions meet in phase.</p>
-  <p>Choose x<sub>−2</sub> = x<sub>−1</sub> = 0, x<sub>0</sub> = 1 and set x<sub>n+1</sub> = x<sub>n</sub> + x<sub>n−1</sub> + ε<sub>n</sub>x<sub>n−2</sub>. Holding ε at 0 or 1 gives the Fibonacci or tribonacci run. For example, at tick 2 the next sum is 2 + 1 + ε<sub>2</sub> × 1. The flip from + to − is the same in both runs. The lag values determine the new wave reading.</p>
-  <p>For ε<sub>n</sub> = sech(1.5n ln τ), the weight is about 0.128 at n = 3, below the fixed-rule collision at 5/27 ≈ 0.185. This comparison freezes the weight to calculate roots. The actual varying-weight update is a product of different matrices. It has no single characteristic polynomial, and the old reading retains a positive weight at every finite tick. The next experiment tests whether a separate switch can keep a third route open. <a href="feedback_paths.html">Feedback explorer</a> · <a href="#echo">The Third Echo</a>.</p>
 </section>
 <section id="echo">
   <h2>The Third Echo</h2>

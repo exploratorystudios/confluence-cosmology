@@ -29,16 +29,6 @@ const walkthroughs = {
       ]
     ]
   },
-  feedback: {
-    setup: [
-      ["Follow one point on the line", "Start with Time flip alone. Green and blue are the two readings of the time square wave at a fixed place. Press Next flip twice. The sign returns to its starting value."],
-      ["Follow the arrows", "Now select Three returns and set Current tick to 2. The arrows start at ticks 2, 1, and 0 and meet at 3. Match each arrow to its colored contribution card."]
-    ],
-    read: [
-      ["Change the sum without changing the flip", "At tick 2, compare Two returns with Three returns. The third route changes 2 + 1 into 2 + 1 + 1. See how tick 1 and tick 3 share a time state but have different wave readings."],
-      ["Find where the return weakens", "Choose Compare fading at tick 3. The oldest reading is multiplied by about 0.128. The plot compares it with the 0.185 threshold for a held weight. The arrow remains because the oldest reading still contributes."]
-    ]
-  },
   echo: {
     setup: [["Separate the collision and the probe", "Gray tracks the product of the arriving intensities during the collision. Purple tracks what the switch would reflect. The dotted line marks when the later probe is sent. In the balanced case the gray curve has faded and the purple curve is still high."]],
     read: [
@@ -129,7 +119,7 @@ const walkthroughs = {
       ["Compare the two rules from above", "Use Two terms to see Fibonacci. The remaining part flips left, right, left along a line. Use Three terms and the points wrap around the centre."],
       ["Look at true scale", "Choose True-scale spiral to see the shrinking lengths. Running backward reverses the turn and makes the shrinking component grow. The determinant readout shows +1: the rule can be undone exactly."],
       ["What the fractal shows", "The fractal panel projects steps from a related substitution onto the shrinking plane. The points stay in a bounded pattern called the Rauzy fractal while the main sequence grows without bound. Chapter 8 returns to it."],
-      ["Two to turn, one to grow", "The turning pair spans a plane and the growing root supplies a third direction in the recurrence state space. Fibonacci has a flip and a growing root. The feedback experiment asks what could retain a third reading."],
+      ["Two to turn, one to grow", "The turning pair spans a plane and the growing root supplies a third direction in the recurrence state space. Fibonacci has a flip and a growing root."],
       ["Why this rule is a candidate", "Three means three values carried between steps. Identifying their growing and turning parts with physical precursors, or explaining what would keep that much memory, is a separate step."]
     ]
   },
@@ -306,7 +296,6 @@ const walkthroughs = {
 const story = {
   collective: ["What can we build from the returning pulse?", "Recover the two modes, accumulate their readings, and test which changes the resulting record can hold."],
   primordial: ["How do a flip and a line make a wave?", "Start with time and space separately. Follow the traveling flip, the line’s response and the sum of the two primordial modes."],
-  feedback: ["What changes when the time state repeats?", "Follow the earlier wave readings into the next flip and see which returns shape the record."],
   echo: ["Can the meeting leave a switch on?", "Send a probe once the two waves have passed. Its echoes read the switch and show which recurrence the three routes implement."],
   wavebounce: ["Could the combined wave give a bounce?", "Compare the wave-alignment trial with the reference free-scalar bounce."],
   masscompare: ["Can mass survive cancellation?", "The two proposed probe laws give a measurable difference in their simulated motion."],

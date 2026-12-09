@@ -3,7 +3,7 @@
 "use strict";
 const CH = [
   { id: "map", act: "Start here", title: "The map of the idea", kind: "map" },
-  { id: "primordial", act: "Start here", title: "The Primordial Line", src: "primordial_line.html", unnumbered: true, fitWidth: 1060, related: ["feedback"] },
+  { id: "primordial", act: "Start here", title: "The Primordial Line", src: "primordial_line.html", unnumbered: true, fitWidth: 1060 },
 
   { id: "qphase", act: "I · Two primordial modes", title: "Two possibilities, one angle", src: "quantum_phase_explorer_v3.html" },
   { id: "orbit", act: "I · Two primordial modes", title: "Directions from a relationship", src: "orbital_bridge.html", hash: "tm=trib" },
@@ -25,7 +25,6 @@ const CH = [
   { id: "ledger", act: "Summary", title: "Ledger: derived and assumed", kind: "ledger" },
   { id: "refs", act: "Summary", title: "References", kind: "refs" },
 
-  { id: "feedback", act: "Side experiments", title: "Feedback and the record", src: "feedback_paths.html", side: "ladder" },
   { id: "echo", act: "Side experiments", title: "The Third Echo", src: "echo_memory.html", side: "ladder", related: ["collective"] },
   { id: "collective", act: "Side experiments", title: "From Echoes to Collective States", src: "collective_states.html", side: "spinor" },
   { id: "wavebounce", act: "Side experiments", title: "A bounce from wave alignment", src: "wave_bounce.html", side: "clocks" },

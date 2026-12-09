@@ -57,7 +57,7 @@ const AUDIT_TOPICS = {
   map: "overview", primordial: "line", qphase: "interference", orbit: "beats",
   ladder: "ladder", trib: "histories", spiral: "phase-clock", bridge: "two-modes",
   turn: "two-modes", spinor: "spinor", loop: "rauzy", clocks: "bounce", matter: "matter",
-  ledger: "overview", refs: "sources", feedback: "feedback", echo: "echo", collective: "collective",
+  ledger: "overview", refs: "sources", echo: "echo", collective: "collective",
   wavebounce: "wave-bounce", masscompare: "mass-probe", modes: "gaussians",
   bounce: "state-dip", cyclic: "cyclic", inv: "ratios", pinch: "phase-rate",
   bnc: "zero-size", some: "ratios"

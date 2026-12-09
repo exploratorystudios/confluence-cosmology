@@ -5,11 +5,6 @@ const chapterAnalogies = {
     "One person can sit or stand. In a row, everyone can stand together, or each person can stand a moment after their neighbor. The stagger sends a wave down the row while everyone keeps their seat.",
     "In The traveling time wave, set Flip timing to Together and press Next flip. Then choose Staggered along the line and press Advance ¼ cycle. The white marker is one seat. Both panels show the reading at that seat."
   ],
-  feedback: [
-    "A blinking light beside a running score",
-    "A light alternates green and blue. Each switch is a cue to write the next score. Add the last two scores to get a new one. If the rules also let you use the third-oldest score, the total can change while the light keeps the same beat.",
-    "Choose Time flip alone and advance twice. Then compare Two returns and Three returns at tick 2. The same switch to − marks both updates. The third arrow changes the sum from 3 to 4."
-  ],
   echo: [
     "A gate that stays open",
     "Picture a gate across the longest of three echo corridors. Two people arriving together can latch it open. Later a clap tests which corridors return an echo.",

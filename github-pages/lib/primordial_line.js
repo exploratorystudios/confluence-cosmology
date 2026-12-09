@@ -50,8 +50,8 @@
       title: "The confluence is the combined wave",
       caption: "The spatial profile, time square wave and two smooth modes share the same position axis. The gold confluence wave adds the two mode heights at each place.",
       observer: "A local reading of the confluence",
-      observerCaption: "The gold trace follows the sum past your marker. Dots on the time wave’s flip boundaries show when the model could take a reading for feedback.",
-      prompt: "Try Align, then Oppose. The time wave still ticks while the gold wave goes from double height to cancellation. The feedback and bounce experiments test what the confluence could do with these readings.",
+      observerCaption: "The gold trace follows the sum past your marker. The dots show its value at each flip of the time wave.",
+      prompt: "Try Align, then Oppose. The time wave still ticks while the gold wave goes from double height to cancellation.",
       next: ""
     }
   };
@@ -376,7 +376,7 @@
     $("legendProfile").hidden = !withResponse;
     $("timingControl").hidden = key !== "flip";
     $("responseControl").hidden = key !== "response";
-    for (const id of ["legendModes", "offsetControl", "tickReading", "timingLink"]) $(id).hidden = !withModes;
+    for (const id of ["legendModes", "offsetControl", "tickReading"]) $(id).hidden = !withModes;
     for (const id of ["legendSum", "compare"]) $(id).hidden = !withSum;
     if (!traveling) pause();
     render();

@@ -98,8 +98,6 @@ const LEDGER = [
   ["The vortex view converts tribonacci to Fibonacci", "ref", "ratios and angles stay tribonacci", "trib", "retired"],
 
   ["Why would a rule step count e-folds of size?", "opn", "the scalar-only bounce gives the same slope asymptotically", "matter", "open"],
-  ["The feedback trial schedules delayed returns at successive time flips", "ass", "one, two, and three flip intervals are prescribed and the returned readings add in phase", "feedback", "rule"],
-  ["With ε = sech β and the prescribed tribonacci balance, ε falls below 5/27 by tick 3", "tst", "weight 0.128 for the move from tick 3 to tick 4, compared with the held-weight threshold", "feedback", "rule"],
   ["Two incident modes can write a bistable third reflector in the trial", "ass", "specified Gaussian pumps, joint-intensity drive and switch response", "echo", "rule"],
   ["The delayed probe recovers scaled tribonacci with three aligned, matched returns", "tst", "checks one mode, unequal modes, instantaneous overlap, delay shift and phase reversal. Scaled amplitudes grow as the physical signal fades", "echo", "rule"],
   ["The switch state persists after the overlap has faded", "tst", "the balanced Gaussian run crosses into the second well. The switch stores one bit", "echo", "rule"],
