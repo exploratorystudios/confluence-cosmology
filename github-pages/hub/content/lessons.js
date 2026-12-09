@@ -21,33 +21,16 @@ const lessons = {
     ]
   },
   feedback: {
-    "plain": "Picture an echo returning one tick later. At each flip add the two latest readings and you get Fibonacci. Let the meeting of the waves return one older reading too, at full strength, and you get tribonacci. The trial asks whether that oldest echo keeps coming back when the two modes become uneven.",
-    "mid": "If the third feedback weight follows normalized overlap it starts at 1, then falls below 5/27 by the third update. At that weight the fixed-coefficient rule has real roots. An enduring tribonacci record would require continued feedback even as the overlap falls.",
-    "math": "xₙ₊₁ = xₙ + xₙ₋₁ + εₙxₙ₋₂. Compare εₙ = 0, εₙ = 1 and εₙ = sech(1.5n ln τ). The threshold 5/27 belongs to the frozen polynomial λ³ − λ² − λ − ε. The feedback trial prescribes the evolving balance.",
-    "look": "Compare Fibonacci with full feedback, then choose Fades with overlap at update 3.",
-    "next": "The Third Echo tests a switch that can keep the third route open after the overlap fades.",
-    "presets": [
-      [
-        "Fibonacci",
-        {
-          "feedback": "fib",
-          "step": 5
-        }
-      ],
-      [
-        "Tribonacci",
-        {
-          "feedback": "trib",
-          "step": 5
-        }
-      ],
-      [
-        "Fading at update 3",
-        {
-          "feedback": "fade",
-          "step": 3
-        }
-      ]
+    plain: "At one place on the primordial line, the time square wave switches between + and −. Two flips bring the same sign back. Now suppose earlier wave readings can return right at the flips. On the move from tick 2 to tick 3, two returns carry 2 and 1, giving 3. A third return brings one more 1, giving 4. The schedule is the same in both cases. The wave readings carry the difference.",
+    mid: "Each boundary of the time square wave cues an update. The colors show returns that have taken one, two, or three ticks to arrive. At full strength the third return gives tribonacci. When its strength follows the prescribed overlap, the fraction drops below 5/27 between ticks 2 and 3. An actual return path and its timing would have to come from a physical mechanism.",
+    math: "The flip state is (−1)ⁿ at one sampling position. At the n → n+1 transition the trial adds xₙ + xₙ₋₁ + εₙxₙ₋₂. Compare εₙ = 0, 1 and sech(1.5n ln τ). The flip sets the cadence and the return paths set the lags. The threshold 5/27 belongs to the fixed polynomial λ³ − λ² − λ − ε. The fading trial uses a variable coefficient and a prescribed balance.",
+    look: "Start with <b>Time flip alone</b> and press <b>Next flip</b> twice. Compare <b>Two returns</b> and <b>Three returns</b> at tick 2. Follow the arrows to tick 3 and check why the sum changes from 3 to 4. Then use <b>Compare fading at tick 3</b> to see how much of the third reading gets through.",
+    next: "The Third Echo tests a switch that can keep the third route open after the overlap fades.",
+    presets: [
+      ["Time flip alone", { pause: "play", feedback: "flip", step: 0 }],
+      ["Two returns", { pause: "play", feedback: "fib", step: 2 }],
+      ["Three returns", { pause: "play", feedback: "trib", step: 2 }],
+      ["Compare fading at tick 3", { pause: "play", feedback: "fade", step: 3 }]
     ]
   },
   echo: {

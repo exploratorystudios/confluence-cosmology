@@ -1,7 +1,7 @@
-/* Three numerical comparisons connected to the primordial-line chapter. */
+/* Numerical comparisons connected to the primordial-line chapter. */
 (() => {
   "use strict";
-  const { $, fit, frame2D, axes, line, dot, poly, rgba, COL, TAU, TRIB, readouts } = CC;
+  const { $, fit, frame2D, axes, dot, poly, rgba, COL, TAU, readouts } = CC;
   const value = id => Number($(id).value);
   const label = (id, text) => { $(id + "Value").textContent = text; };
   const timeTicks = [-16, -8, 0, 8, 16];
@@ -32,28 +32,6 @@
 
   function marker(graph, x, y) {
     dot(graph.ctx, graph.X(x), graph.Y(y), 4, rgba(COL.WHITE, 1));
-  }
-
-  function feedback() {
-    const choice = $("feedback").value, step = value("step"), cutoff = 5 / 27;
-    const weight = n => choice === "fib" ? 0 : choice === "trib" ? 1 : 1 / Math.cosh(TRIB.rapidity * n);
-    const values = [0, 0, 1];
-    for (let n = 0; n < 12; n++) values.push(values[n + 2] + values[n + 1] + weight(n) * values[n]);
-    const options = { xlabel: "Update n", xticks: [0, 3, 6, 9, 12] };
-    const count = plot("left", [0, 12], [0, 4], { ...options, yticks: [0, 1, 2, 3, 4], ylabel: "log₁₀ reading" });
-    const points = values.slice(2).map((amount, n) => [count.X(n), count.Y(Math.log10(amount))]);
-    count.ctx.strokeStyle = rgba(COL.GOLD, 1);
-    poly(count.ctx, points);
-    for (const [x, y] of points) dot(count.ctx, x, y, 2.5, rgba(COL.GOLD, 1));
-    marker(count, step, Math.log10(values[step + 2]));
-    const returns = plot("right", [0, 12], [-.03, 1.05], { ...options, yticks: [0, .25, .5, .75, 1], ylabel: "Feedback weight ε" });
-    curve(returns, () => cutoff, COL.EXP);
-    curve(returns, weight, COL.ENERGY);
-    marker(returns, step, weight(step));
-    label("step", step); label("feedback", precision(weight(step)));
-    readouts($("readouts"), [["Current reading", CC.fmt(values[step + 2], { p: 5 })],
-      ["Third contribution weight", precision(weight(step))],
-      ["Fixed-rule turning pair", weight(step) > cutoff ? "Complex" : "Real"]]);
   }
 
   function bounceState(t, detuning) {
@@ -109,7 +87,7 @@
       ["Intensity law · speed at p = 0.12", precision(speed(intensity(phase))) + " c"]]);
   }
 
-  const render = { feedback, wavebounce, masscompare }[document.body.dataset.explorer];
+  const render = { wavebounce, masscompare }[document.body.dataset.explorer];
   const hash = new URLSearchParams(location.hash.slice(1));
   for (const control of document.querySelectorAll(".ctl input, .ctl select")) {
     const initial = hash.get(control.id);

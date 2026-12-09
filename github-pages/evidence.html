@@ -106,7 +106,9 @@ table th,table td{padding:7px 10px;text-align:left;vertical-align:top}
 </section>
 <section id="feedback">
   <h2>What happens when the third feedback fades</h2>
-  <p>Choose x<sub>−2</sub> = x<sub>−1</sub> = 0, x<sub>0</sub> = 1 and set x<sub>n+1</sub> = x<sub>n</sub> + x<sub>n−1</sub> + ε<sub>n</sub>x<sub>n−2</sub>. Holding ε at 0 or 1 gives the Fibonacci or tribonacci run. For ε<sub>n</sub> = sech(1.5n ln τ), the weight is about 0.128 at n = 3, below the fixed-rule collision at 5/27 ≈ 0.185. This comparison freezes the weight to calculate roots. The actual varying-weight update is a product of different matrices. It has no single characteristic polynomial. <a href="feedback_paths.html">Feedback explorer</a>.</p>
+  <p>At a fixed point of the <a href="#line">primordial line</a>, successive half-cycles alternate the state of the time square wave. Choose the first marked state to be +, so the sign at tick n is (−1)<sup>n</sup>. The same sign recurs at n and n+2. The trial uses the edges of that square wave to schedule updates. It supplies separate return paths with delays of one, two, and three flip intervals and assumes the contributions meet in phase.</p>
+  <p>Choose x<sub>−2</sub> = x<sub>−1</sub> = 0, x<sub>0</sub> = 1 and set x<sub>n+1</sub> = x<sub>n</sub> + x<sub>n−1</sub> + ε<sub>n</sub>x<sub>n−2</sub>. Holding ε at 0 or 1 gives the Fibonacci or tribonacci run. For example, at tick 2 the next sum is 2 + 1 + ε<sub>2</sub> × 1. The flip from + to − is the same in both runs. The lag values determine the new wave reading.</p>
+  <p>For ε<sub>n</sub> = sech(1.5n ln τ), the weight is about 0.128 at n = 3, below the fixed-rule collision at 5/27 ≈ 0.185. This comparison freezes the weight to calculate roots. The actual varying-weight update is a product of different matrices. It has no single characteristic polynomial, and the old reading retains a positive weight at every finite tick. The next experiment tests whether a separate switch can keep a third route open. <a href="feedback_paths.html">Feedback explorer</a> · <a href="#echo">The Third Echo</a>.</p>
 </section>
 <section id="echo">
   <h2>The Third Echo</h2>

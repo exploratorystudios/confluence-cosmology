@@ -25,13 +25,13 @@ const meaning = {
     "not": "A physical law must still explain the stagger, the smoothing response and the emergence of three independent internal directions."
   },
   feedback: {
-    "sofar": "The ladder supplies exact recurrences. Now give their stored values a possible physical interpretation.",
+    "sofar": "The Primordial Line gives a repeating time reading. The ladder gives rules that use the previous two or three numbers. This trial puts the two ideas together at one place.",
     "means": {
-      "plain": "Picture an echo returning one tick later. At each flip add the two latest readings and you get Fibonacci. Let the meeting of the waves return one older reading too, at full strength, and you get tribonacci. The trial asks whether that oldest echo keeps coming back when the two modes become uneven.",
-      "mid": "If the third feedback weight follows normalized overlap it starts at 1, then falls below 5/27 by the third update. At that weight the fixed-coefficient rule has real roots. An enduring tribonacci record would require continued feedback even as the overlap falls.",
+      "plain": "The time state repeats after two flips. The wave reading can differ when that state comes back because earlier values feed into the new sum. The trial asks whether the oldest return stays strong enough to keep the three-return rule.",
+      "mid": "A fixed-position flip gives the schedule. A delay and a weight determine what each route adds when the flip occurs. In the fading trial the third weight starts at 1 and is 0.128 at tick 3. Holding it there gives real roots. The Third Echo tests a separate way to keep that route open.",
       "math": "xₙ₊₁ = xₙ + xₙ₋₁ + εₙxₙ₋₂. Compare εₙ = 0, εₙ = 1 and εₙ = sech(1.5n ln τ). The threshold 5/27 belongs to the frozen polynomial λ³ − λ² − λ − ε. The feedback trial prescribes the evolving balance."
     },
-    "not": "The storage, its timing and the continued strength of the third feedback path remain open."
+    "not": "A physical model still has to generate the delayed returns, match them to the flip boundaries, and explain what keeps the third path open."
   },
   echo: {
     sofar: "The fading-feedback trial asks what could keep the third route available. This trial puts a switch at its end and tests it with a fresh pulse.",
